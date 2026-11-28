@@ -18,7 +18,7 @@ Prove whether DigitalOcean can host a controlled LINGO LEGACY runtime and a dedi
 - Bootstrap: Docker Engine, Compose plugin, Git, jq, fail2ban, unattended upgrades.
 - Application services: deployed later as reviewed Compose stacks with pinned images and non-root containers.
 - Data: begin with isolated PostgreSQL and encrypted off-host backups. Managed PostgreSQL and Spaces are optional add-ons and must be separately cost-approved.
-- CI: Forgejo + Woodpecker can be evaluated in a separate service profile; the G02 runner remains isolated from application workloads and receives no production secrets.
+- CI: use GitHub-hosted runners for the pilot's Terraform validation. A dedicated G02 runner is a separate phase and is not included in the $75 pilot budget; it must be isolated from application workloads and receive no production secrets.
 
 ## Security and governance
 
@@ -39,11 +39,18 @@ DigitalOcean currently lists the 2 vCPU / 4 GiB Basic Droplet at about **$24/mon
 
 Indicative baseline:
 - Droplet: ~$24/month
-- Optional managed PostgreSQL: from ~$15/month
+- Weekly Droplet backups (20%): ~$4.80/month
+- Optional managed PostgreSQL: from ~$15.15/month
 - Optional Spaces: from ~$5/month
 - Backups: additional charge
 
-The minimum compute-only pilot is therefore about $24/month before backup or other add-ons. A full managed-data pilot is approximately $44/month before backups and other usage. These figures must be rechecked in the DigitalOcean control panel immediately before provisioning.
+The proposed initial plan enables weekly Droplet backups and includes the optional managed PostgreSQL and Spaces resources: approximately $48.95/month before tax, usage overages, or optional database storage. This leaves roughly $26/month below the $75 cap for price variance and incidental usage. The final account-side estimate must be checked before apply. These figures must be rechecked in the DigitalOcean control panel immediately before provisioning.
+
+## Proposed budget configuration
+
+The recommended plan is one $24/month Basic Droplet with weekly backups (~$4.80/month), one single-node managed PostgreSQL cluster (~$15.15/month), and one Spaces bucket (~$5/month). Estimated baseline: **$48.95/month**, leaving approximately $26.05/month under the $75 limit. This is an estimate based on published pricing, not the account's final quote. Do not add a second Droplet or dedicated runner in this pilot. If the account-side estimate exceeds $75/month, stop and revise the plan before apply.
+
+The managed PostgreSQL and Spaces resources remain disabled by default in Terraform; the reviewed plan must explicitly enable them with `-var='enable_managed_postgres=true' -var='enable_spaces=true' -var='spaces_bucket_name=YOUR_UNIQUE_BUCKET_NAME'`. Droplet weekly backups are enabled in the resource definition.
 
 ## Provisioning
 
