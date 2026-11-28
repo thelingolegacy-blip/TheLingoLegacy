@@ -91,16 +91,6 @@ resource "digitalocean_database_firewall" "postgres" {
   }
 }
 
-resource "digitalocean_database_firewall" "postgres" {
-  count      = var.enable_managed_postgres ? 1 : 0
-  cluster_id = digitalocean_database_cluster.postgres[0].id
-
-  rule {
-    type  = "droplet"
-    value = digitalocean_droplet.pilot.id
-  }
-}
-
 resource "digitalocean_spaces_bucket" "assets" {
   count  = var.enable_spaces ? 1 : 0
   name   = var.spaces_bucket_name
