@@ -42,7 +42,6 @@ Indicative baseline:
 - Weekly Droplet backups (20%): ~$4.80/month
 - Optional managed PostgreSQL: from ~$15.15/month
 - Optional Spaces: from ~$5/month
-- Backups: additional charge
 
 The proposed initial plan enables weekly Droplet backups and includes the optional managed PostgreSQL and Spaces resources: approximately $48.95/month before tax, usage overages, or optional database storage. This leaves roughly $26/month below the $75 cap for price variance and incidental usage. The final account-side estimate must be checked before apply. These figures must be rechecked in the DigitalOcean control panel immediately before provisioning.
 
@@ -68,12 +67,16 @@ cd infra/digitalocean
 terraform init
 terraform fmt -check
 terraform validate
-terraform plan -out=tfplan
-# Review every resource and estimated monthly cost before apply.
-terraform apply tfplan
+terraform plan -out=tfplan \
+  -var='enable_managed_postgres=true' \
+  -var='enable_spaces=true' \
+  -var='spaces_bucket_name=YOUR_UNIQUE_BUCKET_NAME'
+# Review every resource, firewall rule, lifecycle action and account-side cost before apply.
+# Provisioning is separately held pending explicit review of this final plan.
+# Do not run terraform apply until that review and separate go-ahead are recorded.
 ```
 
-Never commit `.tfstate`, `.tfplan`, provider credentials, private keys, generated passwords, or cloud-init rendered output.
+Never commit `.tfstate`, `.tfplan`, provider credentials, private keys, generated passwords, or cloud-init rendered output. Terraform state can contain sensitive resource attributes: keep it on an encrypted, access-controlled operator workstation for the initial plan, restrict filesystem permissions, and move to an encrypted remote state backend before any team-based or repeatable provisioning. Do not use the pilot Spaces bucket as its own initial state backend.
 
 ## Acceptance gates
 
