@@ -2,12 +2,18 @@ name: Isolated Hosted Runner Probe
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/isolated-hosted-runner-probe.yml"
+      - "README.md"
+      - "docs/creative-experience-upgrade.md"
+      - "docs/architecture/**"
 
 permissions:
   contents: none
 
 concurrency:
-  group: isolated-hosted-runner-probe
+  group: isolated-hosted-runner-probe-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -23,25 +29,20 @@ jobs:
           test -n "${RUNNER_NAME:-}"
           test "${RUNNER_OS:-}" = "Linux"
           test "${RUNNER_ARCH:-}" = "X64"
-          echo "RUNNER_NAME=$RUNNER_NAME"
-          echo "RUNNER_OS=$RUNNER_OS"
-          echo "RUNNER_ARCH=$RUNNER_ARCH"
-          echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
-          echo "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
-          echo "GITHUB_SHA=$GITHUB_SHA"
-          echo "=== UTC ==="
-          date -u +%FT%TZ
-          echo "=== OS ==="
-          uname -a
-          cat /etc/os-release
-          echo "=== Toolchain ==="
-          node --version
-          npm --version
-          git --version
-          echo "=== Disk ==="
-          df -h
-          echo "=== Memory ==="
-          free -h
+          {
+            echo "RUNNER_NAME=$RUNNER_NAME"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+            echo "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
+            echo "GITHUB_SHA=$GITHUB_SHA"
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "KERNEL=$(uname -a)"
+            echo "NODE=$(node --version)"
+            echo "NPM=$(npm --version)"
+            echo "GIT=$(git --version)"
+            echo "HOSTED_RUNNER_JOB_EXECUTED=true"
+          } | tee runner-evidence.txt
           {
             echo "## Isolated hosted-runner probe"
             echo "- Runner: ${RUNNER_NAME}"
@@ -49,6 +50,14 @@ jobs:
             echo "- Run: ${GITHUB_RUN_ID}"
             echo "- Commit: ${GITHUB_SHA}"
             echo "- Result: **HOSTED_RUNNER_JOB_EXECUTED**"
-            echo "- Scope: no checkout, external actions, secrets, network calls, artifacts, or production access."
+            echo "- Evidence: runner-evidence.txt artifact"
+            echo "- Scope: no checkout, secrets, production access, or deployment."
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "HOSTED_RUNNER_JOB_EXECUTED=true"
+
+      - name: Upload runner evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosted-runner-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: runner-evidence.txt
+          if-no-files-found: error
+          retention-days: 7
