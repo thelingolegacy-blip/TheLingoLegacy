@@ -95,4 +95,16 @@ resource "digitalocean_spaces_bucket" "assets" {
   count  = var.enable_spaces ? 1 : 0
   name   = var.spaces_bucket_name
   region = var.region
+
+  lifecycle {
+    precondition {
+      condition = (
+        length(var.spaces_bucket_name) >= 3 &&
+        length(var.spaces_bucket_name) <= 63 &&
+        can(regex("^[a-z0-9][a-z0-9.-]*[a-z0-9]$", var.spaces_bucket_name)) &&
+        !strcontains(var.spaces_bucket_name, "..")
+      )
+      error_message = "When Spaces is enabled, spaces_bucket_name must be 3-63 characters, lowercase DNS-compatible text, and must not contain consecutive periods."
+    }
+  }
 }
