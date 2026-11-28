@@ -7,7 +7,7 @@ users:
   - default
   - name: lingoops
     gecos: LINGO LEGACY Operations
-    groups: [sudo, docker]
+    groups: [sudo]
     shell: /bin/bash
     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
     lock_passwd: true
