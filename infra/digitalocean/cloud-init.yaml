@@ -1,0 +1,60 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+ssh_pwauth: false
+disable_root: true
+users:
+  - default
+  - name: lingoops
+    gecos: LINGO LEGACY Operations
+    groups: [sudo, docker]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - curl
+  - jq
+  - fail2ban
+  - unattended-upgrades
+  - ufw
+  - ca-certificates
+  - gnupg
+  - htop
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-lingo-hardening.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers lingoops
+  - path: /etc/fail2ban/jail.d/sshd.local
+    permissions: "0644"
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 5
+      findtime = 10m
+      bantime = 1h
+  - path: /etc/lingo-pilot-admin-cidr
+    permissions: "0600"
+    content: "${admin_cidr}"
+runcmd:
+  - systemctl enable --now docker
+  - systemctl enable --now fail2ban
+  - systemctl enable --now unattended-upgrades
+  - ufw --force reset
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow from ${admin_cidr} to any port 22 proto tcp
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
+  - install -d -o lingoops -g lingoops -m 0750 /opt/lingo /var/lib/lingo /var/log/lingo
+  - systemctl restart ssh
+final_message: "LINGO LEGACY pilot bootstrap complete. Validate SSH, firewall, Docker and cloud-init logs before deploying workloads."
