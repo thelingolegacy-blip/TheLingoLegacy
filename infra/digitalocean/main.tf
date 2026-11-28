@@ -17,7 +17,7 @@ resource "digitalocean_droplet" "pilot" {
   vpc_uuid   = digitalocean_vpc.pilot.id
   ssh_keys   = [digitalocean_ssh_key.operator.fingerprint]
   monitoring = true
-  backups    = false
+  backups    = true
   tags       = var.tags
 
   user_data = templatefile("${path.module}/cloud-init.yaml", {
