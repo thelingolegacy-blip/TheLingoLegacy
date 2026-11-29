@@ -44,7 +44,9 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
 
   const auditHeadRef = db.doc(`security/${namespace}/auditHeads/global`);
   const auditEvents = db.collection(`security/${namespace}/auditEvents`);
+  const auditEventIds = db.collection(`security/${namespace}/auditEventIds`);
   const approvals = db.collection(`security/${namespace}/approvals`);
+  const approvalNonces = db.collection(`security/${namespace}/approvalNonces`);
   const idempotency = db.collection(`security/${namespace}/idempotency`);
 
   const auditWriter = Object.freeze({
@@ -54,8 +56,12 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
         || !/^[a-f0-9]{64}$/.test(expectedPreviousHash || "")) {
         throw new TypeError("SAAAE_AUDIT_ENVELOPE_INVALID");
       }
+      const eventId = safeId(envelope.eventId, "SAAAE_AUDIT_EVENT_ID_INVALID");
+      const eventIdRef = auditEventIds.doc(eventId);
       return db.runTransaction(async tx => {
         const headSnap = await tx.get(auditHeadRef);
+        const eventIdSnap = await tx.get(eventIdRef);
+        if (eventIdSnap.exists) throw new Error("SAAAE_AUDIT_EVENT_DUPLICATE");
         const head = headSnap.exists ? headSnap.data() : { sequence: 0, headHash: AUDIT_GENESIS_HASH };
         const currentHash = head.headHash || AUDIT_GENESIS_HASH;
         const currentSequence = head.sequence || 0;
@@ -70,6 +76,7 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
           sequence,
           persistedAt: FieldValue.serverTimestamp()
         });
+        tx.create(eventIdRef, { eventId, sequence, hash: envelope.hash, persistedAt: FieldValue.serverTimestamp() });
         tx.set(auditHeadRef, {
           sequence,
           headHash: envelope.hash,
@@ -85,13 +92,17 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
       safeId(approvalId, "SAAAE_APPROVAL_ID_INVALID");
       if (expectedStatus !== "approved" || typeof nonce !== "string" || !nonce
         || !expectedBinding || typeof expectedBinding !== "object") return false;
+      const nonceId = await digestCanonicalJson({ namespace, nonce });
+      const nonceRef = approvalNonces.doc(nonceId);
       const ref = approvals.doc(approvalId);
       return db.runTransaction(async tx => {
         const snap = await tx.get(ref);
-        if (!snap.exists) return false;
+        const nonceSnap = await tx.get(nonceRef);
+        if (!snap.exists || nonceSnap.exists) return false;
         const record = snap.data();
         if (record.status !== expectedStatus || record.nonce !== nonce
           || !bindingMatches(record, expectedBinding)) return false;
+        tx.create(nonceRef, { approvalId, consumedAt: FieldValue.serverTimestamp() });
         tx.update(ref, {
           status: "consumed",
           consumedAt: FieldValue.serverTimestamp(),
