@@ -4,13 +4,13 @@
 
 `src/security/saaae/firestore-adapters.mjs` provides server-only Firestore Admin SDK adapter implementations for the existing SAAAE contracts:
 
-- **Audit:** transactionally compares the audit chain head, creates a sequence-addressed event, and advances the head in one Firestore transaction. A stale expected head returns a conflict without writing.
-- **Approvals:** transactionally verifies the approval is still approved, its nonce is unchanged, and every exact-action binding field matches before consuming it.
+- **Audit:** transactionally compares the audit chain head, rejects a duplicate event ID through a deterministic event-ID marker, creates a sequence-addressed event, and advances the head in one Firestore transaction. A stale expected head returns a conflict without writing.
+- **Approvals:** transactionally verifies the approval is still approved, its nonce is unchanged and globally unused within the adapter namespace, and every exact-action binding field matches before consuming it. Approval consumption and nonce-marker creation commit together.
 - **Idempotency:** hashes the scoped operation key into a Firestore document ID; atomically creates an in-progress claim, rejects changed-payload reuse, returns exact completed outcomes, and completes only the matching in-progress claim.
 
 The adapter factory accepts an already initialized Firestore Admin SDK instance and `FieldValue`. It deliberately does not initialize Firebase, select a project, read client credentials, create service accounts, deploy rules, or mutate any remote Firebase resource.
 
-A deterministic fake-Firestore test suite was added at `src/security/saaae/firestore-adapters.test.mjs`. It contains three authored adapter tests. These tests are NOT RUN until an isolated repository checkout and supported Node runtime are available.
+A deterministic fake-Firestore test suite is maintained at `src/security/saaae/firestore-adapters.test.mjs`. It now covers duplicate audit-event rejection and cross-approval nonce replay prevention in addition to the existing adapter cases. The test suite is authored but has not been executed in this pass; GitHub Actions/G02 execution remains blocked.
 
 ## Security requirements before any real Firebase use
 
@@ -34,7 +34,7 @@ Do not claim the Oasis purchase path or any other product operation is SAAAE-cer
 | Item | Status |
 |---|---|
 | Firestore adapter implementation | AUTHORED — NOT RUNTIME-VERIFIED |
-| Adapter unit tests | AUTHORED — NOT RUN |
+| Adapter unit tests | UPDATED — NOT RUN IN THIS PASS |
 | Non-production Firebase project | BLOCKED — NOT IDENTIFIED |
 | Firebase IAM/service identities | BLOCKED — NOT CONFIGURED/INSPECTED |
 | Approval signing/key custody | BLOCKED — NOT IMPLEMENTED |
