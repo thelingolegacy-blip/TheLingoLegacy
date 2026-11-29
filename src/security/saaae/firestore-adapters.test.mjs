@@ -51,14 +51,21 @@ test("Firestore audit adapter atomically advances one hash-chain head", async ()
   assert.equal(records.get("security/saaae_v1/auditHeads/global").sequence, 1);
   const conflict = await auditWriter.appendAtomically({ ...envelope, hash: "b".repeat(64) }, AUDIT_GENESIS_HASH);
   assert.equal(conflict.committed, false);
+  await assert.rejects(
+    () => auditWriter.appendAtomically(envelope, envelope.hash),
+    /SAAAE_AUDIT_EVENT_DUPLICATE/
+  );
 });
 
 test("Firestore approval adapter consumes an exact approved binding once", async () => {
   const approval = {
-    status: "approved", nonce: "nonce-1", requesterPrincipalId: "user-1",
-    operation: "oasis.purchase", resourceId: "item-1", tenantId: "tenant-1",
-    productDomain: "lingoarcade", environment: "staging", payloadDigest: "c".repeat(64),
-    policyVersion: "v1"
+    status: "approved", nonce: "nonce-1", requestId: "request-1",
+    requesterPrincipalId: "user-1", approverPrincipalId: "human-2",
+    approverPrincipalType: "human", operation: "oasis.purchase", resourceId: "item-1",
+    tenantId: "tenant-1", productDomain: "lingoarcade", environment: "staging",
+    payloadDigest: "c".repeat(64), policyVersion: "v1",
+    issuedAt: "2026-11-21T00:00:00.000Z", expiresAt: "2026-11-22T00:00:00.000Z",
+    keyId: "pinned-human-key-2", signature: "signed-envelope"
   };
   const { db, records } = fakeFirestore({ "security/saaae_v1/approvals/approval-1": approval });
   const { approvalStore } = createFirestoreSaaaeAdapters({ db, FieldValue });
@@ -91,6 +98,9 @@ test("Firestore approval adapter consumes an exact approved binding once", async
   assert.equal(await approvalStore.consumeAtomically(args), true);
   assert.equal(await approvalStore.consumeAtomically(args), false);
   assert.equal(records.get("security/saaae_v1/approvals/approval-1").status, "consumed");
+  records.set("security/saaae_v1/approvals/approval-2", { ...approval, status: "approved" });
+  assert.equal(await approvalStore.consumeAtomically({ ...args, approvalId: "approval-2" }), false,
+    "a nonce consumed by one approval cannot be reused by another approval");
 });
 
 test("Firestore idempotency adapter rejects changed payload and replays completed outcome", async () => {

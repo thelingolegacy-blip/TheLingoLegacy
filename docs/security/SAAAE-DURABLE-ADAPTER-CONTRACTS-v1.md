@@ -58,7 +58,7 @@ Adapter requirements:
 8. Never let a client or agent write the authoritative approver identity or approval status.
 9. Verify the signature using a pinned trusted key configuration; the record's `keyId` is not itself a trust anchor.
 
-The review branch now includes `firestore-adapters.mjs`, which transactionally compares and consumes the approval record. It stores the consumed state on the approval record; a separate nonce-marker collection and trusted issuance/signature-verification workflow remain follow-up requirements. It must use server-side Firebase Admin credentials with separately reviewed least-privilege access. Firestore rules alone do not protect Admin SDK calls.
+The adapter now transactionally compares and consumes the approval record and creates a deterministic, hashed nonce-consumption marker in the same transaction. The nonce marker prevents the same nonce from being accepted under a second approval ID. Trusted issuance/signature-verification workflow remains a follow-up requirement. It must use server-side Firebase Admin credentials with separately reviewed least-privilege access. Firestore rules alone do not protect Admin SDK calls.
 
 ## 4. AuditWriter contract
 
@@ -89,7 +89,7 @@ Adapter requirements:
 8. Define retention, backup, restore, legal hold, access review, and alerting for chain breaks or sequence gaps.
 9. An unavailable or uncertain audit append blocks a protected side effect.
 
-The review-branch Firestore adapter uses one global chain head as a first integration primitive; tenant/product partitioning, a separate nonce-marker collection, and independent signed-checkpoint export are not yet implemented. A hash chain without a separately protected signed checkpoint is not sufficient against an attacker who can rewrite the entire chain. Firestore Admin SDK access is privileged and bypasses Firestore Security Rules; a Firestore-only design must therefore document IAM separation, privileged operator controls, independent checkpoints, and backup/restore protections. An immutable retention store may be appropriate, but must be selected only after project, cost, retention, and compliance review.
+The review-branch Firestore adapter uses one global chain head as a first integration primitive and now creates a unique event-ID marker in the same transaction to reject duplicate event IDs. Tenant/product/environment partitioning and independent signed-checkpoint export are not yet implemented. A hash chain without a separately protected signed checkpoint is not sufficient against an attacker who can rewrite the entire chain. Firestore Admin SDK access is privileged and bypasses Firestore Security Rules; a Firestore-only design must therefore document IAM separation, privileged operator controls, independent checkpoints, and backup/restore protections. An immutable retention store may be appropriate, but must be selected only after project, cost, retention, and compliance review.
 
 ## 5. IdempotencyStore contract
 
