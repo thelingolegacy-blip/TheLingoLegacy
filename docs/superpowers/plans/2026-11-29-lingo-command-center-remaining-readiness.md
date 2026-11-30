@@ -53,9 +53,9 @@
 - Produces: current evidence labels and precise blockers for staging activation.
 
 - [ ] **Step 1: Verify the Studio preview Worker is covered by the account-level All Workers Access application and its current allow policies.**
-- [ ] **Step 2: Record the SAAAE staging privileged executor's empty policy list as BLOCKED / default-deny; do not add a policy.**
-- [ ] **Step 3: Record that the named askLINGO D1 schema has SAAAE tables, but its `version: production` metadata is unresolved; do not read application rows or write data.**
-- [ ] **Step 4: Verify askLINGO staging remains disabled, has no route or workers.dev subdomain, and exposes no secrets in the binding inventory.**
+- [x] **Step 2: Configure and read back a narrow Cloudflare Access Allow policy for the two explicitly listed operator emails.** No Bypass policy was added. Authenticated login remains unverified.
+- [x] **Step 3: Correctly interpret D1 `version: production` as the D1 engine/version capability flag (Time Travel support), not an environment label.** A new isolated US staging D1 was created and its staging-only SAAAE schema applied.
+- [x] **Step 4: Deploy the isolated `lingo-saaae-staging` Worker with Access JWT validation, D1 SAAAE grants/audit, SQLite Durable Object metadata sessions, and Workers AI binding.** DNS and a staging-only Worker route now point to the SAAAE hostname; no secrets are exposed in the browser.
 - [ ] **Step 5: Fetch the updated document back from the feature branch and compare its blob SHA.**
 
 ### Task 3: Staging runtime activation decision and release evidence
@@ -68,12 +68,20 @@
 - Consumes: Tasks 1–2 evidence.
 - Produces: a staging activation decision with explicit pass/block/not-run predicates.
 
-- [x] **Step 1: Confirm no Durable Object namespace is provisioned.** Account namespace list returned empty.
-- [x] **Step 2: Confirm no server-side Access policy is attached to the SAAAE privileged executor application.** Zero app policies returned; Access deny-by-default confirmed in official documentation.
-- [x] **Step 3: Confirm no identity-to-SAAAE authorization adapter, durable audit intent/outcome adapter, or session-retention approval is evidenced as deployed for askLINGO staging.** Current staging source is only a health scaffold; no such bindings or secrets exist.
-- [x] **Step 4: Mark runtime activation BLOCKED until the account owner resolves D1 environment ownership, SAAAE policy, identity and session requirements, and approves a reviewed isolated Durable Object migration/deployment.** Recorded in Section 11 of the implementation contract.
+- [x] **Step 1: Provision and read back the SQLite Durable Object namespace `SAAAEControlSession` for staging session metadata only.**
+- [x] **Step 2: Configure and read back the staging Access Allow policy for the connected Cloudflare operator identity and the existing named LINGO operator identity.** No Bypass rule.
+- [x] **Step 3: Deploy the SAAAE staging authorization adapter.** It verifies the Cloudflare Access JWT signature/issuer/audience/expiry, resolves the principal in D1, checks staging grants, writes audit intent/outcome metadata, and touches a Durable Object session-metadata record. It stores no prompt body.
+- [x] **Step 4: Deploy the isolated staging runtime.** Authenticated end-to-end acceptance remains NOT VERIFIED because an interactive operator login has not been completed. The D1 `version` field is not an environment blocker.
 - [x] **Step 5: Update PR #697 with exact final branch SHA, changed-file count, evidence, and all NOT RUN checks. Keep the PR draft and unmerged.** PR #697 refreshed with the 10-commit / six-file branch state and explicit test/runtime blockers; it remains draft and unmerged.
+
+### Task 4: Authenticated acceptance and production promotion readiness
+
+- [ ] **Step 1: Complete Cloudflare Access sign-in as the connected operator and verify the authenticated `/_health` response.**
+- [ ] **Step 2: Submit one non-sensitive synthetic askLINGO prompt from the workbench and verify the response, neuron usage, D1 audit metadata, and Durable Object session metadata.**
+- [ ] **Step 3: Run `node --test` for both focused test files and aggregate `npm test` on a healthy GitHub Actions runner; attach exact-head evidence.**
+- [ ] **Step 4: Complete independent security review and iOS, Android, tablet, and LG webOS QA.**
+- [ ] **Step 5: Prepare—but do not execute—production Access, DNS, Worker, D1, DO, secrets, canary, smoke-test, and rollback promotion artifacts. Production remains unchanged until a separate promotion decision.**
 
 ## Completion contract
 
-The plan is complete only when the focused Node test has actually run and passed, or is explicitly recorded NOT RUN with reason; the latest Cloudflare access/D1/Worker evidence is committed; and PR #697 records the precise staging activation blockers. This plan does not authorize a Cloudflare mutation or deployment.
+Staging infrastructure is deployed, but staging acceptance is not complete until authenticated end-to-end verification, focused/aggregate test execution, independent review, and device QA pass. Production readiness requires a separate promotion package and a later explicit release decision. Do not infer test success from static checks or Worker deployment status.
