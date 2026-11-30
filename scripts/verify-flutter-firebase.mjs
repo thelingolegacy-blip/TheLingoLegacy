@@ -8,7 +8,33 @@ if (projectId !== expectedProjectId) {
   throw new Error(`Firebase project mismatch: expected ${expectedProjectId}, got ${projectId || 'missing'}`);
 }
 
-const source = fs.readFileSync('lib/firebase_options.dart', 'utf8');
+const optionsSource = fs.readFileSync('lib/firebase_options.dart', 'utf8');
+const environmentSource = fs.readFileSync('lib/firebase/firebase_configuration.dart', 'utf8');
+const androidGradle = fs.readFileSync('android/app/build.gradle', 'utf8');
+const firestoreRules = fs.readFileSync('firestore.rules', 'utf8');
+
+if (!optionsSource.includes(`_projectId = '${expectedProjectId}'`)) {
+  throw new Error('Flutter Firebase options are not pinned to the staging project.');
+}
+if (!environmentSource.includes(`const expectedFirebaseProjectId = '${expectedProjectId}'`)) {
+  throw new Error('Firebase runtime environment is not pinned to staging.');
+}
+if (environmentSource.includes('String.fromEnvironment')) {
+  throw new Error('Staging source must not permit runtime project selection through a build define.');
+}
+if (optionsSource.includes('lingo-legacy-production') || environmentSource.includes('lingo-legacy-production')) {
+  throw new Error('Production Firebase project ID must not appear in staging client options.');
+}
+if (optionsSource.includes('YOUR_')) {
+  throw new Error('Firebase placeholder tokens remain in client options.');
+}
+if (!/minSdk\\s+21\\b/.test(androidGradle)) {
+  throw new Error('Android minimum SDK must remain explicitly set to 21.');
+}
+if (!/allow\\s+read,\\s+write:\\s*if\\s+false\\s*;/.test(firestoreRules)) {
+  throw new Error('Firestore staging rules must remain fail-closed until authorization review.');
+}
+
 const requiredDefines = [
   'LINGO_FIREBASE_MESSAGING_SENDER_ID',
   'LINGO_FIREBASE_WEB_API_KEY',
@@ -21,14 +47,8 @@ const requiredDefines = [
   'LINGO_FIREBASE_MACOS_APP_ID',
 ];
 
-if (source.includes('lingo-legacy-production')) {
-  throw new Error('Production Firebase project ID must not appear in staging client options.');
-}
-if (source.includes('YOUR_')) {
-  throw new Error('Firebase placeholder tokens remain in client options.');
-}
 for (const define of requiredDefines) {
-  if (!source.includes(`String.fromEnvironment('${define}'`)) {
+  if (!optionsSource.includes(`String.fromEnvironment('${define}'`)) {
     throw new Error(`Missing compile-time Firebase define: ${define}`);
   }
 }
@@ -57,4 +77,6 @@ if (process.argv.includes('--require-runtime-config')) {
 
 console.log('FLUTTER_FIREBASE_CONTRACT=PASS');
 console.log(`FIREBASE_PROJECT_ID=${expectedProjectId}`);
+console.log('ANDROID_MIN_SDK=21');
+console.log('FIRESTORE_RULES=FAIL_CLOSED');
 console.log('FIREBASE_CONFIG_MODE=BUILD_TIME_STAGING_INJECTION');
