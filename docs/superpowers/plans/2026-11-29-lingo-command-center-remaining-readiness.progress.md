@@ -36,3 +36,17 @@
 
 ## Final review
 - Pending final PR compare and description refresh.
+
+
+## Final whole-branch review — author self-review (no subagent tool)
+- Read back all six changed files: implementation contract, plan, progress ledger, package.json, workbench test, and workbench HTML.
+- Branch compare at review: 9 commits ahead / 0 behind; six changed files.
+- UI source check: five mode buttons; no `fetch(` token; explicit local demo/no-network/no-production labels.
+- Package check: aggregate test command includes `test:workbench`; Node engine floor >=20.
+- Docs check: Access all-workers policy, SAAAE empty-policy deny-by-default state, D1 environment ambiguity, no Durable Object namespace, and runtime activation blockers are documented.
+- PR check: open, draft, not merged, GitHub reports mergeable=true. Mergeability is not acceptance.
+- Review strengths: existing workbench was extended in place; no duplicate app; local-only boundary is explicit; production/Cloudflare state untouched.
+- Critical source issues found: none in the read-back review.
+- Important blockers: focused Node test and aggregate suite NOT RUN; GitHub Actions runs startup_failure with zero jobs; browser/device QA NOT RUN; staging runtime intentionally BLOCKED.
+- Minor deferred: no browser-based keyboard, screen-reader, mobile, or LG webOS rendering test; no live Access challenge test. These remain acceptance tasks, not claimed passes.
+- Final assessment: NOT READY TO MERGE OR DEPLOY. Keep PR draft until exact-head tests, browser/device QA, security review, and staging activation gates are completed.
