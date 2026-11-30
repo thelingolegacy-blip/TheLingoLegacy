@@ -1,6 +1,9 @@
 name: LINGO Legacy CI Validation
 
 on:
+  push:
+    branches:
+      - 'ci/**'
   pull_request:
     branches:
       - main
