@@ -1,3 +1,5 @@
+import { digestCanonicalJson } from "./canonical.mjs";
+
 const SAFE_ID = /^[A-Za-z0-9_-]{3,120}$/;
 const DIGEST = /^[a-f0-9]{64}$/;
 const IDENTITY_FIELDS = ["provider", "account_id", "project_id", "database_id", "zone_id", "resource_id"];
@@ -46,6 +48,18 @@ export function createFirestoreTargetRegistry({ db, FieldValue, namespace = "saa
       }
       if (!observedIdentity.provider || !observedIdentity.project_id || !observedIdentity.database_id) {
         throw new TypeError("TARGET_IDENTITY_INCOMPLETE");
+      }
+      const computedDigest = await digestCanonicalJson({
+        provider: observedIdentity.provider,
+        account_id: observedIdentity.account_id ?? null,
+        project_id: observedIdentity.project_id,
+        database_id: observedIdentity.database_id,
+        zone_id: observedIdentity.zone_id ?? null,
+        resource_id: observedIdentity.resource_id ?? null,
+        environment: observedIdentity.environment ?? null
+      });
+      if (computedDigest !== observedDigest) {
+        throw new Error("TARGET_IDENTITY_DIGEST_MISMATCH");
       }
       const targetRef = targets.doc(targetId);
       const eventId = targetId + "-" + observedDigest.slice(0, 24);
