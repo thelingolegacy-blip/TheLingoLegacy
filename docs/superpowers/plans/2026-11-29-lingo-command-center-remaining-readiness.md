@@ -68,11 +68,11 @@
 - Consumes: Tasks 1–2 evidence.
 - Produces: a staging activation decision with explicit pass/block/not-run predicates.
 
-- [ ] **Step 1: Confirm no Durable Object namespace is provisioned.**
-- [ ] **Step 2: Confirm no server-side Access policy is attached to the SAAAE privileged executor application.**
-- [ ] **Step 3: Confirm no identity-to-SAAAE authorization adapter, durable audit intent/outcome adapter, or session-retention approval is evidenced as deployed for askLINGO staging.**
-- [ ] **Step 4: Mark runtime activation BLOCKED until the account owner resolves D1 environment ownership, SAAAE policy, identity and session requirements, and approves a reviewed isolated Durable Object migration/deployment.**
-- [ ] **Step 5: Update PR #697 with exact final branch SHA, changed-file count, evidence, and all NOT RUN checks. Keep the PR draft and unmerged.**
+- [x] **Step 1: Confirm no Durable Object namespace is provisioned.** Account namespace list returned empty.
+- [x] **Step 2: Confirm no server-side Access policy is attached to the SAAAE privileged executor application.** Zero app policies returned; Access deny-by-default confirmed in official documentation.
+- [x] **Step 3: Confirm no identity-to-SAAAE authorization adapter, durable audit intent/outcome adapter, or session-retention approval is evidenced as deployed for askLINGO staging.** Current staging source is only a health scaffold; no such bindings or secrets exist.
+- [x] **Step 4: Mark runtime activation BLOCKED until the account owner resolves D1 environment ownership, SAAAE policy, identity and session requirements, and approves a reviewed isolated Durable Object migration/deployment.** Recorded in Section 11 of the implementation contract.
+- [ ] **Step 5: Update PR #697 with exact final branch SHA, changed-file count, evidence, and all NOT RUN checks. Keep the PR draft and unmerged.** Pending final compare and PR refresh.
 
 ## Completion contract
 
