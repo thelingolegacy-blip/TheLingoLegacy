@@ -283,21 +283,6 @@ export async function executeTargetOperation(input, deps) {
   }
 
 
-  const rechecked = await resolveVerifiedTarget({
-    targetId: input.targetId,
-    expectedEnvironment: input.expectedEnvironment,
-    targetRegistry: deps.targetRegistry,
-    providerAdapters: deps.providerAdapters
-  });
-  if (!rechecked.ok || rechecked.observedDigest !== targetResult.observedDigest) {
-    await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" });
-    await completeIdempotentOperation({
-      store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }, completedAt: deps.now || new Date()
-    });
-    return deny("TARGET_CHANGED_BEFORE_EXECUTION");
-  }
-
   let intent;
   try {
     intent = await deps.audit.appendIntent({
@@ -313,6 +298,21 @@ export async function executeTargetOperation(input, deps) {
     return deny("AUDIT_INTENT_NOT_COMMITTED");
   }
 
+
+  const rechecked = await resolveVerifiedTarget({
+    targetId: input.targetId,
+    expectedEnvironment: input.expectedEnvironment,
+    targetRegistry: deps.targetRegistry,
+    providerAdapters: deps.providerAdapters
+  });
+  if (!rechecked.ok || rechecked.observedDigest !== targetResult.observedDigest) {
+    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }); } catch {}
+    await completeIdempotentOperation({
+      store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
+      outcome: { status: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }, completedAt: deps.now || new Date()
+    });
+    return deny("TARGET_CHANGED_BEFORE_EXECUTION");
+  }
   let execution;
   try {
     execution = await handler.execute({ target, payload: input.payload, requestId, idempotencyKey: input.idempotencyKey });
@@ -322,7 +322,7 @@ export async function executeTargetOperation(input, deps) {
     return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
   }
   if (!execution || execution.status !== "executed") {
-    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+    try { await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" }); } catch {}
     try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" }); } catch {}
     return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
   }
