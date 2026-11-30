@@ -24,7 +24,7 @@ Preferred design:
 - Minimal job permissions; default-deny network egress, with narrowly allowlisted package/action endpoints.
 - Pinned actions, immutable toolchain versions, clean workspace, no cross-job cache of sensitive material.
 - Runner registration token created just-in-time by an authorized administrator; never committed to source, logs, or artifacts.
-- Host image, provisioning script, ownership, patch cadence, monitoring, teardown, and recovery documented before first trusted run.
+- Host image, provisioning script, ownership, patch cadence, monitoring, teardown, and recovery documented before first trusted run. The G02-R installer is `scripts/runner/install-lingo-g02r-runner.sh`; it requires an official runner archive URL plus published SHA-256 and a short-lived registration token supplied only through the environment.
 
 If a self-hosted runner is not a hard requirement for a particular CI workload, move ordinary build/test workloads to GitHub-hosted ephemeral runners. Keep the dedicated self-hosted G02-R gate only for tasks that genuinely require that trust boundary. GitHub-hosted success must not be relabeled as self-hosted G02 acceptance.
 
@@ -39,6 +39,7 @@ If a self-hosted runner is not a hard requirement for a particular CI workload, 
 ### R1 — Host and control-plane readiness
 - Confirm a named host owner and administrator.
 - Provision a clean supported Linux image in a nonproduction environment.
+- Install and verify Node.js 22+ (including npm) and Git before runner registration; the installer fails closed if they are missing.
 - Confirm outbound connectivity to required GitHub Actions endpoints and approved artifact storage.
 - Confirm clock sync, disk/workspace cleanup, patching, monitoring, and teardown.
 - Confirm no production credentials or routes are present.
