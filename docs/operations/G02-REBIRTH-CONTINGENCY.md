@@ -106,7 +106,7 @@ Do not disable branch protection or bypass required checks to make the pipeline 
 
 ## 7. Current constraints and next dependency
 
-The GitHub REST endpoint for listing repository self-hosted runners requires repository Administration read permission. The standard workflow token is not granted that broad permission here. Therefore the runner ID must be independently read by an authorized administrator and entered as the non-secret repository variable `LINGO_G02R_RUNNER_ID`; the G02-R proof job compares the actual runner name against `LINGO_G02R_RUNNER_NAME`. This preserves least privilege rather than expanding the workflow token.
+The GitHub REST endpoint for listing repository self-hosted runners requires repository Administration read permission. The standard workflow token is not granted that broad permission here. Therefore runner identity must be independently read by an authorized administrator and entered as non-secret repository variables. The original G02 recovery proof uses `LINGO_G02_RUNNER_ID` and `LINGO_G02_RUNNER_NAME` with the original `lingo-g02` label; the replacement G02-R proof uses `LINGO_G02R_RUNNER_ID` and `LINGO_G02R_RUNNER_NAME` with the new `lingo-g02-r` label. Both jobs remain skipped until their matching variables are populated. This preserves least privilege rather than expanding the workflow token.
 
 The GitHub connector can prepare repository files and inspect GitHub records, but it does not provide host-console/SSH access or runner-registration control in the current workflow. Therefore the actual host provisioning, runner registration, and host-level evidence remain dependent on an authorized Linux host administrator. No claim of runner recovery or replacement activation is made here.
 
