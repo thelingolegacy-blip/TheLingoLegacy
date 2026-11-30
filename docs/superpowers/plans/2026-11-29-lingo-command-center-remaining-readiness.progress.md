@@ -50,3 +50,47 @@
 - Important blockers: focused Node test and aggregate suite NOT RUN; GitHub Actions runs startup_failure with zero jobs; browser/device QA NOT RUN; staging runtime intentionally BLOCKED.
 - Minor deferred: no browser-based keyboard, screen-reader, mobile, or LG webOS rendering test; no live Access challenge test. These remain acceptance tasks, not claimed passes.
 - Final assessment: NOT READY TO MERGE OR DEPLOY. Keep PR draft until exact-head tests, browser/device QA, security review, and staging activation gates are completed.
+
+
+## Staging activation update — 2026-11-29 local / 2026-11-30 UTC
+
+### Explicit user instruction
+- User requested: “Activate and verify.”
+- This is treated as explicit authorization for the isolated staging UI activation and a narrowly scoped staging Access policy; it does not authorize production changes, database migration, model billing, or arbitrary code execution.
+
+### Access policy activation
+- Created Access policy on LINGO SAAAE Staging Privileged Executor app (saaae-staging.thelingolegacy.com).
+- Policy ID: fb069644-812c-4c6f-ac2e-3977ef42d6fc.
+- Decision: allow; include: exact existing LINGO operator email therealzavione@thelingolegacy.com; no exclude/require clauses; no Bypass.
+- App policy list read back and confirms exactly one policy with the exact operator-email include.
+- The earlier ruling against creating an Access policy is superseded by this explicit activation instruction, but only for this exact operator identity and staging app.
+- Cloudflare's user-policy-check endpoint returned invalid_user_id in API context; an interactive browser login/challenge was not completed. Policy configuration is verified; end-user login is NOT runtime-verified.
+
+### Workbench staging deployment
+- Fetched exact UI source from PR #697 branch. Source blob SHA: 271b19eb8e59f49a2430a2025bdb73422d978371; 16,473 bytes.
+- Ran equivalent source-level safety assertions against the exact fetched HTML: five modes; local-demo/no-network/no-production labels; portfolio/game selectors; no fetch/XHR/storage/WebSocket/eval/Function/child_process/clipboard APIs; local-demo response contract. All 8 assertion groups PASS.
+- Uploaded Cloudflare Worker version 8: 19b7ac37-cad2-4347-8122-ce976a3cd998.
+- Deployed version 8 at 100% to the existing staging Worker only.
+- Deployment ID: dc80bc9e-3412-40f8-9bfc-a07dc3958372.
+- Target Worker: lingo-studio-control-center-staging.
+- Workers.dev hostname derived from account subdomain: lingo-studio-control-center-staging.thelingolegacy.workers.dev.
+- Version annotations pin PR #697 and source commit 75474c66d6ad12dafe8e97ee10804558d77aeac3.
+- Worker has no resource bindings. CSP denies network connections; response headers include no-store, nosniff, no-referrer leakage, noindex, and frame restrictions.
+- Deployment read-back confirms the new deployment is active at 100% and version metadata matches PR #697.
+- Zone Worker-route inventory read-back confirms no custom route was added for this Worker; production apex/www and portfolio routes remain on their prior Worker assignments.
+- Runtime HTTP/browser smoke test could not be completed: the web browser surface could not access the workers.dev and SAAAE hostnames, and Cloudflare's policy-check endpoint could not resolve a user identity. Do not claim interactive page render or Access challenge success.
+
+### Remaining hard blockers
+- D1 asklingo-v2-staging-20261122 detail API still reports version: production; six tables are present (the API's num_tables field is deprecated but currently reports 6). No database write or migration performed.
+- Durable Object namespace inventory remains empty. No namespace or Agent runtime created.
+- asklingo-v2-staging remains the disabled 503 no-inference scaffold; no inference, session persistence, or authorization adapter activated.
+- Exact Node test runner, aggregate npm test, independent review, and browser/mobile/LG webOS QA remain NOT RUN.
+- PR #697 remains draft and unmerged. Staging UI activation does not imply merge acceptance or production release.
+
+### Final staging disposition
+- PASS: narrow Access policy configuration created and read back.
+- PASS: exact branch UI source static safety assertions.
+- PASS: Worker version uploaded and 100% staging deployment read back.
+- PASS: no custom route added; production route inventory unchanged.
+- NOT VERIFIED: live browser rendering, interactive Access challenge, end-user policy test.
+- BLOCKED: connected askLINGO/Agent runtime, D1 writes, Durable Object provisioning, provider inference, production promotion.
