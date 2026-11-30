@@ -203,6 +203,7 @@ Acceptance requires: original gate preserved and source verified; listening evid
 ## 12. Current evidence and blockers
 
 - The existing Credit A&R Bank source location is not yet recovered; do not claim the original app has been inspected or accepted.
+- Draft Core PR #698 now contains a pure weighted Loyalty Score calculator, proposed privilege-eligibility evaluator, contribution-event schema and trusted SAAAE-context bridge. Its isolated local tests pass 17/17; hosted CI remains blocked before job creation. This is a foundation, not a durable evidence pipeline or active policy.
 - Current Core Cloudflare staging schemas show virtual loyalty/game ledgers, not a verified Capital Bank, grant, loan, A&R investment or Buy Credits payment lifecycle.
 - Existing SAAAE staging resources exist, but authenticated end-to-end acceptance and independent security review remain outstanding.
 - Current GitHub Actions job admission is blocked by `startup_failure` with zero jobs/artifacts in the latest inspected Core, Web and Enterprise runs. No tests are claimed from those runs.
