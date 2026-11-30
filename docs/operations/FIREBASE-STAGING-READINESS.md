@@ -52,7 +52,10 @@ Do not commit real values to source control. Keep production values out of this 
 7. Firestore access remains denied until separate SAAAE-backed rules and emulator tests are approved.
 8. Evidence (commit, run, logs, test results, artifact) is retained and reviewed.
 
-## Preview validation routing
+## Mainline reconciliation and preview validation routing
+
+This integration candidate is based directly on current `main` and carries only the Firebase staging workstream files; it deliberately preserves the newer mainline Node test harness and does not merge the older recovery branch wholesale. The duplicate `test` key in the mainline `package.json` has been consolidated into one canonical command covering all six regression suites.
+
 
 The Cloudflare Pages nonproduction test project now includes this recovery branch in its explicit preview-branch allowlist. Production deployments remain disabled for that project. A new branch push will request a preview-only execution of the existing Node regression suite; this does not execute Flutter tests or connect Firebase runtime services.
 
