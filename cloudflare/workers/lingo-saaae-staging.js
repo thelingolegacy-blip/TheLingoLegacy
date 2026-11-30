@@ -192,7 +192,7 @@ async function handleAsk(request, env) {
       max_tokens: 384,
       temperature: 0.2
     });
-    const answer = typeof result?.response === "string" ? result.response : "";
+    const answer = typeof result?.response === "string" ? result.response : (typeof result?.choices?.[0]?.message?.content === "string" ? result.choices[0].message.content : "");
     if (!answer.trim()) throw new Error("EMPTY_MODEL_RESPONSE");
     const neurons = Number(result?.usage?.neurons);
     await audit(env, principal, "ASKLINGO_RESPONSE_COMPLETED", "allow", requestId, actionDigest, {
