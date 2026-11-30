@@ -61,5 +61,9 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --reporter expanded
 
+      - name: Preserve Android minimum SDK compatibility
+        shell: bash
+        run: grep -Eq 'minSdk[[:space:]]+21' android/app/build.gradle
+
       - name: Verify staging-only Firebase compile-time contract
         run: node scripts/verify-flutter-firebase.mjs
