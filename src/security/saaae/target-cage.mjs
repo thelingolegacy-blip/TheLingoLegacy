@@ -151,69 +151,80 @@ export async function resolveVerifiedTarget({
   return { ok: true, target, observedIdentity: normalizeIdentity(observed), observedDigest: digest };
 }
 
+function resolveRiskFloor(risk, target, handler) {
+  const rank = { R0: 0, R1: 1, R2: 2, R3: 3, R4: 4 };
+  let result = risk;
+  if (target.environment === "production" && rank[result] < rank.R3) result = "R3";
+  if (handler.minimumRisk && RISKS.has(handler.minimumRisk) && rank[result] < rank[handler.minimumRisk]) {
+    result = handler.minimumRisk;
+  }
+  return result;
+}
+
+async function resolveHandler(operationCatalog, operation) {
+  if (typeof operationCatalog?.resolve !== "function") return null;
+  return operationCatalog.resolve(operation);
+}
+
 /**
- * Controlled operation runner. All integrations are injected server-side.
- * No provider mutation is attempted unless identity, SAAAE, risk, approval,
- * idempotency, pre-state evidence, signed checkpoint and audit intent pass.
+ * Create an immutable server-issued proposal. Approval workflows sign this
+ * proposal's request ID, target, scope, policy version and payload digest.
+ * Clients never choose request IDs or supply authoritative proposal metadata.
  */
-export async function executeTargetOperation(input, deps) {
+export async function createOperationProposal(input, deps) {
   const deny = (reason, extra = {}) => ({ status: "blocked", reason, ...extra });
   if (!input || !deps || !required(input.targetId) || !required(input.operation)
-    || !required(input.expectedEnvironment) || !required(input.idempotencyKey)
-    || !deps.targetRegistry || !deps.providerAdapters || !deps.operationCatalog
-    || !deps.authenticate || !deps.resolveTrustedContext || !deps.loadPolicy
-    || !deps.audit || typeof deps.audit.authorizationDecision !== "function"
-    || typeof deps.audit.appendIntent !== "function" || typeof deps.audit.appendOutcome !== "function"
-    || !deps.evidenceChamber || typeof deps.evidenceChamber.append !== "function"
-    || !deps.riskPolicy || typeof deps.riskPolicy.classify !== "function"
-    || typeof deps.riskPolicy.requiresApproval !== "function"
+    || !required(input.expectedEnvironment) || !input.request
+    || typeof deps.createRequestId !== "function" || typeof deps.createProposalId !== "function"
+    || typeof deps.proposalStore?.createImmutable !== "function"
+    || typeof deps.audit?.authorizationDecision !== "function"
+    || typeof deps.audit?.appendProposal !== "function"
     || typeof deps.buildEvidenceRecord !== "function"
-    || !deps.idempotencyStore || !deps.approvalResolver
-    || typeof deps.reconciliationQueue?.enqueue !== "function") {
-    return deny("CONTROL_PLANE_DEPENDENCY_UNAVAILABLE");
+    || typeof deps.evidenceChamber?.append !== "function"
+    || typeof deps.riskPolicy?.classify !== "function"
+    || typeof deps.riskPolicy?.requiresApproval !== "function") {
+    return deny("PROPOSAL_CONTROL_DEPENDENCY_UNAVAILABLE");
   }
 
-  const targetResult = await resolveVerifiedTarget({
-    targetId: input.targetId,
-    expectedEnvironment: input.expectedEnvironment,
-    targetRegistry: deps.targetRegistry,
-    providerAdapters: deps.providerAdapters
+  const resolved = await resolveVerifiedTarget({
+    targetId: input.targetId, expectedEnvironment: input.expectedEnvironment,
+    targetRegistry: deps.targetRegistry, providerAdapters: deps.providerAdapters
   });
-  if (!targetResult.ok) return deny(targetResult.reason);
-  const { target } = targetResult;
+  if (!resolved.ok) return deny(resolved.reason);
+  const target = resolved.target;
 
   let handler;
-  try { handler = await deps.operationCatalog.resolve(input.operation); }
+  try { handler = await resolveHandler(deps.operationCatalog, input.operation); }
   catch { return deny("OPERATION_CATALOG_UNAVAILABLE"); }
-  if (!handler || typeof handler.execute !== "function"
-    || typeof handler.capturePreState !== "function"
-    || typeof handler.verifyPostcondition !== "function"
-    || !required(handler.productDomain)) return deny("OPERATION_HANDLER_UNAVAILABLE");
+  if (!handler || !required(handler.productDomain)) return deny("OPERATION_HANDLER_UNAVAILABLE");
 
   let risk;
   try { risk = await deps.riskPolicy.classify({ target, operation: input.operation, handler }); }
   catch { return deny("RISK_CLASSIFICATION_UNAVAILABLE"); }
   if (!RISKS.has(risk)) return deny("RISK_CLASSIFICATION_INVALID");
-  const rank = { R0: 0, R1: 1, R2: 2, R3: 3, R4: 4 };
-  if (target.environment === "production" && rank[risk] < rank.R3) risk = "R3";
-  if (handler.minimumRisk && RISKS.has(handler.minimumRisk) && rank[risk] < rank[handler.minimumRisk]) {
-    risk = handler.minimumRisk;
-  }
+  risk = resolveRiskFloor(risk, target, handler);
   if (risk === "R4" && handler.safetyCaseAccepted !== true) {
     return deny("R4_DOMAIN_SAFETY_CASE_REQUIRED");
   }
+  let policyApproval;
+  try { policyApproval = await deps.riskPolicy.requiresApproval({ risk, target, operation: input.operation, handler }); }
+  catch { return deny("APPROVAL_POLICY_UNAVAILABLE"); }
+  if (typeof policyApproval !== "boolean") return deny("APPROVAL_POLICY_INVALID");
+  const approvalRequired = policyApproval || risk === "R3" || risk === "R4";
+
+  const requestId = deps.createRequestId();
+  const proposalId = deps.createProposalId();
+  if (!required(requestId) || !required(proposalId)) return deny("SERVER_PROPOSAL_ID_UNAVAILABLE");
 
   let trustedContext;
-  const requestId = typeof deps.createRequestId === "function"
-    ? deps.createRequestId()
-    : globalThis.crypto?.randomUUID?.();
-  if (!required(requestId)) return deny("REQUEST_ID_UNAVAILABLE");
   const authorization = await authorizeServerRequest({
     request: input.request,
     requestId,
     authenticate: deps.authenticate,
     resolveTrustedContext: async ({ identity, request }) => {
-      trustedContext = await deps.resolveTrustedContext({ identity, request, target, operation: input.operation, payload: input.payload });
+      trustedContext = await deps.resolveTrustedContext({
+        identity, request, target, operation: input.operation, payload: input.payload
+      });
       return trustedContext;
     },
     loadPolicy: deps.loadPolicy,
@@ -225,234 +236,406 @@ export async function executeTargetOperation(input, deps) {
     || trustedContext.resource?.id !== target.target_id
     || trustedContext.resource?.productDomain !== handler.productDomain
     || trustedContext.context?.environment !== target.environment
-    || trustedContext.resource?.tenantId !== trustedContext.context?.tenantId) {
+    || trustedContext.resource?.tenantId !== trustedContext.context?.tenantId
+    || !required(trustedContext.principal?.id)) {
     return deny("TRUSTED_CONTEXT_TARGET_BINDING_MISMATCH");
+  }
+
+  let payloadDigest;
+  try { payloadDigest = await digestCanonicalJson(input.payload, deps.cryptoImpl || globalThis.crypto); }
+  catch { return deny("PROPOSAL_PAYLOAD_INVALID"); }
+  const now = deps.now || new Date();
+  const ttl = Number.isSafeInteger(deps.proposalTtlMs) && deps.proposalTtlMs > 0
+    && deps.proposalTtlMs <= 24 * 60 * 60 * 1000 ? deps.proposalTtlMs : 30 * 60 * 1000;
+  const proposal = Object.freeze({
+    schema_version: "lingo.operation-proposal.v1",
+    proposal_id: proposalId,
+    request_id: requestId,
+    requester_principal_id: trustedContext.principal.id,
+    operation: input.operation,
+    target_id: target.target_id,
+    environment: target.environment,
+    tenant_id: trustedContext.resource.tenantId,
+    product_domain: handler.productDomain,
+    policy_version: authorization.policyVersion,
+    risk,
+    approval_required: approvalRequired,
+    payload: structuredClone(input.payload),
+    payload_digest: payloadDigest,
+    status: approvalRequired ? "pending_approval" : "ready",
+    created_at: now.toISOString(),
+    expires_at: new Date(now.getTime() + ttl).toISOString(),
+    target_identity_digest: resolved.observedDigest
+  });
+  const proposalDigest = await digestCanonicalJson(proposal, deps.cryptoImpl || globalThis.crypto);
+
+  let proposalAudit;
+  try {
+    proposalAudit = await deps.audit.appendProposal({
+      requestId, proposalId, operation: proposal.operation, targetId: target.target_id,
+      environment: target.environment, risk, approvalRequired, payloadDigest,
+      policyVersion: authorization.policyVersion
+    });
+  } catch { proposalAudit = null; }
+  if (proposalAudit?.committed !== true) return deny("PROPOSAL_AUDIT_NOT_COMMITTED");
+
+  let proposalEvidence;
+  try {
+    proposalEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
+      state: "proposed", evidenceType: "execution", operationId: input.operation,
+      target, requestId, payload: { payloadDigest, proposalId },
+      stateData: { risk, approvalRequired, policyVersion: authorization.policyVersion },
+      now
+    }));
+  } catch { proposalEvidence = null; }
+  if (proposalEvidence?.durable !== true || proposalEvidence?.checkpointVerified !== true) {
+    return deny("PROPOSAL_EVIDENCE_NOT_CHECKPOINTED", { proposalId, requestId });
+  }
+
+  let persisted;
+  try {
+    persisted = await deps.proposalStore.createImmutable({
+      proposalId, proposal: { ...proposal, evidence_id: proposalEvidence.evidenceId }, digest: null
+    });
+  } catch { persisted = null; }
+  if (persisted?.committed !== true) return deny("PROPOSAL_DURABLE_STORE_UNCONFIRMED");
+  return {
+    status: proposal.status,
+    proposalId,
+    requestId,
+    targetId: target.target_id,
+    risk,
+    approvalRequired,
+    payloadDigest,
+    evidenceId: proposalEvidence.evidenceId,
+    expiresAt: proposal.expires_at
+  };
+}
+
+/**
+ * Execute only a server-issued immutable proposal. The caller supplies opaque
+ * proposal/approval IDs and an idempotency key; operation, target, environment,
+ * tenant, payload and request ID are loaded from the trusted proposal store.
+ */
+export async function executeTargetOperation(input, deps) {
+  const deny = (reason, extra = {}) => ({ status: "blocked", reason, ...extra });
+  if (!input || !deps || !required(input.proposalId) || !required(input.idempotencyKey)
+    || typeof deps.proposalStore?.get !== "function"
+    || !deps.targetRegistry || !deps.providerAdapters || !deps.operationCatalog
+    || !deps.authenticate || !deps.resolveTrustedContext || !deps.loadPolicy
+    || typeof deps.audit?.authorizationDecision !== "function"
+    || typeof deps.audit?.appendIntent !== "function" || typeof deps.audit?.appendOutcome !== "function"
+    || !deps.evidenceChamber || typeof deps.evidenceChamber.append !== "function"
+    || !deps.riskPolicy || typeof deps.riskPolicy.classify !== "function"
+    || typeof deps.riskPolicy.requiresApproval !== "function"
+    || typeof deps.buildEvidenceRecord !== "function"
+    || !deps.idempotencyStore || typeof deps.reconciliationQueue?.enqueue !== "function") {
+    return deny("CONTROL_PLANE_DEPENDENCY_UNAVAILABLE");
+  }
+
+  let storedProposal;
+  try { storedProposal = await deps.proposalStore.get(input.proposalId); }
+  catch { return deny("PROPOSAL_STORE_UNAVAILABLE"); }
+  const proposal = storedProposal?.proposal;
+  if (!proposal || proposal.schema_version !== "lingo.operation-proposal.v1"
+    || proposal.proposal_id !== input.proposalId || !required(proposal.request_id)
+    || !required(proposal.requester_principal_id) || !required(proposal.operation)
+    || !required(proposal.target_id) || !required(proposal.tenant_id)
+    || !required(proposal.product_domain) || !required(proposal.policy_version)
+    || !RISKS.has(proposal.risk) || !/^[a-f0-9]{64}$/.test(proposal.payload_digest || "")) {
+    return deny("PROPOSAL_INVALID");
+  }
+  let proposalDigest;
+  try { proposalDigest = await digestCanonicalJson(proposal, deps.cryptoImpl || globalThis.crypto); }
+  catch { return deny("PROPOSAL_DIGEST_INVALID"); }
+  if (storedProposal.digest !== proposalDigest) return deny("PROPOSAL_TAMPERED");
+  const now = deps.now || new Date();
+  if (!Number.isFinite(Date.parse(proposal.expires_at)) || Date.parse(proposal.expires_at) <= now.getTime()) {
+    return deny("PROPOSAL_EXPIRED");
+  }
+  let payloadDigest;
+  try { payloadDigest = await digestCanonicalJson(proposal.payload, deps.cryptoImpl || globalThis.crypto); }
+  catch { return deny("PROPOSAL_PAYLOAD_INVALID"); }
+  if (payloadDigest !== proposal.payload_digest) return deny("PROPOSAL_PAYLOAD_DIGEST_MISMATCH");
+
+  const targetResult = await resolveVerifiedTarget({
+    targetId: proposal.target_id,
+    expectedEnvironment: proposal.environment,
+    targetRegistry: deps.targetRegistry,
+    providerAdapters: deps.providerAdapters
+  });
+  if (!targetResult.ok) return deny(targetResult.reason);
+  if (targetResult.observedDigest !== proposal.target_identity_digest) {
+    return deny("PROPOSAL_TARGET_IDENTITY_CHANGED");
+  }
+  const target = targetResult.target;
+
+  let handler;
+  try { handler = await resolveHandler(deps.operationCatalog, proposal.operation); }
+  catch { return deny("OPERATION_CATALOG_UNAVAILABLE"); }
+  if (!handler || typeof handler.execute !== "function"
+    || typeof handler.capturePreState !== "function"
+    || typeof handler.verifyPostcondition !== "function"
+    || handler.productDomain !== proposal.product_domain) return deny("OPERATION_HANDLER_UNAVAILABLE");
+
+  let risk;
+  try { risk = await deps.riskPolicy.classify({ target, operation: proposal.operation, handler }); }
+  catch { return deny("RISK_CLASSIFICATION_UNAVAILABLE"); }
+  if (!RISKS.has(risk)) return deny("RISK_CLASSIFICATION_INVALID");
+  risk = resolveRiskFloor(risk, target, handler);
+  if (risk !== proposal.risk) return deny("PROPOSAL_RISK_CHANGED");
+  if (risk === "R4" && handler.safetyCaseAccepted !== true) return deny("R4_DOMAIN_SAFETY_CASE_REQUIRED");
+  let approvalPolicy;
+  try { approvalPolicy = await deps.riskPolicy.requiresApproval({ risk, target, operation: proposal.operation, handler }); }
+  catch { return deny("APPROVAL_POLICY_UNAVAILABLE"); }
+  if (typeof approvalPolicy !== "boolean") return deny("APPROVAL_POLICY_INVALID");
+  const approvalRequired = proposal.approval_required === true || approvalPolicy || risk === "R3" || risk === "R4";
+
+  let trustedContext;
+  const authorization = await authorizeServerRequest({
+    request: input.request,
+    requestId: proposal.request_id,
+    authenticate: deps.authenticate,
+    resolveTrustedContext: async ({ identity, request }) => {
+      trustedContext = await deps.resolveTrustedContext({
+        identity, request, target, operation: proposal.operation, payload: proposal.payload, proposal
+      });
+      return trustedContext;
+    },
+    loadPolicy: deps.loadPolicy,
+    auditDecision: deps.audit.authorizationDecision,
+    now
+  });
+  if (authorization.decision !== "ALLOW") return deny("SAAAE_" + authorization.decision, { authorization });
+  if (authorization.policyVersion !== proposal.policy_version
+    || !trustedContext || trustedContext.principal?.id !== proposal.requester_principal_id
+    || trustedContext.action !== proposal.operation
+    || trustedContext.resource?.id !== target.target_id
+    || trustedContext.resource?.tenantId !== proposal.tenant_id
+    || trustedContext.resource?.productDomain !== proposal.product_domain
+    || trustedContext.context?.environment !== proposal.environment
+    || trustedContext.context?.tenantId !== proposal.tenant_id) {
+    return deny("PROPOSAL_AUTHORIZATION_BINDING_CHANGED");
   }
 
   const claimed = await claimIdempotentOperation({
     store: deps.idempotencyStore,
     principalId: trustedContext.principal.id,
-    tenantId: trustedContext.resource.tenantId,
-    operation: input.operation,
+    tenantId: proposal.tenant_id,
+    operation: proposal.operation,
     resourceId: target.target_id,
     idempotencyKey: input.idempotencyKey,
-    payload: input.payload,
-    now: deps.now || new Date()
+    payload: proposal.payload,
+    now,
+    cryptoImpl: deps.cryptoImpl || globalThis.crypto
   });
   if (!claimed.ok && claimed.status === "replay") return { status: "replayed", outcome: claimed.outcome };
   if (!claimed.ok) return deny(claimed.reason || "IDEMPOTENCY_NOT_CLAIMED");
 
-  let approvalRequired;
-  try { approvalRequired = await deps.riskPolicy.requiresApproval({ risk, target, operation: input.operation, handler }); }
-  catch { return deny("APPROVAL_POLICY_UNAVAILABLE"); }
-  if (typeof approvalRequired !== "boolean") return deny("APPROVAL_POLICY_INVALID");
-  approvalRequired = approvalRequired || risk === "R3" || risk === "R4";
   if (approvalRequired) {
-    if (!required(input.approvalId) || typeof deps.approvalResolver.get !== "function"
+    if (!required(input.approvalId) || typeof deps.approvalResolver?.get !== "function"
       || typeof deps.approvalSignatureVerifier !== "function"
       || typeof deps.revalidateApprover !== "function"
       || typeof deps.approvalStore?.consumeAtomically !== "function") {
+      await completeIdempotentOperation({
+        store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
+        outcome: { status: "blocked", reason: "INDEPENDENT_APPROVAL_REQUIRED" }, completedAt: now
+      });
       return deny("INDEPENDENT_APPROVAL_REQUIRED");
     }
     let approval;
     try { approval = await deps.approvalResolver.get(input.approvalId); }
-    catch {
-      await completeIdempotentOperation({
-        store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-        outcome: { status: "blocked", reason: "APPROVAL_RECORD_UNAVAILABLE" }, completedAt: deps.now || new Date()
-      });
-      return deny("APPROVAL_RECORD_UNAVAILABLE");
-    }
+    catch { approval = null; }
     const verified = await verifyAndConsumeApproval({
       approval,
       expected: {
-        requestId, operation: input.operation, resourceId: target.target_id,
-        tenantId: trustedContext.resource.tenantId, productDomain: handler.productDomain,
-        environment: target.environment, policyVersion: authorization.policyVersion,
-        payload: input.payload
+        requestId: proposal.request_id, operation: proposal.operation, resourceId: target.target_id,
+        tenantId: proposal.tenant_id, productDomain: proposal.product_domain,
+        environment: proposal.environment, policyVersion: proposal.policy_version,
+        payload: proposal.payload
       },
       requester: trustedContext.principal,
-      now: deps.now || new Date(),
+      now,
       signatureVerifier: deps.approvalSignatureVerifier,
       revalidateApprover: deps.revalidateApprover,
-      approvalStore: deps.approvalStore
+      approvalStore: deps.approvalStore,
+      cryptoImpl: deps.cryptoImpl || globalThis.crypto
     });
     if (verified.ok !== true) {
       await completeIdempotentOperation({
         store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-        outcome: { status: "blocked", reason: "APPROVAL_" + verified.reason }, completedAt: deps.now || new Date()
+        outcome: { status: "blocked", reason: "APPROVAL_" + verified.reason }, completedAt: now
       });
       return deny("APPROVAL_" + verified.reason);
     }
   }
 
-
-
   let preState;
-  try { preState = await handler.capturePreState({ target, payload: input.payload }); }
+  try { preState = await handler.capturePreState({ target, payload: proposal.payload }); }
   catch {
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "PRE_STATE_CAPTURE_FAILED" }, completedAt: deps.now || new Date()
+      outcome: { status: "blocked", reason: "PRE_STATE_CAPTURE_FAILED" }, completedAt: now
     });
     return deny("PRE_STATE_CAPTURE_FAILED");
   }
   let preEvidence;
   try {
     preEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-      state: "verified", evidenceType: "pre_state", operationId: input.operation,
-      target, requestId, payload: input.payload, stateData: preState, now: deps.now || new Date(),
+      state: "verified", evidenceType: "pre_state", operationId: proposal.operation,
+      target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+      payloadDigest: proposal.payload_digest, stateData: preState, now,
       verification: { method: "authoritative-pre-state-capture", verifier: "server-side-operation-handler",
-        verified_at: (deps.now || new Date()).toISOString(), authoritative_source: target.provider,
-        result: "pass", details_ref: requestId }
+        verified_at: now.toISOString(), authoritative_source: target.provider,
+        result: "pass", details_ref: proposal.request_id }
     }));
-  } catch {
-    await completeIdempotentOperation({
-      store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "PRE_STATE_EVIDENCE_APPEND_FAILED" }, completedAt: deps.now || new Date()
-    });
-    return deny("PRE_STATE_EVIDENCE_APPEND_FAILED");
-  }
+  } catch { preEvidence = null; }
   if (preEvidence?.durable !== true || preEvidence?.checkpointVerified !== true) {
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "PRE_STATE_EVIDENCE_NOT_CHECKPOINTED" }, completedAt: deps.now || new Date()
+      outcome: { status: "blocked", reason: "PRE_STATE_EVIDENCE_NOT_CHECKPOINTED" }, completedAt: now
     });
     return deny("PRE_STATE_EVIDENCE_NOT_CHECKPOINTED");
   }
 
-
   let intent;
   try {
     intent = await deps.audit.appendIntent({
-      requestId, operation: input.operation, targetId: target.target_id, environment: target.environment,
-      risk, payloadDigest: claimed.payloadDigest, preEvidenceId: preEvidence.evidenceId
+      requestId: proposal.request_id, proposalId: proposal.proposal_id, operation: proposal.operation,
+      targetId: target.target_id, environment: target.environment, risk,
+      payloadDigest: claimed.payloadDigest, preEvidenceId: preEvidence.evidenceId
     });
   } catch { intent = null; }
   if (intent?.committed !== true) {
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "AUDIT_INTENT_NOT_COMMITTED" }, completedAt: deps.now || new Date()
+      outcome: { status: "blocked", reason: "AUDIT_INTENT_NOT_COMMITTED" }, completedAt: now
     });
     return deny("AUDIT_INTENT_NOT_COMMITTED");
   }
 
-
   const rechecked = await resolveVerifiedTarget({
-    targetId: input.targetId,
-    expectedEnvironment: input.expectedEnvironment,
-    targetRegistry: deps.targetRegistry,
-    providerAdapters: deps.providerAdapters
+    targetId: proposal.target_id, expectedEnvironment: proposal.environment,
+    targetRegistry: deps.targetRegistry, providerAdapters: deps.providerAdapters
   });
   if (!rechecked.ok || rechecked.observedDigest !== targetResult.observedDigest) {
-    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }); } catch {}
+    try { await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }); } catch {}
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-      outcome: { status: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }, completedAt: deps.now || new Date()
+      outcome: { status: "blocked", reason: "TARGET_CHANGED_BEFORE_EXECUTION" }, completedAt: now
     });
     return deny("TARGET_CHANGED_BEFORE_EXECUTION");
   }
+
   let execution;
   try {
-    execution = await handler.execute({ target, payload: input.payload, requestId, idempotencyKey: input.idempotencyKey });
+    execution = await handler.execute({
+      target, payload: proposal.payload, requestId: proposal.request_id,
+      proposalId: proposal.proposal_id, idempotencyKey: input.idempotencyKey
+    });
   } catch {
     try {
-      await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
-      await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+      await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+      await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" });
       await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-        state: "reconciliation_required", evidenceType: "reconciliation", operationId: input.operation,
-        target, requestId, payload: input.payload, stateData: { reason: "EXECUTION_OUTCOME_UNCERTAIN" },
-        links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }], now: deps.now || new Date()
+        state: "reconciliation_required", evidenceType: "reconciliation", operationId: proposal.operation,
+        target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+        payloadDigest: proposal.payload_digest, stateData: { reason: "EXECUTION_OUTCOME_UNCERTAIN" },
+        links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }], now
       }));
     } catch {}
-    return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
+    return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId: proposal.request_id };
   }
   if (!execution || execution.status !== "executed") {
     try {
-      await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
-      await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+      await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+      await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" });
       await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-        state: "reconciliation_required", evidenceType: "reconciliation", operationId: input.operation,
-        target, requestId, payload: input.payload, stateData: { reason: "EXECUTION_OUTCOME_UNCERTAIN" },
-        links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }], now: deps.now || new Date()
+        state: "reconciliation_required", evidenceType: "reconciliation", operationId: proposal.operation,
+        target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+        payloadDigest: proposal.payload_digest, stateData: { reason: "EXECUTION_OUTCOME_UNCERTAIN" },
+        links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }], now
       }));
     } catch {}
-    return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
+    return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId: proposal.request_id };
   }
 
   let executionEvidence;
   try {
     executionEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-      state: "executed", evidenceType: "execution", operationId: input.operation,
-      target, requestId, payload: input.payload, stateData: execution,
-      links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }],
-      now: deps.now || new Date()
+      state: "executed", evidenceType: "execution", operationId: proposal.operation,
+      target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+      payloadDigest: proposal.payload_digest, stateData: execution,
+      links: [{ relation: "pre_state", evidence_id: preEvidence.evidenceId }], now
     }));
   } catch { executionEvidence = null; }
   if (executionEvidence?.durable !== true || executionEvidence?.checkpointVerified !== true) {
     try {
-      await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED" });
-      await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED" });
+      await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED" });
+      await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED" });
     } catch {}
-    return { status: "reconciliation_required", reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED", requestId };
+    return { status: "reconciliation_required", reason: "EXECUTION_EVIDENCE_NOT_CHECKPOINTED", requestId: proposal.request_id };
   }
 
   let postcondition;
-  try { postcondition = await handler.verifyPostcondition({ target, payload: input.payload, execution }); }
+  try { postcondition = await handler.verifyPostcondition({ target, payload: proposal.payload, execution }); }
   catch { postcondition = { verified: false, reason: "POSTCONDITION_QUERY_FAILED" }; }
   if (postcondition?.verified !== true) {
     try {
-      await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN" });
-      await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN" });
+      await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN" });
+      await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN" });
       await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-        state: "reconciliation_required", evidenceType: "reconciliation", operationId: input.operation,
-        target, requestId, payload: input.payload, stateData: postcondition,
-        links: [{ relation: "execution", evidence_id: executionEvidence.evidenceId }],
-        now: deps.now || new Date()
+        state: "reconciliation_required", evidenceType: "reconciliation", operationId: proposal.operation,
+        target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+        payloadDigest: proposal.payload_digest, stateData: postcondition,
+        links: [{ relation: "execution", evidence_id: executionEvidence.evidenceId }], now
       }));
     } catch {}
-    return { status: "reconciliation_required", reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN", requestId };
+    return { status: "reconciliation_required", reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN", requestId: proposal.request_id };
   }
-
 
   let verifiedEvidence;
   try {
     verifiedEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-      state: "verified", evidenceType: "post_state", operationId: input.operation,
-      target, requestId, payload: input.payload, stateData: postcondition, now: deps.now || new Date(),
+      state: "verified", evidenceType: "post_state", operationId: proposal.operation,
+      target, requestId: proposal.request_id, proposalId: proposal.proposal_id,
+      payloadDigest: proposal.payload_digest, stateData: postcondition, now,
       verification: { method: "authoritative-provider-postcondition", verifier: "server-side-operation-handler",
-        verified_at: (deps.now || new Date()).toISOString(), authoritative_source: target.provider,
-        result: "pass", details_ref: requestId },
+        verified_at: now.toISOString(), authoritative_source: target.provider,
+        result: "pass", details_ref: proposal.request_id },
       links: [{ relation: "execution", evidence_id: executionEvidence.evidenceId }]
     }));
   } catch { verifiedEvidence = null; }
   if (verifiedEvidence?.durable !== true || verifiedEvidence?.checkpointVerified !== true) {
-    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" });
-    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" }); } catch {}
-    return { status: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED", requestId };
+    try {
+      await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" });
+      await deps.audit.appendOutcome({ requestId: proposal.request_id, operation: proposal.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" });
+    } catch {}
+    return { status: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED", requestId: proposal.request_id };
   }
 
   let outcomeAudit;
   try {
     outcomeAudit = await deps.audit.appendOutcome({
-      requestId, operation: input.operation, targetId: target.target_id, outcome: "verified",
+      requestId: proposal.request_id, proposalId: proposal.proposal_id,
+      operation: proposal.operation, targetId: target.target_id, outcome: "verified",
       postcondition: postcondition.summary || "authoritative-postcondition-pass",
       postEvidenceId: verifiedEvidence.evidenceId
     });
   } catch { outcomeAudit = null; }
   if (outcomeAudit?.committed !== true) {
-    try { await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" }); } catch {}
-    return { status: "reconciliation_required", reason: "AUDIT_OUTCOME_NOT_COMMITTED", requestId };
+    try { await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" }); } catch {}
+    return { status: "reconciliation_required", reason: "AUDIT_OUTCOME_NOT_COMMITTED", requestId: proposal.request_id };
   }
 
-  const outcome = { status: "verified", requestId, targetId: target.target_id, evidenceId: verifiedEvidence.evidenceId };
+  const outcome = { status: "verified", requestId: proposal.request_id, proposalId: proposal.proposal_id, targetId: target.target_id, evidenceId: verifiedEvidence.evidenceId };
   const completed = await completeIdempotentOperation({
     store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
-    outcome, completedAt: deps.now || new Date()
+    outcome, completedAt: now
   });
   if (!completed.ok) {
-    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "IDEMPOTENCY_COMPLETION_UNCONFIRMED" });
-    return { status: "reconciliation_required", reason: "IDEMPOTENCY_COMPLETION_UNCONFIRMED", requestId };
+    try { await deps.reconciliationQueue.enqueue({ requestId: proposal.request_id, targetId: target.target_id, operation: proposal.operation, reason: "IDEMPOTENCY_COMPLETION_UNCONFIRMED" }); } catch {}
+    return { status: "reconciliation_required", reason: "IDEMPOTENCY_COMPLETION_UNCONFIRMED", requestId: proposal.request_id };
   }
   return outcome;
 }
