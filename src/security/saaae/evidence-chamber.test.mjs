@@ -47,7 +47,7 @@ test("Evidence Chamber appends immutable content and requires a verified checkpo
 test("Evidence Chamber independently recomputes digest and checkpoint", async () => {
   const digest = "a".repeat(64);
   const store = { async get() { return { record: { ...record, integrity: { digest_algorithm: "SHA-256", content_digest: digest } }, digest }; } };
-  const result = await verifyEvidenceRecord({ store, checkpointVerifier: { async verify() { return { verified: true }; } }, evidenceId: record.evidence_id, cryptoImpl });
+  const result = await verifyEvidenceRecord({ store, checkpointResolver: { async getForEvidence() { return { checkpointId: "cp-1" }; } }, checkpointVerifier: { async verify() { return { verified: true }; } }, evidenceId: record.evidence_id, cryptoImpl });
   assert.equal(result.verified, false);
   assert.equal(result.reason, "EVIDENCE_DIGEST_MISMATCH");
 });
