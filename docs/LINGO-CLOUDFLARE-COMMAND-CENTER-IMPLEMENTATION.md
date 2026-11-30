@@ -220,7 +220,7 @@ Additional read-only Cloudflare Access API inspection establishes:
 
 - The account has an Access application named **All Workers** targeting `all_workers`. Its attached policy set contains two Allow policies: Cloudflare account members for this account, and one explicitly named LINGO operator email. No Bypass policy appears in that application's returned policy list.
 - Cloudflare's Workers Access documentation says account-level protection attaches to Workers and their associated `workers.dev` and preview URLs. The Studio Worker's enabled preview surface is therefore covered by the account-level All Workers Access application at the configuration level. An actual browser challenge/session test was not performed; record runtime behavior as NOT TESTED, not certified.
-- The Access application **LINGO SAAAE Staging Privileged Executor** targets `saaae-staging.thelingolegacy.com`, has an identity provider configured, and has an empty application policy list. Cloudflare Access is deny-by-default; with no Allow policy, this app is not operationally accessible to an authorized human until a separately reviewed Allow policy is configured. This is a security-safe blocker, not a reason to bypass Access. No policy was created or changed.
+- The Access application **LINGO SAAAE Staging Privileged Executor** targets `saaae-staging.thelingolegacy.com`. On 2026-11-30, a narrow Allow policy was created and read back for the two explicitly listed operator email identities; no Bypass policy exists. The app is configured for the Cloudflare identity provider, a 1-hour session, HttpOnly/SameSite Strict cookies, and automatic identity redirect. Browser verification confirmed the Access redirect but not authenticated post-login rendering.
 - The public website Worker Access apps have Bypass policies, but those are distinct from the All Workers account-wide preview protection. Do not copy their public bypass configuration into the SAAAE staging executor.
 
 Official Cloudflare references:
@@ -228,18 +228,29 @@ Official Cloudflare references:
 - [Access applications are deny by default](https://developers.cloudflare.com/learning-paths/clientless-access/access-application/create-access-app/).
 - [Access policy actions and Bypass semantics](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/).
 
-### Final staging decision
+### Final staging decision — 2026-11-30 UTC
 
-**Staging runtime activation: BLOCKED — intentionally fail-closed.**
+**Staging infrastructure: DEPLOYED. Authenticated end-to-end acceptance: NOT VERIFIED. Production promotion: NOT AUTHORIZED BY THIS RECORD.**
 
-The blockers are concrete and independent:
-1. The SAAAE staging Access application has no Allow policy; the operator access boundary needs a separately approved, least-privilege policy and a successful policy test.
-2. The existing D1 database name and SAAAE schema indicate a staging purpose, but Cloudflare metadata reports `version: production`. Database ownership/environment must be reconciled before writes or migrations.
-3. No Durable Object namespace exists; adding one requires a reviewed staging-only Worker binding/migration and a separate deployment action.
-4. askLINGO's existing staging Worker source is only a 503 health scaffold. It has no inference, no persistence, no authorization, no custom route, no workers.dev hostname, and no secret bindings.
-5. The existing Firebase verifier proves identity only. No live SAAAE authorization adapter, tenant/project policy enforcement, durable approval consumption, or audit-intent/outcome adapter is proven in the askLINGO staging Worker.
-6. The session/chat data retention and deletion policy has not been approved, and no AI provider or model budget has been enabled.
+The current staging stack is:
 
-The All Workers Access policy gives configuration-level protection to the Studio preview URLs for the listed account members and named operator identity, but no interactive request challenge was exercised. Studio remains a static catalog, not a connected assistant or private data workspace.
+1. **Access:** `LINGO SAAAE Staging Privileged Executor` app ID `32ebd30f-3edf-4b42-9e59-23372bcadd59`; policy ID `fb069644-812c-4a6f-ac2e-3977ef42d6fc`; Allow for `thelingolegacy@gmail.com` and `therealzavione@thelingolegacy.com`; no Bypass.
+2. **DNS/route:** proxied AAAA record `saaae-staging.thelingolegacy.com` → `100::`; Worker route `saaae-staging.thelingolegacy.com/*` → `lingo-saaae-staging`.
+3. **Worker:** `lingo-saaae-staging`, version 3 `4f9665fb-5e76-4a6e-9613-d1602ec2700f`, deployment `16abaee9-b263-4e65-9ff9-2bc4213ffee7`, 100% staging traffic.
+4. **D1:** new isolated US database `asklingo-v2-staging-isolated-20261130`, ID `4c71de27-8d07-442b-9e44-530455b9b46a`; six SAAAE application tables, indexes, append-only audit triggers, staging-only grants. The pre-existing database was not modified.
+5. **Durable Objects:** SQLite namespace `lingo-saaae-staging_SAAAEControlSession`, ID `1b79c4619cf84194ac5f3c6304374f23`; stores session metadata only, not prompt or transcript content.
+6. **AI:** Cloudflare Workers AI binding, model `@cf/openai/gpt-oss-20b`; direct model probe succeeded at 2.6272701 neurons. The staging endpoint is capped at 20 requests per operator per UTC day and 384 output tokens per response. On Workers Free, Cloudflare documents 10,000 free neurons/day; requests above the allocation fail rather than creating overage charges.
+7. **Workbench:** five-mode UI is served by the same staging Worker and calls the same-origin askLINGO query endpoint. ASK uses Workers AI. Other modes are advisory only. No shell, repository write, external tool execution, deployment, or production access is available.
 
-No Access policy, Worker, route, D1 row, migration, Durable Object namespace, secret, billing setting, or production resource was modified. The current feature branch remains the only code change surface. No deployment or production promotion is authorized by this record.
+**D1 metadata correction:** Cloudflare's D1 `version: "production"` field is the D1 engine/version capability flag, not an environment label. Cloudflare's official Time Travel documentation states that databases with `version: production` support the Time Travel API. Environment isolation is instead established by the dedicated database, Worker binding, and the grants schema's `environment='staging'` constraint.
+
+### Acceptance status
+
+- PASS: Access policy configuration read-back; staging DNS and route created; Worker version 3 deployed at 100%; D1 schema applied and read back; SQLite Durable Object namespace created and bound; direct Workers AI model probe; static source assertions.
+- NOT VERIFIED: interactive operator sign-in; authenticated page render; authenticated `/_health` response; end-to-end askLINGO Worker request; live session metadata round-trip; live audit event from a prompt; Node and aggregate tests; independent security review; iOS/Android/tablet/LG webOS QA.
+- BLOCKED: GitHub Actions runner startup remains a prerequisite for hosted tests; no authenticated browser session has been supplied to complete post-login verification.
+- NOT ENABLED: production DNS, routes, Workers, D1, Durable Objects, secrets, billing changes, or promotion.
+
+The existing `asklingo-v2-staging` 503 scaffold and the static Studio catalog Worker remain separate resources. The new SAAAE/askLINGO staging service does not replace or modify the production Worker.
+
+**Release rule:** keep PR #697 draft and unmerged until authenticated end-to-end verification, Node/aggregate test evidence, independent security review, and device QA pass. Production promotion requires a separate, task-specific release decision after those gates; no production resource was changed during this staging activation.
