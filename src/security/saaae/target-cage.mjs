@@ -196,7 +196,9 @@ export async function createOperationProposal(input, deps) {
   let handler;
   try { handler = await resolveHandler(deps.operationCatalog, input.operation); }
   catch { return deny("OPERATION_CATALOG_UNAVAILABLE"); }
-  if (!handler || !required(handler.productDomain)) return deny("OPERATION_HANDLER_UNAVAILABLE");
+  if (!handler || !required(handler.productDomain)
+    || !required(handler.contractVersion) || !/^[a-f0-9]{64}$/.test(handler.implementationDigest || "")
+    || !required(deps.operationCatalog.version)) return deny("OPERATION_HANDLER_VERSION_UNVERIFIED");
 
   let risk;
   try { risk = await deps.riskPolicy.classify({ target, operation: input.operation, handler }); }
@@ -257,6 +259,9 @@ export async function createOperationProposal(input, deps) {
     environment: target.environment,
     tenant_id: trustedContext.resource.tenantId,
     product_domain: handler.productDomain,
+    operation_contract_version: handler.contractVersion,
+    operation_implementation_digest: handler.implementationDigest,
+    operation_catalog_version: deps.operationCatalog.version,
     policy_version: authorization.policyVersion,
     risk,
     approval_required: approvalRequired,
@@ -342,6 +347,9 @@ export async function executeTargetOperation(input, deps) {
     || !required(proposal.requester_principal_id) || !required(proposal.operation)
     || !required(proposal.target_id) || !required(proposal.tenant_id)
     || !required(proposal.product_domain) || !required(proposal.policy_version)
+    || !required(proposal.operation_contract_version)
+    || !/^[a-f0-9]{64}$/.test(proposal.operation_implementation_digest || "")
+    || !required(proposal.operation_catalog_version) || !required(proposal.evidence_id)
     || !["pending_approval", "ready"].includes(proposal.status)
     || !RISKS.has(proposal.risk) || !/^[a-f0-9]{64}$/.test(proposal.payload_digest || "")) {
     return deny("PROPOSAL_INVALID");
@@ -377,7 +385,12 @@ export async function executeTargetOperation(input, deps) {
   if (!handler || typeof handler.execute !== "function"
     || typeof handler.capturePreState !== "function"
     || typeof handler.verifyPostcondition !== "function"
-    || handler.productDomain !== proposal.product_domain) return deny("OPERATION_HANDLER_UNAVAILABLE");
+    || handler.productDomain !== proposal.product_domain
+    || handler.contractVersion !== proposal.operation_contract_version
+    || handler.implementationDigest !== proposal.operation_implementation_digest
+    || deps.operationCatalog.version !== proposal.operation_catalog_version) {
+    return deny("OPERATION_HANDLER_VERSION_CHANGED");
+  }
 
   let risk;
   try { risk = await deps.riskPolicy.classify({ target, operation: proposal.operation, handler }); }
