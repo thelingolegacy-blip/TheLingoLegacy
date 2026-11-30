@@ -39,7 +39,8 @@ export function evaluateLoyaltyEligibility({
     qualityFloor: requiresQualityFloor === true ? LOYALTY_QUALITY_FLOOR_SCORE : null,
     loyaltyScore: Number.isFinite(loyaltyScore) ? loyaltyScore : null,
     qualityAssessment: Number.isFinite(qualityAssessment) ? qualityAssessment : null,
-    policyVersion: typeof policyVersion === 'string' ? policyVersion : null
+    policyVersion: typeof policyVersion === 'string' ? policyVersion : null,
+    policyApprovalRef: typeof policyApprovalRef === 'string' ? policyApprovalRef : null
   });
 
   if (!Number.isSafeInteger(threshold)) return result(PENDING, 'UNKNOWN_PRIVILEGE');
