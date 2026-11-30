@@ -212,3 +212,34 @@ The existing Studio page has a local-only five-mode workbench UI. It intentional
 3. Confirm a Durable Object namespace can be created in the intended staging Worker and review the migration/configuration diff before any write.
 4. Define authenticated identity, default-deny SAAAE policy, session isolation, rate/cost controls, and data-retention policy before connecting a model.
 5. Deploy only to the isolated staging Worker after tests, security review, and explicit staging activation acceptance. No production route, DNS, Worker, secret, or database changes are included.
+
+
+## 11. Access-policy and final readiness reconciliation (2026-11-29)
+
+Additional read-only Cloudflare Access API inspection establishes:
+
+- The account has an Access application named **All Workers** targeting `all_workers`. Its attached policy set contains two Allow policies: Cloudflare account members for this account, and one explicitly named LINGO operator email. No Bypass policy appears in that application's returned policy list.
+- Cloudflare's Workers Access documentation says account-level protection attaches to Workers and their associated `workers.dev` and preview URLs. The Studio Worker's enabled preview surface is therefore covered by the account-level All Workers Access application at the configuration level. An actual browser challenge/session test was not performed; record runtime behavior as NOT TESTED, not certified.
+- The Access application **LINGO SAAAE Staging Privileged Executor** targets `saaae-staging.thelingolegacy.com`, has an identity provider configured, and has an empty application policy list. Cloudflare Access is deny-by-default; with no Allow policy, this app is not operationally accessible to an authorized human until a separately reviewed Allow policy is configured. This is a security-safe blocker, not a reason to bypass Access. No policy was created or changed.
+- The public website Worker Access apps have Bypass policies, but those are distinct from the All Workers account-wide preview protection. Do not copy their public bypass configuration into the SAAAE staging executor.
+
+Official Cloudflare references:
+- [Protect one or all Workers with Access, including preview URLs](https://developers.cloudflare.com/changelog/product/access/).
+- [Access applications are deny by default](https://developers.cloudflare.com/learning-paths/clientless-access/access-application/create-access-app/).
+- [Access policy actions and Bypass semantics](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/).
+
+### Final staging decision
+
+**Staging runtime activation: BLOCKED — intentionally fail-closed.**
+
+The blockers are concrete and independent:
+1. The SAAAE staging Access application has no Allow policy; the operator access boundary needs a separately approved, least-privilege policy and a successful policy test.
+2. The existing D1 database name and SAAAE schema indicate a staging purpose, but Cloudflare metadata reports `version: production`. Database ownership/environment must be reconciled before writes or migrations.
+3. No Durable Object namespace exists; adding one requires a reviewed staging-only Worker binding/migration and a separate deployment action.
+4. askLINGO's existing staging Worker source is only a 503 health scaffold. It has no inference, no persistence, no authorization, no custom route, no workers.dev hostname, and no secret bindings.
+5. The existing Firebase verifier proves identity only. No live SAAAE authorization adapter, tenant/project policy enforcement, durable approval consumption, or audit-intent/outcome adapter is proven in the askLINGO staging Worker.
+6. The session/chat data retention and deletion policy has not been approved, and no AI provider or model budget has been enabled.
+
+The All Workers Access policy gives configuration-level protection to the Studio preview URLs for the listed account members and named operator identity, but no interactive request challenge was exercised. Studio remains a static catalog, not a connected assistant or private data workspace.
+
+No Access policy, Worker, route, D1 row, migration, Durable Object namespace, secret, billing setting, or production resource was modified. The current feature branch remains the only code change surface. No deployment or production promotion is authorized by this record.
