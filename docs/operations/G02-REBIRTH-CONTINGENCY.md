@@ -112,6 +112,8 @@ The GitHub connector can prepare repository files and inspect GitHub records, bu
 
 ## 8. Current status
 
+This mainline-aligned runbook branch is included in the Cloudflare Pages nonproduction preview allowlist. Its preview build validates the Node regression harness only; it does not prove G02 runner health or activate the replacement.
+
 The Cloudflare Pages nonproduction test project now explicitly includes this branch and the G02 proof branch in its preview-branch allowlist. Production deployments remain disabled; this route is for preview-only Node regression validation and does not establish runner health.
 
 - Original G02: **Blocked / Unverified**.
