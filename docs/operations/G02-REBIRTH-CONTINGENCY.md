@@ -110,6 +110,8 @@ The GitHub REST endpoint for listing repository self-hosted runners requires rep
 
 The GitHub connector can prepare repository files and inspect GitHub records, but it does not provide host-console/SSH access or runner-registration control in the current workflow. Therefore the actual host provisioning, runner registration, and host-level evidence remain dependent on an authorized Linux host administrator. No claim of runner recovery or replacement activation is made here.
 
+The preview test command is branch-aware: non-staging branches run all six regression suites explicitly; Firebase staging branches additionally run the canonical npm chain and staging source-contract guard.
+
 ## 8. Current status
 
 This mainline-aligned runbook branch is included in the Cloudflare Pages nonproduction preview allowlist. Its preview build validates the Node regression harness only; it does not prove G02 runner health or activate the replacement.
