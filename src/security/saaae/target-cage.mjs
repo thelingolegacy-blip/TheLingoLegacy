@@ -267,8 +267,6 @@ export async function createOperationProposal(input, deps) {
     expires_at: new Date(now.getTime() + ttl).toISOString(),
     target_identity_digest: resolved.observedDigest
   });
-  const proposalDigest = await digestCanonicalJson(proposal, deps.cryptoImpl || globalThis.crypto);
-
   let proposalAudit;
   try {
     proposalAudit = await deps.audit.appendProposal({
@@ -292,10 +290,12 @@ export async function createOperationProposal(input, deps) {
     return deny("PROPOSAL_EVIDENCE_NOT_CHECKPOINTED", { proposalId, requestId });
   }
 
+  const durableProposal = Object.freeze({ ...proposal, evidence_id: proposalEvidence.evidenceId });
+  const proposalDigest = await digestCanonicalJson(durableProposal, deps.cryptoImpl || globalThis.crypto);
   let persisted;
   try {
     persisted = await deps.proposalStore.createImmutable({
-      proposalId, proposal: { ...proposal, evidence_id: proposalEvidence.evidenceId }, digest: null
+      proposalId, proposal: durableProposal, digest: proposalDigest
     });
   } catch { persisted = null; }
   if (persisted?.committed !== true) return deny("PROPOSAL_DURABLE_STORE_UNCONFIRMED");
@@ -342,6 +342,7 @@ export async function executeTargetOperation(input, deps) {
     || !required(proposal.requester_principal_id) || !required(proposal.operation)
     || !required(proposal.target_id) || !required(proposal.tenant_id)
     || !required(proposal.product_domain) || !required(proposal.policy_version)
+    || !["pending_approval", "ready"].includes(proposal.status)
     || !RISKS.has(proposal.risk) || !/^[a-f0-9]{64}$/.test(proposal.payload_digest || "")) {
     return deny("PROPOSAL_INVALID");
   }
