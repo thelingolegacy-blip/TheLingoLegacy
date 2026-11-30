@@ -28,10 +28,10 @@ if (optionsSource.includes('lingo-legacy-production') || environmentSource.inclu
 if (optionsSource.includes('YOUR_')) {
   throw new Error('Firebase placeholder tokens remain in client options.');
 }
-if (!/minSdk\\s+21\\b/.test(androidGradle)) {
+if (!/minSdk\s+21\b/.test(androidGradle)) {
   throw new Error('Android minimum SDK must remain explicitly set to 21.');
 }
-if (!/allow\\s+read,\\s+write:\\s*if\\s+false\\s*;/.test(firestoreRules)) {
+if (!/allow\s+read,\s+write:\s*if\s+false\s*;/.test(firestoreRules)) {
   throw new Error('Firestore staging rules must remain fail-closed until authorization review.');
 }
 
