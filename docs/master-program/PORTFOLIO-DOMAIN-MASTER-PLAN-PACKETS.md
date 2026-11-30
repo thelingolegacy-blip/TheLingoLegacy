@@ -294,3 +294,23 @@ A domain plan is not complete until it includes:
 ## 21. Current completion semantics
 
 These packets establish what each domain must finish. They do not assert that every detailed plan, implementation, provider connection, legal approval or test has already been completed. Each domain must be populated from source inspection and reviewed before its status advances.
+
+## D20 — CREDIT A&R Bank / Capital, Loyalty and Reputation Platform
+
+**Purpose:** Preserve and complete the existing Credit A&R Bank interactive app as a governed creator-authorization, capital-intelligence and community-capital portal. The product name is not a claim that LINGO is a chartered bank or authorized deposit-taking/lending/securities institution.
+
+**Existing user-confirmed journey:** “1–5 Gate (Duolingo)” / Creation Authorization. Required creative files are uploaded, each must be marked heard using verifiable listening evidence, the member submits a 1–5 score, and creation unlocks only at 4/5 or higher. Recover the original app source before changing this gate; do not substitute the separate static game quality script or G02 infrastructure gates.
+
+**Work packages**
+1. Recover the original app builder/project, preview URL, source, assets, database and deployment records; inspect and preserve the existing UI and working gate.
+2. Add server-verifiable upload, immutable asset version/hash, playback/listening evidence, score submission, anti-replay and creation-authorization events.
+3. Implement the separate 180-day Loyalty Score model (Consistency 20%, Quality 25%, Impact 20%, Improvement Velocity 20%, Longevity 15%), event reconstruction, decay, anti-farming, disputes and appeals.
+4. Reuse central SAAAE for server-side default-deny RBAC/ABAC, scoped approvals, revocation, policy versioning and append-only audit.
+5. Implement non-transferable reputation credentials and the Community, Creator & A&R, and Institutional Stewardship governance chambers.
+6. Separate Grant Capital, Loan Capital, A&R Legacy investment, internal capital allocations, virtual credits, customer payments/settlement, gift-card benefits and payroll into distinct workflows and ledgers.
+7. Build sponsor/impact reporting and explore local and national Big Brothers Big Sisters pathways separately, with partner-approved youth safeguarding and privacy.
+8. Add test-mode-only Buy Credits provider adapters, signed webhook verification, idempotency, refund handling and ledger reconciliation. Keep live payment disabled.
+
+**Acceptance:** original 1–5 Gate is preserved and server-verified; 4/5 unlock is enforced; Loyalty Score is reconstructable and payment-independent; central authorization covers protected lanes; reputation is non-transferable/revocable; governance and conflict safeguards pass; financial ledgers remain separate and concurrency-safe; sponsor funds are traceable; youth safeguards pass; audit is complete; regulated services use authorized partners and qualified legal review.
+
+**Current status:** architecture direction approved 2026-11-30; original Credit A&R Bank source location is UNLOCATED / SOURCE RECOVERY REQUIRED; no verified Capital Bank, grant/loan/A&R funding, or Buy Credits payment lifecycle is present in the inspected Core/D1 baseline. See `CREDIT-AR-CAPITAL-AND-LOYALTY-EXECUTION-PACKET.md` for the full specification and P0–P7 delivery plan. No real bank, deposits, funding balances, lending, investment commitments or partner agreements are implied.
