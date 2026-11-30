@@ -58,7 +58,8 @@ If two documents conflict, do not choose based on recency or file name alone. Re
 6. **LINGOworld:** askLINGO/LINGOai, LINGOboom, LINGOtravel, LINGOcampus, LINGOsupport, LINGOwifi, LINGOvoice, LINGOshield, LINGOlounge, LINGOdonations and approved worldwide service domains.
 7. **Community and impact:** LegacyXclub, LINGO Impact, Bridged Gap and community programs, each with distinct nonprofit/for-profit, funding and service boundaries.
 8. **Identity and commerce foundations:** LINGO ID, Universal Legacy Wallet / Lingo Coins, commerce, gift cards and merchant integrations. These are shared platform capabilities, not independent public products unless explicitly registered as such.
-9. **Additional concepts:** TRDÉ (working name; trademark, app-store, domain and legal clearance pending), OASIS: Crews & Legacies, Multiplayer Rap Arena, Auto Racing Universe and other proposals. Keep in a concept register until ownership, scope and distinctness are confirmed.
+9. **Credit A&R Bank / Capital Intelligence:** preserve the existing creator-authorization and capital-intelligence app as a distinct governed domain. It is a portal/product concept, not a claim of bank charter, deposit-taking authority or lending/securities licenses. See D20 and the dedicated execution packet.
+10. **Additional concepts:** TRDÉ (working name; trademark, app-store, domain and legal clearance pending), OASIS: Crews & Legacies, Multiplayer Rap Arena, Auto Racing Universe and other proposals. Keep in a concept register until ownership, scope and distinctness are confirmed.
 
 ### 3.3 Canonical status vocabulary
 Use only: CONCEPT, DISCOVERY, SPECIFIED, PROTOTYPE, IMPLEMENTING, USABLE ALPHA, BETA, RELEASE CANDIDATE, ACCEPTED, RELEASED, BLOCKED, RETIRED. A status must be timestamped, source-linked and freshness-aware. UNKNOWN is valid. A static preview, documentation PR, deployment label or successful build alone is not ACCEPTED or RELEASED.
@@ -120,6 +121,13 @@ Separate creator tooling from published media and distribution rights. Complete 
 
 ### 5.8 Community, education, impact and services
 Every program needs a defined operator, beneficiaries, eligibility, geography, funding, safeguarding, consent, complaint process, outcome measurement and legal structure. Nonprofit status, donation deductibility, employment, payroll, housing, education credentials, health/safety or public utility authority must never be implied by brand language alone.
+
+### 5.9 CREDIT A&R Bank and Capital Intelligence
+Preserve the existing Credit A&R Bank interactive app and its “1–5 Gate (Duolingo)” / Creation Authorization workflow. Required creative files must be uploaded and marked heard using server-verifiable listening evidence; the member submits a 1–5 score; creation unlocks at 4/5 or higher. This gate is distinct from the portfolio Loyalty Score. Recover the original app source before replacing or recreating any feature.
+
+Connect the portal to the shared Loyalty Score, non-transferable reputation credentials, central SAAAE authorization, three-chamber governance, audit and sponsor/impact reporting. Use the 180-day rolling score model and proposed privilege thresholds in D20, subject to pilot validation and versioned policy approval. Loyalty is based on verified contribution, not payment or popularity.
+
+Keep Grant Capital, Loan Capital, A&R Legacy investment, internal capital allocations, virtual credits, customer payments/settlement, gift-card benefits and payroll separate. Loyalty can govern consideration in discretionary programs but cannot replace grant criteria, underwriting, affordability, securities eligibility or contractual terms. Actual deposit-taking, lending, securities/investment activity, stored value or money movement requires appropriately authorized partners and qualified legal/compliance review. The current app source is unlocated and no actual bank, deposits or funded balance is established by this plan. See D20 and `CREDIT-AR-CAPITAL-AND-LOYALTY-EXECUTION-PACKET.md`.
 
 ## 6. Commercial and financial architecture
 
