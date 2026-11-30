@@ -49,10 +49,13 @@ test("Firestore audit adapter atomically advances one hash-chain head", async ()
   const committed = await auditWriter.appendAtomically(envelope, AUDIT_GENESIS_HASH);
   assert.deepEqual(committed, { committed: true, sequence: 1, hash: envelope.hash });
   assert.equal(records.get("security/saaae_v1/auditHeads/global").sequence, 1);
+
   const conflict = await auditWriter.appendAtomically({ ...envelope, hash: "b".repeat(64) }, AUDIT_GENESIS_HASH);
-  assert.equal(conflict.committed, false);
+  assert.equal(conflict.committed, false, "stale chain head must return a retryable conflict before duplicate-ID evaluation");
+
+  const duplicate = { ...envelope, previousHash: envelope.hash, hash: "c".repeat(64) };
   await assert.rejects(
-    () => auditWriter.appendAtomically(envelope, envelope.hash),
+    () => auditWriter.appendAtomically(duplicate, envelope.hash),
     /SAAAE_AUDIT_EVENT_DUPLICATE/
   );
 });
