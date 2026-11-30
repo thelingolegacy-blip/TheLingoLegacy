@@ -117,7 +117,7 @@ The preview test command is branch-aware: non-staging branches run all six regre
 
 This mainline-aligned runbook branch is included in the Cloudflare Pages nonproduction preview allowlist. Its preview build validates the Node regression harness only; it does not prove G02 runner health or activate the replacement.
 
-The Cloudflare Pages nonproduction test project now explicitly includes this branch and the G02 proof branch in its preview-branch allowlist. Production deployments remain disabled; this route is for preview-only Node regression validation and does not establish runner health.
+The Cloudflare Pages nonproduction test project includes this branch in its preview allowlist. Its preview command runs all six Node regression suites and performs `bash -n` on the G02-R installer when present. Production deployments remain disabled; this route is preview-only and does not establish runner health.
 
 - Original G02: **Blocked / Unverified**.
 - G02-R design: **Prepared**.
