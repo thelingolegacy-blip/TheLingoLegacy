@@ -81,25 +81,33 @@ test("Firestore target registry rejects target substitution and identity digest 
   const path = "security/saaae_v1/targets/spades-staging-db";
   const { db } = fakeFirestore({ [path]: { ...target, actual_identity_digest: "b".repeat(64) } });
   const registry = createFirestoreTargetRegistry({ db, FieldValue });
+  const wrongIdentity = { ...identity, project_id: "wrong-project" };
+  const mismatchDigest = await digestCanonicalJson({
+    provider: wrongIdentity.provider, account_id: wrongIdentity.account_id,
+    project_id: wrongIdentity.project_id, database_id: wrongIdentity.database_id,
+    zone_id: wrongIdentity.zone_id, resource_id: wrongIdentity.resource_id,
+    environment: wrongIdentity.environment ?? null
+  });
   const mismatch = await registry.markIdentityVerified({
-    targetId: target.target_id, observedIdentity: { ...identity, project_id: "wrong-project" },
-    observedDigest: "a".repeat(64), evidenceId: "ev_1234567890abcdef",
+    targetId: target.target_id, observedIdentity: wrongIdentity,
+    observedDigest: mismatchDigest, evidenceId: "ev_1234567890abcdef",
     verifiedAt: "2026-11-30T12:00:00.000Z"
   });
   assert.equal(mismatch.committed, false);
   assert.equal(mismatch.reason, "TARGET_IDENTITY_MISMATCH");
+  const observedDigest = await digestCanonicalJson({
+    provider: identity.provider, account_id: identity.account_id,
+    project_id: identity.project_id, database_id: identity.database_id,
+    zone_id: identity.zone_id, resource_id: identity.resource_id,
+    environment: identity.environment ?? null
+  });
   const conflict = await registry.markIdentityVerified({
     targetId: target.target_id, observedIdentity: identity,
-    observedDigest: await digestCanonicalJson({
-      provider: identity.provider, account_id: identity.account_id,
-      project_id: identity.project_id, database_id: identity.database_id,
-      zone_id: identity.zone_id, resource_id: identity.resource_id,
-      environment: identity.environment ?? null
-    }).then(() => "c".repeat(64)), evidenceId: "ev_1234567890abcdef",
+    observedDigest, evidenceId: "ev_1234567890abcdef",
     verifiedAt: "2026-11-30T12:00:00.000Z"
   });
   assert.equal(conflict.committed, false);
-  assert.equal(conflict.reason, "TARGET_IDENTITY_DIGEST_MISMATCH");
+  assert.equal(conflict.reason, "TARGET_IDENTITY_DIGEST_CONFLICT");
 });
 
 test("Firestore target registry rejects caller-supplied digest that does not match observed identity", async () => {
