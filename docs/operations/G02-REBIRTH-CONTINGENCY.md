@@ -3,7 +3,7 @@
 **Status:** Prepared for review; not activated.  
 **Date:** 2026-11-30  
 **Repository:** thelingolegacy-blip/TheLingoLegacy  
-**Base snapshot:** 247a2390da27e8cd08140569898075ab7fad8574  
+**Base snapshot:** current `main` at PR base `fb7ea90537439f182871a9e57b148b15cbdd619e`  
 **Authority boundary:** No production deployment, DNS change, secret rotation, data migration, deletion, merge, or release-hold change is authorized by this plan.
 
 ## 1. Decision rule
@@ -106,7 +106,7 @@ Do not disable branch protection or bypass required checks to make the pipeline 
 
 ## 7. Current constraints and next dependency
 
-The GitHub REST endpoint for listing repository self-hosted runners requires repository Administration read permission. The standard workflow token is not granted that broad permission here. Therefore the runner ID must be independently read by an authorized administrator and entered as the non-secret repository variable `LINGO_G02_RUNNER_ID`; the proof job compares the actual runner name against `LINGO_G02_RUNNER_NAME`. This preserves least privilege rather than expanding the workflow token.
+The GitHub REST endpoint for listing repository self-hosted runners requires repository Administration read permission. The standard workflow token is not granted that broad permission here. Therefore the runner ID must be independently read by an authorized administrator and entered as the non-secret repository variable `LINGO_G02R_RUNNER_ID`; the G02-R proof job compares the actual runner name against `LINGO_G02R_RUNNER_NAME`. This preserves least privilege rather than expanding the workflow token.
 
 The GitHub connector can prepare repository files and inspect GitHub records, but it does not provide host-console/SSH access or runner-registration control in the current workflow. Therefore the actual host provisioning, runner registration, and host-level evidence remain dependent on an authorized Linux host administrator. No claim of runner recovery or replacement activation is made here.
 
