@@ -61,14 +61,19 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
       return db.runTransaction(async tx => {
         const headSnap = await tx.get(auditHeadRef);
         const eventIdSnap = await tx.get(eventIdRef);
-        if (eventIdSnap.exists) throw new Error("SAAAE_AUDIT_EVENT_DUPLICATE");
         const head = headSnap.exists ? headSnap.data() : { sequence: 0, headHash: AUDIT_GENESIS_HASH };
         const currentHash = head.headHash || AUDIT_GENESIS_HASH;
         const currentSequence = head.sequence || 0;
-        if (currentHash !== expectedPreviousHash) return { committed: false, sequence: currentSequence, hash: currentHash };
         if (!Number.isSafeInteger(currentSequence) || currentSequence < 0) {
           throw new Error("SAAAE_AUDIT_HEAD_INVALID");
         }
+        // A stale expected head is a retryable conflict. Check it before the
+        // event-ID index so a concurrent writer can rebuild against the latest
+        // head instead of receiving a misleading duplicate-event failure.
+        if (currentHash !== expectedPreviousHash) {
+          return { committed: false, sequence: currentSequence, hash: currentHash };
+        }
+        if (eventIdSnap.exists) throw new Error("SAAAE_AUDIT_EVENT_DUPLICATE");
         const sequence = currentSequence + 1;
         const eventRef = auditEvents.doc(String(sequence).padStart(16, "0"));
         tx.create(eventRef, {
