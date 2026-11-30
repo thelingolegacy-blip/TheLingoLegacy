@@ -61,9 +61,20 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --reporter expanded
 
+      - name: Build Android debug APK (offline preview only)
+        run: flutter build apk --debug
+
       - name: Preserve Android minimum SDK compatibility
         shell: bash
         run: grep -Eq 'minSdk[[:space:]]+21' android/app/build.gradle
 
       - name: Verify staging-only Firebase compile-time contract
         run: node scripts/verify-flutter-firebase.mjs
+
+      - name: Preserve Android offline-preview APK artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lingo-android-debug-preview-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
