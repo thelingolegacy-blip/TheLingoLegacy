@@ -68,10 +68,12 @@ jobs:
             if (matches.length !== 1) throw new Error(`Expected exactly one registered runner named ${runnerName}; found ${matches.length}`);
             const runner = matches[0];
             const labels = (runner.labels || []).map(label => label.name);
+            const normalizedLabels = labels.map(label => label.toLowerCase());
             for (const required of ['self-hosted', 'linux', 'x64', 'lingo-g02']) {
-              if (!labels.includes(required)) throw new Error(`Runner ${runnerName} is missing label ${required}`);
+              if (!normalizedLabels.includes(required)) throw new Error(`Runner ${runnerName} is missing label ${required}`);
             }
             if (runner.status !== 'online') throw new Error(`Runner ${runnerName} is not online`);
+            if (runner.busy !== true) throw new Error(`Runner ${runnerName} is not reported busy while executing this job`);
             if (!Number.isInteger(runner.id) || runner.id <= 0) throw new Error('Runner API returned an invalid runner ID');
 
             const lines = [
