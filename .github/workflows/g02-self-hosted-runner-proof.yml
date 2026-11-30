@@ -62,6 +62,7 @@ jobs:
             echo "- Evidence: g02-runner-evidence artifact"
             echo "- Scope: no checkout, no user-provided secrets, no production access, no deployment."
             echo "- Identity source: expected runner ID/name pre-verified by an authorized repository administrator."
+            echo "- Required repository variables: LINGO_G02_RUNNER_ID and LINGO_G02_RUNNER_NAME."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload G02 evidence
