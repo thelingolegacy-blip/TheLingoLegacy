@@ -61,6 +61,9 @@ The Cloudflare Pages nonproduction test project includes this mainline integrati
 
 ## Current acceptance state
 
+- Flutter dependency lockfile: **`pubspec.lock` is absent; a real Flutter `pub get` must generate and review it before reproducible application builds are accepted**.
+- iOS project scaffolding: **Not present at standard Flutter project paths; iOS target remains blocked**.
+
 - Source defaults to staging: **Verified in branch**.
 - Android minSdk 21: **Verified in Gradle source; CI execution pending**.
 - Firebase project existence and access: **Not verified**.
