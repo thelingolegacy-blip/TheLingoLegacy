@@ -1,0 +1,106 @@
+name: G02 Self-Hosted Runner Proof
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/g02-self-hosted-runner-proof.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: g02-self-hosted-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  g02-self-hosted-proof:
+    name: Verify registered LINGO G02 runner
+    runs-on: [self-hosted, linux, x64, lingo-g02]
+    timeout-minutes: 10
+    steps:
+      - name: Capture and validate actual runner identity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNNER_NAME_VALUE: ${{ runner.name }}
+          RUNNER_OS_VALUE: ${{ runner.os }}
+          RUNNER_ARCH_VALUE: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          test -n "${RUNNER_NAME_VALUE}"
+          test "${RUNNER_OS_VALUE}" = "Linux"
+          test "${RUNNER_ARCH_VALUE}" = "X64"
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+
+          async function main() {
+            const repo = process.env.GITHUB_REPOSITORY;
+            const runnerName = process.env.RUNNER_NAME_VALUE;
+            const api = process.env.GITHUB_API_URL || 'https://api.github.com';
+            const token = process.env.GH_TOKEN;
+            if (!repo || !runnerName || !token) throw new Error('Missing repository, runner name, or read-only token');
+
+            let page = 1;
+            const matches = [];
+            while (true) {
+              const url = new URL(`${api}/repos/${repo}/actions/runners`);
+              url.searchParams.set('per_page', '100');
+              url.searchParams.set('page', String(page));
+              const response = await fetch(url, {
+                headers: {
+                  accept: 'application/vnd.github+json',
+                  authorization: `Bearer ${token}`,
+                  'x-github-api-version': '2022-11-28'
+                }
+              });
+              if (!response.ok) throw new Error(`Runner inventory API failed: HTTP ${response.status}`);
+              const data = await response.json();
+              const runners = Array.isArray(data.runners) ? data.runners : [];
+              matches.push(...runners.filter(r => r.name === runnerName));
+              if (runners.length < 100) break;
+              page += 1;
+            }
+
+            if (matches.length !== 1) throw new Error(`Expected exactly one registered runner named ${runnerName}; found ${matches.length}`);
+            const runner = matches[0];
+            const labels = (runner.labels || []).map(label => label.name);
+            for (const required of ['self-hosted', 'linux', 'x64', 'lingo-g02']) {
+              if (!labels.includes(required)) throw new Error(`Runner ${runnerName} is missing label ${required}`);
+            }
+            if (runner.status !== 'online') throw new Error(`Runner ${runnerName} is not online`);
+            if (!Number.isInteger(runner.id) || runner.id <= 0) throw new Error('Runner API returned an invalid runner ID');
+
+            const lines = [
+              `G02_RUNNER_ID=${runner.id}`,
+              `G02_RUNNER_NAME=${runner.name}`,
+              `G02_RUNNER_STATUS=${runner.status}`,
+              `G02_RUNNER_LABELS=${labels.join(',')}`,
+              `RUNNER_OS=${process.env.RUNNER_OS_VALUE}`,
+              `RUNNER_ARCH=${process.env.RUNNER_ARCH_VALUE}`,
+              `GITHUB_RUN_ID=${process.env.GITHUB_RUN_ID}`,
+              `GITHUB_RUN_ATTEMPT=${process.env.GITHUB_RUN_ATTEMPT}`,
+              `GITHUB_SHA=${process.env.GITHUB_SHA}`,
+              `UTC=${new Date().toISOString()}`,
+              `KERNEL=${execFileSync('uname', ['-a'], { encoding: 'utf8' }).trim()}`,
+              `NODE=${process.version}`,
+              `GIT=${execFileSync('git', ['--version'], { encoding: 'utf8' }).trim()}`,
+              'G02_SELF_HOSTED_JOB_EXECUTED=true'
+            ];
+            fs.writeFileSync('g02-runner-evidence.txt', lines.join('\n') + '\n', { mode: 0o600 });
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              `## G02 self-hosted runner proof\n- Runner ID: ${runner.id}\n- Runner name: ${runner.name}\n- Labels: ${labels.join(', ')}\n- Run: ${process.env.GITHUB_RUN_ID}\n- Commit: ${process.env.GITHUB_SHA}\n- Result: **G02_SELF_HOSTED_JOB_EXECUTED**\n- Scope: no checkout, no user-provided secrets, no production access, no deployment.\n`);
+          }
+          main().catch(error => { console.error(error.message); process.exit(1); });
+          NODE
+
+      - name: Upload G02 evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g02-self-hosted-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: g02-runner-evidence.txt
+          if-no-files-found: error
+          retention-days: 30
