@@ -1,8 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-/// Produces only tenant/product/resource-scoped references.
-/// Firestore rules remain default-deny until server-reviewed policies are deployed.
+/// Produces tenant/product/resource path references for preview integration.
+/// Path construction and a signed-in client session are NOT authorization.
+/// Server-side Firestore rules and SAAAE must enforce tenant membership and
+/// resource permissions. Rules currently deny all reads and writes.
 /// This class intentionally exposes no wallet or balance mutation methods.
 class TenantScopedFirestore {
   TenantScopedFirestore({
