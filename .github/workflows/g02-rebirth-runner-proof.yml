@@ -1,0 +1,74 @@
+name: G02-R Rebirth Runner Proof
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/g02-rebirth-runner-proof.yml"
+      - "docs/operations/G02-REBIRTH-CONTINGENCY.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: g02-rebirth-proof-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  g02-rebirth-proof:
+    name: Verify isolated G02-R replacement
+    if: ${{ vars.LINGO_G02R_RUNNER_ID != '' && vars.LINGO_G02R_RUNNER_NAME != '' }}
+    runs-on: [self-hosted, linux, x64, lingo-g02-r]
+    timeout-minutes: 10
+    steps:
+      - name: Capture and validate replacement runner identity
+        shell: bash
+        env:
+          EXPECTED_RUNNER_ID: ${{ vars.LINGO_G02R_RUNNER_ID }}
+          EXPECTED_RUNNER_NAME: ${{ vars.LINGO_G02R_RUNNER_NAME }}
+          ACTUAL_RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS_VALUE: ${{ runner.os }}
+          RUNNER_ARCH_VALUE: ${{ runner.arch }}
+        run: |
+          set -euo pipefail
+          [[ "${EXPECTED_RUNNER_ID}" =~ ^[1-9][0-9]*$ ]]
+          test -n "${EXPECTED_RUNNER_NAME}"
+          test -n "${ACTUAL_RUNNER_NAME}"
+          test "${ACTUAL_RUNNER_NAME}" = "${EXPECTED_RUNNER_NAME}"
+          test "${RUNNER_OS_VALUE}" = "Linux"
+          test "${RUNNER_ARCH_VALUE}" = "X64"
+          {
+            echo "G02R_RUNNER_ID=${EXPECTED_RUNNER_ID}"
+            echo "G02R_RUNNER_NAME=${ACTUAL_RUNNER_NAME}"
+            echo "RUNNER_OS=${RUNNER_OS_VALUE}"
+            echo "RUNNER_ARCH=${RUNNER_ARCH_VALUE}"
+            echo "GITHUB_RUN_ID=${GITHUB_RUN_ID}"
+            echo "GITHUB_RUN_ATTEMPT=${GITHUB_RUN_ATTEMPT}"
+            echo "GITHUB_SHA=${GITHUB_SHA}"
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "KERNEL=$(uname -a)"
+            echo "NODE=$(node --version)"
+            echo "NPM=$(npm --version)"
+            echo "GIT=$(git --version)"
+            echo "G02R_SELF_HOSTED_JOB_EXECUTED=true"
+          } | tee g02r-runner-evidence.txt
+          {
+            echo "## G02-R replacement runner proof"
+            echo "- Runner ID: ${EXPECTED_RUNNER_ID}"
+            echo "- Runner name: ${ACTUAL_RUNNER_NAME}"
+            echo "- Required labels: self-hosted, linux, x64, lingo-g02-r"
+            echo "- Run: ${GITHUB_RUN_ID}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Result: **G02R_SELF_HOSTED_JOB_EXECUTED**"
+            echo "- Identity source: administrator-verified repository variables."
+            echo "- Scope: no checkout, no user-provided secrets, no production access, no deployment."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload G02-R evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g02-r-rebirth-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: g02r-runner-evidence.txt
+          if-no-files-found: error
+          retention-days: 30
