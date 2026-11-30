@@ -48,7 +48,8 @@ const requiredDefines = [
 ];
 
 for (const define of requiredDefines) {
-  if (!optionsSource.includes(`String.fromEnvironment('${define}'`)) {
+  const declaration = new RegExp(`String\\.fromEnvironment\\(\\s*['"]${define}['"]`);
+  if (!declaration.test(optionsSource)) {
     throw new Error(`Missing compile-time Firebase define: ${define}`);
   }
 }
