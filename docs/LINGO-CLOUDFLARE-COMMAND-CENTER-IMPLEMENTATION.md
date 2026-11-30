@@ -32,15 +32,15 @@ The existing UI, backend facade, staging Workers, and previous draft PRs are sou
 ### Cloudflare
 - Account has active zone `thelingolegacy.com`; plan returned as Free Website.
 - Canonical production Worker: `thelingolegacyv-5`; production routes include apex and www. Its source configuration is `wrangler.jsonc`; do not alter its routes or deployment for this project.
-- Existing `asklingo-v2-staging` Worker is tagged staging/disabled/no-inference. Its health route returns 503 and explicitly reports inference=false, persistence=false, authorization=not-configured.
-- Existing `lingo-studio-control-center-staging` Worker is a staging-only static studio directory with no routes shown in the Worker inventory. Its current page is not a connected chat or code execution service.
+- Existing `asklingo-v2-staging` Worker is tagged staging/disabled/no-inference. Its only `ASKLINGO_DB` D1 binding is present; no Worker secrets or custom routes are listed, and its `workers.dev` subdomain is disabled. Its `/_health` route returns 503 and explicitly reports inference=false, persistence=false, authorization=not-configured.
+- Existing `lingo-studio-control-center-staging` Worker is a deployed static Studio directory with no custom routes or bindings/secrets. Its `workers.dev` subdomain and preview URLs are enabled, so do not treat it as private merely because it has no custom route. It is not a connected chat or code execution service; access controls for its `workers.dev` surface must be verified before confidential use.
 - Five Pages projects exist. Four latest deployments are queued/idle at the same timestamp; the remaining Flutter Pages deployment is from 2026-08-30. Pages is not the first implementation target; do not trigger builds as part of this work.
-- Five D1 databases and five KV namespaces exist. Their presence does not prove a valid binding or authorize reuse for chat history. The named askLINGO staging D1 currently reports zero tables.
+- Five D1 databases and five KV namespaces exist. Their presence does not prove a valid binding or authorize reuse for chat history. A subsequent read-only inspection of `asklingo-v2-staging-20261122` found six application tables (`principals`, `grants`, `approvals`, `audit_events`, `idempotency_keys`, `rate_limit_buckets`) plus Cloudflare's `_cf_KV` system table. The `grants` schema constrains `environment='staging'`. The D1 API also returned `version: production`; that metadata field is ambiguous and must be reconciled with the database owner/environment before any writes. No row contents were inspected.
 - R2 access was not part of this inspection; do not assume bucket inventory or permissions.
 
 ### Existing Core assets
 - `ai/index.html`: public askLINGO surface shell.
-- `studio/lingo-ai/index.html`: local-only AI workbench prototype with Observe, Analyze, Propose, and Verify modes; it explicitly says no live model.
+- `studio/lingo-ai/index.html`: upgraded in the current feature branch to the five approved local-only modes ASK, BUILD, ENGINEER, GAME STUDIO, and COMMAND, with portfolio/game selectors and explicit no-provider/no-network/no-persistence labels. It remains a prototype, not a connected model.
 - `src/ai/ask-lingo-facade.mjs`: authenticated facade that currently returns ASK LINGO DISABLED; it does not call an inference provider or persist prompts.
 - `docs/ASKLINGO-AI-INTEGRATION.md`: provider-neutral assistant contract; says production askLINGO is not enabled.
 - `cloudflare/studio-worker.js`: older static studio shell with a deterministic local reply function, not an AI-backed chat service.
@@ -185,3 +185,30 @@ This document does not claim:
 - a deployed staging implementation.
 
 **Required sequence:** SOURCE → EXECUTION → EVIDENCE → INDEPENDENT VERIFICATION → ACCEPTANCE → AUTHORIZATION → PROMOTION.
+
+
+## 10. Latest staging resource reconciliation (2026-11-29)
+
+Read-only Cloudflare API checks were repeated after the first implementation increment. These findings supersede any earlier contradictory inventory statements above:
+
+| Resource | Latest observed state | Implementation consequence |
+|---|---|---|
+| `asklingo-v2-staging` | Worker script exists; tags include staging/disabled/no-inference; `ASKLINGO_DB` binding only; no secret bindings; no custom route; workers.dev disabled; deployment record routes 100% to its own Worker version; health endpoint is a 503 disabled scaffold. | It is not an active chat service. Do not enable inference, expose a route, or write to the database until identity, policy, schema, and deployment are reviewed. |
+| `lingo-studio-control-center-staging` | Static Studio catalog Worker exists; no bindings, secrets, or custom routes; workers.dev and preview URLs enabled; latest listed deployment is a 100% deployment to its own Worker version dated 2026-11-12. | This is an existing staging candidate, not a secure private workspace. Verify its workers.dev access boundary before putting confidential project data on it. |
+| `asklingo-v2-staging-20261122` D1 | Six application tables plus Cloudflare system table `_cf_KV`; schema includes principals, staging-only grants, approvals, audit events, idempotency keys, and rate-limit buckets. | Potential existing SAAAE foundation. Preserve it; inspect ownership, migrations, and code consumers before any mutation. Do not treat it as empty. |
+| Durable Object namespaces | Account namespace-list API returned an empty list. | Agents SDK / durable sessions are not provisioned. A namespace and migration would be a new resource mutation and require a separate reviewed staging change. |
+| Production routes | Existing apex/www and portfolio subdomain routes remain assigned to `thelingolegacyv-5`; no staging Worker route overlaps were added. | Do not modify production routing to expose the Command Center. |
+
+The D1 schema inspection used SELECT statements against `sqlite_master` only. The responses reported zero rows written and `changed_db=false`; application row contents were not read. No Cloudflare configuration or data was changed during this reconciliation.
+
+### Current implementation boundary
+
+The existing Studio page has a local-only five-mode workbench UI. It intentionally has no network calls, provider invocation, session persistence, arbitrary command execution, GitHub write capability, or production operation. The static safety test is added to the repository test suite, but **the Node test suite has not yet been executed** in this work session. Do not mark the UI milestone test-passing until an exact-head test run and browser/device QA are available.
+
+### Required staging gate before runtime work
+
+1. Confirm the staging Worker `workers.dev` exposure and whether Cloudflare Access or equivalent server-side authentication protects it.
+2. Inspect the exact `asklingo-v2-staging` source and D1 migration history/consumer code; reconcile the ambiguous D1 `version: production` metadata with the named staging database and staging-only grants.
+3. Confirm a Durable Object namespace can be created in the intended staging Worker and review the migration/configuration diff before any write.
+4. Define authenticated identity, default-deny SAAAE policy, session isolation, rate/cost controls, and data-retention policy before connecting a model.
+5. Deploy only to the isolated staging Worker after tests, security review, and explicit staging activation acceptance. No production route, DNS, Worker, secret, or database changes are included.
