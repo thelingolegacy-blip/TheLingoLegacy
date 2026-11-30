@@ -124,9 +124,9 @@ export async function appendEvidenceRecord({
 }
 
 export async function verifyEvidenceRecord({
-  store, checkpointVerifier, evidenceId, cryptoImpl = globalThis.crypto
+  store, checkpointResolver, checkpointVerifier, evidenceId, cryptoImpl = globalThis.crypto
 } = {}) {
-  if (!store || typeof store.get !== "function" || !checkpointVerifier?.verify) {
+  if (!store || typeof store.get !== "function" || typeof checkpointResolver?.getForEvidence !== "function" || !checkpointVerifier?.verify) {
     return { verified: false, reason: "EVIDENCE_VERIFICATION_DEPENDENCY_UNAVAILABLE" };
   }
   const stored = await store.get(evidenceId);
@@ -138,9 +138,12 @@ export async function verifyEvidenceRecord({
   if (digest !== stored.digest || integrity?.content_digest !== digest) {
     return { verified: false, reason: "EVIDENCE_DIGEST_MISMATCH" };
   }
+  let checkpointProof;
   let checkpoint;
   try {
-    checkpoint = await checkpointVerifier.verify(stored.checkpoint, { evidenceId, digest });
+    checkpointProof = await checkpointResolver.getForEvidence(evidenceId);
+    if (!checkpointProof) return { verified: false, reason: "EVIDENCE_CHECKPOINT_NOT_FOUND" };
+    checkpoint = await checkpointVerifier.verify(checkpointProof, { evidenceId, digest });
   } catch {
     return { verified: false, reason: "EVIDENCE_CHECKPOINT_VERIFICATION_UNAVAILABLE" };
   }
