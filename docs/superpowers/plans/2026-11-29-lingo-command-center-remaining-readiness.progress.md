@@ -103,3 +103,55 @@
 - A Browser Run request to saaae-staging.thelingolegacy.com failed with Cloudflare browser error 5006 (“Network connection closed”). Read-only DNS inventory confirms zero DNS records for saaae-staging.thelingolegacy.com. No DNS record or Worker route was created.
 - A read-only DNS lookup also confirms zero DNS records for lingo-studio-control-center-staging.thelingolegacy.com; the staging UI is intentionally served through the workers.dev hostname, not a custom domain.
 - Therefore, the SAAAE Access policy is configured but the app hostname is not yet routable. The privileged executor itself remains unactivated.
+
+
+## Full staging activation — 2026-11-30 UTC
+
+This section supersedes the earlier staging-only disposition above where it described an empty Access policy, no DNS route, no D1 writes, no Durable Object namespace, or no askLINGO runtime. Those earlier statements were accurate at their timestamps but are no longer current.
+
+### Cloudflare Access
+- Connected Cloudflare identity read from the authenticated connector: `thelingolegacy@gmail.com`.
+- Updated the existing **LINGO SAAAE Staging Privileged Executor** policy (no new app and no Bypass policy).
+- Policy ID: `fb069644-812c-4a6f-ac2e-3977ef42d6fc`.
+- Decision Allow; include identities: `thelingolegacy@gmail.com` and `therealzavione@thelingolegacy.com`; exclude/require remain empty; precedence 1.
+- Access app: `32ebd30f-3edf-4b42-9e59-23372bcadd59`; domain `saaae-staging.thelingolegacy.com`; Cloudflare identity provider only; session duration 1h; binding cookie enabled; HttpOnly and SameSite Strict enabled; automatic redirect to identity enabled.
+- Policy configuration read back successfully. Browser Run on the new hostname returned HTTP 302 to Cloudflare Dashboard login through the configured Cloudflare identity provider. This proves the Access redirect is active; authenticated completion and post-login rendering remain NOT VERIFIED.
+
+### D1 correction and isolated database
+- Important correction: Cloudflare D1's `version: "production"` is a D1 engine/version capability field, not an environment label. Cloudflare's official D1 Time Travel documentation states that databases with `version: production` support the Time Travel API. The previous progress note treating this field as unresolved production-environment metadata was incorrect and is superseded.
+- Existing database `asklingo-v2-staging-20261122` (ID `e041e690-2a45-4c82-8b46-6e012d739972`) was inspected read-only; it contains the SAAAE staging schema with a grants CHECK constraint requiring `environment='staging'`. It was not modified.
+- Created separate isolated US-jurisdiction D1 `asklingo-v2-staging-isolated-20261130`, ID `4c71de27-8d07-442b-9e44-530455b9b46a`, read replication disabled.
+- Added repository migration `migrations/0001_saaae_staging.sql` and applied its six application tables, indexes, and append-only audit update/delete triggers to the new database. Cloudflare's internal `_cf_KV` table is system-managed.
+- Provisioned one staging operator principal for the connected Cloudflare identity, two 30-day staging grants only (`command-center:read`, `asklingo:query`), and one bootstrap audit event. No chat messages, prompts, or conversation bodies were inserted.
+- The staging Worker binds only to this new D1 database.
+
+### Durable Objects and SAAAE / askLINGO Worker
+- Uploaded Worker `lingo-saaae-staging` with server-side Cloudflare Access JWT signature, issuer, audience, expiry, and operator-email validation.
+- Worker version 1 created SQLite Durable Object class `SAAAEControlSession`; namespace ID `1b79c4619cf84194ac5f3c6304374f23`; namespace `lingo-saaae-staging_SAAAEControlSession`.
+- Durable Object stores only session metadata (session ID, principal ID, created/last-seen timestamps); it does not store prompt or transcript bodies.
+- Worker D1 bindings: `SAAAE_DB` → isolated staging DB; `SAAAE_SESSIONS` → SQLite namespace; `AI` → Cloudflare Workers AI.
+- Worker version 3: `4f9665fb-5e76-4a6e-9613-d1602ec2700f`; deployment ID `16abaee9-b263-4e65-9ff9-2bc4213ffee7`; deployment is configured at 100%.
+- Version 3 includes the current UI HTML and a warning not to submit passwords, API keys, payment details, or sensitive personal data.
+- Service enforces a maximum 20 askLINGO requests per operator per UTC day, 1,200-character input, 384 output tokens, and no tool execution. Inference failure/free-quota exhaustion returns a generic 503.
+- Workers AI model `@cf/openai/gpt-oss-20b` was probed directly through Cloudflare's API with a short synthetic prompt. It returned `STAGING_MODEL_READY`; measured usage was 2.6272701 neurons. This is a provider/model smoke test, not yet an authenticated end-to-end Worker request.
+- Cloudflare's current Workers AI pricing documentation states 10,000 neurons/day at no charge on Workers Free and that requests beyond the allocation fail on Free rather than incurring overage charges. No Workers Paid plan or prepaid credits were enabled.
+
+### DNS and route
+- Created proxied AAAA record `saaae-staging.thelingolegacy.com` → `100::`, TTL automatic, DNS record ID `5a19f3333c773e7ee47b8207585921de`.
+- Initial DNS creation attempt with tags was rejected because this zone's plan has a tag quota of zero; retried successfully without tags.
+- Created Worker route `saaae-staging.thelingolegacy.com/*` → `lingo-saaae-staging`; route ID `621e2628f2434d2096031639f90352c4`.
+- No production DNS record or production route was edited.
+- Browser Run reached the hostname and was redirected to Cloudflare login (HTTP 302). This verifies DNS/route resolution and Access interception; it does not verify authenticated application rendering.
+
+### Workbench and CI
+- Updated `studio/lingo-ai/index.html` to call the same-origin `/api/v1/ask-lingo/query` endpoint using same-origin credentials.
+- Five modes remain: ASK, BUILD, ENGINEER, GAME STUDIO, COMMAND. They are advisory AI modes only; no shell, repository write, external tool, or production command execution is exposed.
+- Updated focused workbench tests; added `scripts/tests/lingo-saaae-staging-worker.test.mjs`; added `test:saaae-staging` to aggregate `npm test`.
+- Added `.github/workflows/lingo-command-center-staging-ci.yml` for Node 22 focused and aggregate tests.
+- Static source assertion groups against the exact branch sources passed. Node test runner, aggregate `npm test`, and workflow job execution are NOT RUN / not yet verified until GitHub Actions provides a runner. Do not claim tests passed.
+
+### Current disposition
+- PASS: Access policy configuration read-back; staging DNS record and route creation; Worker version 3 deployment read-back at 100%; D1 schema migration and read-back; Durable Object namespace provisioning and binding; direct Workers AI model smoke test; static source assertions.
+- NOT VERIFIED: interactive Access login; authenticated page rendering; authenticated `/_health` response; authenticated end-to-end askLINGO request; session metadata round-trip through a live browser request; live audit event from a query; Node/aggregate tests; device QA; independent security review.
+- NOT ENABLED: any production route, DNS, Worker deployment, production D1/DO migration, production secret, or promotion.
+- PR #697 remains draft and unmerged.
