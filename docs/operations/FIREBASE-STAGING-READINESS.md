@@ -59,6 +59,8 @@ This integration candidate is based directly on current `main` and carries only 
 
 The Cloudflare Pages nonproduction test project includes this mainline integration branch in its explicit preview-branch allowlist. Production deployments remain disabled for that project. Preview deployment `f26c2adb-e730-41e8-96c5-ed6ad27c3642` completed successfully on commit `134b13fc3a4593d99e6a17999f8794a97a8949e8`; all 139 Node regression tests passed across six suites (14 slot engine, 11 preview engine, 86 SAAAE, 5 workbench, 6 SAAAE staging worker, 17 loyalty), and the staging Firebase source-contract check returned `FLUTTER_FIREBASE_CONTRACT=PASS`, `FIREBASE_PROJECT_ID=lingo-legacy-staging`, `ANDROID_MIN_SDK=21`, and `FIRESTORE_RULES=FAIL_CLOSED`. The Pages build command now uses the single canonical `npm test` script and also runs `scripts/verify-flutter-firebase.mjs` only when `.firebaserc` selects `lingo-legacy-staging`, so the staging-only source contract is covered without imposing Firebase checks on unrelated branches. This validates source configuration, not a connected Firebase runtime or Flutter build.
 
+The preview test command is branch-aware: the staging branch runs the canonical `npm test` chain plus the Firebase source-contract guard; non-staging branches run the six explicit suites so older mainline package manifests cannot silently omit a suite.
+
 ## Current acceptance state
 
 - Flutter dependency lockfile: **`pubspec.lock` is absent; a real Flutter `pub get` must generate and review it before reproducible application builds are accepted**.
