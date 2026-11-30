@@ -19,7 +19,7 @@ on:
       - ".github/workflows/firebase-flutter-validation.yml"
   push:
     branches:
-      - "recovery/firebase-clean-replacement-20261123"
+      - "recovery/firebase-staging-mainline-sync-20261130"
   workflow_dispatch:
 
 permissions:
