@@ -36,6 +36,21 @@ if id "$RUNNER_USER" >/dev/null 2>&1 || [[ -e "$RUNNER_DIR" ]]; then
   exit 1
 fi
 
+for tool in node npm git; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    echo "Missing required host tool: $tool. Provision Node.js 22+ (with npm) and Git before runner registration." >&2
+    exit 1
+  }
+done
+NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
+if (( NODE_MAJOR < 22 )); then
+  echo "Node.js 22+ is required; found $(node --version)." >&2
+  exit 1
+fi
+node --version
+npm --version
+git --version
+
 apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y ca-certificates curl tar gzip
 useradd --system --create-home --home-dir "/home/$RUNNER_USER" --shell /usr/sbin/nologin "$RUNNER_USER"
