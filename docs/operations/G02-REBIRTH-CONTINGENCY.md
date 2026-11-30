@@ -19,7 +19,7 @@ Create a new isolated Linux runner pool with a new identity, provisionally **G02
 Preferred design:
 - Dedicated disposable Linux VM or isolated runner host, not a developer workstation.
 - GitHub Actions ephemeral registration where supported; one job per runner instance, then destroy/re-image.
-- Dedicated labels that do not overlap with the original G02 labels until cutover is accepted.
+- Dedicated labels `self-hosted`, `linux`, `x64`, and `lingo-g02-r`; do not reuse the original `lingo-g02` label.
 - No production secrets, production deployment permissions, or broad repository write token.
 - Minimal job permissions; default-deny network egress, with narrowly allowlisted package/action endpoints.
 - Pinned actions, immutable toolchain versions, clean workspace, no cross-job cache of sensitive material.
@@ -44,9 +44,9 @@ If a self-hosted runner is not a hard requirement for a particular CI workload, 
 - Confirm no production credentials or routes are present.
 
 ### R2 — New runner registration
-- Register the replacement with a new unique runner name and dedicated labels.
+- Register the replacement with a new unique runner name and dedicated labels `self-hosted`, `linux`, `x64`, and `lingo-g02-r`.
 - Prefer ephemeral runner registration and one-job lifecycle.
-- An authorized repository administrator independently reads the new runner ID/name from GitHub runner inventory and records them in repository variables `LINGO_G02_RUNNER_ID` and `LINGO_G02_RUNNER_NAME`. The proof workflow checks the positive numeric ID, actual executing runner name, Linux/x64 context, and required labels. Do not grant the workflow broad administration permissions merely to self-query the runner inventory.
+- An authorized repository administrator independently reads the new runner ID/name from GitHub runner inventory and records them in repository variables `LINGO_G02R_RUNNER_ID` and `LINGO_G02R_RUNNER_NAME`. The G02-R proof workflow checks the positive numeric ID, actual executing runner name, Linux/x64 context, and required `lingo-g02-r` label. The proof job stays skipped until both variables are populated, avoiding a queued job before provisioning. Do not grant the workflow broad administration permissions merely to self-query the runner inventory.
 - Confirm the job was actually assigned to the replacement—not GitHub-hosted or another runner.
 
 ### R3 — Proof workflow
