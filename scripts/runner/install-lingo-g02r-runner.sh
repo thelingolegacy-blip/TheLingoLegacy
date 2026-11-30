@@ -78,11 +78,12 @@ runuser -u "$RUNNER_USER" -- env \
   RUNNER_TOKEN="$RUNNER_TOKEN" \
   RUNNER_NAME="$RUNNER_NAME" \
   RUNNER_LABELS="$RUNNER_LABELS" \
+  REPOSITORY_URL="$REPOSITORY_URL" \
   bash -c '
     set -euo pipefail
     cd /opt/actions-runner-g02r
     ./config.sh --unattended \
-      --url "https://github.com/thelingolegacy-blip/TheLingoLegacy" \
+      --url "$REPOSITORY_URL" \
       --token "$RUNNER_TOKEN" \
       --name "$RUNNER_NAME" \
       --labels "$RUNNER_LABELS" \
