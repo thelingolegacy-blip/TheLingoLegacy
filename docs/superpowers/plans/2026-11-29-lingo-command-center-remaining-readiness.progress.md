@@ -94,3 +94,12 @@
 - PASS: no custom route added; production route inventory unchanged.
 - NOT VERIFIED: live browser rendering, interactive Access challenge, end-user policy test.
 - BLOCKED: connected askLINGO/Agent runtime, D1 writes, Durable Object provisioning, provider inference, production promotion.
+
+
+### Browser Run smoke-check correction — 2026-11-30 UTC
+- Cloudflare Browser Run REST content request to the staging Worker health URL returned the Cloudflare Access sign-in page.
+- Response metadata: HTTP 200 for the rendered login page; original Worker URL returned HTTP 302 to the Cloudflare Access login hostname. Page title: “Sign in · Cloudflare Access”.
+- This verifies that the deployed workers.dev surface is intercepted by Cloudflare Access before the Worker endpoint is reached. It does NOT verify authenticated operator sign-in or the Worker /healthz response.
+- A Browser Run request to saaae-staging.thelingolegacy.com failed with Cloudflare browser error 5006 (“Network connection closed”). Read-only DNS inventory confirms zero DNS records for saaae-staging.thelingolegacy.com. No DNS record or Worker route was created.
+- A read-only DNS lookup also confirms zero DNS records for lingo-studio-control-center-staging.thelingolegacy.com; the staging UI is intentionally served through the workers.dev hostname, not a custom domain.
+- Therefore, the SAAAE Access policy is configured but the app hostname is not yet routable. The privileged executor itself remains unactivated.
