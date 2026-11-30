@@ -1,11 +1,8 @@
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 
-/// The default target is staging. Production builds must opt in explicitly
-/// with --dart-define=FIREBASE_PROJECT_ID=lingo-legacy-production.
-const expectedFirebaseProjectId = String.fromEnvironment(
-  'FIREBASE_PROJECT_ID',
-  defaultValue: 'lingo-legacy-staging',
-);
+/// This source branch is staging-only. Production requires a separately
+/// reviewed configuration and is intentionally not selectable from this module.
+const expectedFirebaseProjectId = 'lingo-legacy-staging';
 
 /// True only when options are complete and match the selected environment.
 /// A mismatched project remains in offline preview instead of connecting.
