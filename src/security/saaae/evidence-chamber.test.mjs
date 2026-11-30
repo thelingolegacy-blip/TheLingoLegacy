@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { appendEvidenceRecord, assertEvidenceTransition, verifyEvidenceRecord } from "./evidence-chamber.mjs";
+import { digestCanonicalJson } from "./canonical.mjs";
 
 const record = {
   evidence_id: "ev_1234567890abcdef",
@@ -44,12 +45,46 @@ test("Evidence Chamber appends immutable content and requires a verified checkpo
   assert.equal(verified.promotionEligible, true);
 });
 
-test("Evidence Chamber independently recomputes digest and checkpoint", async () => {
-  const digest = "a".repeat(64);
-  const store = { async get() { return { record: { ...record, integrity: { digest_algorithm: "SHA-256", content_digest: digest } }, digest }; } };
-  const result = await verifyEvidenceRecord({ store, checkpointResolver: { async getForEvidence() { return { checkpointId: "cp-1" }; } }, checkpointVerifier: { async verify() { return { verified: true }; } }, evidenceId: record.evidence_id, cryptoImpl });
-  assert.equal(result.verified, false);
-  assert.equal(result.reason, "EVIDENCE_DIGEST_MISMATCH");
+test("Evidence Chamber independently recomputes digest and verifies external checkpoint", async () => {
+  let stored;
+  const store = {
+    async appendImmutable({ evidenceId, record: value, digest }) {
+      stored = { evidenceId, record: value, digest };
+      return { committed: true, replayed: false, digest };
+    },
+    async get() { return stored; }
+  };
+  const proof = { checkpointId: "cp-2", keyId: "independent-key" };
+  await appendEvidenceRecord({
+    store, record,
+    checkpointPublisher: { async publish() { return proof; } },
+    checkpointVerifier: { async verify() { return { verified: true, checkpointId: proof.checkpointId }; } },
+    cryptoImpl
+  });
+  const valid = await verifyEvidenceRecord({
+    store,
+    checkpointResolver: { async getForEvidence() { return proof; } },
+    checkpointVerifier: { async verify(received, expected) {
+      return received === proof && expected.evidenceId === record.evidence_id
+        ? { verified: true, checkpointId: proof.checkpointId } : { verified: false };
+    } },
+    evidenceId: record.evidence_id, cryptoImpl
+  });
+  assert.equal(valid.verified, true);
+  const tamperedStore = {
+    async get() {
+      const tampered = { ...stored.record, notes: "tampered" };
+      return { record: tampered, digest: stored.digest };
+    }
+  };
+  const invalid = await verifyEvidenceRecord({
+    store: tamperedStore,
+    checkpointResolver: { async getForEvidence() { return proof; } },
+    checkpointVerifier: { async verify() { return { verified: true }; } },
+    evidenceId: record.evidence_id, cryptoImpl
+  });
+  assert.equal(invalid.verified, false);
+  assert.equal(invalid.reason, "EVIDENCE_DIGEST_MISMATCH");
 });
 
 test("Evidence lifecycle rejects skipped or reversed transitions", () => {
