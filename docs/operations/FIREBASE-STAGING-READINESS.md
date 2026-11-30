@@ -52,6 +52,10 @@ Do not commit real values to source control. Keep production values out of this 
 7. Firestore access remains denied until separate SAAAE-backed rules and emulator tests are approved.
 8. Evidence (commit, run, logs, test results, artifact) is retained and reviewed.
 
+## Preview validation routing
+
+The Cloudflare Pages nonproduction test project now includes this recovery branch in its explicit preview-branch allowlist. Production deployments remain disabled for that project. A new branch push will request a preview-only execution of the existing Node regression suite; this does not execute Flutter tests or connect Firebase runtime services.
+
 ## Current acceptance state
 
 - Source defaults to staging: **Verified in branch**.
@@ -60,6 +64,7 @@ Do not commit real values to source control. Keep production values out of this 
 - Android/Web/iOS Firebase app registrations: **Not verified**.
 - Real staging client configuration values: **Not supplied/verified**.
 - Flutter CI: **Blocked by GitHub Actions startup failures; latest inspected runs had zero jobs and zero artifacts**.
+- Cloudflare Pages preview for this branch: **Enabled by branch allowlist; execution evidence pending**.
 - Firebase connected runtime: **Not accepted**.
 - Firestore authorization: **Fail-closed; not enabled**.
 - Production Firebase: **Untouched**.
