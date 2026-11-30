@@ -57,7 +57,7 @@ Do not commit real values to source control. Keep production values out of this 
 This integration candidate is based directly on current `main` and carries only the Firebase staging workstream files; it deliberately preserves the newer mainline Node test harness and does not merge the older recovery branch wholesale. The duplicate `test` key in the mainline `package.json` has been consolidated into one canonical command covering all six regression suites.
 
 
-The Cloudflare Pages nonproduction test project now includes this recovery branch in its explicit preview-branch allowlist. Production deployments remain disabled for that project. A new branch push will request a preview-only execution of the existing Node regression suite; this does not execute Flutter tests or connect Firebase runtime services.
+The Cloudflare Pages nonproduction test project includes this mainline integration branch in its explicit preview-branch allowlist. Production deployments remain disabled for that project. Preview deployment `577ba901-2520-47e7-a253-721655595b4a` completed successfully on commit `7d36860114fd9fa134960f1cfb64111a8ca3e8ae`; all 139 Node regression tests passed across six suites (14 slot engine, 11 preview engine, 86 SAAAE, 5 workbench, 6 SAAAE staging worker, 17 loyalty). This validates the Node test harness only; it does not execute Flutter tests or connect Firebase runtime services.
 
 ## Current acceptance state
 
@@ -67,7 +67,7 @@ The Cloudflare Pages nonproduction test project now includes this recovery branc
 - Android/Web/iOS Firebase app registrations: **Not verified**.
 - Real staging client configuration values: **Not supplied/verified**.
 - Flutter CI: **Blocked by GitHub Actions startup failures; latest inspected runs had zero jobs and zero artifacts**.
-- Cloudflare Pages preview for this branch: **Enabled by branch allowlist; execution evidence pending**.
+- Cloudflare Pages preview for this branch: **Passed; 139/139 Node tests across six suites; preview-only deployment**.
 - Firebase connected runtime: **Not accepted**.
 - Firestore authorization: **Fail-closed; not enabled**.
 - Production Firebase: **Untouched**.
