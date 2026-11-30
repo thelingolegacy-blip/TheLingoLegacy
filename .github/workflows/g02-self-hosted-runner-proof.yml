@@ -1,0 +1,69 @@
+name: G02 Self-Hosted Runner Proof
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: g02-self-hosted-proof
+  cancel-in-progress: false
+
+jobs:
+  g02-self-hosted-proof:
+    name: Verify registered LINGO G02 runner
+    runs-on: [self-hosted, linux, x64, lingo-g02]
+    timeout-minutes: 10
+    steps:
+      - name: Capture and validate runner identity
+        shell: bash
+        env:
+          GITHUB_RUNNER_ID: ${{ runner.id }}
+          GITHUB_RUNNER_NAME: ${{ runner.name }}
+          GITHUB_RUN_ID_VALUE: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT_VALUE: ${{ github.run_attempt }}
+          GITHUB_SHA_VALUE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "${GITHUB_RUNNER_ID}"
+          test "${GITHUB_RUNNER_ID}" != "0"
+          test -n "${GITHUB_RUNNER_NAME}"
+          test -n "${RUNNER_NAME:-}"
+          test "${RUNNER_OS:-}" = "Linux"
+          test "${RUNNER_ARCH:-}" = "X64"
+          {
+            echo "G02_RUNNER_ID=${GITHUB_RUNNER_ID}"
+            echo "G02_RUNNER_NAME=${GITHUB_RUNNER_NAME}"
+            echo "RUNNER_NAME=${RUNNER_NAME}"
+            echo "RUNNER_OS=${RUNNER_OS}"
+            echo "RUNNER_ARCH=${RUNNER_ARCH}"
+            echo "GITHUB_RUN_ID=${GITHUB_RUN_ID_VALUE}"
+            echo "GITHUB_RUN_ATTEMPT=${GITHUB_RUN_ATTEMPT_VALUE}"
+            echo "GITHUB_SHA=${GITHUB_SHA_VALUE}"
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "KERNEL=$(uname -a)"
+            echo "NODE=$(node --version)"
+            echo "NPM=$(npm --version)"
+            echo "GIT=$(git --version)"
+            echo "G02_SELF_HOSTED_JOB_EXECUTED=true"
+          } | tee g02-runner-evidence.txt
+          {
+            echo "## G02 self-hosted runner proof"
+            echo "- Runner ID: ${GITHUB_RUNNER_ID}"
+            echo "- Runner name: ${GITHUB_RUNNER_NAME}"
+            echo "- Labels required: self-hosted, linux, x64, lingo-g02"
+            echo "- Run: ${GITHUB_RUN_ID_VALUE}"
+            echo "- Commit: ${GITHUB_SHA_VALUE}"
+            echo "- Result: **G02_SELF_HOSTED_JOB_EXECUTED**"
+            echo "- Evidence: g02-runner-evidence artifact"
+            echo "- Scope: no checkout, secrets, production access, or deployment."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload G02 evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: g02-self-hosted-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: g02-runner-evidence.txt
+          if-no-files-found: error
+          retention-days: 30
