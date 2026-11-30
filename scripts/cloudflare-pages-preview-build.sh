@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 # Cloudflare Pages preview build for the Flutter offline-preview app.
 # The build is isolated to this Pages project; it does not publish Firebase Hosting.
+# This preview-only route validates Flutter web output without activating Firebase or native release signing.
 
 FLUTTER_ROOT="${FLUTTER_ROOT:-/tmp/flutter}"
 if ! command -v flutter >/dev/null 2>&1; then
