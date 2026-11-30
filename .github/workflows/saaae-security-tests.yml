@@ -45,6 +45,8 @@ jobs:
 
       - name: Record execution identity
         shell: bash
+        env:
+          TESTED_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           mkdir -p saaae-evidence
           {
@@ -54,7 +56,7 @@ jobs:
             echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
             echo "event=${GITHUB_EVENT_NAME}"
             echo "ref=${GITHUB_REF}"
-            echo "commit_sha=${GITHUB_SHA}"
+            echo "commit_sha=${TESTED_COMMIT_SHA}"
             echo "runner_name=${RUNNER_NAME}"
             echo "runner_os=${RUNNER_OS}"
             echo "runner_arch=${RUNNER_ARCH}"
@@ -72,9 +74,13 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ -f saaae-evidence/execution-metadata.txt ]; then
-            (cd saaae-evidence && sha256sum execution-metadata.txt saaae-test.log 2>/dev/null > SHA256SUMS || true)
-          fi
+          cd saaae-evidence
+          : > SHA256SUMS
+          for file in execution-metadata.txt saaae-test.log; do
+            if [ -f "$file" ]; then
+              sha256sum "$file" >> SHA256SUMS
+            fi
+          done
 
       - name: Upload commit-bound SAAAE evidence
         if: always()
