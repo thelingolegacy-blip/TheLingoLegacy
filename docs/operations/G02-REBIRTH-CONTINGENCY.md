@@ -112,6 +112,8 @@ The GitHub connector can prepare repository files and inspect GitHub records, bu
 
 ## 8. Current status
 
+The Cloudflare Pages nonproduction test project now explicitly includes this branch and the G02 proof branch in its preview-branch allowlist. Production deployments remain disabled; this route is for preview-only Node regression validation and does not establish runner health.
+
 - Original G02: **Blocked / Unverified**.
 - G02-R design: **Prepared**.
 - Host provisioned: **Not evidenced**.
