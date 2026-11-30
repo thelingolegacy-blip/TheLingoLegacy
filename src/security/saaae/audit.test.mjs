@@ -40,8 +40,8 @@ test("modified event content is detected", async () => {
 test("broken previous-hash link is detected", async () => {
   const first = await createAuditEnvelope(base);
   const second = await createAuditEnvelope({ ...base, eventId: "event-002" }, first.hash);
-  second.previousHash = "f".repeat(64);
-  assert.equal((await verifyAuditChain([first, second])).reason, "AUDIT_CHAIN_LINK_INVALID");
+  const tampered = { ...second, previousHash: "f".repeat(64) };
+  assert.equal((await verifyAuditChain([first, tampered])).reason, "AUDIT_CHAIN_LINK_INVALID");
 });
 test("sequence gaps are detected", async () => {
   const first = await createAuditEnvelope(base);
