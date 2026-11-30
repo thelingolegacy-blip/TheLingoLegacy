@@ -1,0 +1,36 @@
+{
+  "application": {
+    "id": "32ebd30f-3edf-4b42-9e59-23372bcadd59",
+    "name": "LINGO SAAAE Staging Privileged Executor",
+    "type": "self_hosted",
+    "domain": "saaae-staging.thelingolegacy.com",
+    "session_duration": "1h",
+    "auto_redirect_to_identity": true,
+    "allowed_idps": [
+      "965d6870-9d86-4c37-8a4c-57fc38d01d1c"
+    ],
+    "enable_binding_cookie": true,
+    "http_only_cookie_attribute": true,
+    "same_site_cookie_attribute": "strict",
+    "options_preflight_bypass": false
+  },
+  "policy": {
+    "id": "fb069644-812c-4a6f-ac2e-3977ef42d6fc",
+    "name": "Allow verified LINGO operators — staging executor",
+    "decision": "allow",
+    "precedence": 1,
+    "include": [
+      { "email": { "email": "thelingolegacy@gmail.com" } },
+      { "email": { "email": "therealzavione@thelingolegacy.com" } }
+    ],
+    "exclude": [],
+    "require": []
+  },
+  "security_notes": [
+    "No Bypass policy.",
+    "Only the two explicitly listed email identities are included.",
+    "Worker independently verifies Access JWT signature, issuer, audience, expiry, and email allowlist.",
+    "D1 grants independently constrain the operator to staging read/query actions.",
+    "This is the deployed staging policy snapshot; update it only through reviewed change control."
+  ]
+}

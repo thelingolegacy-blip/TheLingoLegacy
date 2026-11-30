@@ -1,0 +1,104 @@
+{
+  "schema_version": "lingo.target-registry.v1",
+  "registry_version": "2026-11-30.p0.1",
+  "targets": [
+    {
+      "target_id": "spades-intended-production-firebase",
+      "provider": "firebase",
+      "account_id": null,
+      "project_id": "lingo-legacy-production",
+      "database_id": null,
+      "zone_id": null,
+      "resource_id": null,
+      "resource_type": "Firebase project / Firestore database",
+      "environment": "production",
+      "identity_status": "configured_only",
+      "identity_evidence_ids": [],
+      "provider_observed_at": null,
+      "expected_identity_digest": null,
+      "actual_identity_digest": null,
+      "operation_policy": {
+        "default_effect": "DENY",
+        "allowed_operation_classes": [
+          "read_only_identity_discovery"
+        ],
+        "denied_operation_classes": [
+          "wallet_mutation",
+          "firestore_rules_deploy",
+          "data_migration",
+          "delete",
+          "financial_value_movement",
+          "production_release"
+        ],
+        "requires_pre_state": true,
+        "requires_postcondition": true,
+        "approval_risk_threshold": "R3",
+        "max_scope": "read-only identity discovery only until provider identity independently verified"
+      },
+      "notes": "Intended production project named in governance documentation. Not independently confirmed as the Spades deployed target. No mutation permitted."
+    },
+    {
+      "target_id": "spades-configured-client-project",
+      "provider": "firebase",
+      "account_id": null,
+      "project_id": "project-ba7da5c2-a534-47f9-9b8",
+      "database_id": "ai-studio-remixspadesismyl-b8b92d21-b34e-4ef9-8bc7-e87ec5687bbe",
+      "zone_id": null,
+      "resource_id": null,
+      "resource_type": "Configured Firebase client project and Firestore database",
+      "environment": "unknown",
+      "identity_status": "configured_only",
+      "identity_evidence_ids": [],
+      "provider_observed_at": null,
+      "expected_identity_digest": null,
+      "actual_identity_digest": null,
+      "operation_policy": {
+        "default_effect": "DENY",
+        "allowed_operation_classes": [
+          "read_only_identity_discovery"
+        ],
+        "denied_operation_classes": [
+          "wallet_mutation",
+          "firestore_rules_deploy",
+          "data_migration",
+          "delete",
+          "financial_value_movement",
+          "production_release"
+        ],
+        "requires_pre_state": true,
+        "requires_postcondition": true,
+        "approval_risk_threshold": "R3",
+        "max_scope": "read-only identity discovery only; client configuration is not deployed-target proof"
+      },
+      "notes": "Identifiers are present in the inspected Spades client configuration branch. This proves configuration only, not actual deployed runtime identity."
+    },
+    {
+      "target_id": "spades-actual-deployed-target",
+      "provider": "firebase",
+      "account_id": null,
+      "project_id": null,
+      "database_id": null,
+      "zone_id": null,
+      "resource_id": null,
+      "resource_type": "Actual Spades deployed Firebase target",
+      "environment": "unknown",
+      "identity_status": "unverified",
+      "identity_evidence_ids": [],
+      "provider_observed_at": null,
+      "expected_identity_digest": null,
+      "actual_identity_digest": null,
+      "operation_policy": {
+        "default_effect": "DENY",
+        "allowed_operation_classes": [],
+        "denied_operation_classes": [
+          "all"
+        ],
+        "requires_pre_state": true,
+        "requires_postcondition": true,
+        "approval_risk_threshold": "R4",
+        "max_scope": "none; target identity is unknown"
+      },
+      "notes": "Must be populated only from independent provider/runtime evidence. No inference from repository config, project naming, screenshots, or prior assumptions."
+    }
+  ]
+}
