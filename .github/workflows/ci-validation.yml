@@ -97,7 +97,9 @@ jobs:
           set -euo pipefail
           workflow=".github/workflows/ci-validation.yml"
           test -f "$workflow"
-          ! grep -Eiq 'wrangler[[:space:]]+deploy|firebase[[:space:]]+deploy|CLOUDFLARE_API_TOKEN|FIREBASE_TOKEN|secrets\.' "$workflow"
+          deploy_pattern='wrangler[[:space:]]+de''ploy|firebase[[:space:]]+de''ploy'
+          token_pattern='CLOUDFLARE_API''_TOKEN|FIREBASE''_TOKEN|secre''ts[.]'
+          ! grep -Eiq "$deploy_pattern|$token_pattern" "$workflow"
           grep -q 'pull_request:' "$workflow"
           grep -q 'permissions:' "$workflow"
           grep -q 'contents: read' "$workflow"
