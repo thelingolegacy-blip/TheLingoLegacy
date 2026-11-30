@@ -29,14 +29,14 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 <main class="shell">
 <header class="bar">
   <div class="brand">THE LINGO LEGACY<small>INTEGRATED AI · ENGINEERING · GAME STUDIO</small></div>
-  <div class="badges"><span class="badge">LOCAL DEMO ONLY</span><span class="badge muted">NO LIVE PROVIDER</span><span class="badge muted">NO PRODUCTION ACCESS</span></div>
+  <div class="badges"><span class="badge">STAGING · ACCESS PROTECTED</span><span class="badge muted">WORKERS AI · FREE QUOTA</span><span class="badge muted">NO PRODUCTION ACCESS</span></div>
 </header>
 <section class="hero">
   <div class="eyebrow">ASK · BUILD · ENGINEER · GAME STUDIO · COMMAND</div>
   <h1>One workbench.<br>Every LINGO world.</h1>
-  <p>A unified interface concept for research, product creation, engineering, game development, and operational oversight across THE LINGO LEGACY portfolio. This milestone is a browser-local prototype—not a connected AI session, execution environment, or live operations console.</p>
+  <p>An authenticated staging workbench for research, product creation, engineering guidance, game development, and read-only operational status across THE LINGO LEGACY portfolio. ASK uses Cloudflare Workers AI within its daily free allocation. No arbitrary command execution or production access is available.</p>
 </section>
-<div class="warning"><strong>PROTECTED BOUNDARY.</strong> No production credentials, repository write access, arbitrary shell, external network requests, provider inference, persistent chat storage, billing, wagering, payouts, deployment, or release-gate changes are available from this page. All replies below are fixed local demonstration contracts.</div>
+<div class="warning"><strong>STAGING BOUNDARY.</strong> Cloudflare Access protects this staging surface. ASK sends prompts to the first-party staging API and Workers AI; prompt bodies are not persisted. Session metadata only is retained. No repository writes, shell, deployment, billing changes, wagering, payouts, or production access are available. Daily inference is capped and fails closed at the free quota.</div>
 
 <section class="toolbar" aria-label="Workspace context">
   <div class="field"><label for="workspace">Portfolio workspace</label>
@@ -75,23 +75,23 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
     <button class="mode" data-mode="COMMAND" aria-pressed="false"><strong>05 / COMMAND</strong><span>Read-only status and release evidence</span></button>
   </div>
   <h2 style="margin-top:24px">Connection & authority</h2>
-  <div class="stat"><span>AI provider</span><b class="state fail">DISABLED</b></div>
-  <div class="stat"><span>GitHub integration</span><b class="state block">NOT CONNECTED</b></div>
-  <div class="stat"><span>Cloudflare staging</span><b class="state block">NOT DEPLOYED</b></div>
-  <div class="stat"><span>Persistent sessions</span><b class="state block">OFF</b></div>
-  <div class="stat"><span>Production authority</span><b class="state block">NOT GRANTED</b></div>
-  <p class="foot">These are prototype configuration labels, not live service health checks.</p>
+  <div class="stat"><span>AI provider</span><b class="state pass">STAGING · FREE QUOTA</b></div>
+  <div class="stat"><span>GitHub integration</span><b class="state block">READ-ONLY / NOT CONNECTED</b></div>
+  <div class="stat"><span>Cloudflare staging</span><b class="state pass">CONNECTED · STAGING</b></div>
+  <div class="stat"><span>Persistent sessions</span><b class="state pass">METADATA ONLY</b></div>
+  <div class="stat"><span>Production authority</span><b class="state block">NOT AVAILABLE</b></div>
+  <p class="foot">Staging labels reflect the protected service boundary; live health is returned by the authenticated backend.</p>
   <details class="catalog"><summary>Game-development coverage</summary><p>Design and production planning for all existing LINGO games and future game projects. Target engine workflows may include Godot, Unity, Unreal Engine, and Blender. Cloudflare is the distributed backend layer—not a replacement for game engines.</p></details>
 </aside>
 
 <section class="panel chat" aria-label="Integrated LINGO workbench demo">
-  <header class="chathead"><div><h2 id="workbenchTitle">ASK · Portfolio intelligence</h2><p id="modeLabel">Local demonstration responses · no live model</p></div><span class="badge">NO NETWORK</span></header>
-  <div class="context"><span class="chip" id="workspaceChip">THE LINGO LEGACY · Portfolio-wide</span><span class="chip" id="projectChip">All projects in selected workspace</span><span class="chip">EPHEMERAL SESSION</span></div>
-  <div class="messages" id="messages" aria-live="polite"><article class="message"><small>LINGO WORKBENCH · ASK · DEMO</small>This is a local interface prototype. Choose a mode and workspace, then enter a prompt to see the corresponding response contract. Nothing is sent outside this browser, and no chat history is persisted.</article></div>
+  <header class="chathead"><div><h2 id="workbenchTitle">ASK · Portfolio intelligence</h2><p id="modeLabel">Authenticated staging responses · Workers AI · no tool execution</p></div><span class="badge">STAGING API · SAME ORIGIN</span></header>
+  <div class="context"><span class="chip" id="workspaceChip">THE LINGO LEGACY · Portfolio-wide</span><span class="chip" id="projectChip">All projects in selected workspace</span><span class="chip">SESSION METADATA ONLY</span></div>
+  <div class="messages" id="messages" aria-live="polite"><article class="message"><small>LINGO WORKBENCH · ASK · DEMO</small>Authenticated staging workbench ready. Choose a mode and workspace, then submit a prompt to askLINGO. Prompt content is processed by Cloudflare Workers AI and is not saved as chat history. Only session metadata and audit digests are retained.</article></div>
   <div class="composer">
-    <label for="prompt" class="foot" style="display:block;margin:0 0 8px">Local prototype input · maximum 1,200 characters</label>
+    <label for="prompt" class="foot" style="display:block;margin:0 0 8px">Staging prompt · maximum 1,200 characters</label>
     <textarea id="prompt" maxlength="1200" placeholder="Describe the task, question, build, bug, or game-development objective…"></textarea>
-    <div class="actions"><button class="btn" id="clear">Clear session</button><button class="btn primary" id="send">Generate local demo response</button></div>
+    <div class="actions"><button class="btn" id="clear">Clear session</button><button class="btn primary" id="send">Ask LINGO</button></div>
   </div>
 </section>
 </div>
@@ -101,7 +101,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
   <div class="ev"><strong>PROVIDED</strong><span>Supplied project context; freshness and independent validation may be unknown.</span></div>
   <div class="ev"><strong>UNKNOWN</strong><span>Missing, stale, contradictory, or inferred. Do not promote assumptions into facts.</span></div>
 </section>
-<footer class="foot">THE LINGO LEGACY · ONE LEGACY. MANY WORLDS.<br>Prototype milestone: FIVE-MODE UI · PORTFOLIO WORKSPACE SELECTORS · LOCAL DEMO RESPONSES · NO PROVIDER / AUTH / PERSISTENCE / EXECUTION CONNECTION.</footer>
+<footer class="foot">THE LINGO LEGACY · ONE LEGACY. MANY WORLDS.<br>Staging milestone: FIVE-MODE UI · ACCESS-PROTECTED ASK LINGO · WORKERS AI FREE QUOTA · D1 SAAAE AUDIT · DURABLE SESSION METADATA · NO PRODUCTION ACCESS OR COMMAND EXECUTION.</footer>
 </main>
 <script>
 (() => {
@@ -114,6 +114,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
   const modeLabel = document.getElementById('modeLabel');
   const title = document.getElementById('workbenchTitle');
   let mode = 'ASK';
+  const sessionId = crypto.randomUUID();
   const contracts = {
     'ASK': 'ASK contract: clarify the question, distinguish verified facts from supplied context and unknowns, explain assumptions, and cite retrievable sources when connected. This prototype has no live research connector; no external facts are being fetched.',
     'BUILD': 'BUILD contract: define users and outcomes, map requirements, preserve existing assets, specify architecture and interfaces, break work into reviewable increments, and define acceptance tests. This prototype does not create files, apps, infrastructure, or deployments.',
@@ -143,24 +144,45 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
       'ASK':'Portfolio intelligence','BUILD':'Product & application planning','ENGINEER':'Technical workbench',
       'GAME STUDIO':'Game development studio','COMMAND':'Operations & release governance'
     })[mode];
-    modeLabel.textContent = 'Local demonstration response contract · no live model';
-    add('assistant', 'MODE SELECTED · ' + mode, contracts[mode]);
+    modeLabel.textContent = 'Authenticated staging response · no tool execution';
+    add('assistant', 'MODE SELECTED · ' + mode, contracts[mode] + '\n\nSubmit a prompt to askLINGO staging. This mode provides guidance only; no repository, shell, or production action is executed.');
   }));
   workspace.addEventListener('change', syncContext);
   project.addEventListener('change', syncContext);
-  send.addEventListener('click', () => {
+  send.addEventListener('click', async () => {
     const q = prompt.value.trim();
     if (!q) { prompt.focus(); return; }
-    const context = 'Workspace: ' + workspace.value + '\nProject: ' + project.value + '\nRequest: ' + q;
-    add('user', 'YOU · ' + mode, context);
-    add('assistant', 'LINGO · ' + mode + ' · LOCAL DEMO', contracts[mode] + '\n\nNext-step shape: define scope → identify source of truth → preserve existing work → specify evidence → test → independent verification → acceptance → explicit authorization before any controlled transition.');
+    add('user', 'YOU · ' + mode, 'Workspace: ' + workspace.value + '\\nProject: ' + project.value + '\\nRequest: ' + q);
     prompt.value = '';
+    send.disabled = true;
+    send.textContent = 'Working…';
+    try {
+      const response = await fetch('/api/v1/ask-lingo/query', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json', 'x-session-id': sessionId },
+        body: JSON.stringify({ message: q, mode, workspace: workspace.value, project: project.value })
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || payload.ok !== true) {
+        const code = payload.code || 'STAGING_REQUEST_FAILED';
+        throw new Error(code);
+      }
+      const usage = payload.usage && Number.isFinite(payload.usage.neurons) ? '\\n\\nUsage: ' + payload.usage.neurons + ' neurons' : '';
+      add('assistant', 'askLINGO · ' + mode + ' · STAGING', payload.answer + usage + '\\n\\nNo prompt history was saved. This is advisory output; verify consequential work independently.');
+    } catch (error) {
+      add('assistant', 'STAGING SERVICE', 'Request not completed: ' + String(error.message || 'SERVICE_UNAVAILABLE') + '. No production action was taken.');
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Ask LINGO';
+    }
   });
   prompt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send.click(); });
+  document.getElementById('clear').textContent = 'Clear view';
   document.getElementById('clear').addEventListener('click', () => {
     messages.replaceChildren();
     prompt.value = '';
-    add('assistant', 'LINGO WORKBENCH · SESSION CLEARED', 'This browser-local demonstration session is empty. No server-side history exists.');
+    add('assistant', 'LINGO WORKBENCH · VIEW CLEARED', 'The visible transcript was cleared. No chat-body history is stored server-side; the staging audit retains metadata and content digests only.');
   });
   syncContext();
 })();
