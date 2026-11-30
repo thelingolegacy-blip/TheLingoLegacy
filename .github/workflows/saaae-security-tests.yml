@@ -1,0 +1,40 @@
+name: SAAAE Security Control Plane Tests
+
+on:
+  pull_request:
+    paths:
+      - "src/security/saaae/**"
+      - ".github/workflows/saaae-security-tests.yml"
+      - "package.json"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/security/saaae/**"
+      - ".github/workflows/saaae-security-tests.yml"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saaae-security-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  saaae-unit-tests:
+    name: SAAAE unit and adapter tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact reviewed commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run SAAAE tests
+        run: npm run test:saaae
