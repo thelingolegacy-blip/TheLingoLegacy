@@ -218,6 +218,19 @@ export async function executeTargetOperation(input, deps) {
     return deny("TRUSTED_CONTEXT_TARGET_BINDING_MISMATCH");
   }
 
+  const claimed = await claimIdempotentOperation({
+    store: deps.idempotencyStore,
+    principalId: trustedContext.principal.id,
+    tenantId: trustedContext.resource.tenantId,
+    operation: input.operation,
+    resourceId: target.target_id,
+    idempotencyKey: input.idempotencyKey,
+    payload: input.payload,
+    now: deps.now || new Date()
+  });
+  if (!claimed.ok && claimed.status === "replay") return { status: "replayed", outcome: claimed.outcome };
+  if (!claimed.ok) return deny(claimed.reason || "IDEMPOTENCY_NOT_CLAIMED");
+
   let approvalRequired;
   try { approvalRequired = await deps.riskPolicy.requiresApproval({ risk, target, operation: input.operation, handler }); }
   catch { return deny("APPROVAL_POLICY_UNAVAILABLE"); }
@@ -245,25 +258,26 @@ export async function executeTargetOperation(input, deps) {
       revalidateApprover: deps.revalidateApprover,
       approvalStore: deps.approvalStore
     });
-    if (verified.ok !== true) return deny("APPROVAL_" + verified.reason);
+    if (verified.ok !== true) {
+      await completeIdempotentOperation({
+        store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
+        outcome: { status: "blocked", reason: "APPROVAL_" + verified.reason }, completedAt: deps.now || new Date()
+      });
+      return deny("APPROVAL_" + verified.reason);
+    }
   }
 
-  const claimed = await claimIdempotentOperation({
-    store: deps.idempotencyStore,
-    principalId: trustedContext.principal.id,
-    tenantId: trustedContext.resource.tenantId,
-    operation: input.operation,
-    resourceId: target.target_id,
-    idempotencyKey: input.idempotencyKey,
-    payload: input.payload,
-    now: deps.now || new Date()
-  });
-  if (!claimed.ok && claimed.status === "replay") return { status: "replayed", outcome: claimed.outcome };
-  if (!claimed.ok) return deny(claimed.reason || "IDEMPOTENCY_NOT_CLAIMED");
+
 
   let preState;
   try { preState = await handler.capturePreState({ target, payload: input.payload }); }
-  catch { return deny("PRE_STATE_CAPTURE_FAILED"); }
+  catch {
+    await completeIdempotentOperation({
+      store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
+      outcome: { status: "blocked", reason: "PRE_STATE_CAPTURE_FAILED" }, completedAt: deps.now || new Date()
+    });
+    return deny("PRE_STATE_CAPTURE_FAILED");
+  }
   let preEvidence;
   try {
     preEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
@@ -273,7 +287,13 @@ export async function executeTargetOperation(input, deps) {
         verified_at: (deps.now || new Date()).toISOString(), authoritative_source: target.provider,
         result: "pass", details_ref: requestId }
     }));
-  } catch { return deny("PRE_STATE_EVIDENCE_APPEND_FAILED"); }
+  } catch {
+    await completeIdempotentOperation({
+      store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
+      outcome: { status: "blocked", reason: "PRE_STATE_EVIDENCE_APPEND_FAILED" }, completedAt: deps.now || new Date()
+    });
+    return deny("PRE_STATE_EVIDENCE_APPEND_FAILED");
+  }
   if (preEvidence?.durable !== true || preEvidence?.checkpointVerified !== true) {
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
@@ -353,13 +373,16 @@ export async function executeTargetOperation(input, deps) {
     return { status: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED", requestId };
   }
 
-  const outcomeAudit = await deps.audit.appendOutcome({
-    requestId, operation: input.operation, targetId: target.target_id, outcome: "verified",
-    postcondition: postcondition.summary || "authoritative-postcondition-pass",
-    postEvidenceId: verifiedEvidence.evidenceId
-  });
+  let outcomeAudit;
+  try {
+    outcomeAudit = await deps.audit.appendOutcome({
+      requestId, operation: input.operation, targetId: target.target_id, outcome: "verified",
+      postcondition: postcondition.summary || "authoritative-postcondition-pass",
+      postEvidenceId: verifiedEvidence.evidenceId
+    });
+  } catch { outcomeAudit = null; }
   if (outcomeAudit?.committed !== true) {
-    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" });
+    try { await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" }); } catch {}
     return { status: "reconciliation_required", reason: "AUDIT_OUTCOME_NOT_COMMITTED", requestId };
   }
 
