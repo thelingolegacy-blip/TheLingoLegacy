@@ -17,6 +17,7 @@ concurrency:
 jobs:
   g02-self-hosted-proof:
     name: Verify registered LINGO G02 runner
+    if: ${{ vars.LINGO_G02_RUNNER_ID != '' && vars.LINGO_G02_RUNNER_NAME != '' }}
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 10
     steps:
