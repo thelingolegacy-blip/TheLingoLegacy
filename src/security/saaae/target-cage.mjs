@@ -158,6 +158,8 @@ export async function executeTargetOperation(input, deps) {
     || typeof deps.audit.appendIntent !== "function" || typeof deps.audit.appendOutcome !== "function"
     || !deps.evidenceChamber || typeof deps.evidenceChamber.append !== "function"
     || !deps.riskPolicy || typeof deps.riskPolicy.classify !== "function"
+    || typeof deps.riskPolicy.requiresApproval !== "function"
+    || typeof deps.buildEvidenceRecord !== "function"
     || !deps.idempotencyStore || !deps.approvalResolver || !deps.reconciliationQueue) {
     return deny("CONTROL_PLANE_DEPENDENCY_UNAVAILABLE");
   }
@@ -206,7 +208,9 @@ export async function executeTargetOperation(input, deps) {
     return deny("TRUSTED_CONTEXT_TARGET_BINDING_MISMATCH");
   }
 
-  const approvalRequired = await deps.riskPolicy.requiresApproval({ risk, target, operation: input.operation, handler });
+  let approvalRequired;
+  try { approvalRequired = await deps.riskPolicy.requiresApproval({ risk, target, operation: input.operation, handler }); }
+  catch { return deny("APPROVAL_POLICY_UNAVAILABLE"); }
   if (approvalRequired) {
     if (!required(input.approvalId) || typeof deps.approvalResolver.get !== "function"
       || typeof deps.approvalSignatureVerifier !== "function"
@@ -248,10 +252,16 @@ export async function executeTargetOperation(input, deps) {
   let preState;
   try { preState = await handler.capturePreState({ target, payload: input.payload }); }
   catch { return deny("PRE_STATE_CAPTURE_FAILED"); }
-  const preEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
-    state: "proposed", evidenceType: "pre_state", operationId: input.operation,
-    target, requestId, payload: input.payload, stateData: preState, now: deps.now || new Date()
-  }));
+  let preEvidence;
+  try {
+    preEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
+      state: "verified", evidenceType: "pre_state", operationId: input.operation,
+      target, requestId, payload: input.payload, stateData: preState, now: deps.now || new Date(),
+      verification: { method: "authoritative-pre-state-capture", verifier: "server-side-operation-handler",
+        verified_at: (deps.now || new Date()).toISOString(), authoritative_source: target.provider,
+        result: "pass", details_ref: requestId }
+    }));
+  } catch { return deny("PRE_STATE_EVIDENCE_APPEND_FAILED"); }
   if (preEvidence?.durable !== true || preEvidence?.checkpointVerified !== true) {
     await completeIdempotentOperation({
       store: deps.idempotencyStore, claimId: claimed.claimId, payloadDigest: claimed.payloadDigest,
@@ -259,6 +269,7 @@ export async function executeTargetOperation(input, deps) {
     });
     return deny("PRE_STATE_EVIDENCE_NOT_CHECKPOINTED");
   }
+
 
   const rechecked = await resolveVerifiedTarget({
     targetId: input.targetId,
@@ -292,10 +303,12 @@ export async function executeTargetOperation(input, deps) {
     execution = await handler.execute({ target, payload: input.payload, requestId, idempotencyKey: input.idempotencyKey });
   } catch {
     await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" }); } catch {}
     return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
   }
   if (!execution || execution.status !== "executed") {
     await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "EXECUTION_OUTCOME_UNCERTAIN" });
+    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN" }); } catch {}
     return { status: "reconciliation_required", reason: "EXECUTION_OUTCOME_UNCERTAIN", requestId };
   }
 
@@ -308,14 +321,6 @@ export async function executeTargetOperation(input, deps) {
     return { status: "reconciliation_required", reason: postcondition?.reason || "POSTCONDITION_NOT_PROVEN", requestId };
   }
 
-  const outcomeAudit = await deps.audit.appendOutcome({
-    requestId, operation: input.operation, targetId: target.target_id, outcome: "verified",
-    postcondition: postcondition.summary || "authoritative-postcondition-pass"
-  });
-  if (outcomeAudit?.committed !== true) {
-    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" });
-    return { status: "reconciliation_required", reason: "AUDIT_OUTCOME_NOT_COMMITTED", requestId };
-  }
 
   const verifiedEvidence = await deps.evidenceChamber.append(deps.buildEvidenceRecord({
     state: "verified", evidenceType: "post_state", operationId: input.operation,
@@ -326,7 +331,18 @@ export async function executeTargetOperation(input, deps) {
   }));
   if (verifiedEvidence?.durable !== true || verifiedEvidence?.checkpointVerified !== true) {
     await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" });
+    try { await deps.audit.appendOutcome({ requestId, operation: input.operation, targetId: target.target_id, outcome: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED" }); } catch {}
     return { status: "reconciliation_required", reason: "POST_STATE_EVIDENCE_NOT_CHECKPOINTED", requestId };
+  }
+
+  const outcomeAudit = await deps.audit.appendOutcome({
+    requestId, operation: input.operation, targetId: target.target_id, outcome: "verified",
+    postcondition: postcondition.summary || "authoritative-postcondition-pass",
+    postEvidenceId: verifiedEvidence.evidenceId
+  });
+  if (outcomeAudit?.committed !== true) {
+    await deps.reconciliationQueue.enqueue({ requestId, targetId: target.target_id, operation: input.operation, reason: "AUDIT_OUTCOME_NOT_COMMITTED" });
+    return { status: "reconciliation_required", reason: "AUDIT_OUTCOME_NOT_COMMITTED", requestId };
   }
 
   const outcome = { status: "verified", requestId, targetId: target.target_id, evidenceId: verifiedEvidence.evidenceId };
