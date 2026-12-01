@@ -31,14 +31,6 @@ if [[ -f test/widget_test.dart ]] && grep -q "package:material_ui/material_ui.da
 fi
 
 flutter pub get
-# Export the exact formatter output from the isolated preview environment so the
-# repository can be corrected without weakening the formatting gate.
-for source_file in lib/auth/firebase_entry.dart lib/data/tenant_scoped_firestore.dart lib/firebase_options.dart lib/main.dart; do
-  echo "DART_FORMAT_BASE64_BEGIN:$source_file"
-  dart format --output=show "$source_file" | base64 -w0
-  echo
-  echo "DART_FORMAT_BASE64_END:$source_file"
-done
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --fatal-infos
 flutter test
