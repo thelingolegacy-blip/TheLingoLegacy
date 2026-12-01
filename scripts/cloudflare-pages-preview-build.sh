@@ -31,6 +31,8 @@ if [[ -f test/widget_test.dart ]] && grep -q "package:material_ui/material_ui.da
 fi
 
 flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos
 flutter test
 flutter build web --release --no-wasm-dry-run
 
