@@ -16,7 +16,7 @@ test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
   assert.match(html, /no qualifying G02 runner execution evidence/i);
   assert.match(html, /MFA requirement/);
-  assert.match(html, /MFA is disabled/);
+  assert.match(html, /has MFA disabled/i);
 });
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
