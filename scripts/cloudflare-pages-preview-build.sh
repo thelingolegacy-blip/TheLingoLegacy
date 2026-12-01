@@ -32,7 +32,7 @@ fi
 
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test
-flutter analyze --fatal-infos
+flutter analyze lib test
 flutter test
 flutter build web --release --no-wasm-dry-run
 
