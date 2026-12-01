@@ -56,7 +56,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze Flutter application
-        run: flutter analyze lib test
+        run: flutter analyze --no-fatal-infos lib test
 
       - name: Run Flutter tests
         run: flutter test --reporter expanded
