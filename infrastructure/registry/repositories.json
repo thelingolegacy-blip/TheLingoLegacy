@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-11",
+  "generated_at": "2026-12-01",
   "canonical_repository": "thelingolegacy-blip/TheLingoLegacy",
   "canonical_branch": "main",
-  "inventory_count": 38,
+  "inventory_count": 39,
   "classification_legend": [
     "CANONICAL",
     "ACTIVE_CANDIDATE",
@@ -276,6 +276,13 @@
       "status": "ACTIVE_CANDIDATE",
       "notes": "game collection candidate; runtime unverified",
       "evidence": "GitHub tree/readme inspection; see Wave 00.2 audit notes",
+      "assignment_status": "PROVISIONAL"
+    },
+    {
+      "full_name": "thelingolegacy-blip/Lingo-enterprise",
+      "status": "ACTIVE_CANDIDATE",
+      "notes": "Private enterprise integration workspace; source imports, authority transfer, and release control remain pending.",
+      "evidence": "GitHub repository inventory confirms a private repository with main branch and 1,271 KB size. Draft PR #5 documents integration foundation with no source import or authority transfer; draft PR #3 documents CircleCI configuration whose connection and execution remain unverified.",
       "assignment_status": "PROVISIONAL"
     }
   ],
