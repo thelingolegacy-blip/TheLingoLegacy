@@ -27,3 +27,5 @@ Public reachability does not establish origin health, full route correctness, Wo
 No production DNS, routes, Workers, Firebase, secrets, payments, or data were changed by this status correction.
 
 Test maintenance note: the launch-status regression assertion matches the published sentence “do not prove source parity”; it does not infer acceptance from the TLS check.
+
+Preview-harness note: optional test scripts are invoked only when the corresponding script file exists on the branch, so independent draft branches can share the same non-production Pages test lane without missing-script failures.
