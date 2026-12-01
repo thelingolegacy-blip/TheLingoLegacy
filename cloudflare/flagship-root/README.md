@@ -35,3 +35,16 @@ Before using this file for any future deployment:
 5. Obtain independent release acceptance and explicit production promotion authorization.
 
 Do not add this Worker to the catch-all configuration or change the exact-root route as a shortcut.
+
+
+## 2026-12-01 flagship portal candidate
+
+A separately scoped portal candidate is now staged in this directory and should be reviewed independently from the broader navigation/content changes in PR #548.
+
+- The root Worker serves the flagship discovery portal only for `GET /` and `HEAD /`; it does not take ownership of non-root paths.
+- The portal uses the shared `/assets/flagship-home.css` and `/assets/flagship-home.js` files. The latter provides local realm search and category filtering.
+- The portal uses the approved “One Legacy. Many Worlds.” identity and does not advertise Stripe checkout or live payments.
+- Identity, live payments, cash-out, redeemable rewards and real-money gameplay remain explicitly disabled pending independent security, legal, provider and release checks.
+- A source-level regression suite checks the identity/payment copy, response boundary, security headers, and existence of every internal homepage asset/destination.
+
+This remains a GitHub review candidate. It has not been promoted to the Cloudflare exact-root Worker. The active production version, route, DNS, and traffic allocation are unchanged. A successful Pages preview test is not equivalent to exact-root Worker runtime/browser acceptance; obtain independent browser QA and release approval before any promotion.
