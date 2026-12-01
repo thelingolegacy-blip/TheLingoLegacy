@@ -9,8 +9,9 @@
     "test:saaae": "node --test src/security/saaae/*.test.mjs",
     "test:workbench": "node --test scripts/tests/lingo-ai-workbench.test.mjs",
     "test:saaae-staging": "node --test scripts/tests/lingo-saaae-staging-worker.test.mjs",
-    "test": "npm run test:slot && npm run test:tml-preview && npm run test:saaae && npm run test:loyalty && npm run test:workbench && npm run test:saaae-staging && npm run test:sitemap",
-    "test:sitemap": "node --test scripts/test-public-sitemap-guard.mjs"
+    "test": "npm run test:slot && npm run test:tml-preview && npm run test:saaae && npm run test:loyalty && npm run test:workbench && npm run test:saaae-staging && npm run test:sitemap && npm run test:flagship-root",
+    "test:sitemap": "node --test scripts/test-public-sitemap-guard.mjs",
+    "test:flagship-root": "node --test scripts/test-flagship-root-portal.mjs"
   },
   "engines": {
     "node": ">=20"
