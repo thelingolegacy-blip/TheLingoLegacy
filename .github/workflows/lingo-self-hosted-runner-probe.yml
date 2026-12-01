@@ -13,6 +13,8 @@ concurrency:
 jobs:
   runner-probe:
     name: Verify dedicated LINGO runner execution
+    # PROTECTED HOLD: prevent G02 runner allocation until hosted CI recovery and independent G02 acceptance.
+    if: false
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 5
     steps:
