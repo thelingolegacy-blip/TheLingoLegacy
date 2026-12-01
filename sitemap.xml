@@ -6,7 +6,6 @@
   <url><loc>https://thelingolegacy.com/landing/</loc></url>
   <url><loc>https://thelingolegacy.com/drop/</loc></url>
   <url><loc>https://thelingolegacy.com/assets/</loc></url>
-  <url><loc>https://thelingolegacy.com/admin-command-center/</loc></url>
   <url><loc>https://thelingolegacy.com/casino-upgrade/</loc></url>
   <url><loc>https://thelingolegacy.com/casino-config/</loc></url>
   <url><loc>https://thelingolegacy.com/casino/</loc></url>
@@ -38,7 +37,6 @@
   <url><loc>https://thelingolegacy.com/outer-crown-expansion/</loc></url>
   <url><loc>https://thelingolegacy.com/full-entity-simulcast/</loc></url>
   <url><loc>https://thelingolegacy.com/trust-compliance/</loc></url>
-  <url><loc>https://thelingolegacy.com/economy-command-center/</loc></url>
   <url><loc>https://thelingolegacy.com/studio-ui-cleanup/</loc></url>
   <url><loc>https://thelingolegacy.com/privacy/</loc></url>
   <url><loc>https://thelingolegacy.com/terms/</loc></url>
@@ -88,13 +86,11 @@
   <url><loc>https://thelingolegacy.com/partner-brief/</loc></url>
   <url><loc>https://thelingolegacy.com/press-kit-checklist/</loc></url>
   <url><loc>https://thelingolegacy.com/launch-retrospective/</loc></url>
-  <url><loc>https://thelingolegacy.com/auth0-implementation/</loc></url>
   <url><loc>https://thelingolegacy.com/lingo-id/</loc></url>
   <url><loc>https://thelingolegacy.com/account/</loc></url>
   <url><loc>https://thelingolegacy.com/session-test/</loc></url>
   <url><loc>https://thelingolegacy.com/protected-routes/</loc></url>
   <url><loc>https://thelingolegacy.com/integrations-readiness/</loc></url>
-  <url><loc>https://thelingolegacy.com/auth0-details/</loc></url>
   <url><loc>https://thelingolegacy.com/shopify-readiness/</loc></url>
   <url><loc>https://thelingolegacy.com/exa-readiness/</loc></url>
   <url><loc>https://thelingolegacy.com/integration-action-plan/</loc></url>
@@ -108,10 +104,5 @@
   <url><loc>https://thelingolegacy.com/integration-decision-queue/</loc></url>
   <url><loc>https://thelingolegacy.com/integration-dashboard-snapshot/</loc></url>
   <url><loc>https://thelingolegacy.com/integrations-dashboard-status/</loc></url>
-  <url><loc>https://thelingolegacy.com/integration-links-register/</loc></url>
-  <url><loc>https://thelingolegacy.com/integration-ids-register/</loc></url>
-  <url><loc>https://thelingolegacy.com/integration-configurations/</loc></url>
-  <url><loc>https://thelingolegacy.com/dashboard-integration-links/</loc></url>
-  <url><loc>https://thelingolegacy.com/exact-dashboard-links/</loc></url>
   <url><loc>https://thelingolegacy.com/motherduck-readiness/</loc></url>
 </urlset>
