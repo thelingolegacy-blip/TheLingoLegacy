@@ -26,6 +26,11 @@ test('public sitemap contains only canonical-host URLs without duplicate paths',
   assert.equal(new Set(paths).size, paths.length, 'sitemap must not contain duplicate paths');
 });
 
+test('sitemap has one well-formed URL-set root', () => {
+  assert.equal((sitemap.match(/<urlset\\b/g) || []).length, 1, 'sitemap must have exactly one urlset root');
+  assert.match(sitemap, /<\\/urlset>\\s*$/, 'sitemap must close its urlset root');
+});
+
 test('public sitemap excludes every route denied by the Worker public-path guard', () => {
   const paths = locations.map((entry) => entry.slice('https://thelingolegacy.com'.length).toLowerCase().replace(/\/$/, '') || '/');
   for (const restricted of restrictedExactPaths) {
