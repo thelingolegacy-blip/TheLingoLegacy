@@ -21,7 +21,7 @@ test('launch page reports actual CI and privileged-access blockers', () => {
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
   assert.match(html, /SSL mode is strict/);
-  assert.match(html, /does not prove source parity/i);
+  assert.match(html, /do not prove source parity/i);
   assert.match(html, /payments, cash-out, redeemable rewards, and real-money gameplay remain disabled/i);
 });
 
