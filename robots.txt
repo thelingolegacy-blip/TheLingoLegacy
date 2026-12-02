@@ -1,31 +1,26 @@
 # Public discoverability policy for THE LINGO LEGACY.
-# Allow search and user-requested retrieval of public pages.
+# Allow search and user-requested retrieval of public pages only.
 # Keep model-training crawlers disallowed unless separately approved.
 # robots.txt is advisory; enforce private/API boundaries at the application and edge.
 
+# These permitted search/retrieval crawlers share the same restrictions.
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
+Disallow: /api/
+Disallow: /account/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: GPTBot
 Disallow: /
 
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
 User-agent: ClaudeBot
 Disallow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
 
 User-agent: Google-Extended
 Disallow: /
@@ -42,6 +37,7 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
+# Default policy for all other crawlers.
 User-agent: *
 Disallow: /api/
 Disallow: /account/
