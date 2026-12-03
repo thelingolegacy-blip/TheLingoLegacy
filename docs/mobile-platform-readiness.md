@@ -39,9 +39,9 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 
 ## Node regression suite evidence
 
-- Combined validation branch commit: `22d3c35a88ef28abf9ca98b8a644d899b472c8ca`.
-- Cloudflare Pages test deployment: `3db47ceb-601b-44e4-8f0d-f7dd20e49f40`.
-- Node regression result: 201 tests, 201 passed, 0 failed, 0 skipped.
+- Combined validation branch commit: `6d7436d595fa380584f1b898ed96dfcf4c4afa36`.
+- Cloudflare Pages test deployment: `2e64ac5e-ed57-4575-a558-cd00560ec65d`.
+- Node regression result: 202 tests, 202 passed, 0 failed, 0 skipped.
 - Build and deploy stages: success.
 - This is a combined validation branch using the repaired test harness; the PR remains draft pending independent review.
 
