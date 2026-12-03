@@ -31,7 +31,7 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 Before a Play Store build:
 1. Generate the complete Flutter Android platform scaffold.
 2. Confirm the application ID and package ownership.
-3. Verify current Google Play target-SDK, privacy, data-safety, age-rating, and account-deletion requirements.
+3. Raise the current Android target SDK from API 34 to API 36. Google Play requires API 36 or higher for new apps and app updates from 31 August 2026; then verify privacy, data-safety, age-rating, and account-deletion requirements. See https://developer.android.com/google/play/requirements/target-sdk.
 4. Add release signing through approved secret storage; never commit keystores or passwords.
 5. Run Android debug/release builds and device QA on supported API levels.
 
