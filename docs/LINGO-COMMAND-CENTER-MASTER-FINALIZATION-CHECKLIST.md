@@ -73,3 +73,96 @@ Production remains separate from staging. Before any promotion:
 ## Evidence discipline
 
 Use only these states: **PASS**, **FAIL**, **BLOCKED**, **NOT RUN**, **NOT VERIFIED**, **DEPLOYED**, **CONFIGURED**. A deployed Worker is not proof of an authenticated request. A source assertion is not proof that Node tests ran. A direct model probe is not proof that the authenticated ASK endpoint works.
+
+
+---
+
+## Live recovery addendum — 2026-12-03
+
+**This addendum supersedes stale status labels above where they conflict.** The original checklist remains as historical evidence of the staging implementation and acceptance contract.
+
+### Source and deployment reconciliation
+
+- PR #697 is **MERGED**. Its earlier PR description and the original checklist's “DRAFT” wording are historical and must not be treated as current PR state.
+- Core main at this checkpoint: `feb04c608d25b5db4288665f6cd771cd79a35159`.
+- PR #737 is **MERGED**. It replaces unsupported `runner.id` expressions in three protected workflows with a GitHub Actions Jobs API lookup. Source inspection confirms the intended changes; it does not prove runtime success.
+- The separate Cloudflare Worker `lingo-studio-control-center-staging` remains deployed at 100% on version `19b7ac37-cad2-4347-8122-ce976a3cd998`, deployment `dc80bc9e-3412-40f8-9bfc-a07dc3958372` (2026-11-30). Its currently served HTML explicitly labels itself **LOCAL DEMO ONLY**, **NO LIVE PROVIDER**, and **NO PRODUCTION ACCESS**. It is a static workbench prototype, not a connected live operations console.
+- Do not infer that the separate static workbench is protected by the dedicated SAAAE Access application. The dedicated app protects `saaae-staging.thelingolegacy.com`; the generic `All Workers` Access app has no MFA requirement and must not be used as the security basis for confidential control-plane operations.
+
+### Updated live gate state
+
+| Gate | Current disposition | Evidence / remaining work |
+|---|---|---|
+| Core source repair | MERGED / SOURCE VERIFIED | PR #737 merged to Core main; exact main SHA above. |
+| Core Actions job admission | FAIL / UNVERIFIED | Post-merge run `47039572836` failed. Its only job `143244013770` had zero steps, runner_id 0, and no runner assignment. No test executed. |
+| Web Actions | FAIL / UNVERIFIED | Latest observed main run `46761941491` ended `startup_failure`; no healthy execution evidence. |
+| Enterprise Actions | FAIL / UNVERIFIED | Latest observed main run `46815086303` ended `startup_failure`; CircleCI hosted execution still requires separate evidence. |
+| G02 runner | BLOCKED / QUARANTINED | No positive provider runner assignment or successful sentinel execution; preserve disabled guards. |
+| SAAAE Access MFA | CONFIGURATION PASS | Policy `fb069644-812c-4a6f-ac2e-3977ef42d6fc` read-back confirms allow decision, exact two-operator allowlist, `auth_method=mfa`, and empty exclude list. User confirmed both operators are enrolled. |
+| SAAAE interactive auth | NOT VERIFIED | Still requires successful allowed-operator logins and explicit unauthorized/non-MFA denial evidence. |
+| SAAAE API, audit and authorization | NOT VERIFIED | Complete authenticated synthetic request, D1 audit correlation, DO metadata isolation, fail-closed abuse tests, hash-chain/checkpoint verification, and independent security review. |
+| Unified Control Space | PROTOTYPE DEPLOYED / LIVE INTEGRATION NOT VERIFIED | Extend the existing Command Center work in place. Connect evidence-backed read-only status for Core, Web, Enterprise, Cloudflare, SAAAE, CI, staging, incidents and release gates. Provide drill-down to immutable source/run/job/step/log/artifact/deployment identifiers. |
+| Production Worker parity | BLOCKED / P0 OPEN | Build and validate an immutable isolated staging candidate from canonical source; compare route-level assets and payment-disabled copy. Do not change production Worker, DNS, routes, secrets or data. |
+| D1 inventory | METADATA DISCREPANCY DOCUMENTED | Direct read-only SQLite catalog inspection confirms tables despite unreliable inventory `num_tables` values. No writes. |
+| Device QA | NOT RUN | Real iOS, Android, tablet and LG webOS checks remain outstanding. |
+| Production release | PROTECTED HOLD | No production promotion, payment activation, production data migration, secret change or route change is authorized by this checklist. |
+
+### One-control-space target architecture
+
+The authoritative operator experience is the existing **LINGO Command Center / SAAAE staging surface**, not a new dashboard or duplicated Worker. Consolidate these views behind the dedicated SAAAE Access boundary:
+
+1. **REVIEW** — read-only portfolio inventory, repository/branch/PR state, Cloudflare resources, provenance, configuration drift and evidence.
+2. **SENTINEL** — continuous health, CI admission, runner, route, deployment, policy, data-integrity and cost/capacity observations; alert without mutating.
+3. **REPAIR** — proposed changes, diffs, risk classification, preconditions, rollback plan and explicit approvals; no autonomous production mutation.
+4. **RELEASE** — immutable staging candidates, test attestations, security/device acceptance, artifact checksums and release-readiness evidence.
+5. **PRODUCTION CONTROL** — separate human-authorized operations only; least privilege, MFA, dual control for high-impact actions, signed exact-payload approvals, idempotency, append-only audit and verified rollback.
+
+Every displayed status must link to its source revision, environment, run/job/step, log/artifact, resource ID, timestamp and verifier. Missing evidence must display **NOT VERIFIED**, never green. Browser clients must not hold provider credentials or call privileged provider APIs directly. The existing local-demo Worker remains a prototype until authenticated integration and security tests pass.
+
+### Execution order and dependency rule
+
+Run independent lanes in parallel: (A) provider Actions startup diagnosis across Core/Web/Enterprise, (B) G02 host provisioning and runner attestation, (C) SAAAE interactive/API/audit/security acceptance, (D) Command Center read-only evidence integration, (E) production asset parity candidate, (F) repository protection and PR disposition, and (G) device QA preparation. A lane may advance only when its prerequisites are evidenced. Do not activate G02, bypass failed CI, or promote a production candidate to compensate for another blocked lane.
+
+**Final acceptance remains:** Preserve → Repair → Verify → Accept → Authorize → Release. This addendum records current status; it does not certify completion or authorize production release.
+
+
+### Additional Access and routing evidence — 2026-12-03 05:12 UTC
+
+Read-only Cloudflare checks now establish:
+- The dedicated SAAAE staging app protects `saaae-staging.thelingolegacy.com`; zone Worker route `saaae-staging.thelingolegacy.com/*` targets `lingo-saaae-staging`, and DNS is proxied. This is the currently verified custom-host routing chain for SAAAE staging.
+- The SAAAE staging Worker has workers.dev subdomain disabled and previews disabled. Its latest deployment remains version `4f9665fb-5e76-4a6e-9613-d1602ec2700f` at 100% (deployment `16abaee9-b263-4e65-9ff9-2bc4213ffee7`).
+- The Command Center Worker `lingo-studio-control-center-staging` is deployed at 100% on version `19b7ac37-cad2-4347-8122-ce976a3cd998`; workers.dev is enabled and preview URLs are enabled. No matching zone Worker route was returned for its name or control-center patterns.
+- The zone DNS inventory includes proxied `studio-preview.thelingolegacy.com` (AAAA `100::`), but the current Access app inventory did not return an Access application for that hostname. Its complete origin binding (Worker route versus Pages/custom-host integration) is not established by these reads.
+- The generic Cloudflare Access application `All Workers` (`23f8af94-4573-46af-8774-e245d01d6ece`) has a 168-hour session and two allow policies with no MFA requirement: account-member inclusion and a single named operator email. It governs the generic Workers preview URL surface, not the dedicated SAAAE custom-host policy.
+
+**Security disposition:** do not put privileged command operations, secrets, production mutations or confidential evidence behind the generic Workers preview policy. Do not broaden the existing SAAAE app to cover unrelated Worker previews. Before live Command Center integration, establish a dedicated staging hostname, dedicated Access application, exact operator allowlist, required MFA, short session, and fail-closed routing; then validate allowed and denied sessions. Keep the present local-demo Worker non-privileged until that boundary is proven. No Access policy, DNS, Worker route, Worker deployment or production resource was modified by this audit.
+
+
+### Preview build routing evidence — 2026-12-03 05:14 UTC
+
+The documentation branch is included by two existing Cloudflare Pages preview projects:
+- `lingo-execution-center-preview` builds from `studio-sites/execution-center/**`, with preview branch include `feat/execution-center-hq-preview-2026-11-19`; its latest deployment record now references this branch commit, but the deployment stage is still `queued` / `idle` (no build or deploy stage started).
+- `lingo-flutter-firebase-preview` also includes the documentation branch through its broad preview-branch and path filters; its latest deployment record is likewise `queued` / `idle`.
+- Both projects have `production_deployments_enabled=false`; these are preview-only project configurations.
+
+This demonstrates that a documentation-only commit is triggering preview deployment records in unrelated Pages projects because their branch/path filters are broad. No production deployment occurred. Review the path filters so the Command Center source path is isolated from unrelated Flutter previews and documentation-only changes do not enqueue unnecessary builds. Do not change Pages project settings in this audit.
+
+
+### Staging runtime binding and observability inventory — 2026-12-03
+
+Read-only Worker settings:
+- `lingo-saaae-staging`: compatibility date `2026-11-30`; bindings are AI `AI`, D1 `SAAAE_DB` → `4c71de27-8d07-442b-9e44-530455b9b46a`, and Durable Object namespace `SAAAE_SESSIONS` → `1b79c4619cf84194ac5f3c6304374f23`, class `SAAAEControlSession`.
+- `lingo-studio-control-center-staging`: compatibility date `2026-11-02`; returned bindings array is empty. This is consistent with its local-only UI prototype status; it is not wired to the SAAAE service, D1, or Durable Objects.
+- Production Worker `thelingolegacyv-5`: returned bindings remain only ASSETS, CANONICAL_DOMAIN and PUBLIC_SITE_URL; no production runtime change was made.
+- All three returned settings show `logpush=false` and no tail consumers. Centralized Worker telemetry / tail-based evidence collection is therefore not configured in these settings. This is an observability gap to address in staging with privacy-safe structured logs and redaction before any production design is proposed.
+
+Do not copy SAAAE staging database or Durable Object bindings into the UI Worker. The Command Center should call a narrowly scoped, authenticated SAAAE control API through the dedicated Access boundary; no browser-side provider secrets or direct privileged D1/DO access.
+
+
+### Correction: Execution Center Pages Function exists
+
+A deeper source-tree inspection found `studio-sites/execution-center/functions/api/snapshot.js` on the existing Execution Center preview branch. This corrects the earlier provisional statement that no backend route had been established. The Pages Function does provide a server-side `GET /api/snapshot` endpoint.
+
+Its current contract is deliberately public/read-only: it fetches the public GitHub API for Core main, recent Actions runs and open PRs, and probes public GET endpoints on `thelingolegacy.com` (`/healthz`, `/api/v1/platform/status`, `/api/v1/platform/gates`); it also reads public `firebase.json` and `.firebaserc`. It uses no GitHub token, Cloudflare account API credentials, SAAAE Access JWT, or private repository/runner administration. Failed requests are retained as explicit source errors.
+
+**Updated disposition:** Execution Center HQ is more than a static mockup: it has an existing public, read-only Pages Function and can serve as the unified portfolio overview shell. It is still not a privileged control plane and cannot independently verify Cloudflare account resources, private runner assignments, SAAAE authorization/audit, MFA login outcomes, or production release approvals. Preserve this read-only endpoint and add privileged evidence only through a separately authenticated server-side SAAAE API after Access and authorization acceptance. Do not move provider secrets to the browser or expose privileged mutations through `/api/snapshot`.
