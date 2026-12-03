@@ -15,6 +15,13 @@ test('That’s My Lingo public demo uses non-cash presentation', () => {
   assert.match(visible, /Demo Coins/i);
   assert.match(visible, /no cash value/i);
   assert.match(visible, /Total Spin Stake/i);
+  assert.match(visible, /accounts, purchases, wagering, and cash-out are not active/i);
+  assert.match(visible, /cannot be redeemed for money or prizes/i);
+  assert.match(visible, /no purchases, deposits, paid unlocks, or prize entries are offered or enabled/i);
+  assert.match(visible, /all wallet values are virtual balances with no real-world monetary value, cash-out route/i);
+  assert.match(visible, /demo coins for spins only/i);
+  assert.match(visible, /prize redemption disabled/i);
+  assert.match(visible, /live wagering disabled/i);
 });
 
 test('That’s My Lingo public demo contains no founder or checkout CTA copy', () => {
