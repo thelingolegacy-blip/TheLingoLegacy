@@ -95,6 +95,12 @@ test('unverified and privacy-sensitive destinations remain gated while Contact s
 
 
 test('Dusse is recorded as a separate independent brand, not a ninth public portfolio', () => {
+  const drop = fs.readFileSync(new URL('../../drop/index.html', import.meta.url), 'utf8');
+  const simulcast = fs.readFileSync(new URL('../../full-entity-simulcast/index.html', import.meta.url), 'utf8');
+  assert.match(drop, /THE PRESTIGIOUS HOUSE OF D’USSE/);
+  assert.match(simulcast, /THE PRESTIGIOUS HOUSE OF D’USSE/);
+  assert.doesNotMatch(drop, /THE PRESTIGIOUS HOUSE OF DUSSE/);
+  assert.doesNotMatch(simulcast, /THE PRESTIGIOUS HOUSE OF DUSSE/);
   const section = html.match(/<section class="section" id="independent-brands">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section, 'missing independent Dusse identity section');
   assert.match(section, /THE PRESTIGIOUS HOUSE OF D’USSE/);
