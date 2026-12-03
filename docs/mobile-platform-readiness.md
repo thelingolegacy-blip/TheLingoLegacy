@@ -37,6 +37,14 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 - Backend state: `FIREBASE_BACKEND=NOT_CONFIGURED_OFFLINE_PREVIEW_ONLY`.
 - This validates the web preview only. No APK, AAB, IPA, iOS archive, webOS package, or device test was produced. The preview URL could not be independently fetched by the public web inspection tool, so visual/device QA remains open.
 
+## Node regression suite evidence
+
+- Combined validation branch commit: `22d3c35a88ef28abf9ca98b8a644d899b472c8ca`.
+- Cloudflare Pages test deployment: `3db47ceb-601b-44e4-8f0d-f7dd20e49f40`.
+- Node regression result: 201 tests, 201 passed, 0 failed, 0 skipped.
+- Build and deploy stages: success.
+- This is a combined validation branch using the repaired test harness; the PR remains draft pending independent review.
+
 ## Native platform blockers
 
 ### Android
