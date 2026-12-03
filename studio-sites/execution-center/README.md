@@ -1,0 +1,24 @@
+# LINGO Command Center — current-main staging preview
+
+This is the current-main, preview-only rebuild of the LINGO operating evidence dashboard.
+
+## Scope
+- Static browser UI plus the Pages Function at `functions/api/snapshot.js`.
+- Read-only public GitHub metadata and public HTTPS GET probes.
+- Explicit source errors; unavailable sources are not rendered as passing.
+- Local JSON evidence export for review.
+
+## Build
+Cloudflare Pages root: `studio-sites/execution-center`.
+Build command: `mkdir -p dist && cp index.html dist/index.html`.
+Output directory: `dist`.
+The Pages Functions runtime discovers `functions/api/snapshot.js` at the project root.
+
+## Security boundary
+- No API tokens, GitHub secrets, Cloudflare account credentials, Firebase credentials or private data.
+- No provider mutations, workflow dispatches, runner controls, DNS changes, production deployments, payments, wallet operations or release approvals.
+- This dashboard is not an authorization service and cannot accept or certify a release gate.
+- Privileged evidence must be integrated only through a separately reviewed SAAAE Access-protected server-side service with default-deny authorization, audit correlation, idempotency and negative security tests.
+
+## Acceptance status
+Preview candidate only. Requires successful Pages deployment, browser QA, endpoint behavior tests, independent security review, and separate acceptance. Production deployment remains disabled.
