@@ -35,7 +35,7 @@ test('Flutter Pages script builds web preview only', () => {
 test('Android target SDK is below the current new-app Play submission requirement', () => {
   const androidGradle = read('../../android/app/build.gradle');
   const docs = read('../../docs/mobile-platform-readiness.md');
-  assert.match(androidGradle, /targetSdk\\s+34/);
+  assert.match(androidGradle, /targetSdk\s+34/);
   assert.match(docs, /API 36 or higher/);
   assert.match(docs, /31 August 2026/);
 });
