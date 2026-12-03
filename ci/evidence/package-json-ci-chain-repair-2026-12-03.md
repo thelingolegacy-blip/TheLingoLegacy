@@ -46,3 +46,11 @@ Follow-up repairs on this branch:
 - assert that the archive reference is explicitly historical and not a current-brand heading.
 
 These fixes are source changes only. A new preview build is required to establish the updated suite result.
+
+## Follow-up execution and log-capture adjustment
+
+Preview deployment 57e23f61-3e11-45bd-9986-b396c83f2fe3 executed the aggregate test command and reached at least 161 passing TAP subtests in the returned log excerpt, but the build stage still ended in failure. The provider log endpoint returned exactly 1,000 lines and did not include the final TAP summary or a visible failure marker, so the complete result cannot be determined from that response.
+
+The preview-only Pages build command was adjusted to capture the complete test output to a temporary log and emit its final 120 lines, preserving the test process exit code. Production deployments remain explicitly disabled; preview and production fail_open remain false.
+
+A new push is required to capture the next complete diagnostic tail. No production deployment or route change is involved.
