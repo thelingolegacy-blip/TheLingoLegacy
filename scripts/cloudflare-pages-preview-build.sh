@@ -29,9 +29,34 @@ if [[ ! -f web/index.html ]]; then
   flutter create --platforms=web .
 fi
 
-# Do not run flutter create against the existing Android source scaffold.
-# Flutter's Gradle utility can inject wrapper files when the Gradle build is invoked.
-
+# The repository intentionally omits Gradle wrapper binaries. When an Android
+# SDK is available, generate wrappers in a disposable Flutter project and copy
+# only the wrapper scripts/JAR; never regenerate or overwrite the app scaffold.
+SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+echo "JAVA_BIN=$(command -v java || true)"
+echo "ANDROID_SDK_ROOT=${SDK_ROOT:-unset}"
+ANDROID_WRAPPER_READY=false
+if command -v java >/dev/null 2>&1 \
+  && [ -n "$SDK_ROOT" ] \
+  && [ -d "$SDK_ROOT/platforms/android-36" ] \
+  && [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then
+  if [[ -x android/gradlew && -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
+    ANDROID_WRAPPER_READY=true
+  else
+    WRAPPER_ROOT="/tmp/lingo-android-wrapper"
+    rm -rf "$WRAPPER_ROOT"
+    if flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WRAPPER_ROOT"; then
+      mkdir -p android/gradle/wrapper
+      cp "$WRAPPER_ROOT/android/gradlew" android/gradlew
+      cp "$WRAPPER_ROOT/android/gradlew.bat" android/gradlew.bat
+      cp "$WRAPPER_ROOT/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
+      chmod +x android/gradlew
+      if [[ -x android/gradlew && -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
+        ANDROID_WRAPPER_READY=true
+      fi
+    fi
+  fi
+fi
 
 # Flutter's default template creates an unrelated sample widget test. Remove
 # only that known generated sample; repository-authored tests are preserved.
@@ -47,15 +72,14 @@ flutter build web --release --no-wasm-dry-run
 
 # Attempt a debug-only Android build when the preview image has the required SDK.
 # Release signing and store artifacts remain disabled.
-SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
-echo "JAVA_BIN=$(command -v java || true)"
-echo "ANDROID_SDK_ROOT=${SDK_ROOT:-unset}"
 echo "ANDROID_DEBUG_BUILD_POLICY=SDK_GATED_DEBUG_ONLY_LICENSE_PREACCEPTED_TIMEOUT_480S"
 if command -v java >/dev/null 2>&1 \
   && [ -n "$SDK_ROOT" ] \
   && [ -d "$SDK_ROOT/platforms/android-36" ] \
-  && [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then
-  if [ ! -f "$SDK_ROOT/licenses/android-sdk-license" ]; then
+  && [ -d "$SDK_ROOT/build-tools/36.0.0 ]; then
+  if [[ "$ANDROID_WRAPPER_READY" != "true" ]]; then
+    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_GRADLE_WRAPPER_UNAVAILABLE"
+  elif [ ! -f "$SDK_ROOT/licenses/android-sdk-license" ]; then
     echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_LICENSE_NOT_ACCEPTED"
   elif ! command -v timeout >/dev/null 2>&1; then
     echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_TIMEOUT_UTILITY_UNAVAILABLE"
