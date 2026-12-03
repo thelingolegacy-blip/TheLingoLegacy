@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+echo "SKIP_DEPENDENCY_INSTALL=${SKIP_DEPENDENCY_INSTALL:-unset}"
+
 # Cloudflare Pages preview build for the Flutter offline-preview app.
 # The build is isolated to this Pages project; it does not publish Firebase Hosting.
 
