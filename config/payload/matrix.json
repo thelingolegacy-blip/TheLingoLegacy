@@ -211,23 +211,23 @@
     },
     {
       "id": "dusse-house",
-      "name": "THE PRESTIGIOUS HOUSE OF DUSSE",
+      "name": "THE PRESTIGIOUS HOUSE OF D’USSE",
       "description": "Current house brand identity. Reserved payload contracts only; no legal, nonprofit, charitable, tax, asset, contract, or permission status is implied or transferred from the historical House of Avalon archive.",
       "payloads": [
         {
-          "label": "Dusse House Registry Payload",
+          "label": "D’USSE House Registry Payload",
           "url": "/dusse/payload/registry",
           "method": "POST",
           "state": "reserved"
         },
         {
-          "label": "Dusse House Membership Payload",
+          "label": "D’USSE House Membership Payload",
           "url": "/dusse/payload/membership",
           "method": "POST",
           "state": "reserved"
         },
         {
-          "label": "Dusse House Event Payload",
+          "label": "D’USSE House Event Payload",
           "url": "/dusse/payload/event",
           "method": "POST",
           "state": "reserved"
