@@ -39,7 +39,7 @@ jobs:
           API_URL: ${{ github.api_url }}
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          EXPECTED_JOB_NAME: "Prove executable GitHub runner"
+          EXPECTED_JOB_NAME: "runner-gate"
           RUNNER_NAME: ${{ runner.name }}
           RUNNER_OS_VALUE: ${{ runner.os }}
           GITHUB_SHA_VALUE: ${{ github.sha }}
@@ -69,7 +69,6 @@ jobs:
           print(runner_id)
           PY
           )"
-          test -n "$RUNNER_ID" && test "$RUNNER_ID" != "0"
           test -n "$RUNNER_ID" && test "$RUNNER_ID" != "0"
           test "$RUNNER_NAME" = "lingo-legacy-g02"
           test "$RUNNER_OS_VALUE" = "Linux"
