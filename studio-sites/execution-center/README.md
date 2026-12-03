@@ -22,3 +22,7 @@ The Pages Functions runtime discovers `functions/api/snapshot.js` at the project
 
 ## Acceptance status
 Preview candidate only. Requires successful Pages deployment, browser QA, endpoint behavior tests, independent security review, and separate acceptance. Production deployment remains disabled.
+
+## Staging preview selection
+
+Cloudflare Pages preview inclusion is explicitly limited to this branch for the current-main candidate. The production branch remains `main` and production deployments remain disabled. A preview URL is not acceptance evidence until the build stages complete and the deployed HTML and `/api/snapshot` endpoint are independently checked.
