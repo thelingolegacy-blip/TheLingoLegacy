@@ -163,21 +163,51 @@ function isRateLimited(key) {
 }
 function alertMessage(zone, source) { const zoneLabel = zone.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' '); return `Lingo Legacy Beacon Alerts active for ${zoneLabel}. Source: ${source || 'web'}. Reply STOP to opt out.`; }
 
+function beaconProviderConfigured(env) {
+  const webhook = Boolean(env.BEACON_ALERTS_WEBHOOK_URL && env.BEACON_ALERTS_WEBHOOK_SECRET);
+  const twilio = Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER);
+  return env.PAID_SERVICES_ENABLED === 'true' && (webhook || twilio);
+}
+
 async function sendBeacon(payload, env) {
-  // Outbound paid providers remain off unless separately approved after a cost plan.
-  if (env.PAID_SERVICES_ENABLED !== 'true') return null;
+  // Defense in depth: no outbound provider is contacted without the paid-services gate and complete provider credentials.
+  if (!beaconProviderConfigured(env)) return null;
   const webhookUrl = env.BEACON_ALERTS_WEBHOOK_URL;
-  if (webhookUrl) { const headers = { 'Content-Type': 'application/json' }; if (env.BEACON_ALERTS_WEBHOOK_SECRET) headers.Authorization = `Bearer ${env.BEACON_ALERTS_WEBHOOK_SECRET}`; const response = await fetch(webhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) }); if (!response.ok) throw new Error(`Webhook returned ${response.status}`); return { provider: 'webhook' }; }
-  const sid = env.TWILIO_ACCOUNT_SID; const token = env.TWILIO_AUTH_TOKEN; const from = env.TWILIO_FROM_NUMBER;
-  if (!sid || !token || !from) return null;
+  if (webhookUrl && env.BEACON_ALERTS_WEBHOOK_SECRET) {
+    const headers = {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.BEACON_ALERTS_WEBHOOK_SECRET}`,
+    };
+    const response = await fetch(webhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) });
+    if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
+    return { provider: 'webhook' };
+  }
+  const sid = env.TWILIO_ACCOUNT_SID;
+  const token = env.TWILIO_AUTH_TOKEN;
+  const from = env.TWILIO_FROM_NUMBER;
   const body = new URLSearchParams({ To: payload.phone, From: from, Body: payload.message });
-  const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, { method: 'POST', headers: { Authorization: `Basic ${btoa(`${sid}:${token}`)}`, 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+  const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${btoa(`${sid}:${token}`)}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body,
+  });
   if (!response.ok) throw new Error(`Twilio returned ${response.status}`);
   return { provider: 'twilio' };
 }
 
 async function beaconAlerts(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, request, env);
+  // Reject before parsing or retaining phone data unless a provider is explicitly enabled and fully configured.
+  if (!beaconProviderConfigured(env)) {
+    return json({
+      ok: false,
+      code: 'ALERTS_DISABLED',
+      error: 'Beacon text alerts are unavailable. No phone number was accepted or stored.',
+    }, 410, request, env);
+  }
   const parsed = await parseJson(request);
   if (!parsed.ok) return json({ ok: false, error: parsed.error }, parsed.status, request, env);
   const body = parsed.value;
@@ -211,7 +241,7 @@ function runtimeManifest(request, env) {
     observability: true,
     integrations: {
       stripe: false,
-      beacon_webhook: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.BEACON_ALERTS_WEBHOOK_URL),
+      beacon_webhook: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.BEACON_ALERTS_WEBHOOK_URL && env.BEACON_ALERTS_WEBHOOK_SECRET),
       twilio: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
       d1: Boolean(env.DB),
       kv: Boolean(env.STUDIO_KV),
