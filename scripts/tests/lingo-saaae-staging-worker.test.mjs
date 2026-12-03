@@ -5,8 +5,18 @@ import { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-stagin
 
 const worker = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sql', import.meta.url), 'utf8');
+const accessPolicy = JSON.parse(await readFile(new URL('../../cloudflare/access/lingo-saaae-staging.policy.json', import.meta.url), 'utf8'));
 
 test('staging Worker pins Cloudflare Access issuer, audience, and operator allowlist', () => {
+  assert.match(worker, /header\.alg !== "RS256"/);
+  assert.match(worker, /claims\.iss !== ISSUER/);
+  assert.match(worker, /aud\.includes\(ACCESS_AUD\)/);
+  assert.match(worker, /claims\.exp <= now/);
+  assert.match(worker, /claims\.nbf > now \+ 30/);
+  assert.match(worker, /claims\.iat > now \+ 60/);
+  assert.match(worker, /claims\.sub !== "string"/);
+  assert.match(worker, /crypto\.subtle\.verify\("RSASSA-PKCS1-v1_5"/);
+  assert.match(worker, /ALLOWED_EMAILS\.has\(email\)/);
   assert.match(worker, /morning-pine-9393\.cloudflareaccess\.com/);
   assert.match(worker, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
   assert.match(worker, /thelingolegacy@gmail\.com/);
@@ -15,6 +25,13 @@ test('staging Worker pins Cloudflare Access issuer, audience, and operator allow
 });
 
 test('staging inference uses the approved Workers AI model with hard request limits', () => {
+  assert.deepEqual(accessPolicy.policy.require, [{ auth_method: { auth_method: 'mfa' } }]);
+  assert.deepEqual(accessPolicy.policy.exclude, []);
+  assert.deepEqual(accessPolicy.policy.include.map(x => x.email.email).sort(), [
+    'thelingolegacy@gmail.com',
+    'therealzavione@thelingolegacy.com'
+  ].sort());
+  assert.equal(accessPolicy.policy.decision, 'allow');
   assert.match(worker, /@cf\/openai\/gpt-oss-20b/);
   assert.match(worker, /DAILY_REQUEST_LIMIT = 20/);
   assert.match(worker, /max_tokens: 384/);
@@ -23,6 +40,13 @@ test('staging inference uses the approved Workers AI model with hard request lim
 });
 
 test('staging Worker requires SAAAE grants and fails closed when stores are unavailable', () => {
+  assert.match(worker, /environment = 'staging'/);
+  assert.match(worker, /status = 'active'/);
+  assert.match(worker, /not_before <= \?/);
+  assert.match(worker, /expires_at > \?/);
+  assert.match(worker, /IDENTITY_STORE_UNAVAILABLE/);
+  assert.match(worker, /POLICY_STORE_UNAVAILABLE/);
+  assert.match(worker, /AUDIT_STORE_UNAVAILABLE/);
   assert.match(worker, /command-center:read/);
   assert.match(worker, /asklingo:query/);
   assert.match(worker, /SAAAE_PERMISSION_DENIED/);
