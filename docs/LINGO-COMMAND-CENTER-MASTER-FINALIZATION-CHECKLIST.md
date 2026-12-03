@@ -73,3 +73,54 @@ Production remains separate from staging. Before any promotion:
 ## Evidence discipline
 
 Use only these states: **PASS**, **FAIL**, **BLOCKED**, **NOT RUN**, **NOT VERIFIED**, **DEPLOYED**, **CONFIGURED**. A deployed Worker is not proof of an authenticated request. A source assertion is not proof that Node tests ran. A direct model probe is not proof that the authenticated ASK endpoint works.
+
+
+---
+
+## Live recovery addendum — 2026-12-03
+
+**This addendum supersedes stale status labels above where they conflict.** The original checklist remains as historical evidence of the staging implementation and acceptance contract.
+
+### Source and deployment reconciliation
+
+- PR #697 is **MERGED**. Its earlier PR description and the original checklist's “DRAFT” wording are historical and must not be treated as current PR state.
+- Core main at this checkpoint: `feb04c608d25b5db4288665f6cd771cd79a35159`.
+- PR #737 is **MERGED**. It replaces unsupported `runner.id` expressions in three protected workflows with a GitHub Actions Jobs API lookup. Source inspection confirms the intended changes; it does not prove runtime success.
+- The separate Cloudflare Worker `lingo-studio-control-center-staging` remains deployed at 100% on version `19b7ac37-cad2-4347-8122-ce976a3cd998`, deployment `dc80bc9e-3412-40f8-9bfc-a07dc3958372` (2026-11-30). Its currently served HTML explicitly labels itself **LOCAL DEMO ONLY**, **NO LIVE PROVIDER**, and **NO PRODUCTION ACCESS**. It is a static workbench prototype, not a connected live operations console.
+- Do not infer that the separate static workbench is protected by the dedicated SAAAE Access application. The dedicated app protects `saaae-staging.thelingolegacy.com`; the generic `All Workers` Access app has no MFA requirement and must not be used as the security basis for confidential control-plane operations.
+
+### Updated live gate state
+
+| Gate | Current disposition | Evidence / remaining work |
+|---|---|---|
+| Core source repair | MERGED / SOURCE VERIFIED | PR #737 merged to Core main; exact main SHA above. |
+| Core Actions job admission | FAIL / UNVERIFIED | Post-merge run `47039572836` failed. Its only job `143244013770` had zero steps, runner_id 0, and no runner assignment. No test executed. |
+| Web Actions | FAIL / UNVERIFIED | Latest observed main run `46761941491` ended `startup_failure`; no healthy execution evidence. |
+| Enterprise Actions | FAIL / UNVERIFIED | Latest observed main run `46815086303` ended `startup_failure`; CircleCI hosted execution still requires separate evidence. |
+| G02 runner | BLOCKED / QUARANTINED | No positive provider runner assignment or successful sentinel execution; preserve disabled guards. |
+| SAAAE Access MFA | CONFIGURATION PASS | Policy `fb069644-812c-4a6f-ac2e-3977ef42d6fc` read-back confirms allow decision, exact two-operator allowlist, `auth_method=mfa`, and empty exclude list. User confirmed both operators are enrolled. |
+| SAAAE interactive auth | NOT VERIFIED | Still requires successful allowed-operator logins and explicit unauthorized/non-MFA denial evidence. |
+| SAAAE API, audit and authorization | NOT VERIFIED | Complete authenticated synthetic request, D1 audit correlation, DO metadata isolation, fail-closed abuse tests, hash-chain/checkpoint verification, and independent security review. |
+| Unified Control Space | PROTOTYPE DEPLOYED / LIVE INTEGRATION NOT VERIFIED | Extend the existing Command Center work in place. Connect evidence-backed read-only status for Core, Web, Enterprise, Cloudflare, SAAAE, CI, staging, incidents and release gates. Provide drill-down to immutable source/run/job/step/log/artifact/deployment identifiers. |
+| Production Worker parity | BLOCKED / P0 OPEN | Build and validate an immutable isolated staging candidate from canonical source; compare route-level assets and payment-disabled copy. Do not change production Worker, DNS, routes, secrets or data. |
+| D1 inventory | METADATA DISCREPANCY DOCUMENTED | Direct read-only SQLite catalog inspection confirms tables despite unreliable inventory `num_tables` values. No writes. |
+| Device QA | NOT RUN | Real iOS, Android, tablet and LG webOS checks remain outstanding. |
+| Production release | PROTECTED HOLD | No production promotion, payment activation, production data migration, secret change or route change is authorized by this checklist. |
+
+### One-control-space target architecture
+
+The authoritative operator experience is the existing **LINGO Command Center / SAAAE staging surface**, not a new dashboard or duplicated Worker. Consolidate these views behind the dedicated SAAAE Access boundary:
+
+1. **REVIEW** — read-only portfolio inventory, repository/branch/PR state, Cloudflare resources, provenance, configuration drift and evidence.
+2. **SENTINEL** — continuous health, CI admission, runner, route, deployment, policy, data-integrity and cost/capacity observations; alert without mutating.
+3. **REPAIR** — proposed changes, diffs, risk classification, preconditions, rollback plan and explicit approvals; no autonomous production mutation.
+4. **RELEASE** — immutable staging candidates, test attestations, security/device acceptance, artifact checksums and release-readiness evidence.
+5. **PRODUCTION CONTROL** — separate human-authorized operations only; least privilege, MFA, dual control for high-impact actions, signed exact-payload approvals, idempotency, append-only audit and verified rollback.
+
+Every displayed status must link to its source revision, environment, run/job/step, log/artifact, resource ID, timestamp and verifier. Missing evidence must display **NOT VERIFIED**, never green. Browser clients must not hold provider credentials or call privileged provider APIs directly. The existing local-demo Worker remains a prototype until authenticated integration and security tests pass.
+
+### Execution order and dependency rule
+
+Run independent lanes in parallel: (A) provider Actions startup diagnosis across Core/Web/Enterprise, (B) G02 host provisioning and runner attestation, (C) SAAAE interactive/API/audit/security acceptance, (D) Command Center read-only evidence integration, (E) production asset parity candidate, (F) repository protection and PR disposition, and (G) device QA preparation. A lane may advance only when its prerequisites are evidenced. Do not activate G02, bypass failed CI, or promote a production candidate to compensate for another blocked lane.
+
+**Final acceptance remains:** Preserve → Repair → Verify → Accept → Authorize → Release. This addendum records current status; it does not certify completion or authorize production release.
