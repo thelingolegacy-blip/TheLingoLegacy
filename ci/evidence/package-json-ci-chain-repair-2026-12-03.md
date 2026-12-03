@@ -2,55 +2,54 @@
 
 Date: 2026-12-03
 Base: 9d738422c76b0a29d406cc5bbd5200c143ec627a
-Repair commit: a1cc6b78c99fb5ac088a5de342b6945435b36a05
+Branch: `fix/package-json-ci-test-chain-2026-12-03`
 
-## Confirmed failure
+## Confirmed root cause
 
-Three Cloudflare Pages preview builds of Core main failed at the build stage with the same npm error:
-- 4c94a5e1-ba2f-42e6-828a-1b7155701566 on 5e407375a286ecb8ac25988eb4fc812d56b920c4
-- ceea5891-73dd-4a17-8602-3ee3c05df5c0 on aae4a851e3bc6da6376337467ede64ccf522ad61
-- 7094de94-b4e9-441e-871c-735f6b4e1026 on 9d738422c76b0a29d406cc5bbd5200c143ec627a
+Three consecutive Cloudflare Pages mainline preview builds failed with `npm ERR! EJSONPARSE` at `package.json` line 10, column 5. The manifest had a missing comma after `test:tml-public-surface` and duplicate `test` / `test:tml-preview` keys.
 
-Provider build logs reported EJSONPARSE at package.json line 10, column 5. Source inspection found a missing comma after the test:tml-public-surface property and duplicate test / test:tml-preview keys.
+Affected mainline deployments:
+- `4c94a5e1-ba2f-42e6-828a-1b7155701566`
+- `ceea5891-73dd-4a17-8602-3ee3c05df5c0`
+- `7094de94-b4e9-441e-871c-735f6b4e1026`
 
-## Repair
+## Repairs
 
-The replacement package.json has unique script keys and one aggregate npm test command covering:
-- lingoassister repair-engine tests
-- all scripts/tests/*.test.mjs suites, including That’s My Lingo public-surface and LINGOworld directory regressions
-- SAAAE unit tests
-- Loyalty tests
-- Doughboys campaign-state tests
-- VSM phase-one tests
-- public sitemap, flagship-root portal, and launch-verification checks
+- Replaced malformed package metadata with valid JSON and unique script keys.
+- Added one aggregate Node test command covering repair engine, all `scripts/tests/*.test.mjs`, SAAAE, loyalty, Doughboys campaign, VSM Phase 1, sitemap, flagship portal, and launch verification.
+- Corrected Worker rate-limit test imports to use a file URL so relative module imports resolve; test fixtures now use unique edge-IP keys.
+- Corrected Doughboys campaign fixtures to use the canonical `waterline-marker`.
+- Corrected the VSM bot worker to resolve `bots.json` relative to its module URL.
+- Corrected the world-directory test so a historical House of Avalon archive mention is not mistaken for current brand guidance.
+- Added TAP reporting and bounded log-tail capture for preview builds.
 
-Focused named test scripts remain available for diagnosis.
+## Successful preview execution
 
-## Validation boundary
+Exact PR branch head:
+- Commit: `88e5c3e472da32f25c8c8bd893db3ed2203696b5`
+- Deployment: `1034e8dc-175f-4355-9760-81fbbe82c830`
+- Preview URL: https://1034e8dc.lingo-legacy-github-integration-test.pages.dev
+- Build and deploy stages: `success`
+- TAP summary: 196 tests, 196 passed, 0 failed, 0 skipped.
 
-- The complete replacement package content parsed successfully with JSON.parse in the connected tool runtime.
-- Referenced standalone test files were confirmed present in the repository.
-- This document is an evidence record, not a test result.
-- Node tests, Cloudflare Pages preview execution, GitHub Actions execution, and independent review remain pending.
-- The Pages project is preview-only: production_deployments_enabled=false; preview and production fail_open=false.
-- No Worker, DNS, route, production, payment, or database setting was changed by this source repair.
+The combined public-surface/SAAAE validation branch then included this test harness with PR #742's House of D’USSE source corrections and PR #744's MFA policy/test updates:
+- Combined commit: `42c4e15fb60d32bbe1841cefc6bdf84a57a1f53e`
+- Deployment: `0a1108cd-8c5f-44b3-996d-b6eb9fb0f2a1`
+- TAP summary: 196 tests, 196 passed, 0 failed, 0 skipped.
+- Build and deploy stages: `success`.
 
-## Follow-up preview execution findings
+## Preview-only controls
 
-The first preview run after the JSON repair (deployment 10fe335d-659a-488c-b2ed-baefd7fd32f7) successfully parsed package.json and executed the aggregate Node test command. It exposed two test defects:
-1. worker-rate-limit.test.mjs imported worker.js through a data: URL, which broke its relative import of the shared public-path security module; its bucket-saturation loop also reused one edge IP despite the Worker limiting by edge IP.
-2. world-directory-canon.test.mjs rejected any archive mention of House of Avalon even though the page correctly states that it remains a separate historical archive and is not current brand guidance.
+The Cloudflare Pages project `lingo-legacy-github-integration-test` remains preview-only:
+- `production_deployments_enabled=false`
+- `preview.fail_open=false`
+- `production.fail_open=false`
 
-Follow-up repairs on this branch:
-- use a file URL for the Worker module import and distinct edge-IP keys for the bounded-bucket fixture;
-- assert that the archive reference is explicitly historical and not a current-brand heading.
+The preview command only creates the test artifact after `npm test` exits successfully. The Pages log includes a non-fatal Wrangler config discovery warning; Pages skips the config and completes the build.
 
-These fixes are source changes only. A new preview build is required to establish the updated suite result.
+## Remaining gates
 
-## Follow-up execution and log-capture adjustment
-
-Preview deployment 57e23f61-3e11-45bd-9986-b396c83f2fe3 executed the aggregate test command and reached at least 161 passing TAP subtests in the returned log excerpt, but the build stage still ended in failure. The provider log endpoint returned exactly 1,000 lines and did not include the final TAP summary or a visible failure marker, so the complete result cannot be determined from that response.
-
-The preview-only Pages build command was adjusted to capture the complete test output to a temporary log and emit its final 120 lines, preserving the test process exit code. Production deployments remain explicitly disabled; preview and production fail_open remain false.
-
-A new push is required to capture the next complete diagnostic tail. No production deployment or route change is involved.
+- GitHub Actions remains separately blocked by startup failures; this preview result is not GitHub Actions acceptance.
+- G02 remains quarantined and unverified.
+- Independent review, governance acceptance, SAAAE interactive Access testing, production Worker source/runtime parity, and release authorization remain separate gates.
+- No production Worker, DNS, route, payment, production database, or live Access setting was changed by this source repair.
