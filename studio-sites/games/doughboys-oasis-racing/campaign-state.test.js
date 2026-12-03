@@ -95,10 +95,10 @@ test('territory influence is capped and story completion checks prerequisites', 
 
 test('save/load round-trips validated state and tolerates unavailable storage', () => {
   const memory = { value: null, getItem(k) { assert.equal(k, STORAGE_KEY); return this.value; }, setItem(k,v) { assert.equal(k, STORAGE_KEY); this.value = v; } };
-  const state = event(createCampaignState(), 'fragment:1', 'waterline_fragment_found', { fragmentId: 'fragment-a' }).state;
+  const state = event(createCampaignState(), 'fragment:1', 'waterline_fragment_found', { fragmentId: 'waterline-marker' }).state;
   const saved = saveCampaignState(state, memory);
   assert.equal(saved.ok, true);
-  assert.deepEqual(loadCampaignState(memory).discoveredMapFragments, ['fragment-a']);
+  assert.deepEqual(loadCampaignState(memory).discoveredMapFragments, ['waterline-marker']);
   const unavailable = { getItem() { throw new Error('no storage'); }, setItem() { throw new Error('no storage'); } };
   assert.equal(saveCampaignState(state, unavailable).ok, false);
   assert.equal(loadCampaignState(unavailable).cash, 500);
