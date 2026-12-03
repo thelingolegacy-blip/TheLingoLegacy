@@ -24,7 +24,7 @@ on:
       - "docs/archive/house-of-avalon/README.md"
       - "payload-matrix/**"
       - "config/payload/matrix.json"
-      - "static-site/full-entity-simulcast/**"
+      - "static-site/**"
       - "thats-my-lingo/index.html"
       - "thats-my-lingo/tml-preview-engine.mjs"
       - "src/server/slot-engine.mjs"
