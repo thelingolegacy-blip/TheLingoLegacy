@@ -41,6 +41,14 @@ test('Cloudflare Pages script builds web and conditionally attempts Android debu
   assert.ok(!/firebase deploy|flutter build appbundle|flutter build ipa/i.test(script));
 });
 
+test('Android README matches the gated debug-only preview policy', () => {
+  const readme = read('../../android/README.md');
+  assert.ok(readme.includes('conditionally attempts a debug-only APK'));
+  assert.ok(readme.includes('eight minutes'));
+  assert.ok(readme.includes('does not accept SDK licenses'));
+  assert.ok(readme.includes('Release signing remains unconfigured'));
+});
+
 test('Android scaffold targets current Play API while preserving minSdk 21', () => {
   const app = read('../../android/app/build.gradle.kts');
   const settings = read('../../android/settings.gradle.kts');
