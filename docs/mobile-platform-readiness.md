@@ -1,8 +1,6 @@
 # Mobile platform readiness
 
 Status snapshot: 2026-12-03
-
-Validation note: integration preview build log retention is temporarily extended to 500 lines to capture the exact failing test on the next combined Node suite run.
 Product: THE LINGO LEGACY Flutter Universe Hub
 
 ## Release posture
@@ -10,7 +8,7 @@ Product: THE LINGO LEGACY Flutter Universe Hub
 | Target | Status | Evidence |
 |---|---|---|
 | Flutter web preview | PASS — preview only | Cloudflare Pages deployment `ac4c023a-e576-48fd-87e1-42251bb004a8`; 5 Dart tests passed and release-mode web build succeeded. |
-| Android | NOT READY | Only `android/app/build.gradle` and `android/app/src/main/AndroidManifest.xml` are present. Gradle wrapper/settings, Kotlin `MainActivity`, resources, and release signing are absent. |
+| Android | SCAFFOLD PRESENT — NOT BUILD VERIFIED | This draft branch adds the Flutter Kotlin Gradle scaffold, `MainActivity`, manifests/resources, `minSdk 21`, and explicit `compileSdk/targetSdk 36`. No Android APK build or device test has run. |
 | iOS | NOT READY | `ios/Runner.xcodeproj/project.pbxproj.stub` and `ios/Runner/GeneratedPluginRegistrant.m.stub` are placeholders; there is no real Xcode project file or `Info.plist`. |
 | LG webOS | NOT READY | No webOS app manifest, packaging project, or remote-navigation implementation is present. |
 
@@ -25,6 +23,7 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 - Missing values cause configuration to fail closed. `main.dart` catches initialization errors and starts the offline preview.
 - `hasUsableFirebaseOptions` requires the configured project ID to match `lingo-legacy-staging`.
 - The existing Dart configuration test checks that placeholder/incomplete options cannot enable backend initialization.
+- PR #613 also contains a separate placeholder-based Firebase configuration candidate; reconcile that work with the current build-time-define approach before accepting either implementation.
 - No production Firebase project, service account, API key, or signing secret is added.
 
 ## Flutter preview evidence
@@ -49,12 +48,16 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 ## Native platform blockers
 
 ### Android
-Before a Play Store build:
-1. Generate the complete Flutter Android platform scaffold.
-2. Confirm the application ID and package ownership.
-3. Raise the current Android target SDK from API 34 to API 36. Google Play requires API 36 or higher for new apps and app updates from 31 August 2026; then verify privacy, data-safety, age-rating, and account-deletion requirements. See https://developer.android.com/google/play/requirements/target-sdk.
+The draft branch now contains the standard Flutter Kotlin Gradle scaffold, package `com.thelingolegacy.app`, `minSdk 21`, and explicit `compileSdk = 36` / `targetSdk = 36`. Google Play requires API 36 or higher for new apps and app updates from 31 August 2026; the branch now meets that declared target requirement. See https://developer.android.com/google/play/requirements/target-sdk.
+
+The official Flutter template excludes `gradlew`, `gradlew.bat`, and `gradle-wrapper.jar` from Git; Flutter's Gradle utility is expected to generate them when Gradle is invoked. This behavior has not yet been exercised in an Android build here. The Pages workflow always builds web and conditionally attempts a debug-only Android APK when Java, Android platform 36, and build-tools 36.0.0 are available. No release signing or AAB generation is performed.
+
+Before an Android release:
+1. Verify the application ID and package ownership.
+2. Run `flutter build apk --debug` in an Android SDK/JDK-enabled runner and retain Gradle, APK, package metadata, and min/target SDK evidence.
+3. Replace the temporary system launcher icon with approved LINGO artwork.
 4. Add release signing through approved secret storage; never commit keystores or passwords.
-5. Run Android debug/release builds and device QA on supported API levels.
+5. Run device QA on supported API levels, accessibility checks, and Google Play privacy, data-safety, age-rating, and account-deletion review.
 
 ### iOS
 Before an App Store build:
@@ -73,7 +76,7 @@ Before an LG Content Store build:
 
 ## Guardrails
 
-- This branch validates the Flutter web preview only.
+- The Pages workflow validates the Flutter web preview only. Android scaffolding is source-complete enough for a first native build attempt but remains NOT BUILD VERIFIED.
 - Local UI state is not proof of identity.
 - Wallet balances, payments, rewards, persistent accounts, and server-side authorization remain disabled until separately implemented and approved.
 - No app-store submission, production Firebase connection, payment activation, or release is authorized by this readiness work.
