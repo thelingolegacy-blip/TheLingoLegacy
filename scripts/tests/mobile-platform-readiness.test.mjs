@@ -23,14 +23,16 @@ test('Firebase options remain staging-only and fail closed when defines are abse
   assert.ok(main.includes('Starting the offline preview'));
 });
 
-test('Cloudflare Pages script runs regression checks and builds web preview only', () => {
+test('Cloudflare Pages script builds web and conditionally attempts Android debug only', () => {
   const script = read('../../scripts/cloudflare-pages-preview-build.sh');
   assert.ok(script.includes('node --test scripts/tests/mobile-platform-readiness.test.mjs'));
   assert.ok(script.includes('flutter create --platforms=web'));
   assert.ok(script.includes('flutter analyze'));
   assert.ok(script.includes('flutter test'));
   assert.ok(script.includes('flutter build web --release'));
-  assert.ok(!/firebase deploy|flutter build apk|flutter build appbundle|flutter build ipa/i.test(script));
+  assert.ok(script.includes('flutter build apk --debug --no-pub'));
+  assert.ok(script.includes('ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_SDK_UNAVAILABLE'));
+  assert.ok(!/firebase deploy|flutter build appbundle|flutter build ipa/i.test(script));
 });
 
 test('Android scaffold targets current Play API while preserving minSdk 21', () => {
