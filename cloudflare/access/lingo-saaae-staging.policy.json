@@ -20,11 +20,25 @@
     "decision": "allow",
     "precedence": 1,
     "include": [
-      { "email": { "email": "thelingolegacy@gmail.com" } },
-      { "email": { "email": "therealzavione@thelingolegacy.com" } }
+      {
+        "email": {
+          "email": "thelingolegacy@gmail.com"
+        }
+      },
+      {
+        "email": {
+          "email": "therealzavione@thelingolegacy.com"
+        }
+      }
     ],
     "exclude": [],
-    "require": []
+    "require": [
+      {
+        "auth_method": {
+          "auth_method": "mfa"
+        }
+      }
+    ]
   },
   "security_notes": [
     "No Bypass policy.",
