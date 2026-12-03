@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
+import worker, { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
 
 const worker = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sql', import.meta.url), 'utf8');
@@ -95,4 +95,49 @@ test('Durable Object stores session metadata only and rejects malformed touch re
     body: JSON.stringify({ sessionId: 'x', principalId: '', now: 'invalid' })
   }));
   assert.equal(invalid.status, 400);
+});
+
+
+test('failed Access authentication is audited without retaining the supplied token', async () => {
+  const auditWrites = [];
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...params) {
+          return {
+            run: async () => { auditWrites.push({ sql, params }); return { success: true }; }
+          };
+        }
+      };
+    }
+  };
+  const suppliedToken = 'not-a-jwt-secret';
+  const response = await worker.fetch(new Request('https://saaae-staging.thelingolegacy.com/api/v1/ask-lingo/query', {
+    method: 'POST',
+    headers: { 'cf-access-jwt-assertion': suppliedToken, 'content-type': 'application/json' },
+    body: JSON.stringify({ message: 'test', mode: 'ASK' })
+  }), { SAAAE_DB: db });
+  assert.equal(response.status, 401);
+  const result = await response.json();
+  assert.equal(result.code, 'AUTHENTICATION_REQUIRED');
+  assert.match(result.request_id, /^[0-9a-f-]{36}$/i);
+  assert.equal(auditWrites.length, 1);
+  assert.match(auditWrites[0].sql, /INSERT INTO audit_events/);
+  assert.ok(auditWrites[0].params.includes('SAAAE_AUTHENTICATION_FAILED'));
+  assert.ok(auditWrites[0].params.includes('deny'));
+  const serializedAudit = JSON.stringify(auditWrites[0]);
+  assert.ok(!serializedAudit.includes(suppliedToken));
+  const metadata = JSON.parse(auditWrites[0].params.at(-1));
+  assert.equal(metadata.reason, 'AUTHENTICATION_REQUIRED');
+});
+
+test('failed Access authentication fails closed when the audit store is unavailable', async () => {
+  const db = { prepare() { return { bind() { return { run: async () => { throw new Error('store unavailable'); } }; } }; } };
+  const response = await worker.fetch(new Request('https://saaae-staging.thelingolegacy.com/api/v1/ask-lingo/query', {
+    method: 'POST',
+    headers: { 'cf-access-jwt-assertion': 'malformed', 'content-type': 'application/json' },
+    body: JSON.stringify({ message: 'test', mode: 'ASK' })
+  }), { SAAAE_DB: db });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'AUDIT_STORE_UNAVAILABLE');
 });
