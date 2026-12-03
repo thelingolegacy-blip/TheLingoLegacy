@@ -28,3 +28,5 @@ Preview candidate only. Requires successful Pages deployment, browser QA, endpoi
 Cloudflare Pages preview inclusion is explicitly limited to this branch for the current-main candidate. The production branch remains `main` and production deployments remain disabled. A preview URL is not acceptance evidence until the build stages complete and the deployed HTML and `/api/snapshot` endpoint are independently checked.
 
 The preview project branch allowlist contains only this staging branch; its path filter watches this branch's commits so the dashboard and Pages Function can be built together. Production deployment is independently disabled.
+
+Cloudflare Pages watch paths are scoped to this Pages root: root-level files and the Functions directory. Preview branch allowlist remains restricted to this candidate branch.
