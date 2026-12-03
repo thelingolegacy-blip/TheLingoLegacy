@@ -1,3 +1,4 @@
+// This suite documents the current preview-only platform state; update it as native scaffolds are completed.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
