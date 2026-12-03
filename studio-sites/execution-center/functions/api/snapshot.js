@@ -1,132 +1,77 @@
-const REPO = "thelingolegacy-blip/TheLingoLegacy";
-const HEADERS = {
+const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store, max-age=0",
   "x-content-type-options": "nosniff"
 };
-const MAX_PR_PAGES = 3;
-const PAGE_SIZE = 100;
 
-async function github(path) {
-  const response = await fetch("https://api.github.com/repos/" + REPO + path, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "LINGO-Command-Center-ReadOnly" }
-  });
-  if (!response.ok) throw new Error("GitHub API HTTP " + response.status + " for " + path);
-  return response.json();
-}
+export async function onRequest(context) {
+  let main = null;
+  let mainError = null;
+  let runs = [];
+  let runsError = null;
 
-async function openPullRequests() {
-  const all = [];
-  let page = 1;
-  while (page <= MAX_PR_PAGES) {
-    const batch = await github("/pulls?state=open&per_page=" + PAGE_SIZE + "&page=" + page);
-    if (!Array.isArray(batch)) throw new Error("GitHub PR endpoint returned an unexpected response");
-    all.push(...batch);
-    if (batch.length < PAGE_SIZE) break;
-    page += 1;
-  }
-  return {
-    items: all.map(pr => ({
-      number: pr.number, title: pr.title, state: pr.state, draft: pr.draft,
-      html_url: pr.html_url, head_sha: pr.head?.sha, head_branch: pr.head?.ref,
-      updated_at: pr.updated_at
-    })),
-    pagesRead: Math.min(page, MAX_PR_PAGES),
-    truncated: page > MAX_PR_PAGES && all.length === MAX_PR_PAGES * PAGE_SIZE
-  };
-}
-
-async function probe(path) {
   try {
-    const response = await fetch("https://thelingolegacy.com" + path, {
-      method: "GET", redirect: "manual"
+    const response = await fetch("https://api.github.com/repos/thelingolegacy-blip/TheLingoLegacy/commits/main", {
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "LINGO-Command-Center-ReadOnly"
+      }
     });
-    return {
-      path, status: response.status, ok: response.ok,
-      note: response.ok ? "Public GET responded successfully" : "Public GET returned a non-success HTTP status"
+    if (!response.ok) {
+      throw new Error("GitHub main commit request returned HTTP " + response.status);
+    }
+    const data = await response.json();
+    main = {
+      sha: data.sha,
+      message: data.commit && data.commit.message ? data.commit.message : null,
+      html_url: data.html_url
     };
   } catch (error) {
-    return { path, status: null, ok: false, error: String(error), note: "Public probe failed before an HTTP response" };
+    mainError = String(error);
   }
-}
 
-function settled(result) { return result.status === "fulfilled" ? result.value : null; }
-function errorOf(result) { return result.status === "rejected" ? String(result.reason) : null; }
-function parseGithubJsonFile(result) {
-  const file = settled(result);
-  if (!file?.content) return null;
-  try { return JSON.parse(atob(file.content.replace(/\n/g, ""))); } catch { return null; }
-}
-
-export async function onRequestGet() {
-  const requests = [
-    github("/commits/main"),
-    github("/actions/runs?per_page=10"),
-    openPullRequests(),
-    probe("/healthz"),
-    probe("/api/v1/platform/status"),
-    probe("/api/v1/platform/gates"),
-    github("/contents/firebase.json"),
-    github("/contents/.firebaserc")
-  ];
-  const results = await Promise.allSettled(requests);
-  const [main, actions, prs, health, platform, gates, firebase, firebaserc] = results;
-  const prData = settled(prs);
-  const sourceErrors = {
-    main: errorOf(main),
-    actionsRuns: errorOf(actions),
-    pullRequests: errorOf(prs),
-    firebaseConfig: errorOf(firebase),
-    firebaseProjectAlias: errorOf(firebaserc)
-  };
-  const probes = [health, platform, gates].map((item, index) => {
-    if (item.status === "fulfilled") return item.value;
-    return {
-      path: ["/healthz", "/api/v1/platform/status", "/api/v1/platform/gates"][index],
-      status: null, ok: false, error: String(item.reason),
-      note: "Probe request failed; this is not a passing result"
-    };
-  });
-  for (const [source, error] of Object.entries(sourceErrors)) {
-    if (error) probes.push({
-      path: "github:" + source, status: null, ok: false, error,
-      note: "Source unavailable; not an empty or successful result"
+  try {
+    const response = await fetch("https://api.github.com/repos/thelingolegacy-blip/TheLingoLegacy/actions/runs?per_page=10", {
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "LINGO-Command-Center-ReadOnly"
+      }
     });
+    if (!response.ok) {
+      throw new Error("GitHub Actions request returned HTTP " + response.status);
+    }
+    const data = await response.json();
+    runs = data.workflow_runs || [];
+  } catch (error) {
+    runsError = String(error);
   }
-  const commit = settled(main);
-  const runData = settled(actions);
-  const firebaseJson = parseGithubJsonFile(firebase);
-  const firebaseAlias = parseGithubJsonFile(firebaserc);
-  return new Response(JSON.stringify({
+
+  const payload = {
     generatedAt: new Date().toISOString(),
     github: {
-      main: commit ? {
-        sha: commit.sha,
-        message: commit.commit?.message,
-        committedAt: commit.commit?.committer?.date,
-        html_url: commit.html_url
-      } : null,
-      runs: Array.isArray(runData?.workflow_runs) ? runData.workflow_runs : [],
-      pullRequests: (prData?.items || []).slice(0, 30),
+      main: main,
+      runs: runs,
+      pullRequests: [],
       pullRequestInventory: {
-        totalOpenPullRequestsObserved: prData?.items?.length || 0,
-        pagesRead: prData?.pagesRead || 0,
-        truncated: prData?.truncated ?? false,
-        scope: "Open pull requests only; bounded to three pages"
+        totalOpenPullRequestsObserved: 0,
+        pagesRead: 0,
+        truncated: false,
+        scope: "Open pull request listing not yet enabled in this minimal staging adapter"
       }
     },
-    sourceErrors,
-    probes,
-    firebase: {
-      publicDirectory: firebaseJson?.hosting?.public || null,
-      project: firebaseAlias?.projects?.default || null
+    sourceErrors: {
+      main: mainError,
+      actionsRuns: runsError,
+      pullRequests: "Not queried in this minimal staging adapter"
     },
+    probes: [],
     limitations: [
-      "Public GitHub API and public HTTPS GET probes only.",
-      "No private repository, runner administration, Cloudflare account, Access, SAAAE or privileged authorization data is queried.",
-      "No credentials or secrets are embedded or returned.",
-      "No writes, deployments, DNS changes, payments, wallet operations or release actions are available.",
-      "Failed sources are explicit errors and must never be treated as passing gates."
+      "Public GitHub API reads only.",
+      "No credentials, secrets, private repository data, Cloudflare account data or SAAAE authorization data.",
+      "No writes, deployments, DNS changes, payments, wallet operations, runner controls or release actions.",
+      "Unavailable source data is represented as an error, never as a passing result."
     ]
-  }), { headers: HEADERS });
+  };
+
+  return new Response(JSON.stringify(payload), { headers: JSON_HEADERS });
 }
