@@ -47,3 +47,16 @@ test('beacon API refuses before parsing when paid services or a complete provide
   assert.match(worker, /ALERTS_DISABLED/);
   assert.match(worker, /BEACON_ALERTS_WEBHOOK_SECRET/);
 });
+
+test('outer-crown SEO metadata clearly identifies the static preview boundary', () => {
+  for (const path of previewPages.slice(2)) {
+    const html = read(path);
+    const description = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || '';
+    const socialDescription = html.match(/<meta property="og:description" content="([^"]*)"/i)?.[1] || '';
+    for (const value of [description, socialDescription]) {
+      assert.match(value, /static planning preview/i, path);
+      assert.match(value, /No live broadcast/i, path);
+      assert.doesNotMatch(value, /studio-ready|broadcast grid|beacon behavior|launch controls/i, path);
+    }
+  }
+});
