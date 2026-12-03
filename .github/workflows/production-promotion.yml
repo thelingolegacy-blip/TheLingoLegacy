@@ -42,7 +42,7 @@ jobs:
           API_URL: ${{ github.api_url }}
           REPOSITORY: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          EXPECTED_JOB_NAME: "Runner reached execution stage"
+          EXPECTED_JOB_NAME: "runner-gate"
           RUNNER_NAME: ${{ runner.name }}
           RUNNER_OS_VALUE: ${{ runner.os }}
           RUNNER_ARCH_VALUE: ${{ runner.arch }}
