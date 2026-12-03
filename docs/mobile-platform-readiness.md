@@ -50,7 +50,7 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 ### Android
 The draft branch now contains the standard Flutter Kotlin Gradle scaffold, package `com.thelingolegacy.app`, `minSdk 21`, and explicit `compileSdk = 36` / `targetSdk = 36`. Google Play requires API 36 or higher for new apps and app updates from 31 August 2026; the branch now meets that declared target requirement. See https://developer.android.com/google/play/requirements/target-sdk.
 
-The official Flutter template excludes `gradlew`, `gradlew.bat`, and `gradle-wrapper.jar` from Git; Flutter's Gradle utility is expected to generate them when Gradle is invoked. This behavior has not yet been exercised in an Android build here. The Pages workflow remains web-only and does not attempt an Android build.
+The official Flutter template excludes `gradlew`, `gradlew.bat`, and `gradle-wrapper.jar` from Git; Flutter's Gradle utility is expected to generate them when Gradle is invoked. This behavior has not yet been exercised in an Android build here. The Pages workflow always builds web and conditionally attempts a debug-only Android APK when Java, Android platform 36, and build-tools 36.0.0 are available. No release signing or AAB generation is performed.
 
 Before an Android release:
 1. Verify the application ID and package ownership.
