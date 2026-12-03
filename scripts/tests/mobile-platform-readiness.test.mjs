@@ -5,6 +5,17 @@ import test from 'node:test';
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const exists = (path) => fs.existsSync(new URL(path, import.meta.url));
 
+test('root npm test retains the complete Node regression matrix', () => {
+  const pkg = JSON.parse(read('../../package.json'));
+  assert.ok(pkg.scripts.test.includes('lingoassister/repair-engine.test.mjs'));
+  assert.ok(pkg.scripts.test.includes('scripts/tests/*.test.mjs'));
+  assert.ok(pkg.scripts.test.includes('src/security/saaae/*.test.mjs'));
+  assert.ok(pkg.scripts.test.includes('src/loyalty/*.test.mjs'));
+  assert.ok(pkg.scripts.test.includes('studio-sites/games/doughboys-oasis-racing/campaign-state.test.js'));
+  assert.ok(pkg.scripts.test.includes('vsm/tests/phase1.test.mjs'));
+  assert.ok(pkg.scripts['test:mobile-readiness'].includes('scripts/tests/mobile-platform-readiness.test.mjs'));
+});
+
 test('Flutter package metadata describes the multi-world offline preview', () => {
   const pubspec = read('../../pubspec.yaml');
   assert.ok(pubspec.includes('The Lingo Legacy multi-world entertainment and community app'));
