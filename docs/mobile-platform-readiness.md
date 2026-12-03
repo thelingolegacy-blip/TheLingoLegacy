@@ -1,6 +1,8 @@
 # Mobile platform readiness
 
 Status snapshot: 2026-12-03
+
+Validation note: integration preview build log retention is temporarily extended to 500 lines to capture the exact failing test on the next combined Node suite run.
 Product: THE LINGO LEGACY Flutter Universe Hub
 
 ## Release posture
