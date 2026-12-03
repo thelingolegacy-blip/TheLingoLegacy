@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-11",
+  "generated_at": "2026-12-02",
   "canonical_repository": "thelingolegacy-blip/TheLingoLegacy",
   "canonical_branch": "main",
-  "inventory_count": 38,
+  "inventory_count": 39,
   "classification_legend": [
     "CANONICAL",
     "ACTIVE_CANDIDATE",
@@ -276,6 +276,13 @@
       "status": "ACTIVE_CANDIDATE",
       "notes": "game collection candidate; runtime unverified",
       "evidence": "GitHub tree/readme inspection; see Wave 00.2 audit notes",
+      "assignment_status": "PROVISIONAL"
+    },
+    {
+      "full_name": "thelingolegacy-blip/Lingo-enterprise",
+      "status": "ACTIVE_CANDIDATE",
+      "notes": "Private enterprise integration workspace; PR #14 and PR #15 CircleCI configuration changes are merged, but CircleCI hosted execution, GitHub Actions startup recovery, branch protection, source imports, authority transfer, and release acceptance remain unverified.",
+      "evidence": "Verified 2026-12-02: PR #14 merged at 28ca77fe63e624bf6dbe5852db47a917ff4290b3; PR #15 merged at b8e6578ffc2bce866444bec726c91cbace90cc58. Recursive main tree confirms all 13 required verify-foundation paths exist. GitHub Actions runs 46815086303 (main push) and 46815087219 (PR) ended startup_failure with zero jobs; merge SHA has zero commit statuses and zero check-runs. CircleCI pipeline/job/artifact evidence unavailable. Main branch API reports protected=false. No source import or authority transfer.",
       "assignment_status": "PROVISIONAL"
     }
   ],

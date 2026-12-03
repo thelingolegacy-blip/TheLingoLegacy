@@ -1,0 +1,80 @@
+name: Firebase and Flutter staging validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/**"
+      - "android/**"
+      - "ios/**"
+      - "macos/**"
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - ".github/workflows/firebase-flutter-validation.yml"
+  push:
+    branches:
+      - "feat/firebase-staging-foundation-mainline-20261201"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-flutter-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter-validation:
+    name: Flutter dependency, format, analyze, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install Flutter stable
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Record toolchain
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Check Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze Flutter application
+        run: flutter analyze --no-fatal-infos lib test
+
+      - name: Run Flutter tests
+        run: flutter test --reporter expanded
+
+      - name: Build Android debug APK (offline preview only)
+        run: flutter build apk --debug
+
+      - name: Preserve Android minimum SDK compatibility
+        shell: bash
+        run: grep -Eq 'minSdk[[:space:]]+21' android/app/build.gradle
+
+      - name: Verify staging-only Firebase compile-time contract
+        run: node scripts/verify-flutter-firebase.mjs
+
+      - name: Preserve Android offline-preview APK artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lingo-android-debug-preview-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

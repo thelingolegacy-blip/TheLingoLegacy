@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
+
+const worker = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
+const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sql', import.meta.url), 'utf8');
+
+test('staging Worker pins Cloudflare Access issuer, audience, and operator allowlist', () => {
+  assert.match(worker, /morning-pine-9393\.cloudflareaccess\.com/);
+  assert.match(worker, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
+  assert.match(worker, /thelingolegacy@gmail\.com/);
+  assert.match(worker, /therealzavione@thelingolegacy\.com/);
+  assert.match(worker, /RSASSA-PKCS1-v1_5/);
+});
+
+test('staging inference uses the approved Workers AI model with hard request limits', () => {
+  assert.match(worker, /@cf\/openai\/gpt-oss-20b/);
+  assert.match(worker, /DAILY_REQUEST_LIMIT = 20/);
+  assert.match(worker, /max_tokens: 384/);
+  assert.match(worker, /MAX_MESSAGE_CHARS = 1200/);
+  assert.match(worker, /INFERENCE_UNAVAILABLE_OR_FREE_QUOTA_EXHAUSTED/);
+});
+
+test('staging Worker requires SAAAE grants and fails closed when stores are unavailable', () => {
+  assert.match(worker, /command-center:read/);
+  assert.match(worker, /asklingo:query/);
+  assert.match(worker, /SAAAE_PERMISSION_DENIED/);
+  assert.match(worker, /POLICY_STORE_UNAVAILABLE/);
+  assert.match(worker, /AUDIT_OR_SESSION_STORE_UNAVAILABLE/);
+});
+
+test('staging Worker does not persist prompt bodies or expose arbitrary execution', () => {
+  assert.match(worker, /actionDigest/);
+  assert.match(worker, /promptPersistence: false/);
+  assert.match(worker, /commandExecution: false/);
+  assert.doesNotMatch(worker, /child_process|new Function|eval\(/);
+  assert.doesNotMatch(worker, /CREATE TABLE IF NOT EXISTS conversations/i);
+});
+
+test('staging migration constrains grants to staging and audit events to append-only', () => {
+  assert.match(migration, /CHECK \(environment = 'staging'\)/);
+  assert.match(migration, /audit_events_no_update/);
+  assert.match(migration, /audit_events_no_delete/);
+  assert.match(migration, /approver_principal_id <> requester_principal_id/);
+});
+
+test('Durable Object stores session metadata only and rejects malformed touch requests', async () => {
+  const statements = [];
+  const ctx = { storage: { sql: { exec: (sql, ...params) => { statements.push({ sql, params }); } } } };
+  const session = new SAAAEControlSession(ctx);
+  assert.match(statements[0].sql, /CREATE TABLE IF NOT EXISTS session_activity/);
+  assert.doesNotMatch(statements[0].sql, /message_body|prompt_text|transcript/i);
+
+  const health = await session.fetch(new Request('https://session.internal/health'));
+  assert.equal(health.status, 200);
+  assert.deepEqual(await health.json(), { ok: true, storage: 'sqlite' });
+
+  const valid = await session.fetch(new Request('https://session.internal/touch', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId: '12345678-1234-1234-1234-123456789012', principalId: 'operator-1', now: 1796008909 })
+  }));
+  assert.equal(valid.status, 200);
+  assert.match(statements[1].sql, /INSERT INTO session_activity/);
+  assert.doesNotMatch(statements[1].sql, /message_body|prompt_text|transcript/i);
+
+  const invalid = await session.fetch(new Request('https://session.internal/touch', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId: 'x', principalId: '', now: 'invalid' })
+  }));
+  assert.equal(invalid.status, 400);
+});

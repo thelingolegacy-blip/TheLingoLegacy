@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/evidence-record-v1.schema.json",
+  "title": "LINGO Evidence Chamber Record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "recorded_at",
+    "state",
+    "evidence_type",
+    "source",
+    "subject",
+    "environment",
+    "provenance",
+    "integrity",
+    "retention_class"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "lingo.evidence.v1"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_[A-Za-z0-9_-]{16,}$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "proposed",
+        "executed",
+        "verified",
+        "accepted",
+        "blocked",
+        "failed",
+        "reconciliation_required",
+        "rejected"
+      ]
+    },
+    "evidence_type": {
+      "enum": [
+        "source",
+        "commit",
+        "pull_request",
+        "build",
+        "test",
+        "provider_inventory",
+        "target_identity",
+        "pre_state",
+        "post_state",
+        "approval",
+        "authorization_decision",
+        "execution",
+        "audit_event",
+        "rollback",
+        "reconciliation",
+        "security_review",
+        "acceptance",
+        "incident",
+        "other"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "locator"
+      ],
+      "properties": {
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_record_id": {
+          "type": "string"
+        },
+        "captured_by": {
+          "type": "string"
+        },
+        "capture_method": {
+          "type": "string"
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "target_id"
+      ],
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "correlation_id": {
+          "type": "string"
+        },
+        "execution_id": {
+          "type": "string"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "principal_id": {
+          "type": "string"
+        },
+        "tenant_id": {
+          "type": "string"
+        },
+        "product_domain": {
+          "type": "string"
+        }
+      }
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "staging",
+        "production",
+        "unknown"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "commit_sha",
+        "capture_context"
+      ],
+      "properties": {
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "branch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "workflow_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider_account_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "capture_context": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest_algorithm",
+        "content_digest",
+        "canonicalization",
+        "manifest_status"
+      ],
+      "properties": {
+        "digest_algorithm": {
+          "const": "SHA-256"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "canonicalization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "checkpoint_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature_key_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manifest_status": {
+          "enum": [
+            "not_manifested",
+            "pending",
+            "signed",
+            "verified",
+            "invalid"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "type": "string"
+        },
+        "verifier": {
+          "type": "string"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "authoritative_source": {
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "indeterminate",
+            "not_run"
+          ]
+        },
+        "details_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer_principal_id": {
+          "type": "string"
+        },
+        "owner_acceptor_id": {
+          "type": "string"
+        },
+        "accepted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "criteria_version": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "pending"
+          ]
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation",
+          "evidence_id"
+        ],
+        "properties": {
+          "relation": {
+            "type": "string"
+          },
+          "evidence_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "redacted": {
+          "type": "boolean"
+        },
+        "redaction_policy": {
+          "type": "string"
+        },
+        "sensitive_fields_omitted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retention_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legal_hold": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "verified"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "accepted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification",
+          "acceptance"
+        ]
+      }
+    }
+  ]
+}

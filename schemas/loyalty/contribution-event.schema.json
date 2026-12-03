@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/loyalty/contribution-event.v1.json",
+  "title": "LINGO LEGACY Verified Contribution Event",
+  "description": "Versioned, evidence-linked contribution event. This schema is a data contract only; authentication, verification, persistence and authorization remain server-side responsibilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "schemaVersion",
+    "actorPrincipalId",
+    "actorPrincipalType",
+    "tenantId",
+    "productDomain",
+    "resourceId",
+    "contributionType",
+    "evidenceRef",
+    "evidenceSha256",
+    "occurredAt",
+    "submittedAt",
+    "verificationStatus",
+    "policyVersion",
+    "idempotencyKey",
+    "disputeStatus"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "schemaVersion": { "const": "lingo.contribution.v1" },
+    "actorPrincipalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "actorPrincipalType": { "enum": ["human", "service", "agent"] },
+    "tenantId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "productDomain": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "resourceId": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "contributionType": {
+      "enum": [
+        "accepted_work",
+        "quality_review",
+        "iterative_improvement",
+        "process_documentation",
+        "successful_onboarding",
+        "verified_gap_resolution",
+        "community_improvement",
+        "authorized_mentoring"
+      ]
+    },
+    "evidenceRef": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "evidenceSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "submittedAt": { "type": "string", "format": "date-time" },
+    "verificationStatus": { "enum": ["pending", "verified", "rejected", "revoked"] },
+    "qualityAssessmentScore": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+    "reviewerPrincipalId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "impactReference": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "policyVersion": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "idempotencyKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{16,128}$" },
+    "disputeStatus": { "enum": ["none", "open", "resolved", "appealed"] },
+    "correctionOf": { "type": "string", "minLength": 1, "maxLength": 128 }
+  }
+}
