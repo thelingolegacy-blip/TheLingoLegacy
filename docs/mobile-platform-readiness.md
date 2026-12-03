@@ -12,6 +12,10 @@ Product: THE LINGO LEGACY Flutter Universe Hub
 | iOS | NOT READY | `ios/Runner.xcodeproj/project.pbxproj.stub` and `ios/Runner/GeneratedPluginRegistrant.m.stub` are placeholders; there is no real Xcode project file or `Info.plist`. |
 | LG webOS | NOT READY | No webOS app manifest, packaging project, or remote-navigation implementation is present. |
 
+## Preview build environment
+
+The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its preview environment only. This bypasses Cloudflare Pages' automatic npm install because the Flutter project uses its own Flutter dependency workflow; the custom script runs `flutter pub get`, analyze, tests, and web build. The production environment receives no such variable and production deployments remain disabled.
+
 ## Firebase and identity
 
 - Firebase SDK packages are declared.
