@@ -46,6 +46,7 @@ flutter build web --release --no-wasm-dry-run
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
 echo "JAVA_BIN=$(command -v java || true)"
 echo "ANDROID_SDK_ROOT=${SDK_ROOT:-unset}"
+echo "ANDROID_DEBUG_BUILD_POLICY=SDK_GATED_DEBUG_ONLY"
 if command -v java >/dev/null 2>&1 \
   && [ -n "$SDK_ROOT" ] \
   && [ -d "$SDK_ROOT/platforms/android-36" ] \
