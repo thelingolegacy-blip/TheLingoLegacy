@@ -29,12 +29,8 @@ if [[ ! -f web/index.html ]]; then
   flutter create --platforms=web .
 fi
 
-# The repository intentionally omits Gradle wrapper binaries. Generate the
-# standard Android wrapper in this ephemeral build workspace before any
-# optional debug APK attempt; do not silently assume Gradle will create it.
-if [[ -d android && ( ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ) ]]; then
-  flutter create --platforms=android --no-pub .
-fi
+# Do not run flutter create against the existing Android source scaffold.
+# Flutter's Gradle utility can inject wrapper files when the Gradle build is invoked.
 
 
 # Flutter's default template creates an unrelated sample widget test. Remove
@@ -59,13 +55,15 @@ if command -v java >/dev/null 2>&1 \
   && [ -n "$SDK_ROOT" ] \
   && [ -d "$SDK_ROOT/platforms/android-36" ] \
   && [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then
-  if [[ ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
-    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_GRADLE_WRAPPER_UNAVAILABLE"
+  if [ ! -f "$SDK_ROOT/licenses/android-sdk-license" ]; then
+    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_LICENSE_NOT_ACCEPTED"
+  elif ! command -v timeout >/dev/null 2>&1; then
+    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_TIMEOUT_UTILITY_UNAVAILABLE"
   elif ! grep -q 'compileSdk = 36' android/app/build.gradle.kts \
     || ! grep -q 'minSdk = 21' android/app/build.gradle.kts \
     || ! grep -q 'targetSdk = 36' android/app/build.gradle.kts; then
     echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_SCAFFOLD_DRIFT"
-  elif flutter build apk --debug --no-pub; then
+  elif timeout 480 flutter build apk --debug --no-pub; then
     echo "ANDROID_DEBUG_APK_BUILD=PASS"
   else
     android_status=$?
