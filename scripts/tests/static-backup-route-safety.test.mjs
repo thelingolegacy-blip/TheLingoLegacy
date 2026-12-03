@@ -16,7 +16,7 @@ test('static backup drop route is explicitly non-transactional', () => {
   const drop = read('../../static-site/drop/index.html');
   assert.match(drop, /Payments paused/);
   assert.match(drop, /No orders or payments are accepted/);
-  assert.doesNotMatch(drop, /stripe\.com|checkout|payment form|deposit|purchase request/i);
+  assert.doesNotMatch(drop, /stripe\.com|checkout\.stripe\.com|<form\b|<input\b/i);
   assert.match(drop, /THE PRESTIGIOUS HOUSE OF D’USSE Badge Set/);
 });
 
