@@ -3,6 +3,9 @@ set -Eeuo pipefail
 
 echo "SKIP_DEPENDENCY_INSTALL=${SKIP_DEPENDENCY_INSTALL:-unset}"
 
+# Verify this script parses before starting any preview work.
+bash -n "$0"
+
 # Fail fast on platform readiness and release-boundary regressions before Flutter setup.
 node --test scripts/tests/mobile-platform-readiness.test.mjs
 
@@ -46,14 +49,18 @@ if command -v java >/dev/null 2>&1 \
     WRAPPER_ROOT="/tmp/lingo-android-wrapper"
     rm -rf "$WRAPPER_ROOT"
     if flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WRAPPER_ROOT"; then
-      mkdir -p android/gradle/wrapper
-      cp "$WRAPPER_ROOT/android/gradlew" android/gradlew
-      cp "$WRAPPER_ROOT/android/gradlew.bat" android/gradlew.bat
-      cp "$WRAPPER_ROOT/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
-      chmod +x android/gradlew
-      if [[ -x android/gradlew && -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
-        ANDROID_WRAPPER_READY=true
+      if [[ -f "$WRAPPER_ROOT/android/gradlew" && -f "$WRAPPER_ROOT/android/gradlew.bat" && -s "$WRAPPER_ROOT/android/gradle/wrapper/gradle-wrapper.jar" ]]; then
+        mkdir -p android/gradle/wrapper
+        if cp "$WRAPPER_ROOT/android/gradlew" android/gradlew && cp "$WRAPPER_ROOT/android/gradlew.bat" android/gradlew.bat && cp "$WRAPPER_ROOT/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar && chmod +x android/gradlew && [[ -x android/gradlew && -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
+          ANDROID_WRAPPER_READY=true
+        else
+          echo "ANDROID_WRAPPER_GENERATION=FAIL_COPY"
+        fi
+      else
+        echo "ANDROID_WRAPPER_GENERATION=FAIL_TEMPLATE_OUTPUT_MISSING"
       fi
+    else
+      echo "ANDROID_WRAPPER_GENERATION=FAIL_FLUTTER_CREATE"
     fi
   fi
 fi
