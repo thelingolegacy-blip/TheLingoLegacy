@@ -124,3 +124,15 @@ Every displayed status must link to its source revision, environment, run/job/st
 Run independent lanes in parallel: (A) provider Actions startup diagnosis across Core/Web/Enterprise, (B) G02 host provisioning and runner attestation, (C) SAAAE interactive/API/audit/security acceptance, (D) Command Center read-only evidence integration, (E) production asset parity candidate, (F) repository protection and PR disposition, and (G) device QA preparation. A lane may advance only when its prerequisites are evidenced. Do not activate G02, bypass failed CI, or promote a production candidate to compensate for another blocked lane.
 
 **Final acceptance remains:** Preserve → Repair → Verify → Accept → Authorize → Release. This addendum records current status; it does not certify completion or authorize production release.
+
+
+### Additional Access and routing evidence — 2026-12-03 05:12 UTC
+
+Read-only Cloudflare checks now establish:
+- The dedicated SAAAE staging app protects `saaae-staging.thelingolegacy.com`; zone Worker route `saaae-staging.thelingolegacy.com/*` targets `lingo-saaae-staging`, and DNS is proxied. This is the currently verified custom-host routing chain for SAAAE staging.
+- The SAAAE staging Worker has workers.dev subdomain disabled and previews disabled. Its latest deployment remains version `4f9665fb-5e76-4a6e-9613-d1602ec2700f` at 100% (deployment `16abaee9-b263-4e65-9ff9-2bc4213ffee7`).
+- The Command Center Worker `lingo-studio-control-center-staging` is deployed at 100% on version `19b7ac37-cad2-4347-8122-ce976a3cd998`; workers.dev is enabled and preview URLs are enabled. No matching zone Worker route was returned for its name or control-center patterns.
+- The zone DNS inventory includes proxied `studio-preview.thelingolegacy.com` (AAAA `100::`), but the current Access app inventory did not return an Access application for that hostname. Its complete origin binding (Worker route versus Pages/custom-host integration) is not established by these reads.
+- The generic Cloudflare Access application `All Workers` (`23f8af94-4573-46af-8774-e245d01d6ece`) has a 168-hour session and two allow policies with no MFA requirement: account-member inclusion and a single named operator email. It governs the generic Workers preview URL surface, not the dedicated SAAAE custom-host policy.
+
+**Security disposition:** do not put privileged command operations, secrets, production mutations or confidential evidence behind the generic Workers preview policy. Do not broaden the existing SAAAE app to cover unrelated Worker previews. Before live Command Center integration, establish a dedicated staging hostname, dedicated Access application, exact operator allowlist, required MFA, short session, and fail-closed routing; then validate allowed and denied sessions. Keep the present local-demo Worker non-privileged until that boundary is proven. No Access policy, DNS, Worker route, Worker deployment or production resource was modified by this audit.
