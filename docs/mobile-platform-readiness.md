@@ -44,6 +44,9 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 - Node regression result: 202 tests, 202 passed, 0 failed, 0 skipped.
 - Build and deploy stages: success.
 - This is a combined validation branch using the repaired test harness; the PR remains draft pending independent review.
+- Current PR-head integration preview commit: `c4c3da623c252b5bb9a89aaa7dd67ab96892ed10`.
+- Cloudflare integration-test deployment: `06298680-61e1-445b-b293-0fd90051f92c`; build and deploy stages succeeded.
+- The current PR-head mobile readiness suite reported 7 passed, 0 failed, 0 skipped; the enclosing `npm test` command exited successfully.
 
 ## Native platform blockers
 
