@@ -8,7 +8,7 @@ Product: THE LINGO LEGACY Flutter Universe Hub
 | Target | Status | Evidence |
 |---|---|---|
 | Flutter web preview | Build candidate | `scripts/cloudflare-pages-preview-build.sh` creates a web shell in the ephemeral build workspace, then runs format, analyze, tests, and a release-mode web build. |
-| Android | NOT READY | Only `android/app/build.gradle` and `android/app/src/main/AndroidManifest.xml` are present. Gradle wrapper/settings, Kotlin `MainActivity`, resources, and release signing are absent. |
+| Android | NOT READY on main | Main currently has only the app Gradle file and manifest. Draft PR #613 (`recovery/actions-startup-probe-2026-11-16`) contains a fuller Android Gradle/Kotlin/resource scaffold, but it remains unmerged and has no verified APK build or device test. |
 | iOS | NOT READY | `ios/Runner.xcodeproj/project.pbxproj.stub` and `ios/Runner/GeneratedPluginRegistrant.m.stub` are placeholders; there is no real Xcode project file or `Info.plist`. |
 | LG webOS | NOT READY | No webOS app manifest, packaging project, or remote-navigation implementation is present. |
 
@@ -23,6 +23,7 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 - Missing values cause configuration to fail closed. `main.dart` catches initialization errors and starts the offline preview.
 - `hasUsableFirebaseOptions` requires the configured project ID to match `lingo-legacy-staging`.
 - The existing Dart configuration test checks that placeholder/incomplete options cannot enable backend initialization.
+- PR #613 also contains a separate placeholder-based Firebase configuration candidate; reconcile that work with the current build-time-define approach before accepting either implementation.
 - No production Firebase project, service account, API key, or signing secret is added.
 
 ## Native platform blockers
