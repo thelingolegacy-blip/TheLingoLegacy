@@ -29,6 +29,14 @@ if [[ ! -f web/index.html ]]; then
   flutter create --platforms=web .
 fi
 
+# The repository intentionally omits Gradle wrapper binaries. Generate the
+# standard Android wrapper in this ephemeral build workspace before any
+# optional debug APK attempt; do not silently assume Gradle will create it.
+if [[ -d android && ( ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ) ]]; then
+  flutter create --platforms=android --no-pub .
+fi
+
+
 # Flutter's default template creates an unrelated sample widget test. Remove
 # only that known generated sample; repository-authored tests are preserved.
 if [[ -f test/widget_test.dart ]] && grep -q "package:material_ui/material_ui.dart" test/widget_test.dart; then
@@ -51,7 +59,13 @@ if command -v java >/dev/null 2>&1 \
   && [ -n "$SDK_ROOT" ] \
   && [ -d "$SDK_ROOT/platforms/android-36" ] \
   && [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then
-  if flutter build apk --debug --no-pub; then
+  if [[ ! -x android/gradlew || ! -s android/gradle/wrapper/gradle-wrapper.jar ]]; then
+    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_GRADLE_WRAPPER_UNAVAILABLE"
+  elif ! grep -q 'compileSdk = 36' android/app/build.gradle.kts \
+    || ! grep -q 'minSdk = 21' android/app/build.gradle.kts \
+    || ! grep -q 'targetSdk = 36' android/app/build.gradle.kts; then
+    echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_SCAFFOLD_DRIFT"
+  elif flutter build apk --debug --no-pub; then
     echo "ANDROID_DEBUG_APK_BUILD=PASS"
   else
     android_status=$?
