@@ -32,6 +32,14 @@ test('Flutter Pages script builds web preview only', () => {
   assert.doesNotMatch(script, /firebase deploy|flutter build apk|flutter build appbundle|flutter build ipa/i);
 });
 
+test('Android target SDK is below the current new-app Play submission requirement', () => {
+  const androidGradle = read('../../android/app/build.gradle');
+  const docs = read('../../docs/mobile-platform-readiness.md');
+  assert.match(androidGradle, /targetSdkVersion 34/);
+  assert.match(docs, /API 36 or higher/);
+  assert.match(docs, /31 August 2026/);
+});
+
 test('native platform readiness is accurately marked not ready', () => {
   const docs = read('../../docs/mobile-platform-readiness.md');
   assert.match(docs, /Android \| NOT READY/);
