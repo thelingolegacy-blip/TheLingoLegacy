@@ -7,7 +7,7 @@ Product: THE LINGO LEGACY Flutter Universe Hub
 
 | Target | Status | Evidence |
 |---|---|---|
-| Flutter web preview | Build candidate | `scripts/cloudflare-pages-preview-build.sh` creates a web shell in the ephemeral build workspace, then runs format, analyze, tests, and a release-mode web build. |
+| Flutter web preview | PASS — preview only | Cloudflare Pages deployment `ac4c023a-e576-48fd-87e1-42251bb004a8`; 5 Dart tests passed and release-mode web build succeeded. |
 | Android | NOT READY on main | Main currently has only the app Gradle file and manifest. Draft PR #613 (`recovery/actions-startup-probe-2026-11-16`) contains a fuller Android Gradle/Kotlin/resource scaffold, but it remains unmerged and has no verified APK build or device test. |
 | iOS | NOT READY | `ios/Runner.xcodeproj/project.pbxproj.stub` and `ios/Runner/GeneratedPluginRegistrant.m.stub` are placeholders; there is no real Xcode project file or `Info.plist`. |
 | LG webOS | NOT READY | No webOS app manifest, packaging project, or remote-navigation implementation is present. |
@@ -25,6 +25,17 @@ The Cloudflare Flutter preview project sets `SKIP_DEPENDENCY_INSTALL=1` in its p
 - The existing Dart configuration test checks that placeholder/incomplete options cannot enable backend initialization.
 - PR #613 also contains a separate placeholder-based Firebase configuration candidate; reconcile that work with the current build-time-define approach before accepting either implementation.
 - No production Firebase project, service account, API key, or signing secret is added.
+
+## Flutter preview evidence
+
+- Validation branch commit: `de7f7d937e744477c34970ec18350fb52f18ac62`.
+- Cloudflare Pages preview deployment: `ac4c023a-e576-48fd-87e1-42251bb004a8`.
+- Preview URL: https://ac4c023a.lingo-flutter-firebase-preview.pages.dev
+- Flutter test result: 5 passed, 0 failed.
+- `flutter build web --release --no-wasm-dry-run`: success.
+- `flutter analyze --no-fatal-infos`: no fatal errors; 15 informational diagnostics remain.
+- Backend state: `FIREBASE_BACKEND=NOT_CONFIGURED_OFFLINE_PREVIEW_ONLY`.
+- This validates the web preview only. No APK, AAB, IPA, iOS archive, webOS package, or device test was produced. The preview URL could not be independently fetched by the public web inspection tool, so visual/device QA remains open.
 
 ## Native platform blockers
 
