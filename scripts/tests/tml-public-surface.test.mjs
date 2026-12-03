@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const html = readFileSync(new URL('../../thats-my-lingo/index.html', import.meta.url), 'utf8');
+const runtimeScripts = [
+  '../../assets/lingo-os.js',
+  '../../assets/studio-grade.js',
+  '../../assets/premium-studio-refresh.js',
+  '../../studio/runtime/studio-runtime.js',
+  '../../studio/runtime/studio-surface.js',
+].map(path => readFileSync(new URL(path, import.meta.url), 'utf8'));
+const runtimeSource = runtimeScripts.join('\n');
+
 const visible = html
   .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
   .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
@@ -33,4 +42,29 @@ test('That’s My Lingo public demo contains no founder or checkout CTA copy', (
 test('That’s My Lingo has a return path to the flagship and world directory', () => {
   assert.match(html, /href="\/"[^>]*>Legacy Home</);
   assert.match(html, /href="\/worlds\/"[^>]*>Worlds</);
+});
+
+test('That’s My Lingo demo economy stays browser-local and non-authoritative', () => {
+  assert.match(html, /localStorage\\.getItem\\('tml-engine-demo'/);
+  assert.match(html, /localStorage\\.setItem\\('tml-engine-demo'/);
+  assert.match(html, /localStorage\\.removeItem\\('tml-engine-demo'/);
+  assert.ok(html.includes('game.bank-=game.bet'));
+  assert.ok(html.includes('wagerUnits:game.bet'));
+  assert.match(html, /Not enough demo coins/);
+  assert.match(html, /500 demo coins, 10 tokens, 150 XP/);
+  assert.match(html, /Demo Coins, Loyalty Bucks, Lingo Tokens, XP, badges, and rewards have no cash value/);
+});
+
+test('That’s My Lingo runtime assets expose no network or payment-processing path', () => {
+  assert.doesNotMatch(runtimeSource, /\\bfetch\\s*\\(|XMLHttpRequest|WebSocket/);
+  assert.doesNotMatch(runtimeSource, /stripe\\.com|checkout\\.stripe\\.com|createCheckoutSession|paymentIntent|payment_intents|api\\/payments/i);
+  assert.match(runtimeSource, /Square integration preview only\\. No Square account or payment processing is connected/);
+  assert.match(runtimeSource, /Stripe Lane · disabled/);
+});
+
+test('That’s My Lingo loads only same-origin local scripts', () => {
+  const sources = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)].map(match => match[1]);
+  assert.ok(sources.length > 0);
+  assert.ok(sources.every(src => src.startsWith('/')));
+  assert.ok(!sources.some(src => /^https?:/i.test(src)));
 });
