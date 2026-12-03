@@ -27,6 +27,9 @@ test('Cloudflare Pages script builds web and conditionally attempts Android debu
   const script = read('../../scripts/cloudflare-pages-preview-build.sh');
   assert.ok(script.includes('node --test scripts/tests/mobile-platform-readiness.test.mjs'));
   assert.ok(script.includes('flutter create --platforms=web'));
+  assert.ok(script.includes('flutter create --platforms=android --no-pub .'));
+  assert.ok(script.includes('ANDROID_DEBUG_APK_BUILD=SKIPPED_GRADLE_WRAPPER_UNAVAILABLE'));
+  assert.ok(script.includes('ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_SCAFFOLD_DRIFT'));
   assert.ok(script.includes('flutter analyze'));
   assert.ok(script.includes('flutter test'));
   assert.ok(script.includes('flutter build web --release'));
