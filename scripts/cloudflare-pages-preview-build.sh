@@ -41,6 +41,25 @@ flutter analyze --no-fatal-infos lib test
 flutter test
 flutter build web --release --no-wasm-dry-run
 
+# Attempt a debug-only Android build when the preview image has the required SDK.
+# Release signing and store artifacts remain disabled.
+SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+echo "JAVA_BIN=$(command -v java || true)"
+echo "ANDROID_SDK_ROOT=${SDK_ROOT:-unset}"
+if command -v java >/dev/null 2>&1 \
+  && [ -n "$SDK_ROOT" ] \
+  && [ -d "$SDK_ROOT/platforms/android-36" ] \
+  && [ -d "$SDK_ROOT/build-tools/36.0.0" ]; then
+  if flutter build apk --debug --no-pub; then
+    echo "ANDROID_DEBUG_APK_BUILD=PASS"
+  else
+    android_status=$?
+    echo "ANDROID_DEBUG_APK_BUILD=FAIL exit=$android_status"
+  fi
+else
+  echo "ANDROID_DEBUG_APK_BUILD=SKIPPED_ANDROID_SDK_UNAVAILABLE"
+fi
+
 test -s build/web/index.html
 printf 'LINGO_FLUTTER_WEB_PREVIEW_BUILD=PASS\n'
 printf 'FIREBASE_BACKEND=NOT_CONFIGURED_OFFLINE_PREVIEW_ONLY\n'
