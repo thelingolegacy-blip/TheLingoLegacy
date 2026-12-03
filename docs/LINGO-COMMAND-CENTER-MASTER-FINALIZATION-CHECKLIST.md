@@ -146,3 +146,14 @@ The documentation branch is included by two existing Cloudflare Pages preview pr
 - Both projects have `production_deployments_enabled=false`; these are preview-only project configurations.
 
 This demonstrates that a documentation-only commit is triggering preview deployment records in unrelated Pages projects because their branch/path filters are broad. No production deployment occurred. Review the path filters so the Command Center source path is isolated from unrelated Flutter previews and documentation-only changes do not enqueue unnecessary builds. Do not change Pages project settings in this audit.
+
+
+### Staging runtime binding and observability inventory — 2026-12-03
+
+Read-only Worker settings:
+- `lingo-saaae-staging`: compatibility date `2026-11-30`; bindings are AI `AI`, D1 `SAAAE_DB` → `4c71de27-8d07-442b-9e44-530455b9b46a`, and Durable Object namespace `SAAAE_SESSIONS` → `1b79c4619cf84194ac5f3c6304374f23`, class `SAAAEControlSession`.
+- `lingo-studio-control-center-staging`: compatibility date `2026-11-02`; returned bindings array is empty. This is consistent with its local-only UI prototype status; it is not wired to the SAAAE service, D1, or Durable Objects.
+- Production Worker `thelingolegacyv-5`: returned bindings remain only ASSETS, CANONICAL_DOMAIN and PUBLIC_SITE_URL; no production runtime change was made.
+- All three returned settings show `logpush=false` and no tail consumers. Centralized Worker telemetry / tail-based evidence collection is therefore not configured in these settings. This is an observability gap to address in staging with privacy-safe structured logs and redaction before any production design is proposed.
+
+Do not copy SAAAE staging database or Durable Object bindings into the UI Worker. The Command Center should call a narrowly scoped, authenticated SAAAE control API through the dedicated Access boundary; no browser-side provider secrets or direct privileged D1/DO access.
