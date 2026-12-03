@@ -105,7 +105,18 @@ async function audit(env, principal, eventType, decision, correlationId, actionD
 async function authenticatedContext(request, env, operation) {
   let identity;
   try { identity = await verifyAccessJwt(request); }
-  catch { return { response: json({ ok: false, code: "AUTHENTICATION_REQUIRED" }, 401) }; }
+  catch (error) {
+    const correlationId = crypto.randomUUID();
+    const reason = typeof error?.message === "string" && /^[A-Z0-9_]+$/.test(error.message)
+      ? error.message
+      : "TOKEN_MALFORMED";
+    try {
+      await audit(env, null, "SAAAE_AUTHENTICATION_FAILED", "deny", correlationId, null, { reason });
+    } catch {
+      return { response: json({ ok: false, code: "AUDIT_STORE_UNAVAILABLE", request_id: correlationId }, 503) };
+    }
+    return { response: json({ ok: false, code: "AUTHENTICATION_REQUIRED", request_id: correlationId }, 401) };
+  }
   let principal;
   try { principal = await resolvePrincipal(env, identity); }
   catch { return { response: json({ ok: false, code: "IDENTITY_STORE_UNAVAILABLE" }, 503) }; }
