@@ -34,3 +34,15 @@ Focused named test scripts remain available for diagnosis.
 - Node tests, Cloudflare Pages preview execution, GitHub Actions execution, and independent review remain pending.
 - The Pages project is preview-only: production_deployments_enabled=false; preview and production fail_open=false.
 - No Worker, DNS, route, production, payment, or database setting was changed by this source repair.
+
+## Follow-up preview execution findings
+
+The first preview run after the JSON repair (deployment 10fe335d-659a-488c-b2ed-baefd7fd32f7) successfully parsed package.json and executed the aggregate Node test command. It exposed two test defects:
+1. worker-rate-limit.test.mjs imported worker.js through a data: URL, which broke its relative import of the shared public-path security module; its bucket-saturation loop also reused one edge IP despite the Worker limiting by edge IP.
+2. world-directory-canon.test.mjs rejected any archive mention of House of Avalon even though the page correctly states that it remains a separate historical archive and is not current brand guidance.
+
+Follow-up repairs on this branch:
+- use a file URL for the Worker module import and distinct edge-IP keys for the bounded-bucket fixture;
+- assert that the archive reference is explicitly historical and not a current-brand heading.
+
+These fixes are source changes only. A new preview build is required to establish the updated suite result.
