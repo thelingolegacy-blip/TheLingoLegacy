@@ -68,7 +68,6 @@ jobs:
           PY
           )"
           test -n "$RUNNER_ID" && test "$RUNNER_ID" != "0"
-          test -n "$RUNNER_ID" && test "$RUNNER_ID" != "0"
           test "$RUNNER_NAME" = "lingo-legacy-g02"
           test "$RUNNER_OS_VALUE" = "Linux"
           test "$RUNNER_ARCH_VALUE" = "X64"
