@@ -255,8 +255,19 @@ jobs:
           if isinstance(jobs,list):
               summaries=[]
               for j in jobs:
-                  summaries.append({k:j.get(k) for k in ("id","name","status","conclusion","runner_id","runner_name","runner_group_id","runner_group_name","labels","head_sha","steps")})
+                  summaries.append({k:j.get(k) for k in ("id","run_id","run_attempt","name","status","conclusion","runner_id","runner_name","runner_group_id","runner_group_name","labels","head_sha","steps")})
           (root/"provider-job-summary.json").write_text(json.dumps(summaries,indent=2)+"\n")
+          run_sha=run.get("head_sha")
+          job_correlation_mismatches=[]
+          missing_job_sha_count=0
+          if isinstance(jobs,list):
+              for j in jobs:
+                  mismatch={"job_id":j.get("id")}
+                  if j.get("run_id") not in (None,int(os.environ["TARGET_RUN_ID"])): mismatch["run_id"]=j.get("run_id")
+                  if j.get("run_attempt") not in (None,int(os.environ["TARGET_RUN_ATTEMPT"])): mismatch["run_attempt"]=j.get("run_attempt")
+                  if run_sha and j.get("head_sha") and j.get("head_sha") != run_sha: mismatch["head_sha"]=j.get("head_sha")
+                  if not j.get("head_sha"): missing_job_sha_count+=1
+                  if len(mismatch)>1: job_correlation_mismatches.append(mismatch)
           status={"schema":"g02-historical-observation/v1","classification":"DIAGNOSTIC_ONLY_READ_ONLY",
             "evidence_ticket":os.environ.get("EVIDENCE_TICKET",""),"repository":os.environ.get("REPOSITORY",""),
             "target_run_id":os.environ["TARGET_RUN_ID"],"target_run_attempt":os.environ["TARGET_RUN_ATTEMPT"],
@@ -266,6 +277,7 @@ jobs:
             "finding":finding,"run_metadata_retrieved":flags.get("run_metadata_retrieved",False),
             "attempt_metadata_retrieved":flags.get("attempt_metadata_retrieved",False),
             "jobs_retrieved":flags.get("jobs_retrieved",False),"job_count":len(jobs) if isinstance(jobs,list) else None,
+            "job_correlation_mismatches":job_correlation_mismatches,"jobs_missing_head_sha":missing_job_sha_count,
             "jobs_with_positive_runner_id":sum(1 for j in jobs if isinstance(j.get("runner_id"),int) and j["runner_id"]>0) if isinstance(jobs,list) else None,
             "artifacts_retrieved":flags.get("artifacts_retrieved",False),"artifact_count":len(artifacts) if isinstance(artifacts,list) else None,
             "g02_disposition":"UNVERIFIED","acceptance_granted":False,"runner_activation_authorized":False,
