@@ -45,21 +45,28 @@ test('That’s My Lingo has a return path to the flagship and world directory', 
 });
 
 test('That’s My Lingo demo economy stays browser-local and non-authoritative', () => {
-  assert.match(html, /localStorage\\.getItem\\('tml-engine-demo'/);
-  assert.match(html, /localStorage\\.setItem\\('tml-engine-demo'/);
-  assert.match(html, /localStorage\\.removeItem\\('tml-engine-demo'/);
+  assert.ok(html.includes("localStorage.getItem('tml-engine-demo'"));
+  assert.ok(html.includes("localStorage.setItem('tml-engine-demo'"));
+  assert.ok(html.includes("localStorage.removeItem('tml-engine-demo'"));
   assert.ok(html.includes('game.bank-=game.bet'));
   assert.ok(html.includes('wagerUnits:game.bet'));
-  assert.match(html, /Not enough demo coins/);
-  assert.match(html, /500 demo coins, 10 tokens, 150 XP/);
-  assert.match(html, /Demo Coins, Loyalty Bucks, Lingo Tokens, XP, badges, and rewards have no cash value/);
+  assert.ok(html.includes('Not enough demo coins'));
+  assert.ok(html.includes('500 demo coins, 10 tokens, 150 XP'));
+  assert.ok(html.includes('Demo Coins, Loyalty Bucks, Lingo Tokens, XP, badges, and rewards have no cash value'));
 });
 
 test('That’s My Lingo runtime assets expose no network or payment-processing path', () => {
-  assert.doesNotMatch(runtimeSource, /\\bfetch\\s*\\(|XMLHttpRequest|WebSocket/);
-  assert.doesNotMatch(runtimeSource, /stripe\\.com|checkout\\.stripe\\.com|createCheckoutSession|paymentIntent|payment_intents|api\\/payments/i);
-  assert.match(runtimeSource, /Square integration preview only\\. No Square account or payment processing is connected/);
-  assert.match(runtimeSource, /Stripe Lane · disabled/);
+  assert.ok(!runtimeSource.includes('fetch('));
+  assert.ok(!runtimeSource.includes('XMLHttpRequest'));
+  assert.ok(!runtimeSource.includes('WebSocket'));
+  assert.ok(!runtimeSource.includes('stripe.com'));
+  assert.ok(!runtimeSource.includes('checkout.stripe.com'));
+  assert.ok(!runtimeSource.includes('createCheckoutSession'));
+  assert.ok(!runtimeSource.includes('paymentIntent'));
+  assert.ok(!runtimeSource.includes('payment_intents'));
+  assert.ok(!runtimeSource.includes('/api/payments'));
+  assert.ok(runtimeSource.includes('Square integration preview only. No Square account or payment processing is connected'));
+  assert.ok(runtimeSource.includes('Stripe Lane · disabled'));
 });
 
 test('That’s My Lingo loads only same-origin local scripts', () => {
