@@ -136,3 +136,13 @@ Read-only Cloudflare checks now establish:
 - The generic Cloudflare Access application `All Workers` (`23f8af94-4573-46af-8774-e245d01d6ece`) has a 168-hour session and two allow policies with no MFA requirement: account-member inclusion and a single named operator email. It governs the generic Workers preview URL surface, not the dedicated SAAAE custom-host policy.
 
 **Security disposition:** do not put privileged command operations, secrets, production mutations or confidential evidence behind the generic Workers preview policy. Do not broaden the existing SAAAE app to cover unrelated Worker previews. Before live Command Center integration, establish a dedicated staging hostname, dedicated Access application, exact operator allowlist, required MFA, short session, and fail-closed routing; then validate allowed and denied sessions. Keep the present local-demo Worker non-privileged until that boundary is proven. No Access policy, DNS, Worker route, Worker deployment or production resource was modified by this audit.
+
+
+### Preview build routing evidence — 2026-12-03 05:14 UTC
+
+The documentation branch is included by two existing Cloudflare Pages preview projects:
+- `lingo-execution-center-preview` builds from `studio-sites/execution-center/**`, with preview branch include `feat/execution-center-hq-preview-2026-11-19`; its latest deployment record now references this branch commit, but the deployment stage is still `queued` / `idle` (no build or deploy stage started).
+- `lingo-flutter-firebase-preview` also includes the documentation branch through its broad preview-branch and path filters; its latest deployment record is likewise `queued` / `idle`.
+- Both projects have `production_deployments_enabled=false`; these are preview-only project configurations.
+
+This demonstrates that a documentation-only commit is triggering preview deployment records in unrelated Pages projects because their branch/path filters are broad. No production deployment occurred. Review the path filters so the Command Center source path is isolated from unrelated Flutter previews and documentation-only changes do not enqueue unnecessary builds. Do not change Pages project settings in this audit.
