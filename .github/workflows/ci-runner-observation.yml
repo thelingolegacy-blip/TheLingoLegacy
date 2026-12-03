@@ -247,12 +247,14 @@ jobs:
           jobs=json.loads((root/"target-jobs.json").read_text()) if (root/"target-jobs.json").exists() else None
           artifacts=json.loads((root/"target-artifacts.json").read_text()) if (root/"target-artifacts.json").exists() else None
           path=run.get("path","")
+          workflow_name=run.get("name","")
           if not flags.get("run_metadata_retrieved"): finding="TARGET_RUN_UNAVAILABLE_OR_UNVERIFIED"
           elif not flags.get("jobs_retrieved"): finding="JOB_COLLECTION_UNAVAILABLE_OR_INCOMPLETE"
           elif jobs==[]: finding="NO_PROVIDER_JOB_RECORD"
           else: finding="PROVIDER_JOB_RECORDS_FOUND_REQUIRES_REVIEW"
-          summaries=[]
+          summaries=None
           if isinstance(jobs,list):
+              summaries=[]
               for j in jobs:
                   summaries.append({k:j.get(k) for k in ("id","name","status","conclusion","runner_id","runner_name","runner_group_id","runner_group_name","labels","head_sha","steps")})
           (root/"provider-job-summary.json").write_text(json.dumps(summaries,indent=2)+"\n")
@@ -260,7 +262,8 @@ jobs:
             "evidence_ticket":os.environ.get("EVIDENCE_TICKET",""),"repository":os.environ.get("REPOSITORY",""),
             "target_run_id":os.environ["TARGET_RUN_ID"],"target_run_attempt":os.environ["TARGET_RUN_ATTEMPT"],
             "captured_at_utc":datetime.now(timezone.utc).isoformat(),"target_workflow_path":path or None,
-            "target_is_g02_workflow":("g02" in path.lower() or "sentinel" in path.lower()),
+            "target_workflow_name":workflow_name or None,
+            "target_is_g02_workflow":("g02" in (path+" "+workflow_name).lower() or "sentinel" in (path+" "+workflow_name).lower()),
             "finding":finding,"run_metadata_retrieved":flags.get("run_metadata_retrieved",False),
             "attempt_metadata_retrieved":flags.get("attempt_metadata_retrieved",False),
             "jobs_retrieved":flags.get("jobs_retrieved",False),"job_count":len(jobs) if isinstance(jobs,list) else None,
@@ -270,6 +273,7 @@ jobs:
             "quarantine_removed":False,"production_authorized":False,
             "limitations":["Hosted observation does not prove G02 host health.","Provider job runner_id/name are authoritative; in-job context is not identity proof.",
               "Missing API response is not an empty collection.","Raw logs and artifact archives are not republished.",
+              "Artifact listing is run-scoped; attempt association is not assumed unless provider metadata supports it.",
               "Artifact files are listed and archive integrity checked, but contents are not extracted or accepted.",
               "Observer success does not satisfy G02 acceptance."]}
           (root/"retrieval-status.json").write_text(json.dumps(status,indent=2)+"\n")
