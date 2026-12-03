@@ -157,3 +157,12 @@ Read-only Worker settings:
 - All three returned settings show `logpush=false` and no tail consumers. Centralized Worker telemetry / tail-based evidence collection is therefore not configured in these settings. This is an observability gap to address in staging with privacy-safe structured logs and redaction before any production design is proposed.
 
 Do not copy SAAAE staging database or Durable Object bindings into the UI Worker. The Command Center should call a narrowly scoped, authenticated SAAAE control API through the dedicated Access boundary; no browser-side provider secrets or direct privileged D1/DO access.
+
+
+### Correction: Execution Center Pages Function exists
+
+A deeper source-tree inspection found `studio-sites/execution-center/functions/api/snapshot.js` on the existing Execution Center preview branch. This corrects the earlier provisional statement that no backend route had been established. The Pages Function does provide a server-side `GET /api/snapshot` endpoint.
+
+Its current contract is deliberately public/read-only: it fetches the public GitHub API for Core main, recent Actions runs and open PRs, and probes public GET endpoints on `thelingolegacy.com` (`/healthz`, `/api/v1/platform/status`, `/api/v1/platform/gates`); it also reads public `firebase.json` and `.firebaserc`. It uses no GitHub token, Cloudflare account API credentials, SAAAE Access JWT, or private repository/runner administration. Failed requests are retained as explicit source errors.
+
+**Updated disposition:** Execution Center HQ is more than a static mockup: it has an existing public, read-only Pages Function and can serve as the unified portfolio overview shell. It is still not a privileged control plane and cannot independently verify Cloudflare account resources, private runner assignments, SAAAE authorization/audit, MFA login outcomes, or production release approvals. Preserve this read-only endpoint and add privileged evidence only through a separately authenticated server-side SAAAE API after Access and authorization acceptance. Do not move provider secrets to the browser or expose privileged mutations through `/api/snapshot`.
