@@ -1,4 +1,5 @@
 // This suite documents the current preview-only platform state; update it as native scaffolds are completed.
+// Keep Gradle targetSdk assertions aligned with the actual DSL key.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
