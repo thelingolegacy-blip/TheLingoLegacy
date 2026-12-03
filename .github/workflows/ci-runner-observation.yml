@@ -273,10 +273,10 @@ jobs:
           attempt_meta=json.loads((root/"target-attempt.json").read_text()) if (root/"target-attempt.json").exists() else {}
           target_is_g02=("g02" in (path+" "+workflow_name).lower() or "sentinel" in (path+" "+workflow_name).lower())
           if not flags.get("run_metadata_retrieved"): finding="TARGET_RUN_UNAVAILABLE_OR_UNVERIFIED"
-          elif not target_is_g02: finding="GENERIC_HISTORICAL_CI_DIAGNOSTIC_NOT_G02"
           elif not flags.get("attempt_metadata_retrieved"): finding="TARGET_ATTEMPT_UNAVAILABLE_OR_UNVERIFIED"
           elif not attempt_meta.get("identity_verified",False): finding="TARGET_ATTEMPT_IDENTITY_UNVERIFIED"
           elif not flags.get("jobs_retrieved"): finding="JOB_COLLECTION_UNAVAILABLE_OR_INCOMPLETE"
+          elif not target_is_g02: finding="GENERIC_HISTORICAL_CI_DIAGNOSTIC_NOT_G02"
           elif jobs==[]: finding="NO_PROVIDER_JOB_RECORD"
           else: finding="PROVIDER_JOB_RECORDS_FOUND_REQUIRES_REVIEW"
           summaries=None
