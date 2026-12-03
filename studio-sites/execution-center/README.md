@@ -10,8 +10,8 @@ This is the current-main, preview-only rebuild of the LINGO operating evidence d
 
 ## Build
 Cloudflare Pages root: `studio-sites/execution-center`.
-Build command: `mkdir -p dist && cp index.html dist/index.html`.
-Output directory: `dist`.
+No build command is required for this static HTML project.
+Output directory: `.` (the project root).
 The Pages Functions runtime discovers `functions/api/snapshot.js` at the project root.
 
 ## Security boundary
