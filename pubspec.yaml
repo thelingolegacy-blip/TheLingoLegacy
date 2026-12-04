@@ -1,5 +1,5 @@
 name: lingo_legacy
-description: "The Lingo Legacy entertainment-only casino game platform with Flutter mobile app"
+description: "The Lingo Legacy multi-world entertainment and community app. Offline preview only; no wagering, cash-out, or prize redemption."
 publish_to: "none"
 
 version: 1.0.0+1
