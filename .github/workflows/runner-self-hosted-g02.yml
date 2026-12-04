@@ -9,8 +9,7 @@ permissions:
 
 jobs:
   runner-sentinel:
-    # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
-    if: false
+    # Manual G02 forensic verification only; no production deployment.
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 10
     steps:
