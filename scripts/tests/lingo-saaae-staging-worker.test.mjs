@@ -1,3 +1,4 @@
+// Regression guard: keep the imported Worker binding distinct from source text.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
