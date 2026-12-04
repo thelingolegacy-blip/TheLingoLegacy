@@ -1,41 +1,65 @@
+// Regression guard: keep the imported Worker binding distinct from source text.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
+import worker, { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
 
-const worker = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
+const workerSource = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sql', import.meta.url), 'utf8');
+const accessPolicy = JSON.parse(await readFile(new URL('../../cloudflare/access/lingo-saaae-staging.policy.json', import.meta.url), 'utf8'));
 
 test('staging Worker pins Cloudflare Access issuer, audience, and operator allowlist', () => {
-  assert.match(worker, /morning-pine-9393\.cloudflareaccess\.com/);
-  assert.match(worker, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
-  assert.match(worker, /thelingolegacy@gmail\.com/);
-  assert.match(worker, /therealzavione@thelingolegacy\.com/);
-  assert.match(worker, /RSASSA-PKCS1-v1_5/);
+  assert.match(workerSource, /header\.alg !== "RS256"/);
+  assert.match(workerSource, /claims\.iss !== ISSUER/);
+  assert.match(workerSource, /aud\.includes\(ACCESS_AUD\)/);
+  assert.match(workerSource, /claims\.exp <= now/);
+  assert.match(workerSource, /claims\.nbf > now \+ 30/);
+  assert.match(workerSource, /claims\.iat > now \+ 60/);
+  assert.match(workerSource, /claims\.sub !== "string"/);
+  assert.match(workerSource, /crypto\.subtle\.verify\("RSASSA-PKCS1-v1_5"/);
+  assert.match(workerSource, /ALLOWED_EMAILS\.has\(email\)/);
+  assert.match(workerSource, /morning-pine-9393\.cloudflareaccess\.com/);
+  assert.match(workerSource, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
+  assert.match(workerSource, /thelingolegacy@gmail\.com/);
+  assert.match(workerSource, /therealzavione@thelingolegacy\.com/);
+  assert.match(workerSource, /RSASSA-PKCS1-v1_5/);
 });
 
 test('staging inference uses the approved Workers AI model with hard request limits', () => {
-  assert.match(worker, /@cf\/openai\/gpt-oss-20b/);
-  assert.match(worker, /DAILY_REQUEST_LIMIT = 20/);
-  assert.match(worker, /max_tokens: 384/);
-  assert.match(worker, /MAX_MESSAGE_CHARS = 1200/);
-  assert.match(worker, /INFERENCE_UNAVAILABLE_OR_FREE_QUOTA_EXHAUSTED/);
+  assert.deepEqual(accessPolicy.policy.require, [{ auth_method: { auth_method: 'mfa' } }]);
+  assert.deepEqual(accessPolicy.policy.exclude, []);
+  assert.deepEqual(accessPolicy.policy.include.map(x => x.email.email).sort(), [
+    'thelingolegacy@gmail.com',
+    'therealzavione@thelingolegacy.com'
+  ].sort());
+  assert.equal(accessPolicy.policy.decision, 'allow');
+  assert.match(workerSource, /@cf\/openai\/gpt-oss-20b/);
+  assert.match(workerSource, /DAILY_REQUEST_LIMIT = 20/);
+  assert.match(workerSource, /max_tokens: 384/);
+  assert.match(workerSource, /MAX_MESSAGE_CHARS = 1200/);
+  assert.match(workerSource, /INFERENCE_UNAVAILABLE_OR_FREE_QUOTA_EXHAUSTED/);
 });
 
 test('staging Worker requires SAAAE grants and fails closed when stores are unavailable', () => {
-  assert.match(worker, /command-center:read/);
-  assert.match(worker, /asklingo:query/);
-  assert.match(worker, /SAAAE_PERMISSION_DENIED/);
-  assert.match(worker, /POLICY_STORE_UNAVAILABLE/);
-  assert.match(worker, /AUDIT_OR_SESSION_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /environment = 'staging'/);
+  assert.match(workerSource, /status = 'active'/);
+  assert.match(workerSource, /not_before <= \?/);
+  assert.match(workerSource, /expires_at > \?/);
+  assert.match(workerSource, /IDENTITY_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /POLICY_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /AUDIT_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /command-center:read/);
+  assert.match(workerSource, /asklingo:query/);
+  assert.match(workerSource, /SAAAE_PERMISSION_DENIED/);
+  assert.match(workerSource, /AUDIT_OR_SESSION_STORE_UNAVAILABLE/);
 });
 
 test('staging Worker does not persist prompt bodies or expose arbitrary execution', () => {
-  assert.match(worker, /actionDigest/);
-  assert.match(worker, /promptPersistence: false/);
-  assert.match(worker, /commandExecution: false/);
-  assert.doesNotMatch(worker, /child_process|new Function|eval\(/);
-  assert.doesNotMatch(worker, /CREATE TABLE IF NOT EXISTS conversations/i);
+  assert.match(workerSource, /actionDigest/);
+  assert.match(workerSource, /promptPersistence: false/);
+  assert.match(workerSource, /commandExecution: false/);
+  assert.doesNotMatch(workerSource, /child_process|new Function|eval\(/);
+  assert.doesNotMatch(workerSource, /CREATE TABLE IF NOT EXISTS conversations/i);
 });
 
 test('staging migration constrains grants to staging and audit events to append-only', () => {
@@ -71,4 +95,49 @@ test('Durable Object stores session metadata only and rejects malformed touch re
     body: JSON.stringify({ sessionId: 'x', principalId: '', now: 'invalid' })
   }));
   assert.equal(invalid.status, 400);
+});
+
+
+test('failed Access authentication is audited without retaining the supplied token', async () => {
+  const auditWrites = [];
+  const db = {
+    prepare(sql) {
+      return {
+        bind(...params) {
+          return {
+            run: async () => { auditWrites.push({ sql, params }); return { success: true }; }
+          };
+        }
+      };
+    }
+  };
+  const suppliedToken = 'not-a-jwt-secret';
+  const response = await worker.fetch(new Request('https://saaae-staging.thelingolegacy.com/api/v1/ask-lingo/query', {
+    method: 'POST',
+    headers: { 'cf-access-jwt-assertion': suppliedToken, 'content-type': 'application/json' },
+    body: JSON.stringify({ message: 'test', mode: 'ASK' })
+  }), { SAAAE_DB: db });
+  assert.equal(response.status, 401);
+  const result = await response.json();
+  assert.equal(result.code, 'AUTHENTICATION_REQUIRED');
+  assert.match(result.request_id, /^[0-9a-f-]{36}$/i);
+  assert.equal(auditWrites.length, 1);
+  assert.match(auditWrites[0].sql, /INSERT INTO audit_events/);
+  assert.ok(auditWrites[0].params.includes('SAAAE_AUTHENTICATION_FAILED'));
+  assert.ok(auditWrites[0].params.includes('deny'));
+  const serializedAudit = JSON.stringify(auditWrites[0]);
+  assert.ok(!serializedAudit.includes(suppliedToken));
+  const metadata = JSON.parse(auditWrites[0].params.at(-1));
+  assert.equal(metadata.reason, 'AUTHENTICATION_REQUIRED');
+});
+
+test('failed Access authentication fails closed when the audit store is unavailable', async () => {
+  const db = { prepare() { return { bind() { return { run: async () => { throw new Error('store unavailable'); } }; } }; } };
+  const response = await worker.fetch(new Request('https://saaae-staging.thelingolegacy.com/api/v1/ask-lingo/query', {
+    method: 'POST',
+    headers: { 'cf-access-jwt-assertion': 'malformed', 'content-type': 'application/json' },
+    body: JSON.stringify({ message: 'test', mode: 'ASK' })
+  }), { SAAAE_DB: db });
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'AUDIT_STORE_UNAVAILABLE');
 });
