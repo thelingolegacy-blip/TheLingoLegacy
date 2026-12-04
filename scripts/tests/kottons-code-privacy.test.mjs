@@ -24,9 +24,9 @@ test('KottonsCode public story copy is fictional-only and contains no real famil
 test('all child-facing KottonsCode pages avoid personal-data collection and embedded analytics', () => {
   for (const path of publicPages) {
     const html = read(path);
-    assert.doesNotMatch(html, /<form\\b|<input\\b|parentEmail|childProfile|birthDate|dateOfBirth|guardianEmail|phoneNumber|homeAddress/i, path);
-    assert.doesNotMatch(html, /mailto:|[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i, path);
-    assert.doesNotMatch(html, /(?:\\+?1[\\s.-]?)?\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}/i, path);
-    assert.doesNotMatch(html, /_vercel\\/insights|window\\.va|gtag|google-analytics|segment|mixpanel|amplitude/i, path);
+    assert.doesNotMatch(html, /<form\b|<input\b|parentEmail|childProfile|birthDate|dateOfBirth|guardianEmail|phoneNumber|homeAddress/i, path);
+    assert.doesNotMatch(html, /mailto:|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, path);
+    assert.doesNotMatch(html, /(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/i, path);
+    assert.doesNotMatch(html, /_vercel\/insights|window\.va|gtag|google-analytics|segment|mixpanel|amplitude/i, path);
   }
 });
