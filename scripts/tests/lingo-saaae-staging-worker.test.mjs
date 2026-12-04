@@ -3,25 +3,25 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import worker, { SAAAEControlSession } from '../../cloudflare/workers/lingo-saaae-staging.js';
 
-const worker = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
+const workerSource = await readFile(new URL('../../cloudflare/workers/lingo-saaae-staging.js', import.meta.url), 'utf8');
 const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sql', import.meta.url), 'utf8');
 const accessPolicy = JSON.parse(await readFile(new URL('../../cloudflare/access/lingo-saaae-staging.policy.json', import.meta.url), 'utf8'));
 
 test('staging Worker pins Cloudflare Access issuer, audience, and operator allowlist', () => {
-  assert.match(worker, /header\.alg !== "RS256"/);
-  assert.match(worker, /claims\.iss !== ISSUER/);
-  assert.match(worker, /aud\.includes\(ACCESS_AUD\)/);
-  assert.match(worker, /claims\.exp <= now/);
-  assert.match(worker, /claims\.nbf > now \+ 30/);
-  assert.match(worker, /claims\.iat > now \+ 60/);
-  assert.match(worker, /claims\.sub !== "string"/);
-  assert.match(worker, /crypto\.subtle\.verify\("RSASSA-PKCS1-v1_5"/);
-  assert.match(worker, /ALLOWED_EMAILS\.has\(email\)/);
-  assert.match(worker, /morning-pine-9393\.cloudflareaccess\.com/);
-  assert.match(worker, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
-  assert.match(worker, /thelingolegacy@gmail\.com/);
-  assert.match(worker, /therealzavione@thelingolegacy\.com/);
-  assert.match(worker, /RSASSA-PKCS1-v1_5/);
+  assert.match(workerSource, /header\\.alg !== "RS256"/);
+  assert.match(workerSource, /claims\\.iss !== ISSUER/);
+  assert.match(workerSource, /aud\\.includes\\(ACCESS_AUD\\)/);
+  assert.match(workerSource, /claims\\.exp <= now/);
+  assert.match(workerSource, /claims\\.nbf > now \\+ 30/);
+  assert.match(workerSource, /claims\\.iat > now \\+ 60/);
+  assert.match(workerSource, /claims\\.sub !== "string"/);
+  assert.match(workerSource, /crypto\\.subtle\\.verify\\("RSASSA-PKCS1-v1_5"/);
+  assert.match(workerSource, /ALLOWED_EMAILS\\.has\\(email\\)/);
+  assert.match(workerSource, /morning-pine-9393\\.cloudflareaccess\\.com/);
+  assert.match(workerSource, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
+  assert.match(workerSource, /thelingolegacy@gmail\\.com/);
+  assert.match(workerSource, /therealzavione@thelingolegacy\\.com/);
+  assert.match(workerSource, /RSASSA-PKCS1-v1_5/);
 });
 
 test('staging inference uses the approved Workers AI model with hard request limits', () => {
@@ -32,38 +32,37 @@ test('staging inference uses the approved Workers AI model with hard request lim
     'therealzavione@thelingolegacy.com'
   ].sort());
   assert.equal(accessPolicy.policy.decision, 'allow');
-  assert.match(worker, /@cf\/openai\/gpt-oss-20b/);
-  assert.match(worker, /DAILY_REQUEST_LIMIT = 20/);
-  assert.match(worker, /max_tokens: 384/);
-  assert.match(worker, /MAX_MESSAGE_CHARS = 1200/);
-  assert.match(worker, /INFERENCE_UNAVAILABLE_OR_FREE_QUOTA_EXHAUSTED/);
+  assert.match(workerSource, /@cf\\/openai\\/gpt-oss-20b/);
+  assert.match(workerSource, /DAILY_REQUEST_LIMIT = 20/);
+  assert.match(workerSource, /max_tokens: 384/);
+  assert.match(workerSource, /MAX_MESSAGE_CHARS = 1200/);
+  assert.match(workerSource, /INFERENCE_UNAVAILABLE_OR_FREE_QUOTA_EXHAUSTED/);
 });
 
 test('staging Worker requires SAAAE grants and fails closed when stores are unavailable', () => {
-  assert.match(worker, /environment = 'staging'/);
-  assert.match(worker, /status = 'active'/);
-  assert.match(worker, /not_before <= \?/);
-  assert.match(worker, /expires_at > \?/);
-  assert.match(worker, /IDENTITY_STORE_UNAVAILABLE/);
-  assert.match(worker, /POLICY_STORE_UNAVAILABLE/);
-  assert.match(worker, /AUDIT_STORE_UNAVAILABLE/);
-  assert.match(worker, /command-center:read/);
-  assert.match(worker, /asklingo:query/);
-  assert.match(worker, /SAAAE_PERMISSION_DENIED/);
-  assert.match(worker, /POLICY_STORE_UNAVAILABLE/);
-  assert.match(worker, /AUDIT_OR_SESSION_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /environment = 'staging'/);
+  assert.match(workerSource, /status = 'active'/);
+  assert.match(workerSource, /not_before <= \\?/);
+  assert.match(workerSource, /expires_at > \\?/);
+  assert.match(workerSource, /IDENTITY_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /POLICY_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /AUDIT_STORE_UNAVAILABLE/);
+  assert.match(workerSource, /command-center:read/);
+  assert.match(workerSource, /asklingo:query/);
+  assert.match(workerSource, /SAAAE_PERMISSION_DENIED/);
+  assert.match(workerSource, /AUDIT_OR_SESSION_STORE_UNAVAILABLE/);
 });
 
 test('staging Worker does not persist prompt bodies or expose arbitrary execution', () => {
-  assert.match(worker, /actionDigest/);
-  assert.match(worker, /promptPersistence: false/);
-  assert.match(worker, /commandExecution: false/);
-  assert.doesNotMatch(worker, /child_process|new Function|eval\(/);
-  assert.doesNotMatch(worker, /CREATE TABLE IF NOT EXISTS conversations/i);
+  assert.match(workerSource, /actionDigest/);
+  assert.match(workerSource, /promptPersistence: false/);
+  assert.match(workerSource, /commandExecution: false/);
+  assert.doesNotMatch(workerSource, /child_process|new Function|eval\\(/);
+  assert.doesNotMatch(workerSource, /CREATE TABLE IF NOT EXISTS conversations/i);
 });
 
 test('staging migration constrains grants to staging and audit events to append-only', () => {
-  assert.match(migration, /CHECK \(environment = 'staging'\)/);
+  assert.match(migration, /CHECK \\(environment = 'staging'\\)/);
   assert.match(migration, /audit_events_no_update/);
   assert.match(migration, /audit_events_no_delete/);
   assert.match(migration, /approver_principal_id <> requester_principal_id/);
