@@ -1,0 +1,30 @@
+name: LINGO CI Recovery Probe
+
+on:
+  push:
+    branches:
+      - recovery/ci-probe-2026-12-04
+
+permissions:
+  contents: read
+
+jobs:
+  runner-smoke:
+    name: Minimal GitHub-hosted runner admission check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Record runner and source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${GITHUB_RUN_ID}"
+          test -n "${GITHUB_SHA}"
+          test -n "${RUNNER_NAME}"
+          test "${RUNNER_OS}" = "Linux"
+          test "${RUNNER_ARCH}" = "X64"
+          echo "workflow_admission=PASS"
+          echo "run_id=${GITHUB_RUN_ID}"
+          echo "commit=${GITHUB_SHA}"
+          echo "runner_os=${RUNNER_OS}"
+          echo "runner_arch=${RUNNER_ARCH}"
