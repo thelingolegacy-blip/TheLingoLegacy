@@ -8,19 +8,19 @@ const migration = await readFile(new URL('../../migrations/0001_saaae_staging.sq
 const accessPolicy = JSON.parse(await readFile(new URL('../../cloudflare/access/lingo-saaae-staging.policy.json', import.meta.url), 'utf8'));
 
 test('staging Worker pins Cloudflare Access issuer, audience, and operator allowlist', () => {
-  assert.match(workerSource, /header\\.alg !== "RS256"/);
-  assert.match(workerSource, /claims\\.iss !== ISSUER/);
-  assert.match(workerSource, /aud\\.includes\\(ACCESS_AUD\\)/);
-  assert.match(workerSource, /claims\\.exp <= now/);
-  assert.match(workerSource, /claims\\.nbf > now \\+ 30/);
-  assert.match(workerSource, /claims\\.iat > now \\+ 60/);
-  assert.match(workerSource, /claims\\.sub !== "string"/);
-  assert.match(workerSource, /crypto\\.subtle\\.verify\\("RSASSA-PKCS1-v1_5"/);
-  assert.match(workerSource, /ALLOWED_EMAILS\\.has\\(email\\)/);
-  assert.match(workerSource, /morning-pine-9393\\.cloudflareaccess\\.com/);
+  assert.match(workerSource, /header\.alg !== "RS256"/);
+  assert.match(workerSource, /claims\.iss !== ISSUER/);
+  assert.match(workerSource, /aud\.includes\(ACCESS_AUD\)/);
+  assert.match(workerSource, /claims\.exp <= now/);
+  assert.match(workerSource, /claims\.nbf > now \+ 30/);
+  assert.match(workerSource, /claims\.iat > now \+ 60/);
+  assert.match(workerSource, /claims\.sub !== "string"/);
+  assert.match(workerSource, /crypto\.subtle\.verify\("RSASSA-PKCS1-v1_5"/);
+  assert.match(workerSource, /ALLOWED_EMAILS\.has\(email\)/);
+  assert.match(workerSource, /morning-pine-9393\.cloudflareaccess\.com/);
   assert.match(workerSource, /4cdb3a829a4699f1fb9ca94258dc456a838b63bd036ff906c94982358fe1310a/);
-  assert.match(workerSource, /thelingolegacy@gmail\\.com/);
-  assert.match(workerSource, /therealzavione@thelingolegacy\\.com/);
+  assert.match(workerSource, /thelingolegacy@gmail\.com/);
+  assert.match(workerSource, /therealzavione@thelingolegacy\.com/);
   assert.match(workerSource, /RSASSA-PKCS1-v1_5/);
 });
 
@@ -32,7 +32,7 @@ test('staging inference uses the approved Workers AI model with hard request lim
     'therealzavione@thelingolegacy.com'
   ].sort());
   assert.equal(accessPolicy.policy.decision, 'allow');
-  assert.match(workerSource, /@cf\\/openai\\/gpt-oss-20b/);
+  assert.match(workerSource, /@cf\/openai\/gpt-oss-20b/);
   assert.match(workerSource, /DAILY_REQUEST_LIMIT = 20/);
   assert.match(workerSource, /max_tokens: 384/);
   assert.match(workerSource, /MAX_MESSAGE_CHARS = 1200/);
@@ -42,8 +42,8 @@ test('staging inference uses the approved Workers AI model with hard request lim
 test('staging Worker requires SAAAE grants and fails closed when stores are unavailable', () => {
   assert.match(workerSource, /environment = 'staging'/);
   assert.match(workerSource, /status = 'active'/);
-  assert.match(workerSource, /not_before <= \\?/);
-  assert.match(workerSource, /expires_at > \\?/);
+  assert.match(workerSource, /not_before <= \?/);
+  assert.match(workerSource, /expires_at > \?/);
   assert.match(workerSource, /IDENTITY_STORE_UNAVAILABLE/);
   assert.match(workerSource, /POLICY_STORE_UNAVAILABLE/);
   assert.match(workerSource, /AUDIT_STORE_UNAVAILABLE/);
@@ -57,12 +57,12 @@ test('staging Worker does not persist prompt bodies or expose arbitrary executio
   assert.match(workerSource, /actionDigest/);
   assert.match(workerSource, /promptPersistence: false/);
   assert.match(workerSource, /commandExecution: false/);
-  assert.doesNotMatch(workerSource, /child_process|new Function|eval\\(/);
+  assert.doesNotMatch(workerSource, /child_process|new Function|eval\(/);
   assert.doesNotMatch(workerSource, /CREATE TABLE IF NOT EXISTS conversations/i);
 });
 
 test('staging migration constrains grants to staging and audit events to append-only', () => {
-  assert.match(migration, /CHECK \\(environment = 'staging'\\)/);
+  assert.match(migration, /CHECK \(environment = 'staging'\)/);
   assert.match(migration, /audit_events_no_update/);
   assert.match(migration, /audit_events_no_delete/);
   assert.match(migration, /approver_principal_id <> requester_principal_id/);
