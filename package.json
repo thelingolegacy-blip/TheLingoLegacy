@@ -16,7 +16,8 @@
     "test:world-directory": "node --test scripts/tests/world-directory-canon.test.mjs",
     "test": "node --test --test-reporter=tap scripts/test-worker-route-security.mjs lingoassister/repair-engine.test.mjs scripts/tests/*.test.mjs src/security/saaae/*.test.mjs src/loyalty/*.test.mjs studio-sites/games/doughboys-oasis-racing/campaign-state.test.js vsm/tests/phase1.test.mjs scripts/test-public-sitemap-guard.mjs scripts/test-flagship-root-portal.mjs scripts/test-launch-verification-status.mjs",
     "test:mobile-readiness": "node --test scripts/tests/mobile-platform-readiness.test.mjs",
-    "test:public-commerce-preview": "node --test scripts/tests/public-commerce-preview.test.mjs"
+    "test:public-commerce-preview": "node --test scripts/tests/public-commerce-preview.test.mjs",
+    "test:release-candidate-safety": "node --test scripts/tests/public-commerce-preview.test.mjs scripts/tests/public-simulcast-preview.test.mjs scripts/test-worker-route-security.mjs"
   },
   "engines": {
     "node": ">=20"
