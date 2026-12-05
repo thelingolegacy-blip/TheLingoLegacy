@@ -1,14 +1,5 @@
 import { isRestrictedPublicPath } from './cloudflare/security/restricted-public-paths.mjs';
 
-const PHONE_RE = /^\+[1-9]\d{7,14}$/;
-const BEACON_ZONES = new Set(['full-entity-simulcast','outer-crown-all','nyc-crown-zone','delaware-crown-zone','new-jersey-crown-zone']);
-const RATE_WINDOW_MS = 60 * 60 * 1000;
-const RATE_LIMIT = 5;
-const MAX_BEACON_BODY_BYTES = 2048;
-// Bound per-isolate memory use. This is defense in depth, not a substitute for
-// a shared Cloudflare rate-limit rule across Worker isolates.
-const RATE_BUCKET_MAX = 10000;
-const rateBuckets = new Map();
 const RUNTIME_VERSION = '5.0.0-studio-platform';
 const RELEASE_GATES = Object.freeze({
   G00_SOURCE_AUTHORITY: 'PASS', G01_REPOSITORY: 'PENDING ACCEPTANCE', G02_RUNNER: 'FAIL / UNVERIFIED',
@@ -71,57 +62,6 @@ function json(body, status = 200, request, env) {
 
 function requestOrigin(request) { return new URL(request.url).origin; }
 
-async function parseJson(request) {
-  const contentType = String(request.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
-  if (contentType !== 'application/json') {
-    return { ok: false, status: 415, error: 'Content-Type must be application/json.' };
-  }
-  const contentLength = request.headers.get('content-length');
-  if (contentLength !== null) {
-    if (!/^\\d+$/.test(contentLength)) {
-      return { ok: false, status: 400, error: 'Invalid Content-Length.' };
-    }
-    if (Number(contentLength) > MAX_BEACON_BODY_BYTES) {
-      return { ok: false, status: 413, error: 'Request body is too large.' };
-    }
-  }
-  if (!request.body) return { ok: false, status: 400, error: 'A JSON request body is required.' };
-
-  const reader = request.body.getReader();
-  const chunks = [];
-  let totalBytes = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      totalBytes += value.byteLength;
-      if (totalBytes > MAX_BEACON_BODY_BYTES) {
-        await reader.cancel();
-        return { ok: false, status: 413, error: 'Request body is too large.' };
-      }
-      chunks.push(value);
-    }
-  } catch {
-    return { ok: false, status: 400, error: 'Request body could not be read.' };
-  }
-
-  const bytes = new Uint8Array(totalBytes);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  let value;
-  try {
-    value = JSON.parse(new TextDecoder().decode(bytes));
-  } catch {
-    return { ok: false, status: 400, error: 'Request body must contain valid JSON.' };
-  }
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return { ok: false, status: 400, error: 'JSON request body must be an object.' };
-  }
-  return { ok: true, value };
-}
 async function createCheckout(request, env) {
   // Payment processing is deliberately unavailable during the no-billing launch phase.
   // Keep the endpoint fail-closed so stale clients cannot create a checkout session.
@@ -130,72 +70,6 @@ async function createCheckout(request, env) {
     code: 'BILLING_DISABLED',
     error: 'Checkout is disabled. No payments or purchases are accepted in this launch phase.',
   }, 410, request, env);
-}
-
-function normalizePhone(value = '') { return String(value).replace(/[\s().-]/g, '').trim(); }
-function normalizeSource(value = '') { return String(value || 'beacon-alert-form').replace(/[^a-z0-9 _.-]/gi, '').slice(0, 80) || 'beacon-alert-form'; }
-function clientKey(request) {
-  // Cloudflare supplies this edge-derived address. Do not trust X-Forwarded-For:
-  // clients can spoof it to rotate rate-limit keys. Key by IP, not IP+phone, so
-  // callers cannot evade the per-isolate cap by changing phone numbers.
-  return String(request.headers.get('cf-connecting-ip') || '').trim().slice(0, 64) || 'unknown';
-}
-function isRateLimited(key) {
-  const now = Date.now();
-  const bucket = rateBuckets.get(key);
-  if (bucket && now - bucket.startedAt <= RATE_WINDOW_MS) {
-    bucket.count += 1;
-    return bucket.count > RATE_LIMIT;
-  }
-
-  // Expired keys are pruned only when needed. Never let attacker-controlled
-  // unique keys grow this in-memory map without bound.
-  if (rateBuckets.size >= RATE_BUCKET_MAX) {
-    for (const [existingKey, existingBucket] of rateBuckets) {
-      if (now - existingBucket.startedAt > RATE_WINDOW_MS) rateBuckets.delete(existingKey);
-      if (rateBuckets.size < RATE_BUCKET_MAX) break;
-    }
-  }
-  // Fail closed if the bounded local bucket is saturated.
-  if (rateBuckets.size >= RATE_BUCKET_MAX) return true;
-  rateBuckets.set(key, { startedAt: now, count: 1 });
-  return false;
-}
-function alertMessage(zone, source) { const zoneLabel = zone.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' '); return `Lingo Legacy Beacon Alerts active for ${zoneLabel}. Source: ${source || 'web'}. Reply STOP to opt out.`; }
-
-function beaconProviderConfigured(env) {
-  const webhook = Boolean(env.BEACON_ALERTS_WEBHOOK_URL && env.BEACON_ALERTS_WEBHOOK_SECRET);
-  const twilio = Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER);
-  return env.PAID_SERVICES_ENABLED === 'true' && (webhook || twilio);
-}
-
-async function sendBeacon(payload, env) {
-  // Defense in depth: no outbound provider is contacted without the paid-services gate and complete provider credentials.
-  if (!beaconProviderConfigured(env)) return null;
-  const webhookUrl = env.BEACON_ALERTS_WEBHOOK_URL;
-  if (webhookUrl && env.BEACON_ALERTS_WEBHOOK_SECRET) {
-    const headers = {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${env.BEACON_ALERTS_WEBHOOK_SECRET}`,
-    };
-    const response = await fetch(webhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) });
-    if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
-    return { provider: 'webhook' };
-  }
-  const sid = env.TWILIO_ACCOUNT_SID;
-  const token = env.TWILIO_AUTH_TOKEN;
-  const from = env.TWILIO_FROM_NUMBER;
-  const body = new URLSearchParams({ To: payload.phone, From: from, Body: payload.message });
-  const response = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Basic ${btoa(`${sid}:${token}`)}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body,
-  });
-  if (!response.ok) throw new Error(`Twilio returned ${response.status}`);
-  return { provider: 'twilio' };
 }
 
 async function beaconAlerts(request, env) {
