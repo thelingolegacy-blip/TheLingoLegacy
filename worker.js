@@ -207,20 +207,7 @@ async function beaconAlerts(request, env) {
     error: 'Beacon text alerts are disabled. No phone number was accepted, stored, or transmitted.',
   }, 410, request, env);
 }
-  const body = parsed.value;
-  const phone = normalizePhone(body.phone);
-  const zone = String(body.zone || '').trim();
-  const source = normalizeSource(body.source);
-  const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
-  if (!PHONE_RE.test(phone)) return json({ ok: false, error: 'Enter a phone number in E.164 format.' }, 400, request, env);
-  if (!BEACON_ZONES.has(zone)) return json({ ok: false, error: 'Unknown beacon alert zone.' }, 400, request, env);
-  if (!consent) return json({ ok: false, error: 'Consent is required before starting text alerts.' }, 400, request, env);
-  if (isRateLimited(clientKey(request))) return json({ ok: false, error: 'Too many beacon alert requests. Try again later.' }, 429, request, env);
-  const payload = { phone, zone, source, message: alertMessage(zone, source), consent: true, createdAt: new Date().toISOString() };
-  const result = await sendBeacon(payload, env);
-  if (!result) return json({ ok: true, staged: true, message: 'Beacon alert validated but no delivery provider is configured.' }, 202, request, env);
-  return json({ ok: true, provider: result.provider, message: 'Beacon text alerts started.' }, 200, request, env);
-}
+
 
 function runtimeManifest(request, env) {
   const url = new URL(request.url);
