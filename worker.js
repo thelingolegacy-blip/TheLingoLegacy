@@ -200,16 +200,13 @@ async function sendBeacon(payload, env) {
 
 async function beaconAlerts(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, request, env);
-  // Reject before parsing or retaining phone data unless a provider is explicitly enabled and fully configured.
-  if (!beaconProviderConfigured(env)) {
-    return json({
-      ok: false,
-      code: 'ALERTS_DISABLED',
-      error: 'Beacon text alerts are unavailable. No phone number was accepted or stored.',
-    }, 410, request, env);
-  }
-  const parsed = await parseJson(request);
-  if (!parsed.ok) return json({ ok: false, error: parsed.error }, parsed.status, request, env);
+  // Hard kill switch: never parse, retain, or transmit phone data in this release phase.
+  return json({
+    ok: false,
+    code: 'ALERTS_DISABLED',
+    error: 'Beacon text alerts are disabled. No phone number was accepted, stored, or transmitted.',
+  }, 410, request, env);
+}
   const body = parsed.value;
   const phone = normalizePhone(body.phone);
   const zone = String(body.zone || '').trim();
@@ -241,8 +238,8 @@ function runtimeManifest(request, env) {
     observability: true,
     integrations: {
       stripe: false,
-      beacon_webhook: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.BEACON_ALERTS_WEBHOOK_URL && env.BEACON_ALERTS_WEBHOOK_SECRET),
-      twilio: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
+      beacon_webhook: false,
+      twilio: false,
       d1: Boolean(env.DB),
       kv: Boolean(env.STUDIO_KV),
       r2: Boolean(env.ASSET_BUCKET),
