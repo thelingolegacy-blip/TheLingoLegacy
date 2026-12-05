@@ -102,7 +102,8 @@ test('beacon endpoint rejects non-JSON content types before parsing', async () =
     BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
     BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
   });
-  assert.equal(response.status, 410);\n  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
 });
 
 test('beacon endpoint rejects oversized streamed JSON bodies', async () => {
@@ -116,7 +117,8 @@ test('beacon endpoint rejects oversized streamed JSON bodies', async () => {
     BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
     BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
   });
-  assert.equal(response.status, 410);\n  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
 });
 
 test('beacon endpoint rejects malformed and non-object JSON', async () => {
@@ -131,7 +133,8 @@ test('beacon endpoint rejects malformed and non-object JSON', async () => {
     BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
     BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
   });
-    assert.equal(response.status, 410, body);\n    assert.equal((await response.json()).code, 'ALERTS_DISABLED');
+    assert.equal(response.status, 410, body);
+    assert.equal((await response.json()).code, 'ALERTS_DISABLED');
   }
 });
 
