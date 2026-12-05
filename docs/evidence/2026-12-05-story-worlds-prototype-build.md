@@ -25,6 +25,7 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 ### Test and evidence changes
 - `scripts/tests/story-worlds-prototype.test.mjs` verifies both routes, puzzle sequences, controls, reduced-motion behavior, mute-first audio, and local-only boundaries.
 - Root `package.json` uses the validated aggregate Node test command and includes `scripts/tests/*.test.mjs`, which includes the story-world tests.
+- The isolated Pages test project's preview index now links directly to both `/kottons-code/` and `/dice-shift-hotel/`; HTML quoting was corrected in the preview-only build command. The project's production-deployment switch remains disabled.
 - PR #756 inherits the public-surface safety fixes and baseline regression tests from PR #754.
 
 ## Exact-revision test evidence
