@@ -15,7 +15,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 
-<style id="hotel-reduced-motion-control">#hotel-game.motion-reduced *,#hotel-game.motion-reduced *::before,#hotel-game.motion-reduced *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style>
+<style id="hotel-reduced-motion-control">html.hotel-reduced-motion *,html.hotel-reduced-motion *::before,html.hotel-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style>
 </head>
 <body>
 <header class="topbar"><div class="shell nav"><a class="brand" href="/" aria-label="The Lingo Legacy home"><span class="brand-mark">✦</span><span>LINGO LEGACY <small style="display:block;font-size:.58rem;letter-spacing:.24em;color:var(--muted)">STORY WORLDS</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="#mystery">The Mystery</a><a href="#play">Play Chapter 01</a><a href="#evidence">Evidence</a><a href="/kottons-code/">KottonsCode</a><a href="/">LINGO Home</a></nav></div></header>
@@ -59,7 +59,7 @@
 <script>
 (()=>{const root=document.getElementById('hotel-game');if(!root)return;
 const solution=['key','moon','bell'],glyph={key:'🗝',moon:'☾',bell:'♧',clock:'◷'},names={key:'KEY',moon:'MOON',bell:'BELL',clock:'CLOCK'};
-let step=0,used=new Set(),audioOn=false,motionOn=true,ctx=null,complete=false;
+let step=0,used=new Set(),audioOn=false,motionOn=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=null,complete=false;
 const feedback=document.getElementById('hotel-feedback'),ledger=document.getElementById('hotel-ledger'),count=document.getElementById('room-count'),status=document.getElementById('hotel-status'),slots=[...root.querySelectorAll('.room')],dice=[...root.querySelectorAll('[data-die]')];
 function tone(freq=420,duration=.14){if(!audioOn)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration+.02)}catch(e){status.textContent='Audio is unavailable. The puzzle remains fully playable.'}}
 function update(){count.textContent=step+' / 3 placed';for(let i=0;i<3;i++){document.getElementById('step-'+(i+1)).classList.toggle('done',i<step);slots[i].classList.toggle('active',i===step&&!complete)}}
@@ -70,7 +70,7 @@ else{feedback.className='feedback';feedback.textContent=names[value]+' accepted.
 dice.forEach(button=>button.addEventListener('click',()=>selectDie(button.dataset.die,button)));
 document.getElementById('hotel-reset').addEventListener('click',()=>{step=0;used.clear();complete=false;slots.forEach((slot,i)=>{slot.classList.remove('solved');slot.querySelector('.glyph').textContent=['◇','☾','♧'][i];slot.querySelector('small').textContent=['Awaiting key','Awaiting moon','Awaiting bell'][i];slot.querySelector('strong').textContent='Room '+['I','II','III'][i]});dice.forEach(b=>{b.disabled=false;b.classList.remove('used')});feedback.className='feedback';feedback.textContent='The concierge is waiting. Read the clues, then choose the first die.';ledger.textContent='The ledger is blank. Place the correct symbols to record the corridor sequence.';status.textContent='Chapter reset. Progress is temporary and remains on this page only.';update();tone(360)});
 document.getElementById('hotel-sound').addEventListener('click',e=>{audioOn=!audioOn;e.currentTarget.textContent='Sound: '+(audioOn?'on':'off');e.currentTarget.setAttribute('aria-pressed',String(audioOn));status.textContent=audioOn?'Original synthesized sound cues enabled.':'Sound muted.';if(audioOn)tone(620)});
-document.getElementById('hotel-motion').addEventListener('click',e=>{motionOn=!motionOn;e.currentTarget.textContent='Motion: '+(motionOn?'on':'reduced');e.currentTarget.setAttribute('aria-pressed',String(!motionOn));root.classList.toggle('motion-reduced',!motionOn);status.textContent=motionOn?'Motion enabled.':'Reduced motion enabled.'});
+const motionButton=document.getElementById('hotel-motion');motionButton.textContent='Motion: '+(motionOn?'on':'reduced');motionButton.setAttribute('aria-pressed',String(!motionOn));document.documentElement.classList.toggle('hotel-reduced-motion',!motionOn);motionButton.addEventListener('click',e=>{motionOn=!motionOn;e.currentTarget.textContent='Motion: '+(motionOn?'on':'reduced');e.currentTarget.setAttribute('aria-pressed',String(!motionOn));document.documentElement.classList.toggle('hotel-reduced-motion',!motionOn);status.textContent=motionOn?'Motion enabled.':'Reduced motion enabled.'});
 update();
 })();
 </script>
