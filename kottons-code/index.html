@@ -68,7 +68,7 @@ h1 span{color:#77e2e8}h2{color:#f0d58e}h3{color:#e9f0f8}
 .kc-activation{border:1px solid rgba(101,220,232,.25);background:linear-gradient(145deg,#101a28,#1b2037 55%,#102630)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
-<style id="kc-reduced-motion-control">#kc-trail-game.kc-reduced-motion *,#kc-trail-game.kc-reduced-motion *::before,#kc-trail-game.kc-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style>
+<style id="kc-reduced-motion-control">html.kc-reduced-motion *,html.kc-reduced-motion *::before,html.kc-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style>
 </head>
 <body class="lingo-crimson-studio studio-grade-mode" data-os-surface="kids-explorer" data-lingo-surface="kottonscode" data-studio-state="BOOT">
   <header class="top"><nav class="wrap"><a class="brand" href="/kottons-code/"><img class="brand-mark" src="/assets/logos/kottons-code-icon.svg" alt=""><span>KottonsCode Explorer World</span></a><div class="links"><a href="#play-learn-watch">Play</a><a href="#characters">Friends</a><a href="#stories">Stories</a><a href="/kottons-code/book-1/">Book 1</a><a href="/kottons-code/coloring-pages/">Coloring</a><a href="/kottons-code/games/">Games</a><a href="/kottons-code/educators/">Educators</a><a href="/kottons-code/app-wireframes/">Wireframes</a><a href="/">Lingo Legacy</a></div></nav></header>
@@ -158,13 +158,13 @@ h1 span{color:#77e2e8}h2{color:#f0d58e}h3{color:#e9f0f8}
 <script id="kc-trail-runtime">
 (()=>{const root=document.getElementById('kc-trail-game');if(!root)return;
 const order=['paw','heart','key'],labels={paw:'paw',heart:'heart',key:'key'},feedback=document.getElementById('kc-trail-feedback'),bar=document.getElementById('kc-trail-progress-bar'),progress=document.getElementById('kc-trail-progress'),choices=document.getElementById('kc-trail-choices'),sound=document.getElementById('kc-trail-sound'),motion=document.getElementById('kc-trail-motion'),status=document.getElementById('kc-trail-status');
-let step=0,audioOn=false,motionOn=true,ctx=null,locked=false;
+let step=0,audioOn=false,motionOn=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=null;
 function tone(freq=660,duration=.12){if(!audioOn)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02)}catch(e){status.textContent='Audio is unavailable on this device. The game remains playable without sound.'}}
 function paint(){bar.style.width=(step/3*100)+'%';progress.setAttribute('aria-valuenow',String(step));progress.setAttribute('aria-valuetext',step+' of 3 trail marks found');}
 choices.addEventListener('click',e=>{const b=e.target.closest('[data-symbol]');if(!b||locked||step>=3)return;const picked=b.dataset.symbol;if(picked===order[step]){step++;b.disabled=true;b.setAttribute('aria-label',labels[picked]+' found');feedback.textContent=step===3?'The Memory Garden gate opens! You followed the clue with care. Chapter complete.':labels[picked].toUpperCase()+' found. Look at the clue for the next mark.';tone(step===3?880:640);paint();if(step===3){root.classList.add('kc-complete');if(motionOn)root.animate([{transform:'scale(1)'},{transform:'scale(1.012)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});status.textContent='Chapter complete. Restart to play again.'}}else{feedback.textContent='Not quite. Pause, reread the clue, and try the next mark. Your progress is safe.';tone(260,.16);}});
 document.getElementById('kc-trail-reset').addEventListener('click',()=>{step=0;locked=false;choices.querySelectorAll('[data-symbol]').forEach(b=>{b.disabled=false;b.removeAttribute('aria-label')});feedback.textContent='The path is ready. What is the first mark?';root.classList.remove('kc-complete');paint();tone(520);status.textContent='Trail restarted. No progress is stored outside this page.'});
 sound.addEventListener('click',()=>{audioOn=!audioOn;sound.textContent='Sound: '+(audioOn?'on':'off');sound.setAttribute('aria-pressed',String(audioOn));status.textContent=audioOn?'Gentle original synthesized cues enabled.':'Sound muted.';if(audioOn)tone(720)});
-motion.addEventListener('click',()=>{motionOn=!motionOn;motion.textContent='Motion: '+(motionOn?'on':'reduced');motion.setAttribute('aria-pressed',String(!motionOn));root.classList.toggle('kc-reduced-motion',!motionOn);status.textContent=motionOn?'Motion effects enabled.':'Reduced motion enabled.'});
+motion.textContent='Motion: '+(motionOn?'on':'reduced');motion.setAttribute('aria-pressed',String(!motionOn));document.documentElement.classList.toggle('kc-reduced-motion',!motionOn);motion.addEventListener('click',()=>{motionOn=!motionOn;motion.textContent='Motion: '+(motionOn?'on':'reduced');motion.setAttribute('aria-pressed',String(!motionOn));document.documentElement.classList.toggle('kc-reduced-motion',!motionOn);status.textContent=motionOn?'Motion effects enabled.':'Reduced motion enabled.'});
 paint();
 })();
 </script>
@@ -216,7 +216,7 @@ paint();
         cards.pet.textContent = pet;
         cards.place.textContent = place;
         cards.legacy.textContent = legacyMoment;
-        document.querySelectorAll('.engine-card').forEach((card) => {
+        if (!document.documentElement.classList.contains('kc-reduced-motion')) document.querySelectorAll('.engine-card').forEach((card) => {
           card.classList.remove('is-updating');
           void card.offsetWidth;
           card.classList.add('is-updating');
