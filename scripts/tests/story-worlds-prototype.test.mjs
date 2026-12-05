@@ -12,6 +12,10 @@ test('KottonsCode exposes the cinematic refresh and playable trail', () => {
   assert.match(kotton, /id="kc-cinematic-refresh"/);
   assert.match(kotton, /id="kc-cinematic-playable"/);
   assert.match(kotton, /id="kc-trail-game"/);
+  assert.match(kotton, /Season One: the first three clues/);
+  assert.match(kotton, /Episode 03/);
+  assert.match(kotton, /The Memory Garden Gate/);
+  assert.match(kotton, /Play the Code Collar Trail/);
   assert.match(kotton, /data-symbol="paw"/);
   assert.match(kotton, /data-symbol="heart"/);
   assert.match(kotton, /data-symbol="key"/);
