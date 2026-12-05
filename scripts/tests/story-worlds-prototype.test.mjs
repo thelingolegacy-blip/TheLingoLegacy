@@ -42,6 +42,8 @@ test('Dice Shift Hotel exposes the complete deterministic chapter loop', () => {
   assert.match(hotel, /id="hotel-ledger"/);
   assert.match(hotel, /aria-live="polite"/);
   assert.match(hotel, /hotel-reduced-motion-control/);
+  assert.match(hotel, /prefers-reduced-motion: reduce/);
+  assert.match(hotel, /document\.documentElement\.classList\.toggle\('hotel-reduced-motion'/);
 });
 
 test('both story worlds are local-only, mute-first prototypes', () => {
