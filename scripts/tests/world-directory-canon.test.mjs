@@ -101,7 +101,7 @@ test('House of D’USSE is recorded consistently across public and supporting su
   assert.match(simulcast, /THE PRESTIGIOUS HOUSE OF D’USSE/);
   assert.doesNotMatch(drop, /THE PRESTIGIOUS HOUSE OF DUSSE/);
   assert.doesNotMatch(simulcast, /THE PRESTIGIOUS HOUSE OF DUSSE/);
-  assert.match(simulcast, /D’USSE messaging/);
+  assert.match(simulcast, /PREVIEW ONLY · ALL ACTIVATION DISABLED/);
   assert.ok(!simulcast.includes('Dusse'));
   const brandCanon = fs.readFileSync(new URL('../../docs/brand/the-prestigious-house-of-dusse.md', import.meta.url), 'utf8');
   const payloadDoc = fs.readFileSync(new URL('../../docs/lingo-payload-url-matrix.md', import.meta.url), 'utf8');

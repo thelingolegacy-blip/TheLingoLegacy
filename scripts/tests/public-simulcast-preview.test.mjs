@@ -26,7 +26,7 @@ test('full-entity pages do not claim active broadcast or monetization', () => {
   for (const path of previewPages.slice(0, 2)) {
     const html = read(path);
     assert.doesNotMatch(html, /Fully monetized|Broadcasting simultaneously|Claim-now messaging|Start beacon text alerts/i, path);
-    assert.match(html, /payments?[^<]{0,40}paused|monetization concepts[^<]{0,40}paused/i, path);
+    assert.match(html, /No broadcast, location tracking, SMS, payments, or external posting is active/i, path);
   }
 });
 
@@ -38,14 +38,18 @@ test('outer-crown pages do not claim active zones or proximity-triggered claims'
   }
 });
 
-test('beacon API refuses before parsing when paid services or a complete provider are absent', () => {
+test('beacon API is hard-disabled before request-body parsing or provider access', () => {
   const worker = read('../../worker.js');
-  const gate = worker.indexOf('if (!beaconProviderConfigured(env))');
-  const parse = worker.indexOf('const parsed = await parseJson(request);', gate);
-  assert.ok(gate >= 0, 'beacon provider gate must exist');
-  assert.ok(parse > gate, 'beacon provider gate must precede request-body parsing');
-  assert.match(worker, /ALERTS_DISABLED/);
-  assert.match(worker, /BEACON_ALERTS_WEBHOOK_SECRET/);
+  const start = worker.indexOf('async function beaconAlerts(');
+  const end = worker.indexOf('\n}', start);
+  assert.ok(start >= 0, 'beacon handler must exist');
+  assert.ok(end > start, 'beacon handler must have a closing boundary');
+  const handler = worker.slice(start, end + 2);
+  assert.match(handler, /ALERTS_DISABLED/);
+  assert.match(handler, /return json/);
+  assert.doesNotMatch(handler, /parseJson|normalizePhone|sendBeacon/);
+  assert.match(worker, /beacon_webhook: false/);
+  assert.match(worker, /twilio: false/);
 });
 
 test('outer-crown SEO metadata clearly identifies the static preview boundary', () => {
