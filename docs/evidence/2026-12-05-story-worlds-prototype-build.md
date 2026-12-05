@@ -33,6 +33,7 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 - `scripts/tests/story-worlds-prototype.test.mjs` covers both pages, three KottonsCode episodes, all three Dice Shift sequences, chapter progression controls, reduced motion, mute-first audio, and local-only boundaries.
 - Root `package.json` is valid JSON and uses the validated aggregate Node test command, including the story-world tests.
 - The isolated Pages test project's preview index links directly to both `/kottons-code/` and `/dice-shift-hotel/`; HTML quoting was corrected in the preview-only build command. Production deployments remain disabled.
+- A dedicated verifier project, `lingo-storyworlds-verification-20261205`, was created with the same Git source and build command, an allowlist containing only this creative branch, `fail_open=false` in both environments, no custom domains, and production deployments disabled.
 - Independent source inspection on head `4ae04b70de91a917671afe9f8c57253ac6d02589` verified three valid unique chapter sequences, three episode cards, pause control, page-wide reduced-motion controls, and no network/storage APIs in either prototype.
 
 ## Exact-revision test evidence
