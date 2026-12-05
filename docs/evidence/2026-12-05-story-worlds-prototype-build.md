@@ -33,8 +33,9 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 - PR #756 pre-merge test attempt: commit `ed999f820ac37786374750423dcd77dbf1f10ea1`; **228 tests, 224 passed, 4 failed**. The four failures exposed inherited defects in the beacon test import, the D’USSE canonical-brand regression fixture, the Doughboys Waterline fixture, and the VSM bot registry path.
 - I ported the already verified safety-baseline fixes into PR #756, then created a two-parent merge commit to stack PR #756 on PR #754. The current stack head before this evidence-file update is `e53636acd6af71f1a51d0488b4cf993bedcdad70`.
 - A Cloudflare Pages ad-hoc preview for that merge commit deployed successfully at `https://68f10b1e.lingo-legacy-github-integration-test.pages.dev`. **This was an ad-hoc deployment; its logs do not show the configured `npm test` build command or a test summary. It is deployment evidence only, not test evidence.**
-- A subsequent Git-connected preview is required to execute the build command and test suite on the final pushed head.
-- GitHub Actions on PR #756 continue to end in `startup_failure` before jobs are created. No Actions test job executed.
+- **Git-connected Pages verification succeeded on commit `3495c398a0fbc0980b7008da31b666542d383d6d`**: deployment `14607510-703f-4a1a-9d98-e9e6decd3eb5` ran the configured aggregate `npm test` command and recorded **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. Build and deploy stages both succeeded. The preview project has production deployments disabled.
+- The evidence-file update that follows this result is documentation-only; the new document commit must be rerun by the Git-connected Pages pipeline before it is called the final exact-head check.
+- GitHub Actions on the preceding implementation merge head `e53636acd6af71f1a51d0488b4cf993bedcdad70` produced ten `startup_failure` runs with zero jobs. The documentation-only head `3495c398a0fbc0980b7008da31b666542d383d6d` has no Actions run recorded. Pages test success is not G02 runner acceptance.
 
 ## Source checks and remaining acceptance
 
@@ -43,7 +44,7 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 | Root package manifest parses as JSON | PASS |
 | Story-world source assertions | Present; exact-head test execution pending |
 | Public-surface safety baseline | Inherited from PR #754 |
-| Exact-head Git-connected `npm test` | PENDING |
+| Git-connected `npm test` on `3495c398a0fbc0980b7008da31b666542d383d6d` | PASS — 240/240; documentation-only follow-up head requires repeat |
 | GitHub Actions jobs and artifacts | BLOCKED — startup_failure / zero jobs |
 | Browser gameplay and rendered visual review | NOT RUN |
 | iPhone Safari / Android Chrome / tablet / desktop | NOT RUN |
@@ -52,7 +53,7 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 | Final artwork and audio rights/provenance | PENDING |
 | KottonsCode content/privacy and family/minor review | PENDING |
 
-The source-level checks are not browser acceptance. The ad-hoc Pages deployment is not a test pass. The earlier 237/237 result belongs to PR #754's exact SHA and cannot be transferred to the newer PR #756 stack.
+The source-level checks are not browser acceptance. The ad-hoc Pages deployment is not a test pass. The 237/237 result belongs to PR #754's exact SHA; the 240/240 result belongs to PR #756 commit `3495c398a0fbc0980b7008da31b666542d383d6d`.
 
 ## Release disposition
 
