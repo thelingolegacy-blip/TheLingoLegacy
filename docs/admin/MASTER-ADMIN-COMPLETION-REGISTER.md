@@ -3,7 +3,7 @@
 **Prepared:** 2026-11-29  
 **Workstream:** LINGOlegacy_MASTER / Admin Realm  
 **Source of truth:** `thelingolegacy-blip/TheLingoLegacy`  
-**Current baseline:** `a3dccac6d8f30ae03dee101475d0f33c3b5d7f48`  
+**Current baseline:** `7bee6042d3557d0cda299eec3275f7a83e406331`  
 **Disposition:** ADMIN FOUNDATION IN PROGRESS — NOT ACCEPTED  
 **Production:** PROTECTED HOLD  
 **Release gates:** G02 FAIL / UNVERIFIED; G03–G11 BLOCKED
@@ -21,9 +21,9 @@ A requirement is accepted only when the source change, environment, execution ev
 - Prototype sign-in (`admin@demo` / `demo-only`) is simulated browser-session state only. It is not real authentication, not a security boundary, and must never authorize real operations.
 - Core contains Firebase ID-token signature/claim verification. That verifier proves identity only; it does not establish roles, tenant membership, or permission.
 - Core contains pure SAAAE policy evaluation, server authorization orchestration, approval verification, audit envelopes, idempotency primitives, and a Firestore Admin SDK adapter factory.
-- Cloudflare Access application `LINGO SAAAE Staging Privileged Executor` exists at `saaae-staging.thelingolegacy.com`; its observed policy count is zero. It is not an effective privileged access boundary until correctly configured and independently tested.
-- The only Firebase project name identified in repository configuration is `lingo-legacy-production`; the non-production project identity and deployed Firebase target have not been independently verified. Do not point an admin integration at production.
-- The connected GitHub Actions/G02 runner execution path remains blocked/unverified. No test, workflow, or acceptance pass may be inferred from a source commit.
+- Cloudflare Access application `LINGO SAAAE Staging Privileged Executor` exists at `saaae-staging.thelingolegacy.com`. Live account inventory shows one configured Cloudflare identity-provider reference (`965d6870-9d86-4c37-8a4c-57fc38d01d1c`) with `restrict_to_account_members: true`, automatic redirect enabled, and SCIM provisioning disabled; the application has **zero attached policies**. This verifies the provider object/configuration shape, not a human test roster or end-to-end login. It is not an effective privileged access boundary until a narrowly scoped allow policy is configured and independently tested.
+- The designated non-production Firebase project ID recorded from prior owner direction is `lingo-legacy-staging`. This is the approved target designation for staging work, but project existence, ownership, billing state, region, Auth tenant, Firestore database and IAM have not been independently verified. Live repository configuration currently has an empty `.firebaserc` (`projects: {}`) and an empty root `firebase.json`; no deploy target is configured. Keep `lingo-legacy-production` excluded.
+- PR #688 (SAAAE adapter hardening and this register) is merged to `main` as commit `7bee6042d3557d0cda299eec3275f7a83e406331`. Its associated GitHub Actions run `46321797975` (`Crimson Smoke UI — static validation`) ended `startup_failure`; the jobs endpoint returned zero jobs. No test steps or artifacts were produced, and no test pass is claimed. G02 remains FAIL / UNVERIFIED.
 
 ## 3. Admin requirement matrix
 
@@ -119,7 +119,7 @@ The current hardening change adds two Firestore transaction safeguards:
 - Audit event IDs receive a deterministic marker in the same transaction as the sequence event and chain-head update. Duplicate event IDs are rejected.
 - Approval consumption creates a deterministic hash-derived nonce marker in the same transaction as the approved-to-consumed transition. A nonce already used by a different approval ID is rejected.
 
-The fake-Firestore test suite has been updated to cover duplicate audit-event rejection and cross-approval nonce replay. These changes are authored only; tests have not been executed in this pass. The current adapter still uses one global audit chain head and does not provide independently signed checkpoints.
+The fake-Firestore test suite has been updated to cover duplicate audit-event rejection and cross-approval nonce replay. The changes are merged, but tests have not been executed: associated workflow run `46321797975` failed at startup and produced zero jobs. The current adapter still uses one global audit chain head and does not provide independently signed checkpoints.
 
 ## 9. Definition of complete
 
