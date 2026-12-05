@@ -17,8 +17,8 @@ test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
   assert.match(html, /Ten GitHub Actions workflows/i);
   assert.match(html, /no runner identity, executed sentinel, logs, or artifacts/i);
-  assert.match(html, /MFA requirement/);
-  assert.match(html, /has MFA disabled/i);
+  assert.match(html, /SAAAE staging Access application requires MFA/i);
+  assert.match(html, /account-wide Cloudflare enforce_twofactor remains false/i);
 });
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
@@ -29,8 +29,8 @@ test('launch page distinguishes TLS reachability from production acceptance', ()
 
 test('launch page records current Worker version drift and provider dependencies', () => {
   assert.match(html, /version 137/);
-  assert.match(html, /3f85a05/);
-  assert.match(html, /236\/236 tests/);
+  assert.match(html, /exact candidate revision only/i);
+  assert.match(html, /exact PR SHA and matching deployment logs/i);
   assert.match(html, /thelingolegacyv-5/);
   assert.match(html, /casino still CNAMEs to AppDeploy/);
   assert.match(html, /app points to Pages and admin to Firebase Hosting/);
@@ -41,6 +41,6 @@ const staticHtml = readFileSync(path.join(process.cwd(), 'static-site/launch-ver
 test('static backup publishes an honest launch-verification route', () => {
   assert.match(staticHtml, /Production/);
   assert.match(staticHtml, /G02 FAIL \/ UNVERIFIED/);
-  assert.match(staticHtml, /3f85a05/);
+  assert.match(staticHtml, /exact PR SHA matches the preview deployment/i);
   assert.doesNotMatch(staticHtml, /Production Ready|Current Cloudflare path is healthy/i);
 });
