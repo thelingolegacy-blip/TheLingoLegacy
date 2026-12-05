@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Evidence-based LINGO release status. Production remains protected; G02 is unverified; preview results are not production acceptance.">
+  <link rel="canonical" href="https://thelingolegacy.com/launch-verification/">
+  <meta name="theme-color" content="#08080b">
+  <title>Launch Verification — THE LINGO LEGACY</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08080b;--panel:#15131b;--ink:#fff8ed;--muted:#c3b9b2;--gold:#e8bd75;--red:#c41e3a;--line:rgba(232,189,117,.25)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0,rgba(196,30,58,.2),transparent 34rem),linear-gradient(180deg,#11101a,#07070b 75%);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(1040px,calc(100% - 32px));margin:auto;padding:clamp(36px,7vw,84px) 0}
+    h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:.95;letter-spacing:-.07em;margin:18px 0}
+    h1 span{display:block;color:var(--gold)}p{color:var(--muted)}a{color:var(--gold)}
+    .eyebrow{color:var(--gold);font-size:.75rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .status{display:inline-block;border:1px solid rgba(196,30,58,.55);border-radius:999px;padding:8px 14px;color:#ff9aa8;font-weight:850}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px 0}
+    article{padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}
+    article h2{font-size:1.1rem;margin:0 0 8px}article p{margin:0}
+    .notice{padding:22px;border-left:3px solid var(--red);background:rgba(196,30,58,.08);margin:24px 0}
+    nav{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    nav a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 15px;text-decoration:none}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">THE LINGO LEGACY · EVIDENCE-BASED RELEASE GATE · DECEMBER 5, 2026</p>
+  <h1>Production<span>release blocked</span></h1>
+  <p>PROTECTED HOLD remains active. Public reachability and TLS are not production acceptance. Do not promote a candidate until every required gate has independent evidence, acceptance, authorization, and post-release verification.</p>
+  <p class="status">PRODUCTION PROTECTED · G02 FAIL / UNVERIFIED</p>
+  <section class="grid" aria-label="Current release evidence">
+    <article><h2>Production edge</h2><p>Apex and www still route to Worker thelingolegacyv-5, deployment ecd71a70-e476-4318-92a7-35249ced360b, version 137 at 100% traffic. The current public asset parity issue remains open.</p></article>
+    <article><h2>Candidate verification</h2><p>PR #754 head 3f85a05 passed 236/236 tests in isolated Core preview aaa9a2f0-777e-4f77-9b8c-80056ce6afc5. Static backup preview be17db70-2a99-4343-b8ff-7aaeb3e4d0f4 deployed successfully. These are previews, not apex production.</p></article>
+    <article><h2>G02 runner</h2><p>G02 sentinel and qualified-evidence workflows remain guarded by if: false. Ten candidate GitHub Actions workflows ended in startup_failure before jobs ran. No runner identity, executed sentinel, logs, or artifacts are established.</p></article>
+    <article><h2>Beacon and payments</h2><p>Production version 137 has no paid-services, webhook, or Twilio bindings, but its legacy handler still parses POST input and can return a staged response. Candidate #754 hard-disables beacon SMS before parsing and returns HTTP 410; that code is not deployed.</p></article>
+    <article><h2>Privileged access</h2><p>Cloudflare account-wide MFA enforcement remains false. SAAAE positive/negative authentication tests and privileged-access acceptance remain incomplete.</p></article>
+    <article><h2>Product and device acceptance</h2><p>Authenticated staging, iOS, Android, LG webOS, physical-device QA, rollback acceptance, and end-to-end product verification remain incomplete.</p></article>
+  </section>
+  <div class="notice"><strong>Release rule:</strong> preserve production version 137 until G02 is verified, account-wide MFA is enforced, an independent reviewer accepts the exact candidate, and the corrected revision passes live apex/www/root/drop/simulcast/launch-verification checks with a tested rollback plan.</div>
+  <p>No production Worker, route, DNS, Firebase, secret, payment, or runner configuration was changed during this verification pass.</p>
+  <nav aria-label="Site navigation">
+    <a href="/">Return to LINGO</a>
+    <a href="/drop/">Founder concept preview</a>
+    <a href="/full-entity-simulcast/">Simulcast planning preview</a>
+    <a href="/trust-compliance/">Trust &amp; Safety</a>
+  </nav>
+</main>
+</body>
+</html>
