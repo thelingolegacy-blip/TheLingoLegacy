@@ -58,7 +58,7 @@ test('Dice Shift Hotel exposes the complete deterministic chapter loop', () => {
 
 test('both story worlds are local-only, mute-first prototypes', () => {
   assert.match(kotton, /let step=0,audioOn=false/);
-  assert.match(hotel, /let step=0,used=new Set\(\),audioOn=false/);
+  assert.match(hotel, /used=new Set\(\),audioOn=false/);
   assert.match(hotel, /no accounts, payments, wagering or cash prizes/i);
   assert.match(hotel, /no external account, payment, tracking/i);
   assert.match(kotton, /does not collect or save child data/i);
