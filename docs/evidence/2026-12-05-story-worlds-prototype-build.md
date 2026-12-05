@@ -2,7 +2,7 @@
 
 ## Scope and branch dependency
 
-This is a source-only implementation of two playable story-world vertical slices. PR #756 is intentionally stacked on PR #754, `release/public-surface-safety-current-main-20261204`, so the creative work inherits the verified public-surface safety baseline without duplicating its diff.
+Two playable story-world prototypes are being developed on an isolated branch. PR #756 is intentionally stacked on PR #754's public-surface safety candidate, so the creative work inherits the verified safety baseline without duplicating its diff.
 
 No production deployment, DNS/Worker route mutation, payment activation, account-system activation, child-data collection, or public release was performed.
 
@@ -10,44 +10,49 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 
 ### KottonsCode
 - Cinematic dark storybook refresh while preserving the playful character-led experience.
-- Playable Code Collar Trail: PAW → HEART → KEY, with reset and local ephemeral progress.
-- Synthesized sound is opt-in and starts muted.
-- Reduced-motion control now honors the operating-system preference and applies page-wide.
-- Local story-prompt rotation has a pause/resume control; copy now explicitly states that prompts are not published to YouTube or TikTok and that no external service or location tracking is connected.
-- Fictional story characters and settings are distinguished from real family profiles or live map data.
+- Three connected original Season One episodes: Kotton and the Sunny Key; Kimba’s Blue Clue Trail; The Memory Garden Gate.
+- Playable Code Collar Trail: PAW → HEART → KEY, with progress feedback, reset and local ephemeral state.
+- Synthesized audio is opt-in and starts muted.
+- Reduced-motion control honors the operating-system preference and applies page-wide.
+- Local story-prompt rotation has pause/resume; copy explicitly states that nothing is published to YouTube/TikTok, no external service is connected, and no location is tracked.
+- Fictional story characters and settings; no real family profiles or child data are collected or saved.
 
 ### Dice Shift Hotel
 - Responsive noir/art-deco story-world prototype.
-- Playable deterministic Chapter 01 puzzle: KEY → MOON → BELL.
-- Four selectable symbol tokens, three room slots, local evidence ledger, completion state, reset/replay, mute-first synthesized cues, and reduced-motion control.
-- No accounts, payment, tracking, wagering, cash-out, or prize-redemption integration.
+- Three deterministic chapters, each with three unique symbol placements:
+  1. KEY → MOON → BELL
+  2. CLOCK → KEY → MOON
+  3. BELL → CLOCK → KEY
+- Completing a chapter unlocks the next; each has its own clue, room title, completion message and evidence-ledger explanation.
+- Reset/replay, mute-first synthesized cues, and page-wide reduced-motion control that honors the operating-system preference.
+- Chapter progression control has accessible labeling and a status association.
+- No accounts, payments, tracking, wagering, cash-out, or prize-redemption integration.
 
-### Test and evidence changes
-- `scripts/tests/story-worlds-prototype.test.mjs` verifies both routes, puzzle sequences, controls, reduced-motion behavior, mute-first audio, and local-only boundaries.
-- Root `package.json` uses the validated aggregate Node test command and includes `scripts/tests/*.test.mjs`, which includes the story-world tests.
-- The isolated Pages test project's preview index now links directly to both `/kottons-code/` and `/dice-shift-hotel/`; HTML quoting was corrected in the preview-only build command. The project's production-deployment switch remains disabled.
-- PR #756 inherits the public-surface safety fixes and baseline regression tests from PR #754.
+## Engineering and source checks
+
+- `scripts/tests/story-worlds-prototype.test.mjs` covers both pages, three KottonsCode episodes, all three Dice Shift sequences, chapter progression controls, reduced motion, mute-first audio, and local-only boundaries.
+- Root `package.json` is valid JSON and uses the validated aggregate Node test command, including the story-world tests.
+- The isolated Pages test project's preview index links directly to both `/kottons-code/` and `/dice-shift-hotel/`; HTML quoting was corrected in the preview-only build command. Production deployments remain disabled.
+- Independent source inspection on head `4ae04b70de91a917671afe9f8c57253ac6d02589` verified three valid unique chapter sequences, three episode cards, pause control, page-wide reduced-motion controls, and no network/storage APIs in either prototype.
 
 ## Exact-revision test evidence
 
-- Earlier PR #754 safety baseline: commit `91d58f6c2888b88250320d7f54bf7f9edb2fac89`; Cloudflare Pages Git-connected preview build/test succeeded with **237 tests passed, 0 failed, 0 skipped**.
-- PR #756 pre-stack test attempt: commit `ed999f820ac37786374750423dcd77dbf1f10ea1`; **228 tests, 224 passed, 4 failed**. The failures exposed inherited defects in the beacon test import, D’USSE canonical-brand fixture, Doughboys Waterline fixture, and VSM bot registry path. Those fixes were brought in through the PR #754 safety base.
-- PR #756 is now a two-parent stack on PR #754. Its current code revision before this evidence-only update is `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5`.
-- **Exact-head Git-connected Pages verification passed** on that code revision: deployment `298d42e7-3188-4666-a815-5a9ed5fadd6a`, URL `https://298d42e7.lingo-legacy-github-integration-test.pages.dev`; aggregate `npm test` recorded **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. Build and deploy stages succeeded. The preview project has production deployments disabled.
-- The final source changes include page-wide reduced-motion controls for both properties, honoring the operating-system preference; KottonsCode story rotation can be paused/resumed.
-- This document-only update does not change application source. The Git-connected Pages pipeline is rerun on the resulting evidence head and the exact resulting SHA/deployment are recorded in the latest PR #756 verification comment.
-- The ad-hoc Pages deployment `68f10b1e-e476-4318-92a7-35249ced360b` is not counted as test evidence; it deployed but did not execute the configured `npm test` command.
-- GitHub Actions on the preceding implementation merge head `e53636acd6af71f1a51d0488b4cf993bedcdad70` produced ten `startup_failure` runs with zero jobs. PR #756 is now stacked on PR #754's non-main base, and no GitHub Actions run is recorded for the current stacked head. Pages test success is not G02 runner acceptance.
+- PR #754 safety baseline: commit `91d58f6c2888b88250320d7f54bf7f9edb2fac89`; Git-connected Pages preview passed **237 tests, 237 passed, 0 failed, 0 skipped**.
+- Earlier PR #756 one-chapter revision: commit `39a585f3072dc4aeed2a27ba48464c78e8da583a`; Git-connected Pages preview `c6433fc6-6337-4cab-a585-0c278920d3f4` passed **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. This is historical evidence for the earlier one-chapter version only.
+- The expanded three-chapter/three-episode revision is `4ae04b70de91a917671afe9f8c57253ac6d02589`. Its Git-connected Pages deployment remained stuck in `initialize` with no clone/build/test logs. I deleted that incomplete non-production preview record after documenting the failure; no production resources were touched.
+- The earlier pre-stack attempt `ed999f820ac37786374750423dcd77dbf1f10ea1` had 228 tests with 224 passing and four inherited failures. The inherited fixes were brought in through PR #754's safety base.
+- Cloudflare Pages build-submission/initialization failures were reported to Cloudflare (feedback submission `0966d5b0-2f48-469b-8eb2-d0d9cc10508e`).
+- A new Git-connected build is required to execute the aggregate suite against the expanded current head. Do not transfer the earlier 240/240 result to the expanded revision.
+- GitHub Actions on the upstream PR #754 head continue to fail with `startup_failure` and zero jobs. PR #756 is stacked on a non-main base; no Actions run is recorded for the current head. Pages tests do not establish G02 runner acceptance.
 
-## Source checks and remaining acceptance
+## Remaining acceptance
 
 | Check | Current evidence |
 |---|---|
 | Root package manifest parses as JSON | PASS |
-| KottonsCode and Dice Shift source tests in aggregate suite | PASS — included in 240/240 |
-| Public-surface safety baseline | Inherited from PR #754 |
-| Git-connected `npm test` on `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5` | PASS — 240/240; evidence-only follow-up head is being rechecked |
-| GitHub Actions jobs and artifacts | BLOCKED — startup_failure / zero jobs on preceding implementation head |
+| Static source checks for both games and story series | PASS |
+| Exact-head aggregate test for expanded 3-chapter revision | PENDING — Cloudflare Pages initialization issue |
+| GitHub Actions jobs and artifacts | BLOCKED — startup_failure / zero jobs on upstream candidate |
 | Preview route access | Protected by Cloudflare Access; unauthenticated browser rendering receives HTTP 302 |
 | Visual, browser gameplay, keyboard and screen-reader review | NOT RUN — authorized Access session required |
 | iPhone Safari / Android Chrome / tablet / desktop | NOT RUN |
@@ -57,20 +62,20 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 | KottonsCode content/privacy and family/minor review | PENDING |
 | All Workers Access MFA policy / account-wide MFA | ADMIN REVIEW REQUIRED; current operator allow rule has no explicit MFA requirement and account-wide enforcement is false |
 
-The source and aggregate tests do not substitute for browser/device acceptance. The preview is intentionally protected; no Access bypass or service token was created. The 237/237 result belongs to PR #754's exact SHA; the 240/240 result belongs to PR #756 code revision `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5`.
+The source checks do not substitute for exact-head automated tests or browser/device acceptance. The preview is intentionally protected; no Access bypass or service token was created.
 
 ## Release disposition
 
-- PR #756 remains DRAFT and unmerged, based on PR #754's release-safety branch.
+- PR #756 remains DRAFT and unmerged, based on PR #754's safety branch.
 - PR #754 remains DRAFT and unmerged.
 - Production remains PROTECTED HOLD; G02 remains FAIL / UNVERIFIED.
 - No production promotion, route change, payment activation, or release authorization is claimed.
 
 ## Required next gates
 
-1. Execute the Git-connected Pages build and aggregate Node tests against the final PR #756 head; retain exact deployment logs and test totals.
-2. Restore GitHub Actions startup and obtain real jobs, logs, and artifacts; do not infer G02 acceptance from Pages.
-3. Browser-test both routes on iPhone Safari, Android Chrome, tablet, and desktop.
-4. Verify gameplay completion, reset/replay, keyboard/focus order, screen-reader announcements, audio opt-in, reduced motion, contrast, and performance.
-5. Approve final artwork/audio provenance and complete content/privacy review, including the existing KottonsCode family-name/minor-publication restriction.
-6. Obtain independent human acceptance before merging PR #754, then PR #756, or promoting any public/production surface.
+1. Recover exact-head Git-connected Pages build execution and pass the aggregate suite on the expanded current revision.
+2. Complete visual and browser/device QA through the approved Cloudflare Access flow.
+3. Complete accessibility, content/privacy and artwork/audio provenance reviews.
+4. Restore GitHub Actions startup and obtain qualifying runner evidence for G02.
+5. Obtain independent human acceptance.
+6. Merge PR #754 first, then review/merge PR #756 separately; no production promotion without the release gates.
