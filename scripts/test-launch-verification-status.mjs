@@ -31,7 +31,7 @@ test('launch page records current Worker version drift and provider dependencies
   assert.match(html, /version 137/);
   assert.match(html, /3f85a05/);
   assert.match(html, /236\/236 tests/);
-  assert.match(html, /v1 remain active/);
+  assert.match(html, /thelingolegacyv-5/);
   assert.match(html, /casino still CNAMEs to AppDeploy/);
   assert.match(html, /app points to Pages and admin to Firebase Hosting/);
 });
