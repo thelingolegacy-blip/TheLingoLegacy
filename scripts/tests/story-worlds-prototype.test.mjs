@@ -22,6 +22,10 @@ test('KottonsCode exposes the cinematic refresh and playable trail', () => {
   assert.match(kotton, /kc-reduced-motion-control/);
   assert.match(kotton, /prefers-reduced-motion: reduce/);
   assert.match(kotton, /document\.documentElement\.classList\.toggle\('kc-reduced-motion'/);
+  assert.match(kotton, /id="kc-auto-pause"/);
+  assert.match(kotton, /Resume story rotation/);
+  assert.match(kotton, /Nothing is published to YouTube or TikTok/);
+  assert.doesNotMatch(kotton, /YouTube series ready|TikTok shorts ready/);
 });
 
 test('Dice Shift Hotel exposes the complete deterministic chapter loop', () => {
