@@ -30,30 +30,33 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 ## Exact-revision test evidence
 
 - Earlier PR #754 safety baseline: commit `91d58f6c2888b88250320d7f54bf7f9edb2fac89`; Cloudflare Pages Git-connected preview build/test succeeded with **237 tests passed, 0 failed, 0 skipped**.
-- PR #756 pre-merge test attempt: commit `ed999f820ac37786374750423dcd77dbf1f10ea1`; **228 tests, 224 passed, 4 failed**. The four failures exposed inherited defects in the beacon test import, the D’USSE canonical-brand regression fixture, the Doughboys Waterline fixture, and the VSM bot registry path.
-- I ported the already verified safety-baseline fixes into PR #756, then created a two-parent merge commit to stack PR #756 on PR #754. The current stack head before this evidence-file update is `e53636acd6af71f1a51d0488b4cf993bedcdad70`.
-- A Cloudflare Pages ad-hoc preview for that merge commit deployed successfully at `https://68f10b1e.lingo-legacy-github-integration-test.pages.dev`. **This was an ad-hoc deployment; its logs do not show the configured `npm test` build command or a test summary. It is deployment evidence only, not test evidence.**
-- **Git-connected Pages verification succeeded on commit `3495c398a0fbc0980b7008da31b666542d383d6d`**: deployment `14607510-703f-4a1a-9d98-e9e6decd3eb5` ran the configured aggregate `npm test` command and recorded **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. Build and deploy stages both succeeded. The preview project has production deployments disabled.
-- The evidence-file update that follows this result is documentation-only; the new document commit must be rerun by the Git-connected Pages pipeline before it is called the final exact-head check.
-- GitHub Actions on the preceding implementation merge head `e53636acd6af71f1a51d0488b4cf993bedcdad70` produced ten `startup_failure` runs with zero jobs. The documentation-only head `3495c398a0fbc0980b7008da31b666542d383d6d` has no Actions run recorded. Pages test success is not G02 runner acceptance.
+- PR #756 pre-stack test attempt: commit `ed999f820ac37786374750423dcd77dbf1f10ea1`; **228 tests, 224 passed, 4 failed**. The failures exposed inherited defects in the beacon test import, D’USSE canonical-brand fixture, Doughboys Waterline fixture, and VSM bot registry path. Those fixes were brought in through the PR #754 safety base.
+- PR #756 is now a two-parent stack on PR #754. Its current code revision before this evidence-only update is `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5`.
+- **Exact-head Git-connected Pages verification passed** on that code revision: deployment `298d42e7-3188-4666-a815-5a9ed5fadd6a`, URL `https://298d42e7.lingo-legacy-github-integration-test.pages.dev`; aggregate `npm test` recorded **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. Build and deploy stages succeeded. The preview project has production deployments disabled.
+- The final source changes include page-wide reduced-motion controls for both properties, honoring the operating-system preference; KottonsCode story rotation can be paused/resumed.
+- This document-only update does not change application source. The Git-connected Pages pipeline is rerun on the resulting evidence head and the exact resulting SHA/deployment are recorded in the latest PR #756 verification comment.
+- The ad-hoc Pages deployment `68f10b1e-e476-4318-92a7-35249ced360b` is not counted as test evidence; it deployed but did not execute the configured `npm test` command.
+- GitHub Actions on the preceding implementation merge head `e53636acd6af71f1a51d0488b4cf993bedcdad70` produced ten `startup_failure` runs with zero jobs. PR #756 is now stacked on PR #754's non-main base, and no GitHub Actions run is recorded for the current stacked head. Pages test success is not G02 runner acceptance.
 
 ## Source checks and remaining acceptance
 
 | Check | Current evidence |
 |---|---|
 | Root package manifest parses as JSON | PASS |
-| Story-world source assertions | Present; exact-head test execution pending |
+| KottonsCode and Dice Shift source tests in aggregate suite | PASS — included in 240/240 |
 | Public-surface safety baseline | Inherited from PR #754 |
-| Git-connected `npm test` on `3495c398a0fbc0980b7008da31b666542d383d6d` | PASS — 240/240; documentation-only follow-up head requires repeat |
-| GitHub Actions jobs and artifacts | BLOCKED — startup_failure / zero jobs |
-| Browser gameplay and rendered visual review | NOT RUN |
+| Git-connected `npm test` on `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5` | PASS — 240/240; evidence-only follow-up head is being rechecked |
+| GitHub Actions jobs and artifacts | BLOCKED — startup_failure / zero jobs on preceding implementation head |
+| Preview route access | Protected by Cloudflare Access; unauthenticated browser rendering receives HTTP 302 |
+| Visual, browser gameplay, keyboard and screen-reader review | NOT RUN — authorized Access session required |
 | iPhone Safari / Android Chrome / tablet / desktop | NOT RUN |
-| Keyboard, focus, screen-reader, contrast acceptance | NOT RUN |
+| Focus order, contrast, screen-reader announcements | NOT RUN |
 | Performance profiling / frame pacing | NOT RUN |
 | Final artwork and audio rights/provenance | PENDING |
 | KottonsCode content/privacy and family/minor review | PENDING |
+| All Workers Access MFA policy / account-wide MFA | ADMIN REVIEW REQUIRED; current operator allow rule has no explicit MFA requirement and account-wide enforcement is false |
 
-The source-level checks are not browser acceptance. The ad-hoc Pages deployment is not a test pass. The 237/237 result belongs to PR #754's exact SHA; the 240/240 result belongs to PR #756 commit `3495c398a0fbc0980b7008da31b666542d383d6d`.
+The source and aggregate tests do not substitute for browser/device acceptance. The preview is intentionally protected; no Access bypass or service token was created. The 237/237 result belongs to PR #754's exact SHA; the 240/240 result belongs to PR #756 code revision `8c1423f944d0ca9d758f7ff93edc91ec1b0e43a5`.
 
 ## Release disposition
 
