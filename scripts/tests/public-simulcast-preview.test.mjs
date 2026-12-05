@@ -50,6 +50,7 @@ test('beacon API is hard-disabled before request-body parsing or provider access
   assert.doesNotMatch(handler, /parseJson|normalizePhone|sendBeacon/);
   assert.match(worker, /beacon_webhook: false/);
   assert.match(worker, /twilio: false/);
+  assert.doesNotMatch(worker, /\\b(?:PHONE_RE|BEACON_ZONES|parseJson|normalizePhone|normalizeSource|clientKey|isRateLimited|alertMessage|beaconProviderConfigured|sendBeacon)\\b/);
 });
 
 test('outer-crown SEO metadata clearly identifies the static preview boundary', () => {
