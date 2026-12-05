@@ -42,6 +42,8 @@ test('Dice Shift Hotel exposes the complete deterministic chapter loop', () => {
   assert.match(hotel, /solution:\['key','moon','bell'\]/);
   assert.match(hotel, /id="hotel-reset"/);
   assert.match(hotel, /id="hotel-next"/);
+  assert.match(hotel, /aria-controls="hotel-game"/);
+  assert.match(hotel, /aria-label="Unlock the next hotel chapter"/);
   assert.match(hotel, /Chapter 02 of 03 · Floor 05/);
   assert.match(hotel, /Chapter 03 of 03 · The ballroom/);
   assert.match(hotel, /solution:\['clock','key','moon'\]/);
