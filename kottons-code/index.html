@@ -31,7 +31,43 @@
   <script defer src="/studio/runtime/studio-runtime.js"></script>
   <link rel="stylesheet" href="/studio/runtime/studio-surface.css">
   <script defer src="/studio/runtime/studio-surface.js"></script>
-</head>
+
+<style id="kc-cinematic-refresh">
+:root{--sun:#e7c66c;--sky:#65dce8;--jungle:#69c89b;--pink:#c39af5;--orange:#dca66b;--cloud:#111722;--ink:#edf2f8;--muted:#a9b8c9;--blue:#65dce8;--leaf:#69c89b;--line:rgba(180,205,230,.18);--white:rgba(18,27,40,.92);--shadow:0 22px 60px rgba(0,0,0,.36)}
+html{background:#080d15}body{color:#edf2f8;background:radial-gradient(ellipse at 18% 12%,rgba(101,220,232,.16),transparent 28rem),radial-gradient(ellipse at 84% 20%,rgba(195,154,245,.15),transparent 30rem),linear-gradient(180deg,#080d15,#101a27 55%,#111827);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+body:before{background:radial-gradient(circle at 14% 12%,rgba(231,198,108,.14),transparent 14rem),radial-gradient(circle at 88% 18%,rgba(101,220,232,.12),transparent 18rem),radial-gradient(circle at 50% 85%,rgba(195,154,245,.10),transparent 26rem)}
+body:after{height:20vh;background:repeating-linear-gradient(110deg,rgba(101,220,232,.08) 0 18px,rgba(195,154,245,.07) 18px 34px,transparent 34px 58px)}
+.top{border-bottom:1px solid rgba(101,220,232,.25);background:rgba(8,13,21,.82)}
+.brand{color:#f2d78e}.brand-mark{background:#172333;border-color:rgba(101,220,232,.28);box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.links a{border:1px solid rgba(101,220,232,.24);background:rgba(20,32,48,.8);color:#c8f7fa}
+.hero{min-height:calc(100vh - 76px)}
+h1,h2,h3{color:#f0f4fa;text-shadow:none;letter-spacing:-.035em}
+h1 span{color:#77e2e8}h2{color:#f0d58e}h3{color:#e9f0f8}
+.lead,.section-head p,.puffy-card p,.card p,.card li{color:#b4c2d1}
+.eyebrow,.tag{border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,#5c4384,#1d5261);color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.eyebrow:before,.tag:before{color:#f2d78e}
+.button,.cartoon-btn{border:1px solid rgba(255,255,255,.2);border-radius:16px;background:linear-gradient(135deg,#e7c66c,#bd8d4c);color:#171b22;box-shadow:0 5px 0 #77572f,0 18px 34px rgba(0,0,0,.25)}
+.button.blue{background:linear-gradient(135deg,#7be4eb,#368b9a);color:#08151b;box-shadow:0 5px 0 #235966}
+.button.green{background:linear-gradient(135deg,#9de5b7,#4d9c79);color:#0c1a15;box-shadow:0 5px 0 #326b51}
+.stage{border:1px solid rgba(101,220,232,.35);border-radius:32px;background:linear-gradient(180deg,#20364a 0 38%,#172b2b 38% 100%);box-shadow:0 30px 90px rgba(0,0,0,.42)}
+.stage:before{background:radial-gradient(ellipse at 20% 100%,#285b50 0 32%,transparent 33%),radial-gradient(ellipse at 52% 100%,#23483e 0 36%,transparent 37%),radial-gradient(ellipse at 84% 100%,#35604b 0 30%,transparent 31%)}
+.sun{background:#e7c66c;box-shadow:0 0 0 16px rgba(231,198,108,.12),0 0 70px rgba(231,198,108,.35)}
+.bubble{border:1px solid rgba(255,255,255,.22);background:#172333;color:#eaf5fb;box-shadow:0 8px 22px rgba(0,0,0,.24)}
+.bubble:after{border-top-color:#172333}
+.buddy-body{border:3px solid rgba(255,255,255,.8);background:linear-gradient(160deg,#f7f3eb,#b9c4d2)}
+.buddy.cat .buddy-body{background:linear-gradient(160deg,#313e53,#7e8ba2)}
+.buddy.wise .buddy-body{background:linear-gradient(160deg,#e3c7fa,#9c78c6)}
+.puffy-card,.card{border:1px solid rgba(101,220,232,.2);border-radius:26px;background:rgba(18,29,44,.88);box-shadow:0 16px 44px rgba(0,0,0,.25)}
+.puffy-card:before,.card:before{background:rgba(101,220,232,.07)}
+.sticker{border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,#e7c66c,#6e4f8e);box-shadow:0 7px 0 rgba(0,0,0,.25)}
+.motion-stage{background:linear-gradient(180deg,#1d3142,#182c2d)}
+.page{border:1px solid rgba(255,255,255,.16);background:#172538;color:#edf2f8;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.page:nth-child(2){background:#20233b}
+.callout{border:1px solid rgba(231,198,108,.32);background:linear-gradient(135deg,#243449,#392c50);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.callout h2{color:#f2d78e}
+.kc-activation{border:1px solid rgba(101,220,232,.25);background:linear-gradient(145deg,#101a28,#1b2037 55%,#102630)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head>
 <body class="lingo-crimson-studio studio-grade-mode" data-os-surface="kids-explorer" data-lingo-surface="kottonscode" data-studio-state="BOOT">
   <header class="top"><nav class="wrap"><a class="brand" href="/kottons-code/"><img class="brand-mark" src="/assets/logos/kottons-code-icon.svg" alt=""><span>KottonsCode Explorer World</span></a><div class="links"><a href="#play-learn-watch">Play</a><a href="#characters">Friends</a><a href="#stories">Stories</a><a href="/kottons-code/book-1/">Book 1</a><a href="/kottons-code/coloring-pages/">Coloring</a><a href="/kottons-code/games/">Games</a><a href="/kottons-code/educators/">Educators</a><a href="/kottons-code/app-wireframes/">Wireframes</a><a href="/">Lingo Legacy</a></div></nav></header>
   <main>
@@ -89,6 +125,47 @@
   <p class="kc-note">Social links open platform search results until official channel and profile URLs are verified. This mini quest is interactive; it does not claim to be a published episode or connected account.</p>
 </section>
 
+
+<section class="wrap block" id="kc-cinematic-playable" aria-labelledby="kc-playable-title">
+  <div class="section-head"><div><span class="eyebrow">Playable story prototype</span><h2 id="kc-playable-title">The Code Collar Trail</h2></div><p>Follow the three symbols in the clue. Every choice teaches observation, sequence and patience. This prototype runs locally in this browser and does not collect or save child data.</p></div>
+  <div class="kc-activation">
+    <div class="kc-kicker">KottonsCode · Interactive chapter 03</div>
+    <h2>Find the three lost trail marks</h2>
+    <p>Three glowing marks open the Memory Garden gate. Read the clue, then tap the matching paw-path symbols in the correct order.</p>
+    <div class="kc-worlds">
+      <div class="kc-world"><strong>🌿 The Forest Path</strong><p>Soft wind, drifting leaves and a glowing trail lead toward the garden.</p></div>
+      <div class="kc-world"><strong>🔑 The Code Collar</strong><p>Kotton's collar glows when a clue is understood. The glow is visual feedback, not a timer.</p></div>
+    </div>
+    <div class="kc-codes" aria-label="Trail symbols"><span class="kc-code">PAW</span><span class="kc-code">HEART</span><span class="kc-code">KEY</span></div>
+    <div class="kc-quest" id="kc-trail-game">
+      <p class="kc-kicker">Clue card · 03</p>
+      <h3>“First find the paw that walks, then the heart that helps, then the key that opens.”</h3>
+      <p>Choose the three marks in that order. You can try again whenever you like.</p>
+      <div class="kc-choices" id="kc-trail-choices">
+        <button class="kc-choice" type="button" data-symbol="paw">🐾 Paw</button>
+        <button class="kc-choice" type="button" data-symbol="heart">💜 Heart</button>
+        <button class="kc-choice" type="button" data-symbol="key">🗝️ Key</button>
+      </div>
+      <div class="kc-feedback" id="kc-trail-feedback" role="status" aria-live="polite">The path is ready. What is the first mark?</div>
+      <div class="kc-progress" id="kc-trail-progress" role="progressbar" aria-label="Trail marks found" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="kc-trail-progress-bar"></span></div>
+      <div class="kc-choices"><button class="kc-choice" type="button" id="kc-trail-reset">Restart trail</button><button class="kc-choice" type="button" id="kc-trail-sound" aria-pressed="false">Sound: off</button><button class="kc-choice" type="button" id="kc-trail-motion" aria-pressed="false">Motion: on</button></div>
+      <p class="kc-note" id="kc-trail-status">Sound begins only after you turn it on. All clues are also shown in text.</p>
+    </div>
+  </div>
+</section>
+<script id="kc-trail-runtime">
+(()=>{const root=document.getElementById('kc-trail-game');if(!root)return;
+const order=['paw','heart','key'],labels={paw:'paw',heart:'heart',key:'key'},feedback=document.getElementById('kc-trail-feedback'),bar=document.getElementById('kc-trail-progress-bar'),progress=document.getElementById('kc-trail-progress'),choices=document.getElementById('kc-trail-choices'),sound=document.getElementById('kc-trail-sound'),motion=document.getElementById('kc-trail-motion'),status=document.getElementById('kc-trail-status');
+let step=0,audioOn=false,motionOn=true,ctx=null,locked=false;
+function tone(freq=660,duration=.12){if(!audioOn)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02)}catch(e){status.textContent='Audio is unavailable on this device. The game remains playable without sound.'}}
+function paint(){bar.style.width=(step/3*100)+'%';progress.setAttribute('aria-valuenow',String(step));progress.setAttribute('aria-valuetext',step+' of 3 trail marks found');}
+choices.addEventListener('click',e=>{const b=e.target.closest('[data-symbol]');if(!b||locked||step>=3)return;const picked=b.dataset.symbol;if(picked===order[step]){step++;b.disabled=true;b.setAttribute('aria-label',labels[picked]+' found');feedback.textContent=step===3?'The Memory Garden gate opens! You followed the clue with care. Chapter complete.':labels[picked].toUpperCase()+' found. Look at the clue for the next mark.';tone(step===3?880:640);paint();if(step===3){root.classList.add('kc-complete');if(motionOn)root.animate([{transform:'scale(1)'},{transform:'scale(1.012)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});status.textContent='Chapter complete. Restart to play again.'}}else{feedback.textContent='Not quite. Pause, reread the clue, and try the next mark. Your progress is safe.';tone(260,.16);}});
+document.getElementById('kc-trail-reset').addEventListener('click',()=>{step=0;locked=false;choices.querySelectorAll('[data-symbol]').forEach(b=>{b.disabled=false;b.removeAttribute('aria-label')});feedback.textContent='The path is ready. What is the first mark?';root.classList.remove('kc-complete');paint();tone(520);status.textContent='Trail restarted. No progress is stored outside this page.'});
+sound.addEventListener('click',()=>{audioOn=!audioOn;sound.textContent='Sound: '+(audioOn?'on':'off');sound.setAttribute('aria-pressed',String(audioOn));status.textContent=audioOn?'Gentle original synthesized cues enabled.':'Sound muted.';if(audioOn)tone(720)});
+motion.addEventListener('click',()=>{motionOn=!motionOn;motion.textContent='Motion: '+(motionOn?'on':'reduced');motion.setAttribute('aria-pressed',String(!motionOn));root.classList.toggle('kc-reduced-motion',!motionOn);status.textContent=motionOn?'Motion effects enabled.':'Reduced motion enabled.'});
+paint();
+})();
+</script>
 </main>
   <footer class="wrap">KottonsCode Explorer World: bright, friendly, character-guided, static, and ready for Cloudflare.</footer>
   <div class="sg-toast" data-sg-toast role="status" aria-live="polite"></div>
