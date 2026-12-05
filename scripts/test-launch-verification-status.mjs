@@ -9,12 +9,14 @@ test('launch page never advertises production-ready while release gates are bloc
   assert.doesNotMatch(html, /Production Ready|Current Cloudflare path is healthy|Latest inspected production deployment is Ready/i);
   assert.match(html, /Release Blocked/);
   assert.match(html, /PROTECTED HOLD remains active/);
-  assert.match(html, /G02 is FAIL \/ UNVERIFIED/);\n  assert.match(html, /December 5, 2026/);
+  assert.match(html, /G02 is FAIL \/ UNVERIFIED/);
+  assert.match(html, /December 5, 2026/);
 });
 
 test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
-  assert.match(html, /Ten GitHub Actions workflows/i);\n  assert.match(html, /no runner identity, executed sentinel, logs, or artifacts/i);
+  assert.match(html, /Ten GitHub Actions workflows/i);
+  assert.match(html, /no runner identity, executed sentinel, logs, or artifacts/i);
   assert.match(html, /MFA requirement/);
   assert.match(html, /has MFA disabled/i);
 });
@@ -26,8 +28,19 @@ test('launch page distinguishes TLS reachability from production acceptance', ()
 });
 
 test('launch page records current Worker version drift and provider dependencies', () => {
-  assert.match(html, /v137/);\n  assert.match(html, /3f85a05/);\n  assert.match(html, /236\/236 tests/);
+  assert.match(html, /v137/);
+  assert.match(html, /3f85a05/);
+  assert.match(html, /236\/236 tests/);
   assert.match(html, /v1 remain active/);
   assert.match(html, /casino still CNAMEs to AppDeploy/);
   assert.match(html, /app points to Pages and admin to Firebase Hosting/);
+});
+
+const staticHtml = readFileSync(path.join(process.cwd(), 'static-site/launch-verification/index.html'), 'utf8');
+
+test('static backup publishes an honest launch-verification route', () => {
+  assert.match(staticHtml, /Production/);
+  assert.match(staticHtml, /G02 FAIL \/ UNVERIFIED/);
+  assert.match(staticHtml, /3f85a05/);
+  assert.doesNotMatch(staticHtml, /Production Ready|Current Cloudflare path is healthy/i);
 });
