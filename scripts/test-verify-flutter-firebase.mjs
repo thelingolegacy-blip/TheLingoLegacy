@@ -55,6 +55,15 @@ function runVerifier(root, args = [], env = {}) {
   });
 }
 
+function runVerifierFailure(root, args = [], env = {}) {
+  try {
+    runVerifier(root, args, env);
+  } catch (error) {
+    return `${error.message}\n${error.stderr?.toString() ?? ''}`;
+  }
+  assert.fail('Verifier unexpectedly succeeded.');
+}
+
 test('staging Firebase contract accepts the current Kotlin Gradle scaffold', (t) => {
   const root = fixture();
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -72,14 +81,14 @@ test('staging Firebase contract supports legacy Groovy Gradle filenames', (t) =>
 test('wrong Firebase project is rejected', (t) => {
   const root = fixture({ projectId: 'lingo-legacy-production' });
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  assert.throws(() => runVerifier(root), /Firebase project mismatch/);
+  assert.match(runVerifierFailure(root), /Firebase project mismatch/);
 });
 
 test('strict runtime verification rejects missing staging build configuration', (t) => {
   const root = fixture();
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  assert.throws(
-    () => runVerifier(root, ['--require-runtime-config', '--platform=web']),
+  assert.match(
+    runVerifierFailure(root, ['--require-runtime-config', '--platform=web']),
     /Staging Firebase web build configuration is incomplete/,
   );
 });
@@ -87,5 +96,5 @@ test('strict runtime verification rejects missing staging build configuration', 
 test('minimum Android SDK regression is rejected', (t) => {
   const root = fixture({ minSdk: 'minSdk = 19' });
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  assert.throws(() => runVerifier(root), /minimum SDK must remain explicitly set to 21/);
+  assert.match(runVerifierFailure(root), /minimum SDK must remain explicitly set to 21/);
 });
