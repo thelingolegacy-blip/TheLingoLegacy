@@ -11,7 +11,7 @@ Use the exact name **THE PRESTIGIOUS HOUSE OF D’USSE** in current master docum
 
 ## Historical separation
 
-House of Avalon materials remain preserved separately under [the House of Avalon historical archive](../archive/house-of-avalon/README.md). Historical records must not be erased, merged into D’USSE records, or silently renamed.
+No prior house identity, archive, or legacy payloads are retained in this portfolio.
 
 ## Legal and ownership boundary
 
@@ -21,5 +21,5 @@ This brand record does not establish or imply incorporation, nonprofit or charit
 
 - Founder listings for the current House of D’USSE identity name Zavione.
 - Do not list Nick as a founder of THE PRESTIGIOUS HOUSE OF D’USSE.
-- Keep historical House of Avalon source material intact in its separate archive.
+- Do not retain or recreate retired house-identity archives.
 - Reserved D’USSE payload paths remain inactive until separately authorized and verified.
