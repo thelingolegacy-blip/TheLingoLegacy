@@ -212,6 +212,21 @@ No Worker was modified or redeployed during this inspection. The next safe engin
 - No dual-primary writes are authorized.
 - No production database writes, payment activation, SMS activation, or user-data migration are authorized by this registry.
 
+### 6.1 Read-only inspection of the staging execution database
+
+The latest deployed `lingo-execution-staging` version has a `SAAAE_DB` D1 binding to database `asklingo-v2-staging-isolated-20261130` (database ID `4c71de27-8d07-442b-9e44-530455b9b46a`). Read-only schema inspection confirmed the expected tables exist: `principals`, `grants`, `approvals`, `audit_events`, `execution_tasks`, `idempotency_keys`, and `rate_limit_buckets`.
+
+Read-only row counts at inspection:
+- `principals`: 1
+- `grants`: 4
+- `audit_events`: 1
+- `approvals`: 0
+- `execution_tasks`: 0
+- `idempotency_keys`: 0
+- `rate_limit_buckets`: 0
+
+All inspection queries reported zero rows written. This confirms that the staging execution database has a real schema and a small amount of bootstrap identity/grant/audit state; it does not establish end-to-end execution acceptance, successful approval flow, populated operational activity, production data readiness, or agent workforce readiness. Do not expose principal or grant identity details in public documentation.
+
 ## 7. Retired identity cleanup requirement
 
 The superseding enterprise directive is to remove all retired retired house identity / retired identity identity references and materials across active and archived repositories, documentation, websites, legal/brand materials, creative assets, and historical archives. Do not preserve a separate retired-identity archive. Use approved D’USSE naming where applicable.
