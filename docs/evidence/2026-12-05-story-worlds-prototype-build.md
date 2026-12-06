@@ -4,7 +4,7 @@
 
 KottonsCode and Dice Shift Hotel are integrated into PR #754's current-main safety candidate. PR #756 is **closed as merged into the PR #754 candidate branch**, not merged into `main`. PR #754 remains **DRAFT / OPEN / UNMERGED**.
 
-- Combined candidate before this evidence refresh: `bcbc7d67d92fbb980e3d9bc31c011aede1f9658c`.
+- Combined candidate before the evidence refresh: `bcbc7d67d92fbb980e3d9bc31c011aede1f9658c`.
 - PR #754 base: `main`.
 - Candidate branch: `release/public-surface-safety-current-main-20261204`.
 
@@ -34,29 +34,32 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 
 ## Engineering and source checks
 
-- `scripts/tests/story-worlds-prototype.test.mjs` covers both pages, three KottonsCode episodes, all three Dice Shift sequences, progression controls, reduced motion, mute-first audio and local-only boundaries.
-- Root `package.json` is valid JSON; the aggregate `npm test` script includes `scripts/tests/*.test.mjs`, which includes the story-world test file.
+- `scripts/tests/story-worlds-prototype.test.mjs` contains three tests covering both pages, three KottonsCode episodes, all three Dice Shift sequences, progression controls, reduced motion, mute-first audio and local-only boundaries.
+- Root `package.json` is valid JSON; the aggregate `npm test` command includes `scripts/tests/*.test.mjs`.
 - Independent source inspection verified three valid unique chapter sequences, three episode cards, pause control, page-wide reduced-motion controls, accessible chapter navigation and no network/storage APIs in either prototype.
-- Cloudflare verifier project: `lingo-storyworlds-verification-20261205`; no custom domains; `fail_open=false` for preview and production; production deployments disabled.
-- The verifier project now allowlists both the creative branch and PR #754 candidate branch. Its build command explicitly prints Node/npm versions, runs `npm test` without redirecting output, then packages the two preview experiences.
-- The verifier's Pages preview remains behind Cloudflare Access. No bypass policy or service token was created.
+- Established Git-connected test project: `lingo-legacy-github-integration-test`. It has no custom domains, `fail_open=false` for preview and production, and production deployments disabled.
+- Its preview build packages both `/kottons-code/` and `/dice-shift-hotel/`.
+- Separate verifier project `lingo-storyworlds-verification-20261205` was retained as an isolated preview-only project. Its ad-hoc/initialization deployments did not expose the configured test command and are not accepted as test evidence.
+- The established preview remains protected by Cloudflare Access. No bypass policy or service token was created.
 
 ## Exact-revision test evidence
 
 - PR #754 safety baseline `91d58f6c2888b88250320d7f54bf7f9edb2fac89`: exact-head preview passed **237/237**, 0 failed, 0 skipped.
-- Earlier one-chapter creative revision `39a585f3072dc4aeed2a27ba48464c78e8da583a`: deployment `c6433fc6-6337-4cab-a585-0c278920d3f4` passed **240/240**, 0 failed, 0 skipped, 0 todo. Historical evidence only; it does not certify the expanded three-episode/three-chapter version.
-- Expanded creative revision `54d94cc432720d139ac6f60d66ba00343b9c1afb`: the first verifier attempt failed during initialization after exceeding the build time limit before clone/build. Cloudflare retry deployment `3c490ce4-b745-4416-9788-5ad318566e12` cloned the exact commit and published, but its logs did not expose the configured test command or test summary. It is **not accepted as aggregate test evidence**.
-- Combined candidate `bcbc7d67d92fbb980e3d9bc31c011aede1f9658c`: an ad-hoc Pages deployment `ebed2c0d-3af1-4c97-9cac-e32bba4cbf50` cloned and published, but its logs also did not show the build command or test summary. It is **not accepted as aggregate test evidence**.
-- This evidence refresh commit is intended to trigger a Git-connected preview from the allowlisted PR #754 candidate branch using the explicit visible-output test command. Record a test PASS only if that Git-connected deployment's logs contain the Node/npm versions and the complete `npm test` summary for its exact commit.
-- GitHub Actions on PR #754 candidate head `bcbc7d67d92fbb980e3d9bc31c011aede1f9658c`: ten workflows returned `startup_failure`; no jobs or status checks were reported. This does not establish application test results or G02 acceptance.
+- Earlier one-chapter creative revision `39a585f3072dc4aeed2a27ba48464c78e8da583a`: deployment `c6433fc6-6337-4cab-a585-0c278920d3f4` passed **240/240**, 0 failed, 0 skipped, 0 todo. Historical evidence only; it does not independently certify the expanded revision.
+- Expanded creative revision `54d94cc432720d139ac6f60d66ba00343b9c1afb`: the first verifier attempt failed during initialization after exceeding the build time limit before clone/build. Retry deployment `3c490ce4-b745-4416-9788-5ad318566e12` cloned and published, but its logs did not expose test execution. It is not accepted as test evidence.
+- Combined candidate before evidence refresh `bcbc7d67d92fbb980e3d9bc31c011aede1f9658c`: ad-hoc deployment `ebed2c0d-3af1-4c97-9cac-e32bba4cbf50` published assets but did not expose test execution. It is not accepted as test evidence.
+- **Current exact-head aggregate run:** Git-connected Pages deployment `d937b6e1-9695-4809-9551-a3b9720f1798` cloned commit `6282dd95cddb6ba676562cefbeb1287d38d2de6a`, executed `npm test`, and reported **240 tests, 240 passed, 0 failed, 0 skipped, 0 todo**. Deployment stage succeeded. The configured log command emitted only the final 500 lines, so the earliest test names were not retained in the visible log output.
+- To close that observability gap, the established test project's build command has been changed to emit the complete test log with `cat` rather than truncating it. This evidence refresh commit is triggering the next exact-head run. Confirm that the story-world test names appear in the full output before marking story-world-specific automated coverage fully verified.
+- GitHub Actions on the same candidate line returned ten `startup_failure` workflows with zero jobs; this does not negate the Pages Node test result and does not certify G02.
 
 ## Remaining acceptance
 
 | Gate | Current evidence |
 |---|---|
-| Root package manifest / aggregate test script | Source inspected; aggregate run on expanded combined candidate pending |
-| Exact-head aggregate automated tests | PENDING — require visible Git-connected build output and full test summary |
-| Preview deployment | Earlier preview published; final candidate preview must be linked to exact Git-connected test run |
+| Root package manifest / aggregate test command | Source inspected |
+| Exact-head aggregate automated tests | PASS on `6282dd95cddb6ba676562cefbeb1287d38d2de6a`: 240/240; full-log exact-head confirmation pending |
+| Story-world test names in full log | PENDING — next build emits full log |
+| Preview deployment | Published; authorized Access session still required for manual QA |
 | Visual rendering and gameplay | NOT ACCEPTED — authorized Cloudflare Access session required |
 | Keyboard/focus and screen-reader review | NOT RUN |
 | iPhone Safari / Android Chrome / tablet / desktop | NOT RUN |
@@ -69,7 +72,7 @@ No production deployment, DNS/Worker route mutation, payment activation, account
 | Independent human acceptance | PENDING |
 | Production release authorization | NOT GRANTED |
 
-Source inspection is not a substitute for automated runtime tests, manual browser/device acceptance, accessibility validation or legal/content review.
+Source inspection and automated tests do not substitute for manual browser/device acceptance, accessibility validation, legal/content review or human release authorization.
 
 ## Release disposition
 
@@ -80,7 +83,7 @@ Source inspection is not a substitute for automated runtime tests, manual browse
 
 ## Required next gates
 
-1. Execute and record the visible-output aggregate suite on the exact Git-connected candidate commit.
+1. Confirm the complete exact-head test log includes the story-world tests.
 2. Confirm the candidate preview is accessible through the authorized Cloudflare Access session and complete visual/gameplay QA.
 3. Complete keyboard, screen-reader, contrast, responsive-device and performance checks.
 4. Complete content/privacy and artwork/audio provenance reviews.
