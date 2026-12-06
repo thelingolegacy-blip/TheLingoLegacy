@@ -1,10 +1,10 @@
 # Firebase replacement baseline
 
-Status: staged for review; not connected to or deployed to a Firebase project.
+Status: historical Firebase integration baseline; superseded for application-data ownership by [ADR-003](../architecture/ADR-003-FIREBASE-AUTH-SUPABASE-POSTGRES.md). No provider deployment is implied.
 
-## Decision
+## Current architecture decision
 
-Use Firebase Authentication and Cloud Firestore as the initial managed services. Keep the first integration narrow. Do not enable Storage, Realtime Database, Analytics, Messaging, Functions, App Check enforcement, or Hosting through this change; add services only when a reviewed product requirement and security design justify them.
+Firebase Authentication is the sole identity provider. Supabase PostgreSQL is the intended primary application database, subject to database access, schema, RLS, backup/restore, and integration acceptance. Cloud Firestore is not an application-data authority; its current deny-all rules remain in place. Do not add Firestore writes or migrate/remove its scaffolding until a tested migration and removal plan is reviewed. Firebase ancillary services may be enabled only for a distinct approved capability.
 
 ## Included
 
