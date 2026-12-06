@@ -1,6 +1,7 @@
 name: LINGO Legacy CI Validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'ci/**'
@@ -51,8 +52,23 @@ jobs:
             echo "npm=$(npm --version)"
           } | tee ci-runner-evidence.txt
 
-      - name: Validate package metadata
-        run: node -e "const p=require('./package.json'); if (!p.scripts || !p.scripts.test) process.exit(1); console.log(JSON.stringify({name:p.name, scripts:Object.keys(p.scripts)}, null, 2))"
+      - name: Validate package manifest and test entry point
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const manifest = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          if (!manifest.scripts || typeof manifest.scripts.test !== 'string' || !manifest.scripts.test.trim()) {
+            throw new Error('package.json must define a non-empty scripts.test command');
+          }
+          console.log(JSON.stringify({
+            name: manifest.name ?? null,
+            version: manifest.version ?? null,
+            nodeEngine: manifest.engines?.node ?? null,
+            testCommand: manifest.scripts.test
+          }, null, 2));
+          NODE
 
       - name: Run Node.js test suites
         run: npm test
