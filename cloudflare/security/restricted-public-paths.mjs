@@ -15,6 +15,22 @@ const RESTRICTED_PREFIXES = [
   '/config/ops',
   '/docs/ops',
   '/docs/superpowers',
+  '/src',
+  '/vsm',
+  '/lingoassister',
+  '/studio-sites',
+  '/bots',
+  '/tools',
+  '/migrations',
+  '/schemas',
+  '/observability',
+  '/ci',
+  '/test',
+  '/infrastructure',
+  '/ansible',
+  '/docker',
+  '/kubernetes',
+  '/recovery',
 ];
 
 /**
