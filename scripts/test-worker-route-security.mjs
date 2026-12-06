@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import worker from '../worker.js';
 import { isRestrictedPublicPath } from '../cloudflare/security/restricted-public-paths.mjs';
 
@@ -32,10 +33,10 @@ test('restricted register and identity paths also block nested files and assets'
 });
 
 test('restricted operational prefixes match only complete path segments', () => {
-  for (const path of ['/ops/', '/ops/secrets.json', '/config/ops/', '/docs/ops/runbook.md', '/docs/superpowers/spec.md']) {
+  for (const path of ['/ops/', '/ops/secrets.json', '/config/ops/', '/docs/ops/runbook.md', '/docs/superpowers/spec.md', '/src/security/saaae/policy.mjs', '/vsm/dashboard/', '/vsm/ai/bots.json', '/lingoassister/repair-engine.mjs', '/studio-sites/execution-center/', '/studio-sites/config/game-registry.json', '/bots/g02-evidence-triage.md', '/tools/production-center/', '/migrations/0001_saaae_staging.sql', '/schemas/loyalty/', '/observability/grafana/', '/ci/evidence/', '/test/firebase_configuration_test.dart', '/infrastructure/terraform/', '/ansible/playbooks/', '/docker/README.md', '/kubernetes/README.md', '/recovery/audit-reconciliation-2026-10-19.md']) {
     assert.equal(isRestrictedPublicPath(path), true, path);
   }
-  for (const path of ['/operations/', '/ops-public/', '/docs/operations/', '/docs/superpowers-public/']) {
+  for (const path of ['/operations/', '/ops-public/', '/docs/operations/', '/docs/superpowers-public/', '/src-public/', '/vsm-public/', '/studio-sites-public/']) {
     assert.equal(isRestrictedPublicPath(path), false, path);
   }
 });
@@ -215,4 +216,15 @@ test('Worker preserves customer-facing readiness requests', async () => {
   assert.equal(response.status, 200);
   assert.equal(await response.text(), 'public readiness page');
   assert.deepEqual(requestedAssets, ['/integrations-readiness/']);
+});
+
+
+test('internal source and control-plane directories are excluded from public assets and intercepted by the Worker', () => {
+  const assetsIgnore = fs.readFileSync(new URL('../.assetsignore', import.meta.url), 'utf8');
+  const wrangler = JSON.parse(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
+  for (const directory of ["src","vsm","lingoassister","studio-sites","bots","tools","migrations","schemas","observability","ci","test","infrastructure","ansible","docker","kubernetes","recovery"]) {
+    assert.match(assetsIgnore, new RegExp('^' + directory.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/$', 'm'), directory);
+    assert.ok(wrangler.assets.run_worker_first.includes('/' + directory + '*'), directory + ' must execute the Worker guard first');
+    assert.equal(isRestrictedPublicPath('/' + directory + '/'), true, directory);
+  }
 });
