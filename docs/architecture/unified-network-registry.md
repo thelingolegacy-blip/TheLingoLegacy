@@ -186,6 +186,23 @@ The following names are designated by the enterprise operating brief, but runtim
 
 Do not report an agent as deployed, online, autonomous, or capable until its actual runtime, identity, permissions, tools, health, and successful test are verified. No agent may self-approve production releases, expand its own privileges, or execute restricted financial actions.
 
+### 5.1 Read-only runtime inspection of selected staging Workers
+
+The following conclusions come from inspecting deployed Worker source and the latest version metadata, not merely from script names:
+
+| Worker | Latest observed version | Verified behavior | Remaining limitation |
+|---|---:|---|---|
+| `asklingo-v2-staging` | 1 | Tagged `disabled` / `no-inference`; exposes a health-only staging response stating no query or execution surface is enabled; version has an `ASKLINGO_DB` D1 binding | Not a functioning assistant or inference endpoint; no Eliza orchestration |
+| `lingo-execution-staging` | 3 | Cloudflare Access JWT verification; allowlists only `staging.preview_probe`; records tasks with approval and idempotency controls; denies self-approval; version has a `SAAAE_DB` D1 binding | Staging-only probe workflow, not a general autonomous agent or production executor |
+| `lingo-sentinel-staging` | 1 | Read-only scheduled probe; current target list contains one preview target; health response explicitly sets repair, acceptance, and release authority to false | Monitoring coverage is narrow; no autonomous repair or release |
+| `lingo-liquidator-runtime-staging` | 1 | GET-only health/heartbeat host; reports `host_online_agent_unregistered`, `readiness: scaffold_only`, `execution_enabled: false`, and `default_deny: true`; no bindings | No registered supervisor or liquidator agent; no task execution or financial authority |
+| `lingo-studio-control-center-staging` | 8 | Staging control-center/workbench UI exists | Source inspection did not establish an agent registry, Eliza orchestrator, or authenticated agent handshake |
+| `lingo-unified-control-tower-preview` | 3 | Preview dashboard exists | Snapshot data is dated 2026-11-16 and references older release evidence; refresh and source binding are required before it can be treated as current command-center status |
+
+The selected Worker source inspections did not find Eliza, Leona, Lindsay, or London runtime implementations. GitHub code search also returned no indexed code hits for those agent names. This is evidence that these named agents are not yet verified as deployed—not proof that no implementation exists in unindexed repositories, external systems, or connected services.
+
+No Worker was modified or redeployed during this inspection. The next safe engineering step is to define and implement the missing authenticated agent registry and handshake contract in staging, beginning with a least-privilege Eliza coordinator, then registering Leona, Lindsay, London, and other agents only when their actual runtime and tool permissions are verified.
+
 ## 6. Data and application architecture status
 
 - Firebase Authentication is the intended identity provider in the current ADR candidate.
