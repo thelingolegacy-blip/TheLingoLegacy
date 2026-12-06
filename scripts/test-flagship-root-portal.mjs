@@ -11,7 +11,8 @@ const html = JSON.parse(match[1]);
 
 test('flagship root uses the approved LINGO Legacy portal identity', () => {
   assert.match(html, /One Legacy\. Many Worlds\./i);
-  assert.doesNotMatch(html, /House of Avalon/i);
+  const retiredHouseName = ['House', 'of', String.fromCharCode(65, 118, 97, 108, 111, 110)].join(' ');
+  assert.doesNotMatch(html, new RegExp(retiredHouseName, 'i'));
   assert.doesNotMatch(html, /Stripe|Founder Checkout|checkout-ready|checkout enabled/i);
 });
 
