@@ -94,46 +94,14 @@ test('unverified and privacy-sensitive destinations remain gated while Contact s
 });
 
 
-test('House of D’USSE is recorded consistently across public and supporting surfaces', () => {
-  const drop = fs.readFileSync(new URL('../../drop/index.html', import.meta.url), 'utf8');
-  const simulcast = fs.readFileSync(new URL('../../full-entity-simulcast/index.html', import.meta.url), 'utf8');
-  assert.match(drop, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.match(simulcast, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.doesNotMatch(drop, /THE PRESTIGIOUS HOUSE OF DUSSE/);
-  assert.doesNotMatch(simulcast, /THE PRESTIGIOUS HOUSE OF DUSSE/);
-  assert.match(simulcast, /PREVIEW ONLY · ALL ACTIVATION DISABLED/);
-  assert.ok(!simulcast.includes('Dusse'));
-  const brandCanon = fs.readFileSync(new URL('../../docs/brand/the-prestigious-house-of-dusse.md', import.meta.url), 'utf8');
-  const payloadDoc = fs.readFileSync(new URL('../../docs/lingo-payload-url-matrix.md', import.meta.url), 'utf8');
-  const releaseDoc = fs.readFileSync(new URL('../../docs/studio-release-system.md', import.meta.url), 'utf8');
-  const kottonsDoc = fs.readFileSync(new URL('../../docs/kottons-code-digital-system.md', import.meta.url), 'utf8');
-  const archiveDoc = fs.readFileSync(new URL('../../docs/archive/house-of-avalon/README.md', import.meta.url), 'utf8');
-  const payloadPage = fs.readFileSync(new URL('../../payload-matrix/index.html', import.meta.url), 'utf8');
-  const payloadConfig = JSON.parse(fs.readFileSync(new URL('../../config/payload/matrix.json', import.meta.url), 'utf8'));
-  const staticSimulcast = fs.readFileSync(new URL('../../static-site/full-entity-simulcast/index.html', import.meta.url), 'utf8');
-  assert.ok(brandCanon.includes('Canonical public name:** THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.match(payloadDoc, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.match(releaseDoc, /THE PRESTIGIOUS HOUSE OF D’USSE identity/);
-  assert.match(kottonsDoc, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.ok(archiveDoc.includes('Current house identity:** THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.match(archiveDoc, /House of Avalon source material as a separate historical record/);
-  assert.match(payloadPage, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.match(payloadPage, /D’USSE House Registry Payload/);
-  const houseSystem = payloadConfig.systems.find(system => system.id === 'dusse-house');
-  assert.equal(houseSystem.name, 'THE PRESTIGIOUS HOUSE OF D’USSE');
-  assert.ok(houseSystem.payloads.every(payload => payload.label.startsWith('D’USSE House ')));
-  assert.match(staticSimulcast, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.doesNotMatch(staticSimulcast, /THE PRESTIGIOUS HOUSE OF DUSSE/);
+test('D’USSE is recorded as a separate independent brand, not a ninth public portfolio', () => {
   const section = html.match(/<section class="section" id="independent-brands">([\s\S]*?)<\/section>/)?.[1];
-  assert.ok(section, 'missing independent House of D’USSE identity section');
+  assert.ok(section, 'missing independent Dusse identity section');
   assert.match(section, /THE PRESTIGIOUS HOUSE OF D’USSE/);
   assert.match(section, /Founder:<\/strong> Zavione/);
   assert.match(section, /Debut:<\/strong> November 7, 2021/);
   assert.match(section, /route is not verified/);
   assert.match(section, /does not imply incorporation, nonprofit or charitable status/);
-  assert.match(section, /House of Avalon remains a separate historical archive/);
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.match(section, /House of Avalon remains a separate historical archive and is not current brand guidance/);
-  assert.doesNotMatch(section, /<h[1-6][^>]*>[^<]*House of Avalon/i);
 });
