@@ -53,3 +53,37 @@ Flutter limitations:
 - Do not treat Cloudflare Pages preview execution as a replacement for the isolated G02 runner or GitHub Actions CI.
 - Keep PR #754 DRAFT pending independent code/security/product review, account-wide MFA resolution, production-route validation, native mobile/device evidence, and explicit founder authorization.
 - Production remains PROTECTED HOLD. No payment, SMS, DNS, production route, production Worker, or paid-infrastructure change is authorized by this record.
+
+
+## Revalidation update — 2026-12-06
+
+The preceding sections are historical evidence for the earlier candidate SHA; they are not evidence for the current candidate head.
+
+### Current source candidate
+- Candidate branch: `release/public-surface-safety-current-main-20261204`
+- Candidate head before this evidence update: `e0a8ef120f832a7e8ab9dd5e23377c7e6c658ce0`
+- Source-only cleanup removed the retired house archive files and both legacy homepage copies.
+- Current D’USSE brand documentation, payload metadata, Kotton’s Code documentation, and payload URL matrix no longer preserve or point to a retired house archive.
+- Added regression coverage for the flagship identity and the canonical eight-card portfolio directory.
+- The 42 changed paths were inspected in batches. Remaining literal references found in two source files were removed and those files were rechecked. Deleted archive/legacy paths are represented as deletions in the candidate.
+- PR #759 was closed as superseded; its useful regression checks were copied into this candidate. PR #755 was closed after the current main package manifest was independently confirmed valid and the isolated repair became redundant.
+
+### Current CI and preview state
+- GitHub Actions returned no `pull_request` or `push` workflow runs for the exact candidate head above; the combined commit status was empty. This is missing evidence, not a passing result.
+- Cloudflare Pages preview deployment `65b34414-969d-4c5d-bba9-17da0d10eaf1` for `thelingolegacy-static-backup` fetched the exact candidate commit and reached the build stage; it had not completed at the time of this update.
+- Preview deployments `ab43d751-8ff5-4f11-92c7-2f8e6454b7a4` and `a803bd00-9c58-42bf-99f6-6b537f00d175` were still queued. No preview pass is claimed.
+- These are staging/preview projects. Their configuration reports production deployments disabled.
+
+### Production route and asset provenance
+- Cloudflare routes `thelingolegacy.com/*` and `www.thelingolegacy.com/*` to Worker `thelingolegacyv-5`; the apex exact-root route also targets that Worker.
+- The Worker’s active 100% deployment references version 137, created and deployed on 2026-10-25, with an `ASSETS` binding. The current repository’s Wrangler configuration declares the root directory as the Worker asset directory. The current source candidate has not been deployed to this production Worker.
+- Public reads of `/drop/`, `/full-entity-simulcast/`, and `/thats-my-lingo/` still expose stale production copy and controls. The candidate source contains safer preview-only Drop/Simulcast content and non-cash That’s My Lingo copy, but that does not change the live Worker assets.
+- The casino hostname redirect rule is enabled and read back with a 301 target under `/thats-my-lingo`, preserving query strings. Public HTTP verification of the casino hostname remains unavailable; the proxied DNS record is intentionally retained.
+
+### Identity/data integration
+- Supabase project API reports `ACTIVE_HEALTHY`, but database table and migration inspection still fail with PostgreSQL password-authentication errors.
+- Supabase security/performance/health checks report unavailable because the project is described as hibernated. No clean database security assessment, schema acceptance, or RLS/tenant-isolation proof exists.
+- Firebase staging project ownership and registered platform app IDs remain unverified. No Firebase production change or Supabase schema/data write was made.
+
+### Disposition
+PR #754 remains DRAFT. Production remains PROTECTED HOLD. G02 remains FAIL / UNVERIFIED; later release gates remain blocked. Do not merge, deploy the production Worker, change apex/www routing, enable payments/SMS, or write to Supabase until exact-head CI, independent review, security acceptance, staging identity/database verification, public-route validation, rollback evidence, and explicit release authorization are complete.
