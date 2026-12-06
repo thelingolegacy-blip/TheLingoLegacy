@@ -1,11 +1,14 @@
-# Lingo ⭐️ Legacy — Flutter + Firebase + Cloudflare Roadmap
+# LINGO LEGACY — Flutter + Firebase Authentication + Supabase + Cloudflare Roadmap
+
+> **Architecture update (2026-12-06):** [ADR-003](architecture/ADR-003-FIREBASE-AUTH-SUPABASE-POSTGRES.md) supersedes this roadmap wherever older examples assign primary application data to Firebase/Firestore. Firebase Authentication remains the sole identity provider; Supabase PostgreSQL is the intended primary application database. Firestore is not a new-write target. Existing examples below are historical until reconciled and tested.
 
 ## Goal
 Create a connected ecosystem where:
 - the web frontends remain the public studio shell
 - a Flutter app powers mobile experiences
-- Firebase manages auth and data
-- Cloudflare secures and routes the full delivery layer
+- Firebase Authentication owns user identity and sessions
+- Supabase PostgreSQL owns authoritative application data, protected by RLS
+- Cloudflare secures and routes the delivery layer
 
 ## 1. Flutter App Skeleton
 
