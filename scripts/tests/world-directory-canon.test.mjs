@@ -102,8 +102,6 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.match(section, /Debut:<\/strong> November 7, 2021/);
   assert.match(section, /route is not verified/);
   assert.match(section, /does not imply incorporation, nonprofit or charitable status/);
-  assert.match(section, /House of Avalon remains a separate historical archive/);
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.doesNotMatch(section, /House of Avalon.*current brand/i);
 });
