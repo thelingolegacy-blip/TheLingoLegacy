@@ -21,7 +21,6 @@ on:
       - "docs/lingo-payload-url-matrix.md"
       - "docs/studio-release-system.md"
       - "docs/kottons-code-digital-system.md"
-      - "docs/archive/house-of-avalon/README.md"
       - "payload-matrix/**"
       - "config/payload/matrix.json"
       - "static-site/**"
