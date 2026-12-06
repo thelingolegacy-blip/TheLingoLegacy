@@ -157,7 +157,7 @@ This is an account-visible inventory, not proof that all repositories are canoni
 - Status: OPEN / DRAFT / UNMERGED.
 - Current-head GitHub Actions pull_request runs: none returned; combined status checks: none returned.
 - G02 remains FAIL / UNVERIFIED. G02 runner and sentinel workflows remain guarded; do not remove their protection without qualifying evidence and separate acceptance.
-- Candidate includes removal of the retired House of Avalon archive files and legacy public pages; the PR diff contains deletions of retired references and no added retired-name references. This does not prove all repositories, branches, assets, Pages projects, and public routes are clean.
+- Candidate includes removal of the retired retired house identity archive files and legacy public pages; the PR diff contains deletions of retired references and no added retired-name references. This does not prove all repositories, branches, assets, Pages projects, and public routes are clean.
 - Candidate preview deployments have succeeded, but preview success is not production acceptance or proof of GitHub Actions/G02 runner qualification.
 - Keep draft and production protected until all release gates are satisfied.
 
@@ -197,7 +197,7 @@ Do not report an agent as deployed, online, autonomous, or capable until its act
 
 ## 7. Retired identity cleanup requirement
 
-The superseding enterprise directive is to remove all retired House of Avalon / Avalon identity references and materials across active and archived repositories, documentation, websites, legal/brand materials, creative assets, and historical archives. Do not preserve a separate retired-identity archive. Use approved D’USSE naming where applicable.
+The superseding enterprise directive is to remove all retired retired house identity / retired identity identity references and materials across active and archived repositories, documentation, websites, legal/brand materials, creative assets, and historical archives. Do not preserve a separate retired-identity archive. Use approved D’USSE naming where applicable.
 
 The current PR #754 candidate removes identified archive files and legacy pages in its own branch. A GitHub default-branch code search still identifies old references in the current main branch and in at least one separate repository, `LINGO_LEGACY_HQ`. Therefore portfolio-wide cleanup is NOT COMPLETE. Continue repository-by-repository inspection and remove or replace references only after determining the file's role and preserving unrelated legal or technical records that do not contain the retired identity.
 
