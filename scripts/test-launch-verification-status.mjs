@@ -15,7 +15,7 @@ test('launch page never advertises production-ready while release gates are bloc
 
 test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
-  assert.match(html, /Nine GitHub Actions workflows/i);
+  assert.match(html, /Ten GitHub Actions workflows/i);
   assert.match(html, /no runner identity, executed sentinel, step logs, or artifacts/i);
   assert.match(html, /SAAAE staging Access application requires MFA/i);
   assert.match(html, /Cloudflare account-wide enforce_twofactor is enabled/i);
