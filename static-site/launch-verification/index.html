@@ -27,20 +27,20 @@
 </head>
 <body>
 <main>
-  <p class="eyebrow">THE LINGO LEGACY · EVIDENCE-BASED RELEASE GATE · DECEMBER 5, 2026</p>
+  <p class="eyebrow">THE LINGO LEGACY · EVIDENCE-BASED RELEASE GATE · DECEMBER 6, 2026</p>
   <h1>Production<span>release blocked</span></h1>
   <p>PROTECTED HOLD remains active. Public reachability and TLS are not production acceptance. Do not promote a candidate until every required gate has independent evidence, acceptance, authorization, and post-release verification.</p>
   <p class="status">PRODUCTION PROTECTED · G02 FAIL / UNVERIFIED</p>
   <section class="grid" aria-label="Current release evidence">
     <article><h2>Production edge</h2><p>Apex and www still route to Worker thelingolegacyv-5, deployment ecd71a70-e476-4318-92a7-35249ced360b, version 137 at 100% traffic. The current public asset parity issue remains open.</p></article>
-    <article><h2>Candidate verification</h2><p>Candidate preview test evidence is recorded in the release-candidate PR and exact deployment logs. Confirm the exact PR SHA matches the preview deployment before relying on those results. Preview success is not apex production.</p></article>
-    <article><h2>G02 runner</h2><p>G02 sentinel and qualified-evidence workflows remain guarded by if: false. Ten candidate GitHub Actions workflows ended in startup_failure before jobs ran. No runner identity, executed sentinel, logs, or artifacts are established.</p></article>
+    <article><h2>Candidate verification</h2><p>Exact candidate SHA 355b3a7bb27e165dbcda5091cace7c9eb3948063 completed the isolated Core preview suite: 240 tests, 240 passed, 0 failed, 0 skipped. Flutter web preview and static-backup preview deployments also completed successfully. These are preview results, not apex production acceptance.</p></article>
+    <article><h2>G02 runner</h2><p>G02 sentinel and qualified-evidence workflows remain guarded by if: false. Nine current-head GitHub Actions workflows ended in startup_failure before jobs ran. All nine returned zero jobs and zero artifacts; no runner identity, executed sentinel, step logs, or artifacts are established. No runner identity, executed sentinel, logs, or artifacts are established.</p></article>
     <article><h2>Beacon and payments</h2><p>Production version 137 has no paid-services, webhook, or Twilio bindings, but its legacy handler still parses POST input and can return a staged response. Candidate #754 hard-disables beacon SMS before parsing and returns HTTP 410; that code is not deployed.</p></article>
-    <article><h2>Privileged access</h2><p>Cloudflare account-wide MFA enforcement remains false. SAAAE positive/negative authentication tests and privileged-access acceptance remain incomplete.</p></article>
+    <article><h2>Privileged access</h2><p>Cloudflare account-wide MFA enforcement is now enabled. All accepted account members were verified as having 2FA enabled before enforcement. SAAAE positive/negative authorization tests and privileged-access acceptance remain incomplete.</p></article>
     <article><h2>Product and device acceptance</h2><p>Authenticated staging, iOS, Android, LG webOS, physical-device QA, rollback acceptance, and end-to-end product verification remain incomplete.</p></article>
   </section>
-  <div class="notice"><strong>Release rule:</strong> preserve production version 137 until G02 is verified, account-wide MFA is enforced, an independent reviewer accepts the exact candidate, and the corrected revision passes live apex/www/root/drop/simulcast/launch-verification checks with a tested rollback plan.</div>
-  <p>No production Worker, route, DNS, Firebase, secret, payment, or runner configuration was changed during this verification pass.</p>
+  <div class="notice"><strong>Release rule:</strong> preserve production version 137 until G02 is verified, an independent reviewer accepts the exact candidate, and the corrected revision passes live apex/www/root/drop/simulcast/launch-verification checks with a tested rollback plan.</div>
+  <p>No production Worker, route, DNS, Firebase, secret, payment, or runner configuration was changed. Cloudflare account-wide MFA enforcement was enabled after verifying every accepted account member already had 2FA.</p>
   <nav aria-label="Site navigation">
     <a href="/">Return to LINGO</a>
     <a href="/drop/">Founder concept preview</a>
