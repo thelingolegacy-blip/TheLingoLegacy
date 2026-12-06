@@ -1,6 +1,6 @@
 # LINGO Cloudflare Access Independent MFA Standard v1
 
-**Status:** Adopted architecture baseline; staging policy hardening pending controlled change  
+**Status:** Adopted baseline; SAAAE staging policy configured and API read-back verified; interactive MFA acceptance pending  
 **Date:** 2026-12-06  
 **Scope:** Cloudflare Zero Trust Access applications protecting LINGO operator, staging, administrative, and infrastructure surfaces  
 **Production disposition:** PROTECTED HOLD. This standard does not authorize production changes.
@@ -58,26 +58,35 @@ Policy-level settings override application-level settings, which override organi
 
 ## 5. Required staging change procedure
 
-Before changing the live SAAAE policy:
+### Applied staging change — 2026-12-06
 
-1. Retrieve and preserve the complete current application and policy configuration.
-2. Confirm both approved operators can enroll and use at least one security key and TOTP fallback; confirm recovery access.
-3. Prepare a minimal policy-only change that adds custom MFA settings `allowed_authenticators: [security_key, totp]`, `session_duration: 1h`, and `mfa_disabled: false`, preserving identity selectors, policy decision, precedence, application hostname, IdP binding, cookie protections, and all unrelated fields.
-4. Apply only to the staging policy; do not change organization settings or production applications.
-5. Read back the complete app and policy and compare every field against the approved pre-change snapshot.
-6. Execute and retain evidence for: valid operator + security key, valid operator + TOTP fallback, expired MFA session re-prompt, unauthorized identity denial, and no-MFA/invalid-factor denial.
-7. Verify SAAAE's own Access JWT validation, default-deny RBAC/ABAC, approval, idempotency, and audit behavior independently.
-8. Maintain a tested rollback to the exact prior staging policy snapshot. If any approved operator is locked out or any negative test passes unexpectedly, restore the prior configuration and stop.
+The owner explicitly confirmed both approved operators' security-key/TOTP enrollment and recovery readiness and authorized the staging change. The Cloudflare API does not expose a readable per-user authenticator-enrollment inventory through the inspected Access user endpoints; the available user lookup did not return authenticator enrollment fields, and no SAAAE-specific interactive login event was present in the available authentication-log query. Therefore enrollment is **owner-confirmed, not independently API-verified**, and successful factor use remains to be tested interactively.
 
-No live Access policy change is authorized by this document alone. The operator-enrollment and recovery prerequisites must be verified first.
+Before the write, the complete SAAAE policy was read and compared against its expected allowlist. The policy-only update preserved the exact two operator email selectors, `decision: allow`, empty `exclude`, empty `require`, and precedence `1`. It added:
+
+- `mfa_config.allowed_authenticators: [security_key, totp]`
+- `mfa_config.session_duration: 1h`
+- `mfa_config.mfa_disabled: false`
+
+The API write succeeded and immediate GET read-back confirmed all three values and the preserved allowlist. A second read-back confirmed the SAAAE application still has its original one-hour Access application session and the organization-wide MFA configuration remains unchanged at `mfa_required_for_all_apps: true` with its 24-hour global session. No production application or organization setting was changed.
+
+### Remaining staging acceptance
+
+1. Both operators perform an interactive login and demonstrate security-key MFA; then test TOTP fallback.
+2. Confirm a fresh challenge after the one-hour MFA session expires.
+3. Verify unauthorized identity denial and no-MFA/invalid-factor denial.
+4. Verify SAAAE's own Access JWT validation, default-deny RBAC/ABAC, approval, idempotency, and audit behavior independently.
+5. Preserve the before/after policy snapshot, API read-back, operator confirmation, interactive test logs, and rollback evidence.
+
+If either approved operator is locked out or any negative test passes unexpectedly, stop privileged work and restore the exact prior staging policy snapshot after recording the failure.
 
 ## 6. Acceptance evidence
 
 - [ ] Organization-level independent MFA remains required for protected Access applications.
-- [ ] SAAAE staging policy explicitly specifies security key + TOTP fallback and a one-hour MFA session.
-- [ ] Both approved operators' enrollment and recovery paths are confirmed.
+- [x] SAAAE staging policy explicitly specifies security key + TOTP fallback and a one-hour MFA session (Cloudflare API write and GET read-back verified).
+- [x] Both approved operators' enrollment and recovery paths are owner-confirmed; Cloudflare API does not expose independent enrollment inventory in the inspected endpoints.
 - [ ] Every matching Allow policy is reviewed; no privileged Bypass or Disable MFA path exists.
-- [ ] Allowed security-key and TOTP logins succeed.
+- [ ] Allowed security-key and TOTP logins succeed (interactive evidence still pending).
 - [ ] Unauthorized, no-MFA, invalid-factor, and expired-session cases deny or re-prompt as expected.
 - [ ] Access JWT validation and application SAAAE authorization are independently tested.
 - [ ] Cloudflare dashboard/account-member MFA is independently verified and enforced.
@@ -86,6 +95,6 @@ No live Access policy change is authorized by this document alone. The operator-
 
 ## 7. Change and evidence boundaries
 
-This document records a target standard and a read-only observed snapshot. No Cloudflare Access setting, account-member setting, IdP configuration, application, policy, DNS record, Worker route, secret, or production resource was changed while preparing it.
+This document records the target standard and the 2026-12-06 staging policy change. Only the SAAAE staging Allow policy was updated, under explicit owner authorization. Organization MFA, account-member settings, IdP configuration, other applications, DNS records, Worker routes, secrets, and production resources were not changed.
 
 **Final control sequence:** Preserve → Repair → Verify → Accept → Authorize → Release.
