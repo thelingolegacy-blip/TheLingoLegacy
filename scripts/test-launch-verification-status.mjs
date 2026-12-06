@@ -10,15 +10,15 @@ test('launch page never advertises production-ready while release gates are bloc
   assert.match(html, /Release Blocked/);
   assert.match(html, /PROTECTED HOLD remains active/);
   assert.match(html, /G02 is FAIL \/ UNVERIFIED/);
-  assert.match(html, /December 5, 2026/);
+  assert.match(html, /December 6, 2026/);
 });
 
 test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
-  assert.match(html, /Ten GitHub Actions workflows/i);
+  assert.match(html, /Nine GitHub Actions workflows/i);
   assert.match(html, /no runner identity, executed sentinel, logs, or artifacts/i);
   assert.match(html, /SAAAE staging Access application requires MFA/i);
-  assert.match(html, /account-wide Cloudflare enforce_twofactor remains false/i);
+  assert.match(html, /account-wide Cloudflare enforce_twofactor is enabled/i);
 });
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
