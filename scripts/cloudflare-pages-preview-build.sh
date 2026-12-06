@@ -7,7 +7,8 @@ echo "SKIP_DEPENDENCY_INSTALL=${SKIP_DEPENDENCY_INSTALL:-unset}"
 bash -n "$0"
 
 # Fail fast on platform readiness and release-boundary regressions before Flutter setup.
-node --test scripts/tests/mobile-platform-readiness.test.mjs
+npm test
+node scripts/verify-flutter-firebase.mjs
 
 # Cloudflare Pages preview build for the Flutter offline-preview app.
 # The build is isolated to this Pages project; it does not publish Firebase Hosting.
