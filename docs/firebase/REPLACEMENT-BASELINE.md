@@ -11,18 +11,23 @@ Firebase Authentication is the sole identity provider. Supabase PostgreSQL is th
 - `firebase.json` declares Firestore rules and index files plus a local Firestore emulator port.
 - `firestore.rules` denies all reads and writes until authenticated, tenant-scoped policies are implemented and tested.
 - `firestore.indexes.json` is an explicit empty manifest.
-- Flutter platform options use placeholders, including `YOUR_FIREBASE_PROJECT_ID`, rather than an unverified production-looking project identifier. The existing startup guard therefore keeps the app in offline preview mode.
-- `.firebaserc` maps the CLI default to `lingo-legacy-staging` for source validation only; live project existence, ownership, and access remain unverified. No remote Firebase connection or deployment is performed by this source change.
+- `lib/firebase_options.dart` selects the literal project ID `lingo-legacy-staging` and requires Web/Android/iOS API key and app ID values plus a messaging sender ID through build-time `--dart-define` values. These values are absent from the checked-in source; no live project/app registration was verified.
+- `lib/firebase/firebase_configuration.dart` rejects incomplete options and any project ID other than `lingo-legacy-staging`, preserving the offline-preview fallback.
+- `.firebaserc` maps the CLI default to `lingo-legacy-staging`; this is source configuration, not proof of remote project ownership, app registration, access, or deployed configuration.
+- `firebase.json` still declares Firestore rules/indexes and a local emulator port. The current rules deny all reads and writes. This is retained legacy scaffolding, not a selected application database.
 
 ## Flutter integration sequence
 
-1. **Implemented in this branch:** compatible `firebase_auth` and `cloud_firestore` client dependencies are declared alongside `firebase_core`.
-2. **Implemented in this branch:** a Firebase session gate, email/password sign-in and account creation, password reset, email-verification gate, session-aware sign-out, and safe offline-preview fallback.
-3. **Implemented in this branch:** a tenant/product/resource-scoped Firestore reference factory. It is not an authorization system; Firestore rules remain deny-all and no protected data operation is enabled.
-4. Generate real platform options for the confirmed development/staging Firebase project; never commit private service-account credentials.
-5. Implement and review server-side identity/role/attribute authorization, approval records, audit events, session revocation, and tenant membership policies before enabling protected reads/writes.
-6. Keep wallets, balances, rewards, and financial transactions server-authoritative. The client must never directly set trusted balances.
-7. Test unauthenticated access, cross-tenant access, revoked sessions, least privilege, email verification, password reset, and offline/error behavior in the emulator and CI.
+1. **Existing identity flow inspected:** Firebase Core/Auth dependencies and the Firebase session gate are present. Email/password sign-in, account creation, password reset, email verification, and sign-out are implemented in the Flutter client source.
+2. **Offline preview inspected:** incomplete Firebase build-time configuration or a project mismatch keeps the app in offline preview. Actual Firebase project ownership and registered platform app IDs remain unverified.
+3. **Legacy Firestore scaffolding retained:** `cloud_firestore`, `firebase.json`, and the tenant-scoped reference factory remain in source. Firestore rules deny all reads and writes. The reference factory only constructs paths; it is not authorization.
+4. **Supabase integration not yet implemented:** the current `pubspec.yaml` does not declare `supabase_flutter`; no Supabase client, repository adapter, schema, migration, or database write path is present.
+5. Verify the existing Supabase project and restore read-only database inspection access before schema design or client integration. Inventory tables, migrations, extensions, roles, grants, RLS, backups, restore evidence, region and cost.
+6. Configure the official Firebase third-party-auth integration for the verified Firebase project. Ensure all users receive the server-provisioned `role: authenticated` custom claim. Default Firebase ID tokens do not include this claim. Use a supported server-side provisioning path, force-refresh asynchronous claim updates, and plan a controlled existing-user backfill.
+7. Select a compatible `supabase_flutter` release against the actual Flutter/Dart toolchain. Supabase Flutter v3 introduced breaking API changes in November 2026; review its migration guidance before selecting a version. Use the Firebase ID token via the Supabase client's `accessToken` callback and a publishable key only.
+8. Design tenant-aware tables and RLS before DDL. Test anonymous denial, invalid/expired token denial, authenticated access, cross-tenant denial, role-escalation denial, token refresh, and sign-out.
+9. Migrate one bounded, non-sensitive feature behind a repository abstraction only after staging gates pass. No dual-primary writes and no new Firestore writes.
+10. Preserve Firestore deny-all rules and scaffolding until a repository-wide usage inventory, replacement tests, and explicit cleanup acceptance are complete.
 
 ## Deliberately not included
 
