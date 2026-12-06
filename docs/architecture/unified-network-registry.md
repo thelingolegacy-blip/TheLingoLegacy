@@ -232,7 +232,21 @@ The current PR #754 candidate removes identified archive files and legacy pages 
 10. Complete preview browser/device/accessibility/privacy acceptance and record evidence.
 11. Keep production protected until independent acceptance, rollback readiness, and explicit release authorization.
 
-## 9. Status vocabulary
+## 9. Public production route and asset drift — live inspection
+
+A live public-page inspection on 2026-12-06 found that the currently served production surface does not match the safer repository candidate:
+
+| Public route | Live observed condition | Candidate/source condition | Disposition |
+|---|---|---|---|
+| `/drop/` | Live page advertises Stripe-ready checkout, $10–$50 paid founder packs, and a request form | Candidate removes the checkout client and makes the page browse-only with disabled preview controls | Production asset drift; do not activate payments |
+| `/full-entity-simulcast/` | Live page displays the retired house identity, phone-number collection, beacon-alert opt-in, and broadcast/ignition controls | Candidate is a noindex static planning preview with the beacon path hard-disabled | Critical public-surface drift; do not activate SMS, geolocation, broadcasting, or monetization |
+| `/thats-my-lingo/` | Live page displays dollar-denominated jackpot figures, a Bet control, and founder-checkout messaging despite virtual-only disclaimers | Current repository source uses Demo Coins, labels the amount as Total Spin Stake, and keeps purchases/checkout inactive | Production Worker is serving stale assets relative to repository source; reconcile the Worker asset bundle before release |
+
+The live page observations are supported by the public routes inspected during this review. The current production Worker remains version 137 at 100% traffic, while the candidate has not been promoted. The casino subdomain redirect is configured in Cloudflare but its public HTTP response could not be retrieved by the inspection browser; redirect behavior remains UNVERIFIED.
+
+This is a production-critical source-of-truth and asset-provenance mismatch. Before promotion, verify the exact Worker asset manifest and commit provenance, ensure all three routes resolve to the accepted candidate assets, run route-level regression tests, prepare rollback, obtain independent acceptance, and secure separate production authorization. Do not solve this by directly mutating production assets or routes during the protected hold.
+
+## 10. Status vocabulary
 
 Use only evidence-backed statuses: `VERIFIED PASS`, `VERIFIED FAIL`, `UNVERIFIED`, `BLOCKED`, `IN PROGRESS`, `ACCEPTED`, `AUTHORIZED`, and `DEPLOYED`.
 
