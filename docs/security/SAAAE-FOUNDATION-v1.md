@@ -286,3 +286,18 @@ Acceptance requires all applicable tests to pass, test provenance to be independ
 SAAAE is not complete until every protected server operation is covered by a tested enforcement point; policy decisions fail closed; required approvals are durable and bound to the exact action; distributed replay is prevented; audit intent and outcome are tamper-evident and independently verifiable; and each product domain passes its own integration and acceptance gates.
 
 **Current status:** Architecture baseline, RBAC/ABAC evaluator, audited server authorization boundary, exact-action approval verification contract, tamper-evident audit chain/checkpoint primitives, and durable idempotency contract are present on the review branch. Durable Firebase adapters, project/IAM integration, live protected-operation enforcement, 55 newly authored tests, repository/hosted test execution, cross-domain rollout, and independent certification remain unverified.
+
+
+## 10. Cloudflare Access independent MFA boundary
+
+The adopted LINGO Access standard is documented in `docs/security/LINGO-CLOUDFLARE-ACCESS-INDEPENDENT-MFA-STANDARD-v1.md`.
+
+Cloudflare Access independent MFA is the primary second-factor enforcement layer for protected human operator applications. IdP authentication establishes identity; Access independently verifies the second factor; the protected application then validates the Access JWT and SAAAE performs server-side default-deny RBAC/ABAC, approval, idempotency, and audit. MFA is not authorization.
+
+**Observed and updated 2026-12-06:** Cloudflare organization MFA is required for all Access applications and allows biometrics, security keys, TOTP, PIV, and SSH FIDO2; organization MFA session duration is 24 hours. The SAAAE staging privileged executor retains its one-hour application session and now has explicit policy-level independent MFA: security key + TOTP fallback, `mfa_disabled=false`, and a one-hour MFA session. The policy-only update preserved the two approved operator identities, Allow decision, empty exclusions/requirements, and precedence. Immediate API read-back verified the setting. The execution pipeline staging policy separately retains explicit one-hour MFA.
+
+**Staging acceptance remaining:** The owner confirmed both operators' security-key/TOTP enrollment and recovery readiness. The inspected Cloudflare Access user API does not expose a readable authenticator-enrollment inventory, and no SAAAE-specific interactive login event was available to independently verify factor use. Both operators must complete interactive security-key and TOTP tests, expired-session re-prompt, and negative identity/no-factor tests. Do not set MFA duration to `0m` until those tests and recovery readiness are independently evidenced. Preserve all identity selectors and policy scope; no Bypass or Disable MFA policy is acceptable for privileged execution.
+
+Cloudflare dashboard/account-member MFA is a separate control from Access MFA for applications and must be audited separately.
+
+**Live change boundary:** Under explicit owner authorization on 2026-12-06, only the SAAAE staging Allow policy was updated and immediately read back. Organization settings, other Access applications, account-member MFA, IdP configuration, DNS, Workers, secrets, and production Access remain unchanged. Positive/negative interactive login tests and rollback evidence remain acceptance gates. Production Access remains under PROTECTED HOLD.
