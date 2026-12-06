@@ -19,6 +19,8 @@ test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /no runner identity, executed sentinel, step logs, or artifacts/i);
   assert.match(html, /SAAAE staging Access application requires MFA/i);
   assert.match(html, /Cloudflare account-wide enforce_twofactor is enabled/i);
+  assert.match(html, /mfa_required_for_all_apps=true/i);
+  assert.match(html, /Policy simulation approves the current operator/i);
 });
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
