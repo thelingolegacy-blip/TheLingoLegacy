@@ -98,3 +98,21 @@ gateway-router.js
 pubspec.yaml
 _headers
 _redirects
+
+# Internal source, agent, dashboard, and operational control-plane directories are never public assets.
+src/
+vsm/
+lingoassister/
+studio-sites/
+bots/
+tools/
+migrations/
+schemas/
+observability/
+ci/
+test/
+infrastructure/
+ansible/
+docker/
+kubernetes/
+recovery/

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import worker from '../worker.js';
 import { isRestrictedPublicPath } from '../cloudflare/security/restricted-public-paths.mjs';
 
@@ -32,10 +33,10 @@ test('restricted register and identity paths also block nested files and assets'
 });
 
 test('restricted operational prefixes match only complete path segments', () => {
-  for (const path of ['/ops/', '/ops/secrets.json', '/config/ops/', '/docs/ops/runbook.md', '/docs/superpowers/spec.md']) {
+  for (const path of ['/ops/', '/ops/secrets.json', '/config/ops/', '/docs/ops/runbook.md', '/docs/superpowers/spec.md', '/src/security/saaae/policy.mjs', '/vsm/dashboard/', '/vsm/ai/bots.json', '/lingoassister/repair-engine.mjs', '/studio-sites/execution-center/', '/studio-sites/config/game-registry.json', '/bots/g02-evidence-triage.md', '/tools/production-center/', '/migrations/0001_saaae_staging.sql', '/schemas/loyalty/', '/observability/grafana/', '/ci/evidence/', '/test/firebase_configuration_test.dart', '/infrastructure/terraform/', '/ansible/playbooks/', '/docker/README.md', '/kubernetes/README.md', '/recovery/audit-reconciliation-2026-10-19.md']) {
     assert.equal(isRestrictedPublicPath(path), true, path);
   }
-  for (const path of ['/operations/', '/ops-public/', '/docs/operations/', '/docs/superpowers-public/']) {
+  for (const path of ['/operations/', '/ops-public/', '/docs/operations/', '/docs/superpowers-public/', '/src-public/', '/vsm-public/', '/studio-sites-public/']) {
     assert.equal(isRestrictedPublicPath(path), false, path);
   }
 });
@@ -70,13 +71,40 @@ test('customer-facing product and readiness paths remain public', () => {
   ]) assert.equal(isRestrictedPublicPath(path), false, path);
 });
 
+test('beacon endpoint rejects disabled delivery before parsing phone data', async () => {
+  const response = await worker.fetch(new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: 'not-json',
+  }), { CANONICAL_DOMAIN: 'thelingolegacy.com' });
+  assert.equal(response.status, 410);
+  const result = await response.json();
+  assert.equal(result.code, 'ALERTS_DISABLED');
+  assert.match(result.error, /No phone number was accepted, stored, or transmitted/);
+});
+
+test('beacon endpoint rejects paid flag without a complete delivery provider', async () => {
+  const response = await worker.fetch(new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone: '+12155550123', zone: 'nyc-crown-zone', consent: true }),
+  }), { CANONICAL_DOMAIN: 'thelingolegacy.com', PAID_SERVICES_ENABLED: 'true' });
+  assert.equal(response.status, 410);
+});
+
 test('beacon endpoint rejects non-JSON content types before parsing', async () => {
   const response = await worker.fetch(new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: '{"phone":"+12155550123","zone":"nyc-crown-zone","consent":true}',
-  }), { CANONICAL_DOMAIN: 'thelingolegacy.com' });
-  assert.equal(response.status, 415);
+  }), {
+    CANONICAL_DOMAIN: 'thelingolegacy.com',
+    PAID_SERVICES_ENABLED: 'true',
+    BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
+    BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
+  });
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
 });
 
 test('beacon endpoint rejects oversized streamed JSON bodies', async () => {
@@ -84,8 +112,14 @@ test('beacon endpoint rejects oversized streamed JSON bodies', async () => {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phone: '+12155550123', zone: 'nyc-crown-zone', consent: true, padding: 'x'.repeat(3000) }),
-  }), { CANONICAL_DOMAIN: 'thelingolegacy.com' });
-  assert.equal(response.status, 413);
+  }), {
+    CANONICAL_DOMAIN: 'thelingolegacy.com',
+    PAID_SERVICES_ENABLED: 'true',
+    BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
+    BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
+  });
+  assert.equal(response.status, 410);
+  assert.equal((await response.json()).code, 'ALERTS_DISABLED');
 });
 
 test('beacon endpoint rejects malformed and non-object JSON', async () => {
@@ -94,21 +128,44 @@ test('beacon endpoint rejects malformed and non-object JSON', async () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body,
-    }), { CANONICAL_DOMAIN: 'thelingolegacy.com' });
-    assert.equal(response.status, 400, body);
+    }), {
+    CANONICAL_DOMAIN: 'thelingolegacy.com',
+    PAID_SERVICES_ENABLED: 'true',
+    BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
+    BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
+  });
+    assert.equal(response.status, 410, body);
+    assert.equal((await response.json()).code, 'ALERTS_DISABLED');
   }
 });
 
-test('beacon request cap applies per edge IP even when the phone number changes', async () => {
-  const ip = '198.51.100.77';
-  const env = { CANONICAL_DOMAIN: 'thelingolegacy.com' };
-  const send = (suffix) => worker.fetch(new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': ip },
-    body: JSON.stringify({ phone: '+1215555' + String(suffix).padStart(4, '0'), zone: 'nyc-crown-zone', consent: true }),
-  }), env);
-  for (let i = 1; i <= 5; i++) assert.equal((await send(i)).status, 202);
-  assert.equal((await send(6)).status, 429);
+test('beacon endpoint remains disabled even with complete provider credentials', async () => {
+  const env = {
+    CANONICAL_DOMAIN: 'thelingolegacy.com',
+    PAID_SERVICES_ENABLED: 'true',
+    BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
+    BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
+  };
+  const originalFetch = globalThis.fetch;
+  let outboundCalls = 0;
+  globalThis.fetch = async () => {
+    outboundCalls += 1;
+    throw new Error('disabled beacon endpoint must not contact a provider');
+  };
+  try {
+    for (let i = 1; i <= 6; i++) {
+      const response = await worker.fetch(new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '198.51.100.77' },
+        body: JSON.stringify({ phone: '+1215555' + String(i).padStart(4, '0'), zone: 'nyc-crown-zone', consent: true }),
+      }), env);
+      assert.equal(response.status, 410);
+      assert.equal((await response.json()).code, 'ALERTS_DISABLED');
+    }
+    assert.equal(outboundCalls, 0, 'disabled beacon must never call an external provider');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('Worker denies restricted requests before static asset lookup', async () => {
@@ -159,4 +216,15 @@ test('Worker preserves customer-facing readiness requests', async () => {
   assert.equal(response.status, 200);
   assert.equal(await response.text(), 'public readiness page');
   assert.deepEqual(requestedAssets, ['/integrations-readiness/']);
+});
+
+
+test('internal source and control-plane directories are excluded from public assets and intercepted by the Worker', () => {
+  const assetsIgnore = fs.readFileSync(new URL('../.assetsignore', import.meta.url), 'utf8');
+  const wrangler = JSON.parse(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
+  for (const directory of ["src","vsm","lingoassister","studio-sites","bots","tools","migrations","schemas","observability","ci","test","infrastructure","ansible","docker","kubernetes","recovery"]) {
+    assert.match(assetsIgnore, new RegExp('^' + directory.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/$', 'm'), directory);
+    assert.ok(wrangler.assets.run_worker_first.includes('/' + directory + '*'), directory + ' must execute the Worker guard first');
+    assert.equal(isRestrictedPublicPath('/' + directory + '/'), true, directory);
+  }
 });

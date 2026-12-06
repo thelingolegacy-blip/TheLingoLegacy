@@ -1,59 +1,47 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+// Verify the public beacon endpoint remains disabled even if stale provider credentials
+// are present in an environment. The request body must never reach a delivery provider.
+const { default: worker } = await import(new URL('../../worker.js', import.meta.url));
 
-// Exercise the real Worker module without external services or credentials.
-const source = await readFile(new URL('../../worker.js', import.meta.url), 'utf8');
-const encoded = Buffer.from(source).toString('base64');
-const { default: worker } = await import(`data:text/javascript;base64,${encoded}`);
+const originalFetch = globalThis.fetch;
+let providerCalls = 0;
+globalThis.fetch = async () => {
+  providerCalls += 1;
+  throw new Error('Beacon provider must never be called while alerts are disabled');
+};
 
 const env = {
   CANONICAL_DOMAIN: 'thelingolegacy.com',
+  PAID_SERVICES_ENABLED: 'true',
+  BEACON_ALERTS_WEBHOOK_URL: 'https://alerts.example.test/collect',
+  BEACON_ALERTS_WEBHOOK_SECRET: 'unit-test-secret',
+  TWILIO_ACCOUNT_SID: 'AC-test',
+  TWILIO_AUTH_TOKEN: 'test-token',
+  TWILIO_FROM_NUMBER: '+15550000000',
   ASSETS: { fetch: async () => new Response('asset') },
 };
 
-async function submit({ ip, forwarded, phone = '+15551234567' } = {}) {
-  const headers = { 'content-type': 'application/json' };
-  if (ip) headers['cf-connecting-ip'] = ip;
-  if (forwarded) headers['x-forwarded-for'] = forwarded;
+try {
   const request = new Request('https://thelingolegacy.com/api/beacon-text-alerts', {
     method: 'POST',
-    headers,
-    body: JSON.stringify({ phone, zone: 'delaware-crown-zone', consent: true }),
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      phone: '+15551234567',
+      zone: 'delaware-crown-zone',
+      consent: true,
+    }),
   });
-  return worker.fetch(request, env);
+
+  const response = await worker.fetch(request, env);
+  assert.equal(response.status, 410);
+  const payload = await response.json();
+  assert.equal(payload.code, 'ALERTS_DISABLED');
+  assert.match(payload.error, /No phone number was accepted, stored, or transmitted/);
+  assert.equal(providerCalls, 0, 'disabled beacon endpoint must not call an outbound provider');
+
+  console.log('BEACON_ALERTS_DISABLED=PASS');
+  console.log('PHONE_DATA_NOT_ACCEPTED=PASS');
+  console.log('NO_PROVIDER_CALLS=PASS');
+} finally {
+  globalThis.fetch = originalFetch;
 }
-
-// A client must not bypass the limit by rotating the spoofable X-Forwarded-For header.
-const spoofableHeaderStatuses = [];
-for (let i = 0; i < 6; i += 1) {
-  const response = await submit({ ip: '198.51.100.10', forwarded: `203.0.113.${i + 1}` });
-  spoofableHeaderStatuses.push(response.status);
-}
-assert.deepEqual(spoofableHeaderStatuses, [202, 202, 202, 202, 202, 429]);
-
-// A different Cloudflare edge IP receives an independent bucket.
-const independentIp = await submit({ ip: '198.51.100.11', phone: '+15551234567' });
-assert.equal(independentIp.status, 202);
-
-// Missing edge identity fails closed for the same phone even if X-Forwarded-For changes.
-const missingEdgeIdentityStatuses = [];
-for (let i = 0; i < 6; i += 1) {
-  const response = await submit({ forwarded: `192.0.2.${i + 1}`, phone: '+15551234568' });
-  missingEdgeIdentityStatuses.push(response.status);
-}
-assert.deepEqual(missingEdgeIdentityStatuses, [202, 202, 202, 202, 202, 429]);
-
-// The map is bounded. Fill the remaining slots with unique valid phone keys,
-// then verify that a new key is rejected instead of growing memory unbounded.
-for (let i = 0; i < 9997; i += 1) {
-  const phone = `+1${String(i).padStart(10, '0')}`;
-  const response = await submit({ ip: '192.0.2.200', phone });
-  assert.equal(response.status, 202, `unexpected rejection while filling bounded buckets at index ${i}`);
-}
-const saturated = await submit({ ip: '192.0.2.201', phone: '+15551234569' });
-assert.equal(saturated.status, 429, 'a saturated rate-limit map must fail closed');
-
-console.log('WORKER_RATE_LIMIT_REGRESSION=PASS');
-console.log('SPOOFED_X_FORWARDED_FOR_BYPASS=BLOCKED');
-console.log('MISSING_EDGE_IDENTITY=FAIL_CLOSED');
-console.log('RATE_BUCKET_MEMORY_BOUND=PASS');

@@ -37,7 +37,23 @@
       "/ops*",
       "/config/ops*",
       "/docs/ops*",
-      "/docs/superpowers*"
+      "/docs/superpowers*",
+      "/src*",
+      "/vsm*",
+      "/lingoassister*",
+      "/studio-sites*",
+      "/bots*",
+      "/tools*",
+      "/migrations*",
+      "/schemas*",
+      "/observability*",
+      "/ci*",
+      "/test*",
+      "/infrastructure*",
+      "/ansible*",
+      "/docker*",
+      "/kubernetes*",
+      "/recovery*"
     ]
   },
   "compatibility_flags": [
