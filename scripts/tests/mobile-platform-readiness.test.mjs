@@ -37,7 +37,7 @@ test('Firebase options remain staging-only and fail closed when defines are abse
 test('Cloudflare Pages script builds web and conditionally attempts Android debug only', () => {
   const script = read('../../scripts/cloudflare-pages-preview-build.sh');
   assert.ok(script.includes('bash -n "$0"'));
-  assert.ok(script.includes('node --test scripts/tests/mobile-platform-readiness.test.mjs'));
+  assert.ok(script.includes('npm test'));
   assert.ok(script.includes('flutter create --platforms=web'));
   assert.ok(script.includes('flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy'));
   assert.ok(script.includes('cp "$WRAPPER_ROOT/android/gradlew" android/gradlew'));
