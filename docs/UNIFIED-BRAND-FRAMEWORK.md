@@ -1,8 +1,10 @@
-# The Lingo ⭐️ Legacy — Unified Brand & Identity Framework
+# THE LINGO LEGACY — Unified Brand & Identity Framework
 
 ## Vision
-Every platform, world, game, and sub-app maintains its own **visual identity, UI theme, and audio signature** while staying connected to the central **Lingo ⭐️ Legacy** mothership via:
-- **Visual anchors** (logo, star mark, color accent)
+Brand mark policy: do not use star glyphs, star silhouettes, or star-shaped decoration in brand marks, product names, app icons, profiles, badges, or promotions. Use the approved geometric monogram and current house palette.
+
+Every platform, world, game, and sub-app maintains its own **visual identity, UI theme, and audio signature** while staying connected to the central **THE LINGO LEGACY** mothership via:
+- **Visual anchors** (logo, geometric monogram, color accent)
 - **Domain integration** (Cloudflare, DNS, routing)
 - **Navigation spine** (header/footer with back-to-home)
 - **Audio branding** (consistent startup chime, asset library)
@@ -30,7 +32,7 @@ Every platform, world, game, and sub-app maintains its own **visual identity, UI
 - **Trust & Compliance** — Safety-first policy hub
 
 ### Tier 4: Experience Layers
-- **Loading/Star Gate** — Boot & onboarding sequence
+- **Loading/Legacy Gate** — Boot & onboarding sequence
 - **Studio Assets** — Shared visual library
 - **Master Interface** — System-wide HUD
 
@@ -235,12 +237,12 @@ if (pathname.startsWith('/thats-my-lingo/')) {
 /assets/
 ├── lingo-os.css (universal base styles)
 ├── lingo-os.js (universal interactions)
-├── thats-my-lingo-mark.svg ⭐️ (core Lingo logo)
+├── thats-my-lingo-mark.svg (That's My Lingo game mark)
 ├── premium-studio-refresh.css
 ├── studio-grade.css
 │
 ├── logos/
-│   ├── lingo_mark.svg ⭐️
+│   ├── lingo_mark.svg (geometric monogram)
 │   ├── casino_logo.svg
 │   ├── arcade_logo.svg
 │   ├── racing_logo.svg
@@ -271,7 +273,7 @@ if (pathname.startsWith('/thats-my-lingo/')) {
 │   └── reduced_motion.css
 │
 ├── icons/
-│   ├── star.svg (Lingo mark variant)
+│   ├── geometric-mark.svg (monogram variant)
 │   ├── home.svg
 │   ├── menu.svg
 │   ├── profile.svg
@@ -339,7 +341,7 @@ if (pathname.startsWith('/thats-my-lingo/')) {
 <a href="/" class="lingo-brand" title="Return to Lingo Legacy home">
   <img 
     src="/assets/thats-my-lingo-mark.svg" 
-    alt="Lingo Legacy ⭐️" 
+    alt="THE LINGO LEGACY" 
     width="32" 
     height="32"
   >
