@@ -47,4 +47,33 @@ cp assets/lingo-os.css assets/lingo-os.js assets/studio-grade.css assets/studio-
 cp assets/logos/kottons-code-icon.svg dist/assets/logos/
 printf '\n/*\n  X-Robots-Tag: noindex, nofollow\n' >> dist/_headers
 
+mkdir -p dist/verification
+{
+  printf 'source_commit=%s\n' "$(git rev-parse HEAD)"
+  printf 'verified_at_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  printf 'node_regression_suite=PASS\n'
+  printf 'python_dispatch_contract_suite=PASS\n'
+  printf 'registry_validator=PASS\n'
+  printf 'dispatch_route_validator=PASS\n'
+  printf 'wrangler_dry_run=PASS\n'
+  printf 'static_site_preview_package=PASS\n'
+  sha256sum \
+    config/lingo-ecosystem-registry.v1.json \
+    schemas/lingo-ecosystem-registry.schema.json \
+    scripts/validate-lingo-registry.mjs \
+    scripts/test-validate-lingo-registry.mjs \
+    config/lingo-dispatch-routes.v1.json \
+    schemas/lingo-dispatch-routes.schema.json \
+    scripts/validate-lingo-dispatch.mjs \
+    scripts/test-validate-lingo-dispatch.mjs \
+    ops/dispatch/contract.py \
+    ops/dispatch/job-envelope.schema.json \
+    ops/dispatch/roles.json \
+    ops/dispatch/tests/test_contract.py \
+    ops/dispatch/tests/test_examples.py \
+    docs/operations/MASTER-DISPATCH-AND-RECOVERY-PLAYBOOK.md \
+    package.json
+} > dist/verification/registry-dispatch.sha256
+
+echo "LINGO_EVIDENCE_MANIFEST=dist/verification/registry-dispatch.sha256"
 echo "LINGO_EXACT_HEAD_TESTS_AND_FULL_STATIC_SITE_PREVIEW_COMPLETE"
