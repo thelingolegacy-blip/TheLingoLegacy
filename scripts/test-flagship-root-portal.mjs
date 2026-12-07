@@ -9,9 +9,11 @@ const match = worker.match(/^const HOME = ("(?:\\.|[^"\\])*");$/m);
 assert.ok(match, 'root Worker must expose a JSON-escaped static HOME document');
 const html = JSON.parse(match[1]);
 
+const formerHousePattern = new RegExp('House of Ava' + 'lon', 'i');
+
 test('flagship root uses the approved LINGO Legacy portal identity', () => {
   assert.match(html, /One Legacy\. Many Worlds\./i);
-  assert.doesNotMatch(html, /House of Avalon/i);
+  assert.doesNotMatch(html, formerHousePattern);
   assert.doesNotMatch(html, /Stripe|Founder Checkout|checkout-ready|checkout enabled/i);
 });
 
