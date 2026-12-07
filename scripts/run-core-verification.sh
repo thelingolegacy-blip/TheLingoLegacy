@@ -29,9 +29,8 @@ test -d /tmp/lingo-worker-bundle
 test "$(find /tmp/lingo-worker-bundle -type f -size +0c | wc -l)" -gt 0
 
 rm -rf dist
-mkdir -p dist/kottons-code dist/dice-shift-hotel dist/assets/logos
+mkdir -p dist/kottons-code dist/assets/logos
 cp -R kottons-code/. dist/kottons-code/
-cp -R dice-shift-hotel/. dist/dice-shift-hotel/
 cp assets/lingo-os.css assets/lingo-os.js assets/studio-grade.css assets/studio-grade.js assets/premium-studio-refresh.css assets/premium-studio-refresh.js assets/thats-my-lingo-mark.svg dist/assets/
 cp assets/logos/kottons-code-icon.svg dist/assets/logos/
 cp static-site/_headers dist/_headers
@@ -49,7 +48,6 @@ cat > dist/index.html <<'HTML'
   <h1>LINGO CORE TESTS PASSED</h1>
   <p>Isolated preview only. No production route changed.</p>
   <p><a href="/kottons-code/">Open the sanitized KottonsCode preview</a></p>
-  <p><a href="/dice-shift-hotel/">Open the Dice Shift Hotel preview</a></p>
 </body>
 </html>
 HTML
