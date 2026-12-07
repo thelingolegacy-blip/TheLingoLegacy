@@ -93,7 +93,7 @@ Each platform gets its own config file: `/identity/[PLATFORM_ID].json`
 ## Branding Rules
 
 ### 1. **Logo & Mark Placement**
-- ✅ All pages MUST display the **Lingo ⭐️ Legacy mark** somewhere visible
+- ✅ All pages MUST display the **THE LINGO LEGACY geometric monogram** somewhere visible
   - Header (top-left or center)
   - Footer (bottom)
   - Floating badge (corner)
@@ -478,5 +478,5 @@ After implementation, measure:
 
 Tag `@thelingolegacy-blip` or open an issue in `/docs/BRAND-FRAMEWORK-ISSUES/`
 
-**The Lingo ⭐️ Legacy Studio**  
+**THE LINGO LEGACY Studio**  
 One brand. Many worlds. Connected everywhere.
