@@ -15,8 +15,9 @@ test('launch page never advertises production-ready while release gates are bloc
 test('launch page reports actual CI and privileged-access blockers', () => {
   assert.match(html, /startup_failure/);
   assert.match(html, /no qualifying G02 runner execution evidence/i);
-  assert.match(html, /MFA requirement/);
-  assert.match(html, /has MFA disabled/i);
+  assert.match(html, /Cloudflare Access organization-wide independent MFA is enabled/i);
+  assert.match(html, /SAAAE staging now has explicit policy MFA: security key \+ TOTP fallback/i);
+  assert.match(html, /account-member MFA verification remain pending/i);
 });
 
 test('launch page distinguishes TLS reachability from production acceptance', () => {
