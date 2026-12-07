@@ -212,7 +212,7 @@
     {
       "id": "dusse-house",
       "name": "THE PRESTIGIOUS HOUSE OF DUSSE",
-      "description": "Current house brand identity. Reserved payload contracts only; no legal, nonprofit, charitable, tax, asset, contract, or permission status is implied or transferred from the historical House of Avalon archive.",
+      "description": "Current house brand identity. Reserved payload contracts only; no legal, nonprofit, charitable, tax, asset, contract, or permission status is implied.",
       "payloads": [
         {
           "label": "Dusse House Registry Payload",
