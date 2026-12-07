@@ -8,6 +8,16 @@ npm --version
 if npm test > /tmp/lingo-npm-test.log 2>&1; then
   tail -n 100 /tmp/lingo-npm-test.log
   echo "LINGO_NPM_TESTS=PASS"
+
+  echo "LINGO_REGISTRY_VALIDATION_START"
+  npm run validate:lingo-registry
+  npm run validate:lingo-dispatch
+  echo "LINGO_REGISTRY_DISPATCH_VALIDATORS=PASS"
+
+  echo "LINGO_PYTHON_DISPATCH_TESTS_START"
+  python3 --version
+  python3 -m unittest discover -s ops/dispatch/tests -v
+  echo "LINGO_PYTHON_DISPATCH_TESTS=PASS"
 else
   test_status=$?
   tail -n 100 /tmp/lingo-npm-test.log
