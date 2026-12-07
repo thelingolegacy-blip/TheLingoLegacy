@@ -108,11 +108,24 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
 });
 
-test('full-entity simulcast remains a planning-only preview with canonical House naming', () => {
+test('House of D’USSE naming is canonical across active public and payload surfaces', () => {
+  const files = [
+    '../../docs/brand/the-prestigious-house-of-dusse.md',
+    '../../config/payload/matrix.json',
+    '../../drop/index.html',
+    '../../payload-matrix/index.html',
+    '../../full-entity-simulcast/index.html',
+  ];
+  for (const relativePath of files) {
+    const content = fs.readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+    assert.match(content, /THE PRESTIGIOUS HOUSE OF D’USSE/, relativePath);
+    assert.doesNotMatch(content, /THE PRESTIGIOUS HOUSE OF DUSSE|Dusse House/, relativePath);
+  }
+});
+
+test('full-entity simulcast remains a planning-only preview, not an active broadcast', () => {
   const page = fs.readFileSync(new URL('../../full-entity-simulcast/index.html', import.meta.url), 'utf8');
   assert.match(page, /No live broadcast, location tracking, SMS, payment, or external posting is active/);
   assert.match(page, /Proposed campaign slots are shown for planning only/);
-  assert.match(page, /THE PRESTIGIOUS HOUSE OF D’USSE/);
-  assert.doesNotMatch(page, /THE PRESTIGIOUS HOUSE OF DUSSE/);
   assert.doesNotMatch(page, /All entities broadcasting together|Broadcasting simultaneously|Fully monetized|Fire the Simulcast/);
 });
