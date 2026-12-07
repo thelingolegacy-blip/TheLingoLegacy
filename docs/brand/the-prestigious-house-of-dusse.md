@@ -15,7 +15,7 @@ Former house names, legacy brand materials, and associated payload artifacts are
 
 ## Legal and ownership boundary
 
-This brand record does not establish or imply incorporation, nonprofit or charitable status, tax status, contracts, licenses, assets, intellectual-property transfers, or permissions. No legal or organizational status associated with House of Avalon is assumed to transfer to THE PRESTIGIOUS HOUSE OF DUSSE. Any such status must be established independently through authoritative legal records.
+This brand record does not establish or imply incorporation, nonprofit or charitable status, tax status, contracts, licenses, assets, intellectual-property transfers, or permissions. No legal or organizational status associated with any former identity is assumed to transfer to THE PRESTIGIOUS HOUSE OF DUSSE. Any such status must be established independently through authoritative legal records.
 
 ## Canon maintenance
 
