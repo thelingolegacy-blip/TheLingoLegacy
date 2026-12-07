@@ -107,3 +107,12 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
 });
+
+test('full-entity simulcast remains a planning-only preview with canonical House naming', () => {
+  const page = fs.readFileSync(new URL('../../full-entity-simulcast/index.html', import.meta.url), 'utf8');
+  assert.match(page, /No live broadcast, location tracking, SMS, payment, or external posting is active/);
+  assert.match(page, /Proposed campaign slots are shown for planning only/);
+  assert.match(page, /THE PRESTIGIOUS HOUSE OF D’USSE/);
+  assert.doesNotMatch(page, /THE PRESTIGIOUS HOUSE OF DUSSE/);
+  assert.doesNotMatch(page, /All entities broadcasting together|Broadcasting simultaneously|Fully monetized|Fire the Simulcast/);
+});
