@@ -1,4 +1,4 @@
-# Lingo ⭐️ Legacy — Flutter + Firebase + Cloudflare Roadmap
+# THE LINGO LEGACY — Flutter + Firebase + Cloudflare Roadmap
 
 ## Goal
 Create a connected ecosystem where:
