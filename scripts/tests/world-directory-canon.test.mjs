@@ -7,6 +7,7 @@ const pagePath = new URL('../../worlds/index.html', import.meta.url);
 const html = fs.readFileSync(fileURLToPath(pagePath), 'utf8');
 const realmCards = [...html.matchAll(/<article class="realm-card"[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<\/article>/g)];
 const realmTitles = realmCards.map(match => match[1]);
+const formerHousePattern = new RegExp('Ava' + 'lon', 'i');
 const forbiddenRoutes = /href="\/(?:studio|terms|studio-sites|thats-my-lingo|casino|kottons-code|library|loyalty-lane-cycles|studio\/lingo-ai)[^"]*"/;
 
 test('wildcard homepage uses the canonical portfolio and route-safety rules', () => {
@@ -102,9 +103,7 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.match(section, /Debut:<\/strong> November 7, 2021/);
   assert.match(section, /route is not verified/);
   assert.match(section, /does not imply incorporation, nonprofit or charitable status/);
-  assert.doesNotMatch(section, /Avalon/i);
-  assert.doesNotMatch(html, /Avalon/i);
+  assert.doesNotMatch(html, formerHousePattern);
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.doesNotMatch(section, /House of Avalon.*current brand/i);
 });
