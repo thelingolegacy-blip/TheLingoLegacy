@@ -1,4 +1,4 @@
-# Lingo ⭐️ Legacy — Complete Visual & Audio Asset Generation Guide
+# THE LINGO LEGACY — Complete Visual & Audio Asset Generation Guide
 
 ## 1. Logo & Branding Assets
 
@@ -13,8 +13,7 @@
 
 **Design brief:**
 ```
-A star symbol (⭐️) combined with flowing ribbon or "L" shape
-representing the words "Lingo Legacy"
+A distinctive geometric monogram built from the letters L and L with a flowing ribbon treatment, representing THE LINGO LEGACY. Do not use star glyphs, star silhouettes, or star-shaped accents.
 Moderne, clean, immediately recognizable
 Works at any scale from favicon to billboard
 ```
@@ -58,7 +57,7 @@ Works at any scale from favicon to billboard
 ### Global UI Icons (48x48px, SVG)
 
 **Navigation:**
-- `/assets/icons/home.svg` — House with star
+- `/assets/icons/home.svg` — House with geometric monogram
 - `/assets/icons/games.svg` — Dice/cards
 - `/assets/icons/worlds.svg` — World/map
 - `/assets/icons/profile.svg` — Person/avatar
@@ -74,7 +73,7 @@ Works at any scale from favicon to billboard
 - `/assets/icons/menu.svg` — Three horizontal bars
 
 **Status:**
-- `/assets/icons/loading.svg` — Spinning star
+- `/assets/icons/loading.svg` — Circular progress ring
 - `/assets/icons/success.svg` — Check with glow
 - `/assets/icons/error.svg` — X with warning
 - `/assets/icons/info.svg` — Question mark
@@ -94,10 +93,10 @@ Works at any scale from favicon to billboard
 **Dimensions:** 1920x1080 (plus 2x retina)
 **Style:** Cinematic gradient with floating elements
 **Colors:** Dark noir (#050507) → purple (#7c3aed) → gold (#f7ca4c)
-**Elements:** Floating stars, glowing orbs, subtle grid overlay
+**Elements:** Floating light points, glowing orbs, subtle grid overlay
 
 **Description:**
-A sweeping cinematic background showing the Lingo Legacy universe. Large glowing orbs float across a deep space backdrop. Gold and cyan light sources create depth. Animated stars twinkle. A subtle grid pattern overlays to suggest a digital/game world. No text, pure atmosphere.
+A sweeping cinematic background showing the Lingo Legacy universe. Large glowing orbs float across a deep space backdrop. Gold and cyan light sources create depth. Animated light points pulse. A subtle grid pattern overlays to suggest a digital/game world. No text, pure atmosphere.
 
 ### Casino Floor Background
 **File:** `/assets/images/backgrounds/casino-floor.jpg`
@@ -139,8 +138,8 @@ A sweeping cinematic background showing the Lingo Legacy universe. Large glowing
 **File:** `/assets/images/characters/lingo-mascot-full.png`
 **Dimensions:** 512x512
 **Style:** Friendly, modern, slightly abstract
-**Description:** A character that embodies the Lingo ⭐️ brand. Could be:
-- A stylized star with a face
+**Description:** A character that embodies THE LINGO LEGACY brand. Could be:
+- A friendly stylized mascot with expressive eyes
 - A persona with expressive eyes and warmth
 - Animated and playful
 - Works as both 2D illustration and 3D model
@@ -166,7 +165,7 @@ Each character has multiple expressions and poses for animation.
 
 ### Slot Machine Reels
 **Directory:** `/assets/images/games/slots/`
-- `reel-symbol-lingo.png` — Lingo star symbol
+- `reel-symbol-lingo.png` — LINGO geometric emblem
 - `reel-symbol-gold.png` — Gold bar
 - `reel-symbol-crown.png` — Crown/royalty
 - `reel-symbol-diamond.png` — Diamond
@@ -203,7 +202,7 @@ Each character has multiple expressions and poses for animation.
   }
 }
 
-/* Glowing pulse for stars/buttons */
+/* Glowing pulse for buttons and highlights */
 @keyframes pulseGlow {
   0% {
     box-shadow: 0 0 4px rgba(247, 200, 75, 0.4);
@@ -230,7 +229,7 @@ Each character has multiple expressions and poses for animation.
 }
 
 /* Spinning loader */
-@keyframes spinStar {
+@keyframes spinLoader {
   from {
     transform: rotate(0deg);
   }
@@ -270,8 +269,8 @@ Each character has multiple expressions and poses for animation.
 - Looping, joyful motion
 - Works on web and Flutter
 
-**File:** `/assets/animations/loading-star.json`
-- Loading indicator shaped like Lingo star
+**File:** `/assets/animations/loading-ring.json`
+- Circular progress indicator using the LINGO geometric monogram
 - Smooth 2-3 second loop
 - Used on all loading screens
 
