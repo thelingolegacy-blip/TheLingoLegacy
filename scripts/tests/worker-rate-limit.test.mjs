@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-
-// Exercise the real Worker module without external services or credentials.
-const source = await readFile(new URL('../../worker.js', import.meta.url), 'utf8');
-const encoded = Buffer.from(source).toString('base64');
-const { default: worker } = await import(`data:text/javascript;base64,${encoded}`);
+// Import the Worker from its file URL so its relative security-module import resolves.
+// No external services or credentials are used by this regression test.
+const { default: worker } = await import('../../worker.js');
 
 const env = {
   CANONICAL_DOMAIN: 'thelingolegacy.com',
