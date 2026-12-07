@@ -7,11 +7,11 @@
 
 ## Current identity
 
-Use the exact name **THE PRESTIGIOUS HOUSE OF DUSSE** in current master documentation, portfolio references, product surfaces, and approved public-facing materials. Do not shorten or substitute a former House of Avalon identity in current-facing brand references.
+Use the exact name **THE PRESTIGIOUS HOUSE OF DUSSE** in current master documentation, portfolio references, product surfaces, and approved public-facing materials. Do not use any former house identity or legacy house materials in current-facing or archived portfolio content.
 
-## Historical separation
+## Portfolio cleanup
 
-House of Avalon materials remain preserved separately under [the House of Avalon historical archive](../archive/house-of-avalon/README.md). Historical records must not be erased, merged into Dusse records, or silently renamed.
+Former house names, legacy brand materials, and associated payload artifacts are excluded from the active and archived LINGO LEGACY portfolio. This brand record is the sole current house identity reference.
 
 ## Legal and ownership boundary
 
@@ -21,5 +21,5 @@ This brand record does not establish or imply incorporation, nonprofit or charit
 
 - Founder listings for the current House of Dusse identity name Zavione.
 - Do not list Nick as a founder of THE PRESTIGIOUS HOUSE OF DUSSE.
-- Keep historical House of Avalon source material intact in its separate archive.
+- Do not retain former house materials or legacy brand references in active or archived portfolio content.
 - Reserved Dusse payload paths remain inactive until separately authorized and verified.
