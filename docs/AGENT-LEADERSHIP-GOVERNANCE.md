@@ -1,4 +1,4 @@
-# The Lingo ⭐️ Legacy — Agent Leadership & Governance Framework
+# THE LINGO LEGACY — Agent Leadership & Governance Framework
 
 **Effective Date:** October 11, 2026  
 **Authority:** thelingolegacy-blip (Senior Engineer, Creative Authority Granted)  
@@ -8,7 +8,9 @@
 
 ## Executive Summary
 
-This document establishes a **multi-agent workforce** to maintain, fix, deploy, and scale the Lingo ⭐️ Legacy ecosystem. Each agent has defined roles, permissions, escalation paths, and accountability measures.
+This document establishes a **multi-agent workforce** to maintain, fix, deploy, and scale the THE LINGO LEGACY ecosystem. Each agent has defined roles, permissions, escalation paths, and accountability measures.
+
+Brand mark policy: no star glyphs, star silhouettes, or star-shaped decorations in logos, product names, app icons, profiles, badges, or promotions. Use the approved geometric monogram.
 
 **Core Principle:** _Distributed authority with centralized verification. Build fast. Fail safely. Report everything._
 
@@ -159,10 +161,10 @@ DEPLOYMENT LOGGED
 │   ├── kottons_branded.css
 │   └── [platform]_branded.css
 ├── logos/
-│   ├── lingo_mark.svg ⭐️
+│   ├── lingo_mark.svg (geometric monogram)
 │   ├── [platform_logo.svg]
 ├── icons/
-│   ├── star.svg
+│   ├── geometric-mark.svg
 │   ├── [icon].svg
 ├── animations/
 │   ├── transitions.css
