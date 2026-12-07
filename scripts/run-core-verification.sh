@@ -72,7 +72,9 @@ mkdir -p dist/verification
     ops/dispatch/tests/test_contract.py \
     ops/dispatch/tests/test_examples.py \
     docs/operations/MASTER-DISPATCH-AND-RECOVERY-PLAYBOOK.md \
-    package.json
+    .github/workflows/lingo-registry-dispatch-contract.yml \
+    package.json \
+    scripts/run-core-verification.sh
 } > dist/verification/registry-dispatch.sha256
 
 echo "LINGO_EVIDENCE_MANIFEST=dist/verification/registry-dispatch.sha256"
