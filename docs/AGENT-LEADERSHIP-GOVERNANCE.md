@@ -856,5 +856,5 @@ Define:
 
 → Comment below with approvals/adjustments, and we start building immediately.
 
-**The Lingo ⭐️ Legacy Studio**  
+**THE LINGO LEGACY Studio**  
 _One senior engineer. Many agents. One legacy._
