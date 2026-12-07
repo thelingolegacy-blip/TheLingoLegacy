@@ -1,0 +1,66 @@
+name: LINGO Registry and Dispatch Contract
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "config/lingo-ecosystem-registry.v1.json"
+      - "config/lingo-dispatch-routes.v1.json"
+      - "schemas/lingo-ecosystem-registry.schema.json"
+      - "schemas/lingo-dispatch-routes.schema.json"
+      - "scripts/validate-lingo-registry.mjs"
+      - "scripts/validate-lingo-dispatch.mjs"
+      - "scripts/test-validate-lingo-registry.mjs"
+      - "scripts/test-validate-lingo-dispatch.mjs"
+      - "ops/dispatch/**"
+      - ".github/workflows/lingo-registry-dispatch-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "config/lingo-ecosystem-registry.v1.json"
+      - "config/lingo-dispatch-routes.v1.json"
+      - "schemas/lingo-ecosystem-registry.schema.json"
+      - "schemas/lingo-dispatch-routes.schema.json"
+      - "scripts/validate-lingo-registry.mjs"
+      - "scripts/validate-lingo-dispatch.mjs"
+      - "scripts/test-validate-lingo-registry.mjs"
+      - "scripts/test-validate-lingo-dispatch.mjs"
+      - "ops/dispatch/**"
+      - ".github/workflows/lingo-registry-dispatch-contract.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-registry-dispatch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract-tests:
+    name: Registry, route policy and job-envelope contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Validate canonical registry and route policy
+        run: |
+          set -euo pipefail
+          npm run validate:lingo-registry
+          npm run validate:lingo-dispatch
+      - name: Run deterministic Node contract tests
+        run: |
+          set -euo pipefail
+          npm run test:lingo-registry
+          npm run test:lingo-dispatch
+      - name: Run Python job-envelope and example tests
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest discover -s ops/dispatch/tests -v
