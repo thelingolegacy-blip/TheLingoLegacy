@@ -29,7 +29,7 @@ A reserved payload URL can become live only after these controls exist:
 - Backend stack: Caddy, Postgres, Redis, object storage.
 - Flutter app layer: app events, user actions, sync.
 - Firebase: function, auth, Firestore bridge contracts if still connected.
-- THE PRESTIGIOUS HOUSE OF DUSSE: current house identity and reserved house-operations contracts. No legacy house archive or historical brand payload is part of the active portfolio.
+- THE PRESTIGIOUS HOUSE OF D’USSE: current house identity and reserved house-operations contracts. No legacy house archive or historical brand payload is part of the active portfolio.
 - Code Crew: missions, profiles, operations.
 - Peaches’ Mystery Keys: key and spotlight contracts.
 
