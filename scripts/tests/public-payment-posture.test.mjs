@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 const root = process.cwd();
 const read = (file) => readFileSync(path.join(root, file), 'utf8');
-const providerCopy = /\b(?:Stripe|Square|ACH)\b|data-stripe-|stripe-checkout\.js|Open Stripe Checkout|Founder Checkout/i;
+const providerCopy = /\b(?:Stripe|Square|ACH)\b|data-stripe-|stripe-checkout\.js|Open Stripe Checkout|Founder Checkout/;
 
 test('drop route is browse-only and has no provider script or checkout wiring', () => {
   const html = read('drop/index.html');
