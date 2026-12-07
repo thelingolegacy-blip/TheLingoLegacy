@@ -596,7 +596,7 @@ ffmpeg -i source.mov -c:v libvpx -crf 30 -c:a libopus -b:a 128k output.webm
 
 ---
 
-**The Lingo ⭐️ Legacy Studio**  
+**THE LINGO LEGACY Studio**  
 _Visual identity. Complete ecosystem. Production-ready._
 
 Generated: October 11, 2026
