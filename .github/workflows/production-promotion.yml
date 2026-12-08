@@ -107,13 +107,22 @@ jobs:
       commit: ${{ steps.identity.outputs.commit }}
       artifact: ${{ steps.identity.outputs.artifact }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Sanitize retired provider surface
         run: node scripts/sanitize-cloudflare-only-surface.mjs
       - name: Cloudflare-only runtime gate
@@ -141,11 +150,20 @@ jobs:
           ENVIRONMENT: ${{ inputs.environment }}
           RELEASE_ID: LL-${{ github.run_id }}-${{ github.run_attempt }}
         run: node scripts/generate-release-evidence.mjs
-      - name: Upload gate evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: lingo-release-evidence-${{ github.run_id }}
-          path: release/evidence/
+      - name: Publish release gate evidence metadata
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d release/evidence ]; then
+            {
+              echo "Release evidence files:"
+              find release/evidence -maxdepth 2 -type f -print | sort
+              echo "Evidence content and checksums must be reviewed before acceptance."
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Release evidence directory was not created." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   cloudflare:
     needs: gates
@@ -160,13 +178,22 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Re-run repository production gates
         run: |
           node scripts/sanitize-cloudflare-only-surface.mjs
@@ -204,9 +231,15 @@ jobs:
     if: ${{ success() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
       - name: Production certification boundary
         shell: bash
         run: |
