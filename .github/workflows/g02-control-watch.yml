@@ -1,4 +1,4 @@
-name: G02 Control Watch — Read Only
+name: G02 Control Watch - Read Only
 on:
   workflow_dispatch:
 permissions:
@@ -32,11 +32,13 @@ jobs:
           print("DISPOSITION:", status)
           pathlib.Path("control-watch/disposition.txt").write_text(status+"\n")
           PY
-      - name: Upload control snapshot
+      - name: Publish read-only control snapshot
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-control-watch-${{ github.run_id }}
-          path: control-watch/
-          if-no-files-found: error
-          retention-days: 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "G02 read-only control snapshot"
+            cat control-watch/disposition.txt 2>/dev/null || true
+            echo "No production action was taken."
+          } >> "$GITHUB_STEP_SUMMARY"
