@@ -1,41 +1,37 @@
 name: LINGO Command Center Staging CI
-
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'studio/lingo-ai/**'
-      - 'cloudflare/workers/lingo-saaae-staging.js'
-      - 'migrations/**'
-      - 'scripts/tests/lingo-*-workbench.test.mjs'
-      - 'scripts/tests/lingo-saaae-staging-worker.test.mjs'
-      - 'package.json'
-      - '.github/workflows/lingo-command-center-staging-ci.yml'
+    paths: ['studio/lingo-ai/**', 'cloudflare/workers/lingo-saaae-staging.js', 'migrations/**', 'scripts/tests/lingo-*-workbench.test.mjs', 'scripts/tests/lingo-saaae-staging-worker.test.mjs', 'package.json', '.github/workflows/lingo-command-center-staging-ci.yml']
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: lingo-command-center-staging-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-
 jobs:
   staging-contracts:
     name: Node 22 staging contract and aggregate tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout source without persisted credentials
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Verify runtime
-        run: node --version
+      - name: Checkout exact pull request commit without third-party actions
+        shell: bash
+        env:
+          TESTED_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$TESTED_COMMIT_SHA"
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$TESTED_COMMIT_SHA"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$TESTED_COMMIT_SHA"
+      - name: Verify preinstalled Node.js 22
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
       - name: Run focused staging tests
         run: node --test scripts/tests/lingo-ai-workbench.test.mjs scripts/tests/lingo-saaae-staging-worker.test.mjs
       - name: Run aggregate repository tests
