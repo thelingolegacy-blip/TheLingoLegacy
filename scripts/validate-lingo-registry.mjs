@@ -34,6 +34,7 @@ const required = ["schema_version", "authority", "source_of_truth", "production_
 for (const key of required) if (!(key in registry)) errors.push("Missing top-level field: " + key);
 if (registry.schema_version !== "1.0.0") errors.push("Unsupported schema_version");
 if (registry.authority !== "LINGOlegacy_MASTER") errors.push("Unexpected authority");
+if (registry.production_policy !== "protected-hold") errors.push("production_policy must remain protected-hold until separately authorized");
 if (!Array.isArray(registry.realms) || registry.realms.length !== EXPECTED_REALM_COUNT) {
   errors.push("realms must contain exactly " + EXPECTED_REALM_COUNT + " entries");
 }
