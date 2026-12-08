@@ -57,8 +57,9 @@ for (const key of ["schema_version", "authority", "mode", "dispatch_defaults", "
 }
 if (routes.schema_version !== "1.0.0") errors.push("Unsupported dispatch schema_version");
 if (routes.authority !== "LINGOlegacy_MASTER") errors.push("Unexpected dispatch authority");
-if (!nonEmpty(routes.mode) || !routes.mode.includes("design-only") || !routes.mode.includes("owner-approval")) {
-  errors.push("Dispatch mode must remain design-only until trigger provisioning and owner approval");
+const EXPECTED_DISPATCH_MODE = "design-only-until-trigger-provisioning-and-owner-approval";
+if (routes.mode !== EXPECTED_DISPATCH_MODE) {
+  errors.push("Dispatch mode must exactly equal " + EXPECTED_DISPATCH_MODE);
 }
 
 const defaults = routes.dispatch_defaults;
