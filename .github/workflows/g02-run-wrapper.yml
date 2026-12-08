@@ -59,12 +59,16 @@ jobs:
           echo "target_run_id=$target_run_id" >> "$GITHUB_OUTPUT"
           echo "target_run_url=$target_run_url" >> "$GITHUB_OUTPUT"
 
-      - name: Upload trigger evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-wrapper-trigger-evidence
-          path: trigger-evidence.txt
-          if-no-files-found: error
+      - name: Publish evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            find . -maxdepth 3 -type f \( -path './g02-evidence/*' -o -path './g02-staging-evidence/*' -o -name '*evidence*.txt' -o -name '*evidence*.json' \) -print | sort
+            echo "All evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   allocations:
     name: "2 · Allocations"
@@ -117,12 +121,16 @@ jobs:
           echo "runner_name=$runner_name" >> "$GITHUB_OUTPUT"
           echo "target_job_id=$target_job_id" >> "$GITHUB_OUTPUT"
 
-      - name: Upload allocation evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-wrapper-allocation-evidence
-          path: allocation-evidence.txt
-          if-no-files-found: error
+      - name: Publish evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            find . -maxdepth 3 -type f \( -path './g02-evidence/*' -o -path './g02-staging-evidence/*' -o -name '*evidence*.txt' -o -name '*evidence*.json' \) -print | sort
+            echo "All evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   execution:
     name: "3 · Execution"
@@ -167,11 +175,13 @@ jobs:
             "G02_RUNNER_NAME=$RUNNER_NAME" \
             "G02_EXECUTION_CREDIT=ELIGIBLE_FOR_GATE_VERIFICATION" | tee execution-summary.txt
 
-      - name: Upload execution evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-wrapper-execution-evidence
-          path: |
-            execution-evidence.json
-            execution-summary.txt
-          if-no-files-found: error
+      - name: Publish evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            find . -maxdepth 3 -type f \( -path './g02-evidence/*' -o -path './g02-staging-evidence/*' -o -name '*evidence*.txt' -o -name '*evidence*.json' \) -print | sort
+            echo "All evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"
