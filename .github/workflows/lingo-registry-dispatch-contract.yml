@@ -1,0 +1,76 @@
+name: LINGO Registry and Dispatch Contract
+
+on:
+  pull_request:
+    branches: [main, repair/portfolio-brand-canon-2026-12-07]
+    paths:
+      - "config/lingo-ecosystem-registry.v1.json"
+      - "config/lingo-dispatch-routes.v1.json"
+      - "schemas/lingo-ecosystem-registry.schema.json"
+      - "schemas/lingo-dispatch-routes.schema.json"
+      - "scripts/validate-lingo-registry.mjs"
+      - "scripts/validate-lingo-dispatch.mjs"
+      - "scripts/test-validate-lingo-registry.mjs"
+      - "scripts/test-validate-lingo-dispatch.mjs"
+      - "ops/dispatch/**"
+      - ".github/workflows/lingo-registry-dispatch-contract.yml"
+  push:
+    branches: [main, integration/registry-dispatch-mainline-20261207]
+    paths:
+      - "config/lingo-ecosystem-registry.v1.json"
+      - "config/lingo-dispatch-routes.v1.json"
+      - "schemas/lingo-ecosystem-registry.schema.json"
+      - "schemas/lingo-dispatch-routes.schema.json"
+      - "scripts/validate-lingo-registry.mjs"
+      - "scripts/validate-lingo-dispatch.mjs"
+      - "scripts/test-validate-lingo-registry.mjs"
+      - "scripts/test-validate-lingo-dispatch.mjs"
+      - "ops/dispatch/**"
+      - ".github/workflows/lingo-registry-dispatch-contract.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-registry-dispatch-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract-tests:
+    name: Registry, route policy and job-envelope contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source without external actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js and Python runtimes
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 20) { console.error("Node.js 20 or newer is required"); process.exit(1); }'
+          python3 --version
+      - name: Validate canonical registry and route policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run validate:lingo-registry
+          npm run validate:lingo-dispatch
+      - name: Run deterministic Node contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run test:lingo-registry
+          npm run test:lingo-dispatch
+      - name: Run Python job-envelope and example tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s ops/dispatch/tests -v

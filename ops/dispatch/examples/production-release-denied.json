@@ -1,0 +1,42 @@
+{
+  "job_id": "job:production:release-denied-001",
+  "parent_id": "program:lingo:completion-001",
+  "workstream": "production-release",
+  "owner_role": "engineering-administrator",
+  "reviewer_role": "independent-auditor",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "branch": "integration/registry-dispatch-mainline-20261207",
+  "commit_sha": "8e6a3780b8b2e828aec249c424292c5ae8bcb692",
+  "environment": "production",
+  "risk_class": "critical",
+  "scope": [
+    "Attempting to represent a production release as a normal dispatch job must be rejected"
+  ],
+  "input_refs": [
+    "issue:612",
+    "issue:704"
+  ],
+  "dependency_ids": [],
+  "allowed_tools": [
+    "read-only-github",
+    "local-unit-tests",
+    "static-analysis"
+  ],
+  "permission_profile": "source-validation-only",
+  "idempotency_key": "dispatch:preview:registry-001",
+  "acceptance_tests": [
+    "npm run test:lingo-registry",
+    "npm run test:lingo-dispatch",
+    "python3 -m unittest discover -s ops/dispatch/tests -v"
+  ],
+  "timeout_seconds": 900,
+  "lease_seconds": 300,
+  "heartbeat_seconds": 60,
+  "retry_budget": 0,
+  "cost_ceiling_usd": 0,
+  "start_condition": "Exact source commit verified and all declared dependencies satisfied",
+  "stop_condition": "Scope drift, missing evidence, policy violation, unavailable runner, or nonzero test result",
+  "output_refs": [],
+  "evidence_refs": [],
+  "status": "PROPOSED"
+}
