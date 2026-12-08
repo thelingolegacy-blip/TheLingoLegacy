@@ -47,3 +47,25 @@
 7. Obtain successful exact-head CI job execution, retrievable logs and artifacts before acceptance.
 
 **Conclusion:** The shared platform has useful identity, Flutter, Cloudflare and policy building blocks. It does not yet contain a verified LINGOzap application, customer financial ledger, Bitcoin wallet, Lightning adapter, or real-money integration.
+
+
+## Canonical Web product surface — additional read-only inspection
+
+The separate private repository thelingolegacy-blip/TheLingoLegacy-Web is the canonical Next.js/OpenNext web application (not a new LINGOzap repository). Its current main baseline observed on 2026-12-07 is 02f2d9a211b8585b5feb0246d2c5a986c1611afa.
+
+- Runtime: Next.js 15 App Router, React 19, TypeScript, OpenNext for Cloudflare Workers; existing scripts include lint, type-check, build, test and Cloudflare dry-run/preview.
+- Existing app/wallet/page.tsx renders WalletPreview from components/commerce/CommercePortal.tsx. It is explicitly a preview for loyalty points/game-specific balances and demo coins, with no live currency, transfer or redemption. Preserve it; do not repurpose it as a Bitcoin wallet.
+- Existing app/login/page.tsx is also an unconnected form preview; metadata explicitly says authentication is not connected and no session is created.
+- Existing app/api/health/route.ts is a health endpoint only. No LINGOzap payment API or financial ledger route was found in the inspected route tree.
+- Web repo package.json includes Next.js, Firebase client SDK and Cloudflare/OpenNext dependencies; no Bitcoin/Lightning SDK or financial provider was found in the manifest.
+- Existing web deployment configuration contains a disabled studio-preview.thelingolegacy.com custom domain. No route, domain, Worker, or deployment was changed.
+
+### LINGOzap web preview candidate
+
+A separate draft PR was opened in the existing Web repo: PR #69 — LINGOzap responsive product preview (https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/69). It adds /lingozap as a design-only page, with no wallet connection or financial operations, and a focused source contract test. It does not replace /wallet.
+
+- Branch: product/lingozap-responsive-preview-2026-12-07
+- Latest observed head at addendum preparation: 6bf11eed3e1453b106abd6744f7c973250e63e4a
+- Pull-request workflow lookup for the preceding head returned no runs. Current-head CI, build, lint, type-check, browser QA and deployment are NOT VERIFIED / NOT RUN.
+
+This establishes a reviewed place to develop the LINGOzap web experience while preserving the existing Universal Legacy Wallet. It is not a deployed product or an active payment service.
