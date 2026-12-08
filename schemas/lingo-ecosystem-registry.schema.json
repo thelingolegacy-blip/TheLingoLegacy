@@ -33,10 +33,7 @@
     },
     "production_policy": {
       "type": "string",
-      "enum": [
-        "protected-hold",
-        "controlled-release"
-      ]
+      "const": "protected-hold"
     },
     "environments": {
       "type": "array",
@@ -204,5 +201,34 @@
       "uniqueItems": true
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "production_policy": {
+            "const": "protected-hold"
+          }
+        },
+        "required": [
+          "production_policy"
+        ]
+      },
+      "then": {
+        "properties": {
+          "realms": {
+            "items": {
+              "properties": {
+                "status": {
+                  "not": {
+                    "const": "production"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
