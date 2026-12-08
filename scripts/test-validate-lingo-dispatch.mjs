@@ -70,7 +70,16 @@ test("dispatch requires the G02 activation approval gate", (t) => {
 test("dispatch remains design-only until owner approval", (t) => {
   const result = runRoutes(t, (value) => { value.mode = "active"; return value; });
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /remain design-only/);
+  assert.match(result.stderr, /Dispatch mode must exactly equal design-only-until-trigger-provisioning-and-owner-approval/);
+});
+
+test("dispatch rejects negated wording that merely contains design-only and owner-approval", (t) => {
+  const result = runRoutes(t, (value) => {
+    value.mode = "not-design-only-and-not-owner-approval";
+    return value;
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Dispatch mode must exactly equal design-only-until-trigger-provisioning-and-owner-approval/);
 });
 
 test("SEV0 and production severity routes retain mutation approval", (t) => {
