@@ -68,6 +68,13 @@ test("registry cannot lift protected-hold by changing its policy field", (t) => 
   assert.match(result.stderr, /must remain protected-hold until separately authorized/);
 });
 
+test("registry schema pins protected-hold and forbids production realms under that policy", () => {
+  const schema = JSON.parse(fs.readFileSync(path.join(root, "schemas/lingo-ecosystem-registry.schema.json"), "utf8"));
+  assert.equal(schema.properties.production_policy.const, "protected-hold");
+  assert.ok(schema.allOf.some((rule) => rule.if?.properties?.production_policy?.const === "protected-hold"
+    && rule.then?.properties?.realms?.items?.properties?.status?.not?.const === "production"));
+});
+
 test("registry requires release evidence for a production realm after hold is lifted", (t) => {
   const result = runRegistry(t, (value) => {
     value.production_policy = "controlled-release";
