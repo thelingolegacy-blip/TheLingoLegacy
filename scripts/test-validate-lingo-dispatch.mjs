@@ -71,6 +71,8 @@ test("dispatch remains design-only until owner approval", (t) => {
   const result = runRoutes(t, (value) => { value.mode = "active"; return value; });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Dispatch mode must exactly equal design-only-until-trigger-provisioning-and-owner-approval/);
+  const schema = JSON.parse(fs.readFileSync(path.join(root, "schemas/lingo-dispatch-routes.schema.json"), "utf8"));
+  assert.equal(schema.properties.mode.const, "design-only-until-trigger-provisioning-and-owner-approval");
 });
 
 test("dispatch rejects negated wording that merely contains design-only and owner-approval", (t) => {
