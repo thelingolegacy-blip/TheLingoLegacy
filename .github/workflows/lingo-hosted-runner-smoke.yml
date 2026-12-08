@@ -1,0 +1,31 @@
+name: LINGO Hosted Runner Admission Smoke
+
+on:
+  push:
+    branches: [integration/registry-dispatch-mainline-20261207]
+    paths:
+      - ".github/workflows/lingo-hosted-runner-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-hosted-runner-smoke
+  cancel-in-progress: true
+
+jobs:
+  hosted-runner-smoke:
+    name: Minimal GitHub-hosted runner admission test
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Prove runner allocation and shell execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Runner admission succeeded."
+          echo "Runner name: ${RUNNER_NAME:-unreported}"
+          echo "Runner OS: ${RUNNER_OS:-unreported}"
+          echo "Runner architecture: ${RUNNER_ARCH:-unreported}"
+          node --version
+          python3 --version
