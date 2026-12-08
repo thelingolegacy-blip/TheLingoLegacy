@@ -23,9 +23,9 @@
 
 ## Current CI evidence for this branch
 
-- The exact LINGOzap PR head `131e27ddbb3a95f3e718fe66397fb3401332e752` produced two pull-request workflow runs: `47963326306` (LINGO Legacy CI Validation) and `47963324572` (Crimson Smoke UI — static validation).
-- Both returned `startup_failure`.
-- The Jobs API returned zero jobs for both runs. Therefore no test steps, logs, or artifacts exist for this PR head. This is **not** a test pass or test failure; hosted execution did not start.
+- The first three-file PR head `131e27ddbb3a95f3e718fe66397fb3401332e752` produced two pull-request workflow runs: `47963326306` (LINGO Legacy CI Validation) and `47963324572` (Crimson Smoke UI — static validation).
+- Both returned `startup_failure`; the Jobs API returned zero jobs for both. No test steps, logs, or artifacts exist for that head. This is **not** a test pass or test failure; hosted execution did not start.
+- After the inventory addendum commit `717d545e3c0e2bd23fdc27d8222c67457cfab588`, the workflow-run lookup returned no pull-request runs. CI execution for the current PR head is therefore **NOT RUN / NOT VERIFIED**, not passed.
 - On the base commit `91d636a4d628ef8ee0bec6f6ffb6911c4752efaa`, the hosted zero-dependency canary run `47695553641` failed. Its job record has no step summary; no usable test evidence was established.
 
 ## Mobile build evidence
