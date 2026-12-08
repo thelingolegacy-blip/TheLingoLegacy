@@ -54,6 +54,20 @@ test("registry rejects production status while the global policy is protected-ho
   assert.match(result.stderr, /cannot be production while production_policy is protected-hold/);
 });
 
+test("registry cannot lift protected-hold by changing its policy field", (t) => {
+  const result = runRegistry(t, (value) => {
+    value.production_policy = "controlled-release";
+    value.realms[0].status = "production";
+    value.realms[0].release_record = "unapproved";
+    value.realms[0].last_verified_commit = "a".repeat(40);
+    value.realms[0].last_verified_at = "2026-12-08T00:00:00Z";
+    value.realms[0].owner_acceptance = "unapproved";
+    return value;
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /must remain protected-hold until separately authorized/);
+});
+
 test("registry requires release evidence for a production realm after hold is lifted", (t) => {
   const result = runRegistry(t, (value) => {
     value.production_policy = "controlled-release";
