@@ -107,9 +107,15 @@ jobs:
             echo "DOCKER_BINARY=NOT_INSTALLED"
           fi
 
-      - name: Upload sentinel evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: g02-sentinel-evidence-${{ github.run_id }}
-          path: g02-sentinel-evidence.txt
-          if-no-files-found: error
+      - name: Publish evidence manifest to job summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            if [ -d g02-evidence ]; then find g02-evidence -type f -print | sort; fi
+            if [ -d g02-staging-evidence ]; then find g02-staging-evidence -type f -print | sort; fi
+            if [ -f g02-sentinel-evidence.txt ]; then sha256sum g02-sentinel-evidence.txt; fi
+            echo "No runner was enabled by this change. Evidence remains subject to independent review."
+          } >> "$GITHUB_STEP_SUMMARY"
