@@ -2,7 +2,7 @@ name: LINGO Registry and Dispatch Contract
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, repair/portfolio-brand-canon-2026-12-07]
     paths:
       - "config/lingo-ecosystem-registry.v1.json"
       - "config/lingo-dispatch-routes.v1.json"
@@ -15,7 +15,7 @@ on:
       - "ops/dispatch/**"
       - ".github/workflows/lingo-registry-dispatch-contract.yml"
   push:
-    branches: [main]
+    branches: [main, integration/registry-dispatch-mainline-20261207]
     paths:
       - "config/lingo-ecosystem-registry.v1.json"
       - "config/lingo-dispatch-routes.v1.json"
