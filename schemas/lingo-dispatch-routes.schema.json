@@ -22,7 +22,8 @@
       "const": "LINGOlegacy_MASTER"
     },
     "mode": {
-      "type": "string"
+      "type": "string",
+      "const": "design-only-until-trigger-provisioning-and-owner-approval"
     },
     "dispatch_defaults": {
       "type": "object",
