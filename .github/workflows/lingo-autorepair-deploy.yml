@@ -83,12 +83,22 @@ jobs:
     if: needs.runner-gate.outputs.runner_gate == 'PASS'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Run canonical deterministic auto-repair artifact
         run: node scripts/lingo-autorepair.mjs
       - name: Run repository production gates
@@ -119,11 +129,20 @@ jobs:
           else
             echo 'FLUTTER_SURFACE=NOT_PRESENT — no Flutter source fabricated.'
           fi
-      - name: Upload repair evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: lingo-full-stack-auto-repair-${{ github.run_id }}
-          path: release/evidence/lingo-autorepair-report.json
+      - name: Publish preview or repair evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence files and checksums"
+            for d in dist release/evidence; do
+              if [ -d "$d" ]; then
+                find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum
+              fi
+            done
+            echo "Production deployment remains separately gated."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-cloudflare:
     needs: repair
@@ -134,12 +153,22 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Verify Cloudflare credentials without exposing them
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -166,9 +195,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
       - name: Verify Firebase remains contract-only
         shell: bash
         run: |
