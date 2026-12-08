@@ -22,11 +22,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Validate studio configuration and local assets
         run: node studio-sites/scripts/validate-studio.mjs
