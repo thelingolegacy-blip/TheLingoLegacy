@@ -174,3 +174,49 @@ The following are direct read-backs from the connected GitHub, Cloudflare and Su
 - Owner-level GitHub/Cloudflare/Firebase/Supabase actions must be explicitly identified and supported by provider read-back; credentials must never be pasted into issues, source, logs or chat.
 - Each wave exit must identify exact source revision, environment, workflow/run/job/step, logs, artifact/checksum, reviewer, acceptance record, rollback and timestamp as applicable.
 - Production remains PROTECTED HOLD; G02 remains FAIL / UNVERIFIED.
+
+
+## 7.6 Exact-head draft PR evidence refresh — 2026-12-09
+
+This section supersedes any assumption that earlier preview evidence automatically applies to a newer pull-request head. Every test result below is scoped to its exact commit and environment.
+
+### Current draft heads and workflow classification
+
+| PR | Exact current head | Current pull_request run read-back | Job/artifact evidence | Current disposition |
+|---|---|---|---|---|
+| #766 — brand cleanup | `09db6b1228d172f351753dfd7ac1ebb4f598f738` | 18 runs; all concluded failure | 16 inspected runs each instantiated at least one job; zero artifacts. Seven representative jobs returned empty step arrays and Logs API BlobNotFound. Two run IDs were not inspected at job level in this checkpoint. | Job admission observed; failing stage/root cause NOT VERIFIED. Earlier 217-test preview belongs to prior head `35f8beb0bb2ef58620a82fdb6dc39ca86ca57ed8`, not this head. |
+| #767 — registry/dispatch | `a324d5c45a047490ec866b6c441effeca6e9dc51` | One run, failure | One job instantiated; zero artifacts; empty step array; Logs API BlobNotFound. | Job admission observed; failing stage/root cause NOT VERIFIED. |
+| #768 — LINGOzap foundation | `098afeeb67997cafc033f8a42d2119f01a0ef2af` | Two runs; both startup_failure | Both returned zero jobs and zero artifacts. | Pre-job admission failure; cause NOT VERIFIED. |
+| #769 — transition crosswalk | `ca6db85e195e00af46e0ce9d75f45fc74df69114` | Two runs; both startup_failure | Both returned zero jobs and zero artifacts. | Pre-job admission failure; cause NOT VERIFIED. |
+
+### CI interpretation and action
+
+Do not collapse these results into a single runner diagnosis:
+- **Admission failure:** run conclusion `startup_failure` and Jobs API returns zero jobs.
+- **Admitted-job failure:** run conclusion `failure` and Jobs API returns one or more jobs. If the Steps API is empty and Logs API returns `BlobNotFound`, the failure stage remains unknown.
+- **Accepted CI evidence:** exact tested SHA, job and completed step records, retrievable logs, commit-correlated artifact and checksum, and independent review.
+
+The current-head PR #766 workflows inspected are read-only and use `ubuntu-latest`; the core CI workflow uses inline Git checkout rather than third-party checkout/setup actions. This code-level configuration does not prove that organization/repository Actions policy, hosted runner entitlement/quota, concurrency, or provider admission is healthy. Owner/admin read-back and provider-side log retrieval remain required.
+
+### LINGO FORGE exact preview evidence
+
+Existing Enterprise PR #25 remains the canonical FORGE foundation; no replacement runner platform is created.
+- Exact preview source: `2c2662b1a9147b5baac4363fadfdb4479c422e51`.
+- Cloudflare Pages preview deployment: `8ded3284-7757-433a-b9ac-b5b5d79213f3`; all queued/initialize/clone/build/deploy stages succeeded.
+- Software contract suites: 12 + 16 = 28 passed, 0 failed, 0 skipped.
+- Terraform estimate is $24/month and the configured ceiling is $75/month. This is a code-level guard, not a provider-enforced billing cap. No apply or paid resource provisioning occurred.
+- Mock Docker tests do not establish host/kernel/VM isolation. Hardened image provenance, network and metadata denial, cgroup enforcement, externally supervised cleanup, artifact permissions, real-host tests, teardown/recreate and independent security acceptance remain blockers to untrusted job admission.
+
+### Updated wave state
+
+| Wave | State | Required next evidence |
+|---|---|---|
+| 1 — CI restoration | BLOCKED | Owner/admin effective Actions policy and hosted runner entitlement read-back; provider-side logs for admitted failures; exact-head successful hosted runs with steps/logs/artifacts/checksums. |
+| 2 — governance | BLOCKED | Stable accepted check identities after Wave 1; effective ruleset/branch-protection read-back; interactive SAAAE positive/negative tests and independent review. |
+| 3 — architecture | IN PROGRESS | Finish shared identity/API/data/ledger contract reconciliation; reuse Enterprise FORGE; preserve single canonical ownership. |
+| 4 — infrastructure | BLOCKED / IN PROGRESS | Cloudflare source-to-runtime provenance; reconcile 19 Access apps against prior 17; restore Supabase read-only DB introspection; staging parity only. |
+| 5 — products | NOT ACCEPTED | Each existing product independently meets its full acceptance packet on a verified shared foundation. |
+| 6 — platforms | NOT ACCEPTED | Reproducible browser/iOS/Android/LG webOS builds and supported-device journey evidence. |
+| 7 — release certification | BLOCKED | Independent evidence review, rollback proof and separate scoped human authorization after all required prior exits. |
+
+**Authority boundary remains unchanged:** #612 execution work order; #704 portfolio completion register; #575 blocker register; #597 architecture program; #480 recovery/acceptance baseline; #601 release-certification scope. No issue duplication, PR merge, production promotion, DNS/route mutation, secret change, data migration, live payment, or G02 activation is authorized by this documentation update.
