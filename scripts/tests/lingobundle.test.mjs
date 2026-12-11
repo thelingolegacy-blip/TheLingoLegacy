@@ -39,6 +39,11 @@ test('local evidence initializer consumes the canonical metadata-only schema', (
   assert.match(init, /Do not store credentials/);
 });
 
+test('local evidence database is excluded from version control', () => {
+  const ignore = read('.gitignore');
+  assert.match(ignore, /^\.lingobundle\/$/m);
+});
+
 test('npm scripts expose doctor and local evidence initialization', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.scripts['lingobundle:doctor'], 'bash scripts/lingobundle-doctor.sh');
