@@ -43,7 +43,6 @@ npm run lingobundle:init
 ```
 
 The database defaults to `.lingobundle/evidence.sqlite3`; override it with `LINGOBUNDLE_DB_PATH`. It stores source commit identifiers, check outcomes, and artifact SHA-256 metadata only—not credentials or production records.
-```
 
 Run the repository's Node tests, including the focused LINGObundle contract tests:
 
@@ -94,6 +93,9 @@ Supabase CLI is an optional capability. No Supabase project configuration was fo
 
 - `lingo-bundle.yaml` — machine-readable toolchain and safety contract.
 - `scripts/lingobundle-doctor.sh` — read-only environment and checkout diagnostic.
+- `scripts/lingobundle-init-local.sh` — local-only SQLite evidence database initializer.
+- `docs/lingobundle/evidence-schema.sql` — evidence database schema.
+- `scripts/tests/lingobundle.test.mjs` — focused manifest and safety contract tests.
 
 ## Acceptance checklist
 
