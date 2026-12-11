@@ -317,7 +317,7 @@
     {
       "area": "Cloudflare Workers",
       "status": "PARTIAL",
-      "detail": "Canonical Core README identifies the production Worker and source/config boundary; this audit did not independently fetch live Worker deployment/version inventory."
+      "detail": "Live read-only account inventory retrieved: one THE LINGO LEGACY account, 15 Worker scripts, and 19 routes on thelingolegacyv-5. The last recorded 100% deployment maps to Worker version 137; latest uploaded version 378 is marked as a preview and is not in the deployment history. Exact GitHub source-commit correlation and full application acceptance remain unverified."
     },
     {
       "area": "Firebase Auth / Firestore",
@@ -653,7 +653,8 @@
     "Verify Firebase and Supabase staging connectivity with secret-safe tests.",
     "Audit each product repository and per-product end-to-end acceptance.",
     "Build and test signed iOS and Android packages; implement separate LG webOS app if required.",
-    "PR #775 validation runs 48705944365 and 48705943126 ended startup_failure with zero jobs and zero artifacts; hosted job admission remains unresolved."
+    "PR #775 validation runs 48705944365 and 48705943126 ended startup_failure with zero jobs and zero artifacts; hosted job admission remains unresolved.",
+    "Reconcile Cloudflare Worker deployment/version inventory with exact GitHub source commit and independently verify DNS, preview, and application behavior."
   ],
   "completion_rule": "Only ACCEPTED when source SHA, executed workflow/run/job, step logs, artifact/checksum, test result, independent reviewer, rollback path and required owner authorization are linked. Missing evidence remains UNKNOWN/BLOCKED; no percentage completion is calculated from repository count or draft PR count.",
   "followup_pr_validation_runs": [
@@ -683,5 +684,38 @@
       "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48705943126",
       "interpretation": "Pre-job startup failure; no static validation steps executed."
     }
-  ]
+  ],
+  "provider_observations": {
+    "captured_at_utc": "2026-12-11T03:34:14.429Z",
+    "cloudflare": {
+      "account": "THE LINGO LEGACY",
+      "account_id": "16cb6f247cd1b28fca864760c7269606",
+      "worker_scripts_observed": 15,
+      "canonical_worker": "thelingolegacyv-5",
+      "canonical_worker_routes": 19,
+      "last_recorded_100_percent_deployment": {
+        "version": 137,
+        "version_id": "2d161fa5-598f-4998-ada8-7ac4c72c3461",
+        "deployment_id": "ecd71a70-e476-4318-92a7-35249ced360b",
+        "created_at": "2026-10-25T16:21:58.131638Z"
+      },
+      "latest_uploaded_version": {
+        "version": 378,
+        "version_id": "cf7059ef-a9af-47f0-8f9f-49c5a3cad759",
+        "created_at": "2026-11-21T18:33:17.016235Z",
+        "preview": true,
+        "deployed": false
+      },
+      "mutation_performed": false
+    },
+    "supabase": {
+      "project_id": "zoksxavxmgnkrthselek",
+      "project_api_status": "ACTIVE_HEALTHY",
+      "database_version": "17.6.1.121",
+      "issue_checks": "unavailable",
+      "issue_check_reason": "Project reported hibernated by check service",
+      "read_only_schema_inventory": "connection timeout",
+      "mutation_performed": false
+    }
+  }
 }
