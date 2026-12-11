@@ -48,7 +48,6 @@ Run the repository's Node tests, including the focused LINGObundle contract test
 
 ```bash
 npm test
-node --test scripts/tests/lingobundle.test.mjs
 ```
 
 Run Flutter checks only after reviewing the app target and installing dependencies:
