@@ -12,6 +12,8 @@ This dashboard is the evidence index for what exists, what source code or archit
 
 ## Dashboard entry points
 
+- Route ownership and acceptance register: [Route Ownership & Acceptance Matrix](route-ownership-and-acceptance-matrix.md). It records the 28-rule zone-wide Cloudflare inventory, source route paths, public-surface observations, route smoke-test requirements, and T0–T7 acceptance gates. This is a read-only audit artifact, not a live route monitor or release approval.
+
 - Local VSM Mission Control: `vsm/dashboard/index.html` (served by the local VSM at `http://127.0.0.1:8787` after local startup).
 - Snapshot data: `vsm/dashboard/portfolio-evidence.json`.
 - UI: `vsm/dashboard/app.js` and `vsm/dashboard/style.css`.
@@ -129,6 +131,10 @@ The connected Cloudflare account is **THE LINGO LEGACY**. A read-only inventory 
 The project API reports `ACTIVE_HEALTHY` and PostgreSQL `17.6.1.121`. However, the project issue-check service simultaneously reports security, performance, and health checks as unavailable because the project is hibernated. A read-only schema inventory attempt timed out. This is conflicting provider state, not proof of database readiness; no schema or data changes were attempted. Keep Firebase/Supabase integration BLOCKED until a read-only database connection, schema inventory, migration inventory, and auth contract can be verified.
 
 All observations above are read-only. No Cloudflare deployment, route/DNS edit, Supabase DDL, data write, secret change, or provider mutation was performed.
+
+### Route inventory update — 2026-12-10
+
+A separate zone-wide Cloudflare route audit returned 28 route rules across the zone, 15 Worker scripts and 9 Pages projects. This is a broader scope than the 19 routes previously attributed specifically to the canonical `thelingolegacyv-5` Worker; the figures are not interchangeable. The route-level register lists every observed zone rule and marks source/deployment ownership and acceptance as unresolved where not proven. The public root and selected product surfaces were crawlable, but the crawler's internal errors on other paths do not establish HTTP 404 or outage. See the [route ownership and acceptance matrix](route-ownership-and-acceptance-matrix.md) for the exact route list and test gates.
 
 Open draft PR examples are in the JSON snapshot. Draft PRs are candidates for review, not merged implementation or acceptance.
 
