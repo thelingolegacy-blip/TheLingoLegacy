@@ -97,6 +97,17 @@ Latest sampled run records retrieved from GitHub during this audit:
 
 The GitHub Jobs API returned an empty job array and the Artifacts API returned an empty artifact array for each sampled run. Therefore no workflow steps executed. This is a pre-job admission/startup failure, not a test failure and not a pass. The run links and commit SHAs are retained in the JSON evidence snapshot.
 
+### Follow-up validation on PR #775
+
+Two additional pull-request runs were observed for head commit `04d57ddca521be91aede157eea4e9e4cae0b43b5`:
+
+| Workflow | Run | Conclusion | Jobs | Artifacts |
+|---|---:|---|---:|---:|
+| [LINGO Legacy CI Validation](https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48705944365) | 48705944365 | startup_failure | 0 | 0 |
+| [Crimson Smoke UI — static validation](https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48705943126) | 48705943126 | startup_failure | 0 | 0 |
+
+The CI validation workflow defines three `ubuntu-latest` jobs, but GitHub instantiated none for this run. Both runs started and completed at the same instant, and the Jobs and Artifacts APIs returned empty arrays. No tests or static validation steps executed. This strengthens the evidence that the immediate blocker is at workflow/job admission, not a failing assertion in the application. The evidence snapshot records these PR-specific observations separately from the three repository baseline samples.
+
 ## Active master control issues
 
 - [Core #612 — Master execution work order](https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/612)
