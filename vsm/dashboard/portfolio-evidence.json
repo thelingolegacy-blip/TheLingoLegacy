@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "snapshot_id": "lingo-master-completion-2026-12-10",
-  "captured_at_utc": "2026-12-11T03:45:00Z",
+  "captured_at_utc": "2026-12-11T03:50:00Z",
   "scope": "Evidence snapshot from connected GitHub repository inventory, default-branch files, open PR/issue search, and latest observed Actions runs for Core, Web and Enterprise. It is not a live API poll.",
   "status_legend": {
     "VERIFIED": "Directly supported by retrieved repository or provider evidence.",
@@ -457,13 +457,13 @@
   "latest_actions_samples": [
     {
       "repo": "TheLingoLegacy",
-      "run_id": 48706811785,
+      "run_id": 48707960207,
       "workflow": "LINGO Legacy CI Validation",
-      "commit": "df6782fe3d4c425bdaef80153de53f29398b1581",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
       "conclusion": "startup_failure",
       "jobs": 0,
       "artifacts": 0,
-      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48706811785"
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707960207"
     },
     {
       "repo": "TheLingoLegacy-Web",
@@ -661,28 +661,28 @@
     {
       "repo": "TheLingoLegacy",
       "pr": 775,
-      "run_id": 48706811785,
+      "run_id": 48707960207,
       "workflow": "LINGO Legacy CI Validation",
-      "commit": "df6782fe3d4c425bdaef80153de53f29398b1581",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
       "event": "pull_request",
       "conclusion": "startup_failure",
       "jobs": 0,
       "artifacts": 0,
-      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48706811785",
-      "interpretation": "Latest exact PR head. GitHub returned zero instantiated jobs and zero artifacts; no test or workflow step executed."
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707960207",
+      "interpretation": "Exact PR head at capture. GitHub returned zero instantiated jobs and zero artifacts; no test or workflow step executed."
     },
     {
       "repo": "TheLingoLegacy",
       "pr": 775,
-      "run_id": 48706810437,
+      "run_id": 48707958787,
       "workflow": "Crimson Smoke UI — static validation",
-      "commit": "df6782fe3d4c425bdaef80153de53f29398b1581",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
       "event": "pull_request",
       "conclusion": "startup_failure",
       "jobs": 0,
       "artifacts": 0,
-      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48706810437",
-      "interpretation": "Latest exact PR head. Pre-job startup failure; no static validation steps executed."
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707958787",
+      "interpretation": "Exact PR head at capture. Pre-job startup failure; no static validation steps executed."
     }
   ],
   "provider_observations": {
