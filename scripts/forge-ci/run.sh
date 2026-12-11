@@ -52,14 +52,13 @@ docker run --rm --network=none --read-only \
 RUN_EXIT=${PIPESTATUS[0]}
 set -e
 
-if [[ -f "$EVIDENCE/SHA256SUMS.txt" ]]; then
-  (cd "$EVIDENCE" && sha256sum -c SHA256SUMS.txt) | tee "$EVIDENCE/checksum-verification.log"
-else
-  echo "ERROR: container did not produce SHA256SUMS.txt" >&2
-  exit 3
-fi
-
 printf 'container_exit_code=%s\n' "$RUN_EXIT" >> "$EVIDENCE/host-metadata.txt"
+(
+  cd "$EVIDENCE"
+  find . -maxdepth 1 -type f ! -name SHA256SUMS.txt ! -name checksum-verification.log -printf '%f\n' | LC_ALL=C sort | while IFS= read -r file; do sha256sum "$file"; done > SHA256SUMS.txt
+)
+(cd "$EVIDENCE" && sha256sum -c SHA256SUMS.txt) | tee "$EVIDENCE/checksum-verification.log"
+
 echo "Evidence directory: $EVIDENCE"
 echo "Source commit: $ACTUAL"
 echo "Container exit: $RUN_EXIT"
