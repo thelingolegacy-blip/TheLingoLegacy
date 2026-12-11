@@ -64,11 +64,11 @@ const destinations = <Destination>[
   Destination('Stories & Books', 'Kotton’s Code and original stories.', '📚',
       'library'),
   Destination(
-      'Loyalty Lane', 'Apparel and collection discovery.', '✦', 'apparel'),
+      'Loyalty Lane', 'Apparel and collection discovery.', '◆', 'apparel'),
   Destination(
       'Music & Media', 'The Rise of Zavione and creator media.', '♫', 'media'),
   Destination(
-      'askLINGO', 'AI discovery; availability depends on runtime.', '✧', 'ai'),
+      'askLINGO', 'AI discovery; availability depends on runtime.', '◇', 'ai'),
   Destination('Creator Studio', 'Creative tools and project discovery.', '🎨',
       'studio'),
   Destination('Community', 'Spotlights, projects, and future events.', '◎',
@@ -82,6 +82,10 @@ class UniverseHome extends StatefulWidget {
 }
 
 class _UniverseHomeState extends State<UniverseHome> {
+  // Bottom-navigation slots intentionally map to their matching destination
+  // records; they are not assumed to share the same list indexes.
+  static const _bottomNavigationDestinationIndexes = <int>[0, 1, 2, 6, 7];
+
   int selected = 0;
   @override
   Widget build(BuildContext context) {
@@ -235,7 +239,7 @@ class _UniverseHomeState extends State<UniverseHome> {
                     : (MediaQuery.sizeOf(context).width < 390 ? 2 : 2),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 205,
+                mainAxisExtent: 220,
               ),
             ),
           ),
@@ -265,10 +269,14 @@ class _UniverseHomeState extends State<UniverseHome> {
         ]),
       ))),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: selected < 5 ? selected : 0,
+        selectedIndex: _bottomNavigationDestinationIndexes.indexOf(selected) < 0
+            ? 0
+            : _bottomNavigationDestinationIndexes.indexOf(selected),
         onDestinationSelected: (index) {
-          setState(() => selected = index);
-          _openDestination(destinations[index]);
+          final destinationIndex =
+              _bottomNavigationDestinationIndexes[index];
+          setState(() => selected = destinationIndex);
+          _openDestination(destinations[destinationIndex]);
         },
         destinations: const [
           NavigationDestination(icon: Icon(Icons.public), label: 'Worlds'),
@@ -286,22 +294,93 @@ class _UniverseHomeState extends State<UniverseHome> {
   }
 
   void _openDestination(Destination d) {
-    final known = {
-      'Worlds': '/worlds/',
-      'Games & Play': '/games/',
-      'Stories & Books': '/library/',
-      'Loyalty Lane': '/lane/',
-      'Music & Media': '/media/',
-      'askLINGO': '/ai/',
-      'Creator Studio': '/studio/',
-      'Community': '/community/'
-    };
-    _notice(
-        '${d.title}: website route ${known[d.title] ?? d.route}. Native service integration remains pending.');
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => DestinationDetailPage(destination: d),
+    ));
   }
 
   void _notice(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message), behavior: SnackBarBehavior.floating));
+  }
+}
+
+
+class DestinationDetailPage extends StatelessWidget {
+  const DestinationDetailPage({super.key, required this.destination});
+
+  final Destination destination;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(destination.title),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 760),
+            child: ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(26),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(color: const Color(0xFF30384B)),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF242044), Color(0xFF101725), ink],
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(destination.icon, style: const TextStyle(fontSize: 42)),
+                      const SizedBox(height: 20),
+                      Text(
+                        destination.title,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: -1,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        destination.description,
+                        style: const TextStyle(color: muted, height: 1.5),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+                const Text(
+                  'WELCOME TO YOUR LINGO WORLD',
+                  style: TextStyle(
+                    color: gold,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'This destination now opens as a native screen in the mobile preview. Connected accounts, live content, payments, gameplay, and AI services will appear only after their integrations are independently verified and approved.',
+                  style: TextStyle(color: muted, height: 1.6),
+                ),
+                const SizedBox(height: 24),
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.arrow_back),
+                  label: const Text('Back to the Universe Hub'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

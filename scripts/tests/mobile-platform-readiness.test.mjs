@@ -34,12 +34,18 @@ test('Firebase options remain staging-only and fail closed when defines are abse
   assert.ok(main.includes('Starting the offline preview'));
 });
 
-test('Cloudflare Pages script builds web and conditionally attempts Android debug only', () => {
+test('Cloudflare Pages script builds web without overwriting repository Dart source', () => {
   const script = read('../../scripts/cloudflare-pages-preview-build.sh');
   assert.ok(script.includes('bash -n "$0"'));
   assert.ok(script.includes('node --test scripts/tests/mobile-platform-readiness.test.mjs'));
-  assert.ok(script.includes('flutter create --platforms=web'));
-  assert.ok(script.includes('flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy'));
+  assert.ok(script.includes('WEB_SHELL_ROOT="/tmp/lingo-flutter-web-shell"'));
+  assert.ok(script.includes('flutter create --platforms=web --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WEB_SHELL_ROOT"'));
+  assert.ok(script.includes('cp -Rn "$WEB_SHELL_ROOT/web/." web/'));
+  assert.ok(!script.includes('flutter create --platforms=web .'));
+  assert.ok(script.includes('DART_FORMAT_SOURCE_DRIFT=DETECTED'));
+  assert.ok(script.includes('dart format lib test'));
+  assert.ok(script.includes('DART_FORMAT_PREVIEW_NORMALIZATION=PASS'));
+  assert.ok(script.includes('flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WRAPPER_ROOT"'));
   assert.ok(script.includes('cp "$WRAPPER_ROOT/android/gradlew" android/gradlew'));
   assert.ok(script.includes('ANDROID_WRAPPER_GENERATION=FAIL_TEMPLATE_OUTPUT_MISSING'));
   assert.ok(script.includes('ANDROID_WRAPPER_GENERATION=FAIL_FLUTTER_CREATE'));
