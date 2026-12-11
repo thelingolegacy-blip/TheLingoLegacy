@@ -8,7 +8,16 @@ bash -n "$0"
 node --test scripts/tests/mobile-platform-readiness.test.mjs
 
 # Fail fast on platform readiness and release-boundary regressions before Flutter setup.
-npm test
+if npm test > /tmp/lingo-root-tests.log 2>&1; then
+  grep -E '^# (tests|pass|fail|skipped|duration_ms) ' /tmp/lingo-root-tests.log | tail -n 20 || true
+  echo "ROOT_NPM_TEST=PASS"
+else
+  test_status=$?
+  echo "ROOT_NPM_TEST=FAIL exit=${test_status}"
+  grep -n -E '^not ok|^# (tests|pass|fail|skipped)|AssertionError|Error:|ERR_' /tmp/lingo-root-tests.log | tail -n 100 || true
+  tail -n 120 /tmp/lingo-root-tests.log
+  exit "${test_status}"
+fi
 node scripts/verify-flutter-firebase.mjs
 
 # Cloudflare Pages preview build for the Flutter offline-preview app.
