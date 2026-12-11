@@ -9,6 +9,7 @@ on:
       - 'scripts/lingobundle-init-local.sh'
       - 'scripts/tests/lingobundle.test.mjs'
       - 'package.json'
+      - '.gitignore'
       - 'docs/lingobundle/**'
       - '.github/workflows/lingobundle-validation.yml'
   pull_request:
