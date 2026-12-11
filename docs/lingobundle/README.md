@@ -36,10 +36,20 @@ Optional strict mode fails if any listed CLI is missing:
 bash scripts/lingobundle-doctor.sh --strict
 ```
 
-Run the repository's existing Node tests separately:
+Initialize the local-only SQLite evidence index (requires the SQLite CLI):
+
+```bash
+npm run lingobundle:init
+```
+
+The database defaults to `.lingobundle/evidence.sqlite3`; override it with `LINGOBUNDLE_DB_PATH`. It stores source commit identifiers, check outcomes, and artifact SHA-256 metadata only—not credentials or production records.
+```
+
+Run the repository's Node tests, including the focused LINGObundle contract tests:
 
 ```bash
 npm test
+node --test scripts/tests/lingobundle.test.mjs
 ```
 
 Run Flutter checks only after reviewing the app target and installing dependencies:
