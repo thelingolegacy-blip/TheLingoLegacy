@@ -105,5 +105,5 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.match(section, /House of Avalon remains a separate historical archive/);
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.doesNotMatch(section, /House of Avalon.*current brand/i);
+  assert.match(section, /House of Avalon remains a separate historical archive and is not current brand guidance/);
 });
