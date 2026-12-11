@@ -62,9 +62,6 @@ jobs:
       - name: Run existing Node.js regression suite
         run: npm test
 
-      - name: Run focused LINGObundle tests
-        run: node --test scripts/tests/lingobundle.test.mjs
-
       - name: Upload non-sensitive validation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
