@@ -239,7 +239,7 @@ class _UniverseHomeState extends State<UniverseHome> {
                     : (MediaQuery.sizeOf(context).width < 390 ? 2 : 2),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 205,
+                mainAxisExtent: 220,
               ),
             ),
           ),
