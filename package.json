@@ -18,7 +18,10 @@
     "test:worker-rate-limit": "node --test scripts/tests/worker-rate-limit.test.mjs",
     "test:world-directory-canon": "node --test scripts/tests/world-directory-canon.test.mjs",
     "test:world-directory": "node --test scripts/tests/world-directory-canon.test.mjs",
-    "test:mobile-readiness": "node --test scripts/tests/mobile-platform-readiness.test.mjs"
+    "test:mobile-readiness": "node --test scripts/tests/mobile-platform-readiness.test.mjs",
+    "lingobundle:doctor": "bash scripts/lingobundle-doctor.sh",
+    "lingobundle:doctor:strict": "bash scripts/lingobundle-doctor.sh --strict",
+    "lingobundle:init": "bash scripts/lingobundle-init-local.sh"
   },
   "engines": {
     "node": ">=20"

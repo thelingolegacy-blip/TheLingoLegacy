@@ -1,0 +1,86 @@
+name: LINGObundle Validation
+
+on:
+  push:
+    branches: [feat/lingobundle-toolchain-bootstrap]
+    paths:
+      - 'lingo-bundle.yaml'
+      - 'scripts/lingobundle-doctor.sh'
+      - 'scripts/lingobundle-init-local.sh'
+      - 'scripts/tests/lingobundle.test.mjs'
+      - 'package.json'
+      - '.gitignore'
+      - 'docs/lingobundle/**'
+      - '.github/workflows/lingobundle-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lingo-bundle.yaml'
+      - 'scripts/lingobundle-doctor.sh'
+      - 'scripts/lingobundle-init-local.sh'
+      - 'scripts/tests/lingobundle.test.mjs'
+      - 'package.json'
+      - 'docs/lingobundle/**'
+      - '.github/workflows/lingobundle-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingobundle-validation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundle-static-validation:
+    name: LINGObundle static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'commit=%s\nrun_id=%s\nrunner=%s/%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$RUNNER_OS" "$RUNNER_ARCH" | tee lingobundle-ci-evidence.txt
+
+      - name: Validate bundle shell syntax
+        run: bash -n scripts/lingobundle-doctor.sh scripts/lingobundle-init-local.sh
+
+      - name: Validate bundle manifest and repository contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s lingo-bundle.yaml
+          test -s docs/lingobundle/README.md
+          grep -q 'name: LINGObundle' lingo-bundle.yaml
+          grep -q 'production_release_requires_independent_acceptance: true' lingo-bundle.yaml
+          grep -q 'protected_hold' lingo-bundle.yaml
+          grep -q 'FAIL_UNVERIFIED' lingo-bundle.yaml
+          grep -q 'wrangler.jsonc' docs/lingobundle/README.md
+          grep -q 'supabase/config.toml' docs/lingobundle/README.md
+
+      - name: Run read-only environment doctor
+        run: bash scripts/lingobundle-doctor.sh
+
+      - name: Initialize local SQLite evidence store
+        run: |
+          bash scripts/lingobundle-init-local.sh
+          sqlite3 .lingobundle/evidence.sqlite3 'PRAGMA integrity_check;'
+
+      - name: Run existing Node.js regression suite
+        run: npm test
+
+      - name: Upload non-sensitive validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lingobundle-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lingobundle-ci-evidence.txt
+          if-no-files-found: warn
+          retention-days: 7

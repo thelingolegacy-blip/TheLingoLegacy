@@ -4,3 +4,6 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# Local LINGObundle evidence database (never commit local run metadata)
+.lingobundle/
