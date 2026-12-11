@@ -118,6 +118,18 @@ The CI validation workflow defines three `ubuntu-latest` jobs, but GitHub instan
 - [Core #761 — Firebase Auth + Supabase integration](https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/761)
 - [Enterprise #27 — LINGO Nexus acceptance tracker](https://github.com/thelingolegacy-blip/Lingo-enterprise/issues/27)
 
+## Live provider inventory (read-only)
+
+### Cloudflare
+
+The connected Cloudflare account is **THE LINGO LEGACY**. A read-only inventory returned 15 Worker scripts. The canonical `thelingolegacyv-5` Worker has 19 configured routes. Its last recorded 100% deployment points to version **137** (deployment `ecd71a70-e476-4318-92a7-35249ced360b`, created 2026-10-25). Version **378** is the latest uploaded version in the versions list and is marked as a preview; it is not present in the deployment history. Do not treat version 378 as production-active or deploy it based on this observation. Exact source-commit correlation, DNS reconciliation, and live application acceptance remain outstanding.
+
+### Supabase
+
+The project API reports `ACTIVE_HEALTHY` and PostgreSQL `17.6.1.121`. However, the project issue-check service simultaneously reports security, performance, and health checks as unavailable because the project is hibernated. A read-only schema inventory attempt timed out. This is conflicting provider state, not proof of database readiness; no schema or data changes were attempted. Keep Firebase/Supabase integration BLOCKED until a read-only database connection, schema inventory, migration inventory, and auth contract can be verified.
+
+All observations above are read-only. No Cloudflare deployment, route/DNS edit, Supabase DDL, data write, secret change, or provider mutation was performed.
+
 Open draft PR examples are in the JSON snapshot. Draft PRs are candidates for review, not merged implementation or acceptance.
 
 ## P0/P1 next actions
