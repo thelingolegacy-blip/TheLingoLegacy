@@ -44,7 +44,6 @@ jobs:
           set -euo pipefail
           test -s lingo-bundle.yaml
           test -s docs/lingobundle/README.md
-          test -x scripts/lingobundle-doctor.sh || chmod +x scripts/lingobundle-doctor.sh
           grep -q 'name: LINGObundle' lingo-bundle.yaml
           grep -q 'production_release_requires_independent_acceptance: true' lingo-bundle.yaml
           grep -q 'protected_hold' lingo-bundle.yaml
