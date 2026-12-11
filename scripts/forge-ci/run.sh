@@ -27,10 +27,20 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 RUN_ID="${FORGE_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
+if [[ ! "$RUN_ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+  echo "ERROR: FORGE_RUN_ID must be 1-128 safe filename characters (letters, digits, dot, underscore, hyphen) and start with a letter or digit." >&2
+  exit 2
+fi
+
 EVIDENCE_ROOT="${FORGE_EVIDENCE_DIR:-$ROOT/.lingobundle/split-gate}"
+mkdir -p "$EVIDENCE_ROOT"
+EVIDENCE_ROOT="$(cd "$EVIDENCE_ROOT" && pwd -P)"
 EVIDENCE="$EVIDENCE_ROOT/$RUN_ID"
-mkdir -p "$EVIDENCE"
-chmod 700 "$EVIDENCE"
+if [[ -e "$EVIDENCE" || -L "$EVIDENCE" ]]; then
+  echo "ERROR: evidence run path already exists; choose a unique FORGE_RUN_ID: $EVIDENCE" >&2
+  exit 2
+fi
+(umask 077 && mkdir "$EVIDENCE")
 
 IMAGE="lingo-forge-ci:${ACTUAL:0:12}"
 printf 'source_sha=%s\nrun_id=%s\nbase_image=%s\n' "$ACTUAL" "$RUN_ID" "$CI_BASE_IMAGE" > "$EVIDENCE/host-metadata.txt"
