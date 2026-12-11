@@ -8,7 +8,7 @@ TEST_STATUS="FAIL"
 FORGE_TEST_STATUS="FAIL"
 
 set +e
-npm test -- --runInBand > /evidence/repository-tests.log 2>&1
+npm test > /evidence/repository-tests.log 2>&1
 TEST_EXIT=$?
 set -e
 if [[ "$TEST_EXIT" -eq 0 ]]; then TEST_STATUS="PASS"; fi
