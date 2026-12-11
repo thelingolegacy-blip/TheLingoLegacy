@@ -60,4 +60,11 @@ printf 'container_exit_code=%s\n' "$RUN_EXIT" >> "$EVIDENCE/host-metadata.txt"
 echo "Evidence directory: $EVIDENCE"
 echo "Source commit: $ACTUAL"
 echo "Container exit: $RUN_EXIT"
+
+if [[ "${FORGE_POST_GITHUB_STATUS:-false}" == "true" ]]; then
+  export SOURCE_COMMIT_SHA="$ACTUAL"
+  export FORGE_STATUS="failure"
+  if [[ "$RUN_EXIT" -eq 0 ]]; then FORGE_STATUS="success"; fi
+  bash scripts/forge-ci/post-status.sh
+fi
 exit "$RUN_EXIT"
