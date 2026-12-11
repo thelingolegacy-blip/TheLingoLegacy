@@ -1,0 +1,10 @@
+id: mobile
+name: Forge Mobile
+scope: Flutter, iOS, Android, Firebase Auth, Firestore, Firebase AI Logic configuration validation
+toolchain: [flutter, dart, fastlane]
+commands:
+  test: flutter test --machine
+  analyze: flutter analyze
+required_evidence: [flutter-test.json, firebase-config-check.json]
+release_gate: G02
+production_firebase_mutations: PROHIBITED

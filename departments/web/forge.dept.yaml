@@ -1,0 +1,9 @@
+id: web
+name: Forge Web
+scope: Next.js, React, Vite, accessible UI, preview validation
+toolchain: [node-20+, npm, playwright]
+commands:
+  test: npm test
+required_evidence: [playwright-report.json, preview-health.json]
+release_gate: G02
+production_deployments: BLOCKED
