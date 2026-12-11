@@ -2,7 +2,7 @@ name: LINGObundle Validation
 
 on:
   push:
-    branches: [feat/lingobundle-toolchain-bootstrap]
+    branches: [main, feat/lingobundle-toolchain-bootstrap]
     paths:
       - 'lingo-bundle.yaml'
       - 'scripts/lingobundle-doctor.sh'
@@ -20,6 +20,7 @@ on:
       - 'scripts/lingobundle-init-local.sh'
       - 'scripts/tests/lingobundle.test.mjs'
       - 'package.json'
+      - '.gitignore'
       - 'docs/lingobundle/**'
       - '.github/workflows/lingobundle-validation.yml'
   workflow_dispatch:
@@ -47,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf 'commit=%s\nrun_id=%s\nrunner=%s/%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$RUNNER_OS" "$RUNNER_ARCH" | tee lingobundle-ci-evidence.txt
+          printf 'commit=%s\\nrun_id=%s\\nrunner=%s/%s\\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$RUNNER_OS" "$RUNNER_ARCH" | tee lingobundle-ci-evidence.txt
 
       - name: Validate bundle shell syntax
         run: bash -n scripts/lingobundle-doctor.sh scripts/lingobundle-init-local.sh
