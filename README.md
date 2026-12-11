@@ -89,3 +89,18 @@ Required sequence:
 - Protect what already works.
 
 Irreversible or production-impacting actions—including production DNS changes, secret rotation, data migration, deletion, lifting protected hold, live payment activation, infrastructure provisioning and core production deployment—require a separately recorded explicit approval. No source scaffold, proposed plan, preview or successful build is proof of production readiness.
+
+
+## 8. LINGO Forge operator entrypoint
+
+LINGO Forge is governed by the canonical control-plane manifest at `.forge/manifest.yaml`. The current state is fail-closed: G02 is on HOLD, G03 and G04 remain locked pending their prerequisites, and G05 production authorization is LOCKED. Do not replace this manifest with a reduced example or infer clearance from file presence.
+
+Run the additive repository finalizer from the repository root (or any subdirectory):
+
+```bash
+bash scripts/finalize-forge-setup.sh
+```
+
+The finalizer preserves existing governance and documentation, retains `.forge/artifacts/.gitkeep`, and checks that the manifest still holds G02 and blocks production. It runs `npm run forge:verify` only when that repository script is actually defined. If the verifier is absent, it exits blocked rather than manufacturing a PASS. A source commit or successful local file check is not G02 CI provenance.
+
+**Current limitation:** the current branch's `package.json` does not define `forge:verify`; GitHub Actions run `48715405784` for the finalization commit ended in `startup_failure` with zero jobs. G02 therefore remains HOLD and production remains BLOCKED until executable pipeline implementation and inspectable exact-commit evidence exist.
