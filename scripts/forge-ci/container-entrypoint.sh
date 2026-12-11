@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-mkdir -p /evidence
+mkdir -p /evidence "${HOME:-/tmp/forge-home}"
 STARTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 NODE_VERSION="$(node --version)"
 NPM_VERSION="$(npm --version)"
@@ -31,6 +31,7 @@ const report = {
   repository: process.env.GITHUB_REPOSITORY ?? "thelingolegacy-blip/TheLingoLegacy",
   commit_sha: process.env.SOURCE_COMMIT_SHA ?? null,
   run_id: process.env.FORGE_RUN_ID ?? null,
+  base_image: process.env.FORGE_BASE_IMAGE ?? null,
   started_at: process.env.STARTED_AT,
   completed_at: new Date().toISOString(),
   toolchain: { node: process.env.NODE_VERSION, npm: process.env.NPM_VERSION },
