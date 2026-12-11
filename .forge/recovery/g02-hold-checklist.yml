@@ -1,0 +1,45 @@
+gate_id: G02
+mode: PROTECTED_BUILD_AND_RECOVERY
+status: HOLD
+default_decision: BLOCK
+clearance_requires_all: true
+bootstrap_baseline:
+  required_consecutive_runs: 3
+  required_run_attempt: 1
+  hosted_baseline_counts_as_g02: false
+  required_status: PASS
+  retry_allowed: false
+runner:
+  expected_name: lingo-legacy-g02
+  required_labels: [self-hosted, linux, x64, lingo-g02]
+predicates:
+  - {id: G02-P01, requirement: exact repository workflow event ref commit SHA run ID attempt and UTC timestamp, verified: false}
+  - {id: G02-P02, requirement: authoritative positive runner ID and runner name, verified: false}
+  - {id: G02-P03, requirement: canonical runner name labels OS and architecture verified independently, verified: false}
+  - {id: G02-P04, requirement: numeric Actions job ID captured from API, verified: false}
+  - {id: G02-P05, requirement: job response contains instantiated steps, verified: false}
+  - {id: G02-P06, requirement: designated G02 sentinel actually passes, verified: false}
+  - {id: G02-P07, requirement: job logs retrieved and markers cross-checked, verified: false}
+  - {id: G02-P08, requirement: required artifact downloadable and readable, verified: false}
+  - {id: G02-P09, requirement: SHA-256 computed from downloaded artifact bytes, verified: false}
+  - {id: G02-P10, requirement: run job logs artifact and commit identities correlate, verified: false}
+  - {id: G02-P11, requirement: independent reviewer accepts evidence, verified: false}
+  - {id: G02-P12, requirement: evidence fresh and scoped to exact candidate run and commit, verified: false}
+department_evidence:
+  core: false
+  web: false
+  mobile: false
+  games: false
+  ai: false
+  backend: false
+  cicd: false
+  governance: false
+security:
+  critical_findings: null
+  high_findings: null
+  independently_verified: false
+authorization:
+  human_approver: null
+  accepted_at: null
+  scope: null
+  status: NOT_AUTHORIZED
