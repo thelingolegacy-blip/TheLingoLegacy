@@ -45,24 +45,52 @@ fi
 IMAGE="lingo-forge-ci:${ACTUAL:0:12}"
 printf 'source_sha=%s\nrun_id=%s\nbase_image=%s\n' "$ACTUAL" "$RUN_ID" "$CI_BASE_IMAGE" > "$EVIDENCE/host-metadata.txt"
 
-docker build --pull --build-arg "CI_BASE_IMAGE=$CI_BASE_IMAGE" -f Dockerfile.ci -t "$IMAGE" . 2>&1 | tee "$EVIDENCE/docker-build.log"
-IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
-printf 'image_id=%s\n' "$IMAGE_ID" >> "$EVIDENCE/host-metadata.txt"
+BUILD_EXIT=0
+BUILD_LOG_EXIT=0
+IMAGE_INSPECT_EXIT=0
+CONTAINER_EXIT=0
+CONTAINER_LOG_EXIT=0
+RUN_EXIT=0
 
 set +e
-docker run --rm --network=none --read-only \
-  --tmpfs /tmp:rw,nosuid,nodev,size=1g \
-  --user "$(id -u):$(id -g)" \
-  --mount "type=bind,src=$EVIDENCE,dst=/evidence" \
-  --env "HOME=/tmp/forge-home" \
-  --env "SOURCE_COMMIT_SHA=$ACTUAL" \
-  --env "FORGE_RUN_ID=$RUN_ID" \
-  --env "FORGE_BASE_IMAGE=$CI_BASE_IMAGE" \
-  "$IMAGE" 2>&1 | tee "$EVIDENCE/container-console.log"
-RUN_EXIT=${PIPESTATUS[0]}
+docker build --pull --build-arg "CI_BASE_IMAGE=$CI_BASE_IMAGE" -f Dockerfile.ci -t "$IMAGE" . 2>&1 | tee "$EVIDENCE/docker-build.log"
+BUILD_PIPE_STATUS=("${PIPESTATUS[@]}")
 set -e
+BUILD_EXIT="${BUILD_PIPE_STATUS[0]:-1}"
+BUILD_LOG_EXIT="${BUILD_PIPE_STATUS[1]:-1}"
+printf 'docker_build_exit_code=%s\ndocker_build_log_exit_code=%s\n' "$BUILD_EXIT" "$BUILD_LOG_EXIT" >> "$EVIDENCE/host-metadata.txt"
 
-printf 'container_exit_code=%s\n' "$RUN_EXIT" >> "$EVIDENCE/host-metadata.txt"
+if [[ "$BUILD_EXIT" -eq 0 && "$BUILD_LOG_EXIT" -eq 0 ]]; then
+  if IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$IMAGE")"; then
+    printf 'image_id=%s\n' "$IMAGE_ID" >> "$EVIDENCE/host-metadata.txt"
+    set +e
+    docker run --rm --network=none --read-only \
+      --tmpfs /tmp:rw,nosuid,nodev,size=1g \
+      --user "$(id -u):$(id -g)" \
+      --mount "type=bind,src=$EVIDENCE,dst=/evidence" \
+      --env "HOME=/tmp/forge-home" \
+      --env "SOURCE_COMMIT_SHA=$ACTUAL" \
+      --env "FORGE_RUN_ID=$RUN_ID" \
+      --env "FORGE_BASE_IMAGE=$CI_BASE_IMAGE" \
+      "$IMAGE" 2>&1 | tee "$EVIDENCE/container-console.log"
+    CONTAINER_PIPE_STATUS=("${PIPESTATUS[@]}")
+    set -e
+    CONTAINER_EXIT="${CONTAINER_PIPE_STATUS[0]:-1}"
+    CONTAINER_LOG_EXIT="${CONTAINER_PIPE_STATUS[1]:-1}"
+    RUN_EXIT="$CONTAINER_EXIT"
+    if [[ "$CONTAINER_LOG_EXIT" -ne 0 && "$RUN_EXIT" -eq 0 ]]; then RUN_EXIT="$CONTAINER_LOG_EXIT"; fi
+  else
+    IMAGE_INSPECT_EXIT=$?
+    RUN_EXIT="$IMAGE_INSPECT_EXIT"
+  fi
+else
+  RUN_EXIT="$BUILD_EXIT"
+  if [[ "$RUN_EXIT" -eq 0 ]]; then RUN_EXIT="$BUILD_LOG_EXIT"; fi
+fi
+
+printf 'docker_image_inspect_exit_code=%s\ncontainer_exit_code=%s\ncontainer_log_exit_code=%s\nfinal_exit_code=%s\n' \
+  "$IMAGE_INSPECT_EXIT" "$CONTAINER_EXIT" "$CONTAINER_LOG_EXIT" "$RUN_EXIT" >> "$EVIDENCE/host-metadata.txt"
+
 (
   cd "$EVIDENCE"
   find . -maxdepth 1 -type f ! -name SHA256SUMS.txt ! -name checksum-verification.log -printf '%f\n' | LC_ALL=C sort | while IFS= read -r file; do sha256sum "$file"; done > SHA256SUMS.txt
@@ -71,7 +99,7 @@ printf 'container_exit_code=%s\n' "$RUN_EXIT" >> "$EVIDENCE/host-metadata.txt"
 
 echo "Evidence directory: $EVIDENCE"
 echo "Source commit: $ACTUAL"
-echo "Container exit: $RUN_EXIT"
+echo "Final exit: $RUN_EXIT"
 
 if [[ "${FORGE_POST_GITHUB_STATUS:-false}" == "true" ]]; then
   export SOURCE_COMMIT_SHA="$ACTUAL"
