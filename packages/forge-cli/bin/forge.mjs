@@ -7,14 +7,14 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const DEPARTMENTS = ["core", "web", "mobile", "games", "ai", "backend", "cicd", "governance"];
 const REQUIRED = {
-  core: ["repo-inventory.json", "build-graph.json"],
-  web: ["playwright-report.json", "preview-health.json"],
-  mobile: ["flutter-test.json", "firebase-config-check.json"],
-  games: ["game-build-manifest.json", "headless-test-results.xml"],
-  ai: ["eval-scorecard.json", "agent-trace-audit.json"],
-  backend: ["openapi-diff.json", "migration-dryrun.json", "api-test-report.json"],
-  cicd: ["ci-startup-diagnostic.json", "sbom.cdx.json", "provenance.intoto.jsonl"],
-  governance: ["opa-policy-verdict.json", "g02-clearance-certificate.json"]
+  core: ["repo-inventory.json", "build-graph.json", "evidence-bundle.json"],
+  web: ["playwright-report.json", "preview-health.json", "evidence-bundle.json"],
+  mobile: ["flutter-test.json", "firebase-config-check.json", "evidence-bundle.json"],
+  games: ["game-build-manifest.json", "headless-test-results.xml", "evidence-bundle.json"],
+  ai: ["eval-scorecard.json", "agent-trace-audit.json", "evidence-bundle.json"],
+  backend: ["openapi-diff.json", "migration-dryrun.json", "api-test-report.json", "evidence-bundle.json"],
+  cicd: ["ci-startup-diagnostic.json", "sbom.cdx.json", "provenance.intoto.jsonl", "evidence-bundle.json"],
+  governance: ["opa-policy-verdict.json", "g02-clearance-certificate.json", "evidence-bundle.json"]
 };
 
 function parseArgs(argv) {
@@ -92,11 +92,23 @@ function verify(artifactsDir, gate) {
       const exists = fs.existsSync(full) && fs.statSync(full).isFile() && fs.statSync(full).size > 0;
       if (!exists) missing.push(`${dept}/${filename}`);
       add(`evidence:${dept}/${filename}`, exists, exists ? `sha256=${sha256(full)}` : "required file missing or empty");
-      if (exists && schema && filename.endsWith(".json") && filename !== "g02-clearance-certificate.json") {
+      if (exists && filename.endsWith(".json")) {
         try {
           const data = readJson(full);
-          const errors = validateSchema(data, schema);
-          if (errors.length) invalid.push(...errors.map(e => `${dept}/${filename}: ${e}`));
+          if (filename === "evidence-bundle.json" && schema) {
+            const errors = validateSchema(data, schema);
+            if (errors.length) invalid.push(...errors.map(e => `${dept}/${filename}: ${e}`));
+            if (data.department !== dept) invalid.push(`${dept}/${filename}: department identity mismatch`);
+            if (data.status !== "PASS") invalid.push(`${dept}/${filename}: evidence status is not PASS`);
+            for (const artifact of data.artifacts || []) {
+              const artifactPath = path.join(deptDir, artifact.name);
+              if (!fs.existsSync(artifactPath) || !fs.statSync(artifactPath).isFile()) {
+                invalid.push(`${dept}/${filename}: referenced artifact missing: ${artifact.name}`);
+              } else if (sha256(artifactPath) !== artifact.sha256) {
+                invalid.push(`${dept}/${filename}: checksum mismatch: ${artifact.name}`);
+              }
+            }
+          }
         } catch (error) {
           invalid.push(`${dept}/${filename}: invalid JSON (${String(error)})`);
         }
