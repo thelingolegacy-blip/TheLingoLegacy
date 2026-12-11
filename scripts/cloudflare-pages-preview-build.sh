@@ -37,10 +37,14 @@ fi
 
 flutter --version
 
-# This repository intentionally stores only the application source. Generate
-# the standard web shell in the ephemeral build workspace when it is absent.
+# Generate the web platform shell in a disposable project. Never run
+# "flutter create ." here: that overwrites repository-owned Dart source/tests.
 if [[ ! -f web/index.html ]]; then
-  flutter create --platforms=web .
+  WEB_SHELL_ROOT="/tmp/lingo-flutter-web-shell"
+  rm -rf "$WEB_SHELL_ROOT"
+  flutter create --platforms=web --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WEB_SHELL_ROOT"
+  mkdir -p web
+  cp -Rn "$WEB_SHELL_ROOT/web/." web/
 fi
 
 # The repository intentionally omits Gradle wrapper binaries. When an Android
@@ -116,5 +120,5 @@ else
 fi
 
 test -s build/web/index.html
-printf 'LINGO_FLUTTER_WEB_PREVIEW_BUILD=PASS\n'
-printf 'FIREBASE_BACKEND=NOT_CONFIGURED_OFFLINE_PREVIEW_ONLY\n'
+printf 'LINGO_FLUTTER_WEB_PREVIEW_BUILD=PASS\\n'
+printf 'FIREBASE_BACKEND=NOT_CONFIGURED_OFFLINE_PREVIEW_ONLY\\n'
