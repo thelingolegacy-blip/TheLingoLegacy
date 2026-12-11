@@ -6,6 +6,9 @@ on:
     paths:
       - 'lingo-bundle.yaml'
       - 'scripts/lingobundle-doctor.sh'
+      - 'scripts/lingobundle-init-local.sh'
+      - 'scripts/tests/lingobundle.test.mjs'
+      - 'package.json'
       - 'docs/lingobundle/**'
       - '.github/workflows/lingobundle-validation.yml'
   workflow_dispatch:
