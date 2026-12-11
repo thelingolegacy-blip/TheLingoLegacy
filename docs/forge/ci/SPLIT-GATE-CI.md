@@ -11,7 +11,7 @@ Run repository tests in a network-isolated Docker container from a clean, exact 
 
 - Linux Forge host with Docker Engine and Git.
 - A clean clone of `thelingolegacy-blip/TheLingoLegacy`.
-- A Node.js 20+ OCI image selected and approved by the platform owner, referenced by immutable digest (not a mutable tag).
+- An approved official Node.js 20+ Debian-based OCI image (with the `node` user, Bash and coreutils), referenced by immutable digest (not a mutable tag).
 - A storage destination with access controls and retention appropriate for build evidence.
 
 Do not place PATs, deploy credentials, Firebase service-account keys, database passwords or production secrets in the image, repository, command line, or evidence bundle.
@@ -59,7 +59,7 @@ This three-run result is a deterministic container-CI baseline only. It does not
 
 ## GitHub status reporting
 
-A future status reporter may post a commit status for the exact tested SHA using a narrowly scoped GitHub App installation token or fine-grained token with commit-status write permission only. Credentials must be supplied by the host secret manager at runtime; never store them in Git, Docker build arguments, image layers, logs or evidence. Status reporting must not write deployment permissions or change branch protection.
+An optional status reporter is included at `scripts/forge-ci/post-status.sh`. To enable it, set `FORGE_POST_GITHUB_STATUS=true`, `GITHUB_REPOSITORY`, and provide `GITHUB_TOKEN` from the host secret manager. The credential must have commit-status write permission only. The runner posts `success` or `failure` to the exact tested SHA after artifact checksum verification. Never store the credential in Git, Docker build arguments, image layers, logs or evidence. Status reporting does not grant deployment permissions or change branch protection.
 
 ## Security boundaries
 
