@@ -39,6 +39,30 @@ function writeJson(file, value) {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", { flag: "w" });
 }
 
+function validateSchema(value, schema, location = "$") {
+  const errors = [];
+  const type = schema.type;
+  const actual = Array.isArray(value) ? "array" : value === null ? "null" : typeof value;
+  if (type && type !== actual) return [`${location}: expected ${type}, received ${actual}`];
+  if (schema.const !== undefined && value !== schema.const) errors.push(`${location}: must equal ${schema.const}`);
+  if (schema.enum && !schema.enum.includes(value)) errors.push(`${location}: value is not in enum`);
+  if (typeof value === "string") {
+    if (schema.minLength && value.length < schema.minLength) errors.push(`${location}: string is too short`);
+    if (schema.pattern && !(new RegExp(schema.pattern).test(value))) errors.push(`${location}: string does not match required pattern`);
+    if (schema.format === "date-time" && Number.isNaN(Date.parse(value))) errors.push(`${location}: invalid date-time`);
+  }
+  if (typeof value === "number" && schema.minimum !== undefined && value < schema.minimum) errors.push(`${location}: number is below minimum`);
+  if (Array.isArray(value) && schema.items) value.forEach((item, i) => errors.push(...validateSchema(item, schema.items, `${location}[${i}]`)));
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    for (const key of schema.required || []) if (!(key in value)) errors.push(`${location}: missing required property ${key}`);
+    for (const [key, child] of Object.entries(value)) {
+      if (schema.properties?.[key]) errors.push(...validateSchema(child, schema.properties[key], `${location}.${key}`));
+      else if (schema.additionalProperties === false) errors.push(`${location}: unexpected property ${key}`);
+    }
+  }
+  return errors;
+}
+
 function status() {
   console.log("LINGO Forge | PROTECTED_BUILD_AND_RECOVERY | G02=HOLD | production=BLOCKED");
   console.log("Execution departments: " + DEPARTMENTS.join(", "));
@@ -49,23 +73,42 @@ function verify(artifactsDir, gate) {
   const absolute = path.resolve(ROOT, artifactsDir);
   const checks = [];
   const missing = [];
+  const invalid = [];
   const add = (id, ok, detail) => checks.push({ id, status: ok ? "PASS" : "BLOCKED", detail });
+  const schemaPath = path.join(ROOT, ".forge/governance/evidence-schema.json");
+  let schema;
+  try {
+    schema = readJson(schemaPath);
+    add("schema:load", true, "Evidence JSON Schema loaded");
+  } catch (error) {
+    add("schema:load", false, String(error));
+    schema = null;
+  }
 
   for (const dept of DEPARTMENTS) {
+    const deptDir = path.join(absolute, dept);
     for (const filename of REQUIRED[dept]) {
-      const full = path.join(absolute, dept, filename);
+      const full = path.join(deptDir, filename);
       const exists = fs.existsSync(full) && fs.statSync(full).isFile() && fs.statSync(full).size > 0;
       if (!exists) missing.push(`${dept}/${filename}`);
       add(`evidence:${dept}/${filename}`, exists, exists ? `sha256=${sha256(full)}` : "required file missing or empty");
+      if (exists && schema && filename.endsWith(".json") && filename !== "g02-clearance-certificate.json") {
+        try {
+          const data = readJson(full);
+          const errors = validateSchema(data, schema);
+          if (errors.length) invalid.push(...errors.map(e => `${dept}/${filename}: ${e}`));
+        } catch (error) {
+          invalid.push(`${dept}/${filename}: invalid JSON (${String(error)})`);
+        }
+      }
     }
   }
 
-  let checklist;
   const checklistPath = path.join(ROOT, ".forge/recovery/g02-hold-checklist.yml");
   const rawChecklist = fs.existsSync(checklistPath) ? fs.readFileSync(checklistPath, "utf8") : "";
-  const predicates = (rawChecklist.match(/verified: true/g) || []).length;
-  const totalPredicates = (rawChecklist.match(/verified: false|verified: true/g) || []).length;
-  add("g02:checklist", totalPredicates === 12 && predicates === 12, `${predicates}/${totalPredicates} predicates marked verified; this text check is not independent verification`);
+  const predicateLines = rawChecklist.split(/\r?\n/).filter(line => /^\s*- \{id: G02-P\d+.*verified: (true|false)\}\s*$/.test(line));
+  const verifiedCount = predicateLines.filter(line => /verified: true/.test(line)).length;
+  add("g02:checklist", predicateLines.length === 12 && verifiedCount === 12, `${verifiedCount}/12 checklist predicates marked verified; markings alone are not independent verification`);
 
   const report = {
     schema_version: "1.0.0",
@@ -79,13 +122,14 @@ function verify(artifactsDir, gate) {
     decision: "BLOCKED",
     checks,
     missing_evidence: missing,
-    note: "Presence and SHA-256 calculation do not establish artifact validity, provenance, runner eligibility, or independent acceptance."
+    invalid_evidence: invalid,
+    note: "File presence and locally computed SHA-256 are preliminary checks only; they do not establish signed provenance, runner eligibility, artifact-source authenticity, or independent acceptance."
   };
 
   const output = path.join(absolute, "forge-verification-report.json");
   writeJson(output, report);
   console.log(`Forge verification report: ${path.relative(ROOT, output)}`);
-  console.log(`Decision: BLOCKED | ${checks.filter(c => c.status !== "PASS").length} blocked check(s) | ${missing.length} missing artifact(s)`);
+  console.log(`Decision: BLOCKED | ${checks.filter(c => c.status !== "PASS").length} blocked check(s) | ${missing.length} missing artifact(s) | ${invalid.length} invalid evidence item(s)`);
   if (gate === "G02") {
     console.error("G02 remains HOLD. The CLI cannot grant clearance or authorize a release.");
     process.exitCode = 1;
