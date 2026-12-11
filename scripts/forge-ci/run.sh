@@ -26,7 +26,7 @@ if [[ -n "$(git status --porcelain)" ]]; then
 fi
 
 RUN_ID="${FORGE_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
-EVIDENCE_ROOT="${FORGE_EVIDENCE_DIR:-$ROOT/.forge/artifacts/split-gate}"
+EVIDENCE_ROOT="${FORGE_EVIDENCE_DIR:-$ROOT/.lingobundle/split-gate}"
 EVIDENCE="$EVIDENCE_ROOT/$RUN_ID"
 mkdir -p "$EVIDENCE"
 chmod 700 "$EVIDENCE"
