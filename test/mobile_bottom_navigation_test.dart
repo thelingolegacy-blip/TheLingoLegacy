@@ -23,7 +23,8 @@ void main() {
       const MaterialApp(home: UniverseHome()),
     );
 
-    await tester.tap(find.text('Community'));
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar), matching: find.text('Community')));
     await tester.pumpAndSettle();
 
     expect(find.text('Community'), findsWidgets);
