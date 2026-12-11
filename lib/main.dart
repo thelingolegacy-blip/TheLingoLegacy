@@ -82,6 +82,10 @@ class UniverseHome extends StatefulWidget {
 }
 
 class _UniverseHomeState extends State<UniverseHome> {
+  // Bottom-navigation slots intentionally map to their matching destination
+  // records; they are not assumed to share the same list indexes.
+  static const _bottomNavigationDestinationIndexes = <int>[0, 1, 2, 6, 7];
+
   int selected = 0;
   @override
   Widget build(BuildContext context) {
@@ -265,10 +269,14 @@ class _UniverseHomeState extends State<UniverseHome> {
         ]),
       ))),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: selected < 5 ? selected : 0,
+        selectedIndex: _bottomNavigationDestinationIndexes.indexOf(selected) < 0
+            ? 0
+            : _bottomNavigationDestinationIndexes.indexOf(selected),
         onDestinationSelected: (index) {
-          setState(() => selected = index);
-          _openDestination(destinations[index]);
+          final destinationIndex =
+              _bottomNavigationDestinationIndexes[index];
+          setState(() => selected = destinationIndex);
+          _openDestination(destinations[destinationIndex]);
         },
         destinations: const [
           NavigationDestination(icon: Icon(Icons.public), label: 'Worlds'),
