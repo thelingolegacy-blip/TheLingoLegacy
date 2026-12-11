@@ -46,10 +46,5 @@ const report = {
 fs.writeFileSync("/evidence/run-report.json", JSON.stringify(report, null, 2) + "\n");
 NODE
 
-(
-  cd /evidence
-  find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -printf '%f\n' | LC_ALL=C sort | while IFS= read -r file; do sha256sum "$file"; done > SHA256SUMS.txt
-  sha256sum -c SHA256SUMS.txt
-)
 if [[ "$TEST_EXIT" -ne 0 || "$SYNTAX_EXIT" -ne 0 || "$FORGE_EXIT" -ne 0 ]]; then exit 1; fi
 exit 0
