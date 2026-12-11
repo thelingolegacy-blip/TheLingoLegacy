@@ -99,8 +99,14 @@ function verify(artifactsDir, gate) {
             const errors = validateSchema(data, schema);
             if (errors.length) invalid.push(...errors.map(e => `${dept}/${filename}: ${e}`));
             if (data.department !== dept) invalid.push(`${dept}/${filename}: department identity mismatch`);
+            if (process.env.GITHUB_REPOSITORY && data.repository !== process.env.GITHUB_REPOSITORY) invalid.push(`${dept}/${filename}: repository identity mismatch`);
+            if (process.env.GITHUB_SHA && data.commit_sha !== process.env.GITHUB_SHA) invalid.push(`${dept}/${filename}: commit SHA does not match workflow candidate`);
             if (data.status !== "PASS") invalid.push(`${dept}/${filename}: evidence status is not PASS`);
             for (const artifact of data.artifacts || []) {
+              if (path.basename(artifact.name) !== artifact.name) {
+                invalid.push(`${dept}/${filename}: artifact name must be a plain filename: ${artifact.name}`);
+                continue;
+              }
               const artifactPath = path.join(deptDir, artifact.name);
               if (!fs.existsSync(artifactPath) || !fs.statSync(artifactPath).isFile()) {
                 invalid.push(`${dept}/${filename}: referenced artifact missing: ${artifact.name}`);
