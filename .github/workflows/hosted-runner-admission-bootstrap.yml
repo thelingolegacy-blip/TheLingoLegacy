@@ -29,6 +29,7 @@ jobs:
           mkdir -p evidence
           {
             echo "workflow=LINGO Hosted Runner Admission Bootstrap"
+            echo "admission_profile=isolated-github-hosted-ubuntu-latest"
             echo "repository=$GITHUB_REPOSITORY"
             echo "ref=$GITHUB_REF"
             echo "sha=$GITHUB_SHA"
