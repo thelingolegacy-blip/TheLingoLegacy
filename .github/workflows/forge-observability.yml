@@ -37,7 +37,9 @@ jobs:
           printf '{"event":"run.started","run_id":"%s","attempt":"%s","sha":"%s","correlation_id":"%s"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$FORGE_CORRELATION_ID" > .forge/artifacts/telemetry.jsonl
       - name: Execute observability tests
         id: tests
-        run: node --test packages/forge-observability/test/*.test.mjs 2>&1 | tee .forge/artifacts/test.log
+        run: |
+          set -o pipefail
+          node --test packages/forge-observability/test/*.test.mjs 2>&1 | tee .forge/artifacts/test.log
       - name: Generate evidence manifest
         if: always()
         run: |
