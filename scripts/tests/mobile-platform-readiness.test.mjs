@@ -42,6 +42,9 @@ test('Cloudflare Pages script builds web without overwriting repository Dart sou
   assert.ok(script.includes('flutter create --platforms=web --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WEB_SHELL_ROOT"'));
   assert.ok(script.includes('cp -Rn "$WEB_SHELL_ROOT/web/." web/'));
   assert.ok(!script.includes('flutter create --platforms=web .'));
+  assert.ok(script.includes('DART_FORMAT_SOURCE_DRIFT=DETECTED'));
+  assert.ok(script.includes('dart format lib test'));
+  assert.ok(script.includes('DART_FORMAT_PREVIEW_NORMALIZATION=PASS'));
   assert.ok(script.includes('flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy "$WRAPPER_ROOT"'));
   assert.ok(script.includes('cp "$WRAPPER_ROOT/android/gradlew" android/gradlew'));
   assert.ok(script.includes('ANDROID_WRAPPER_GENERATION=FAIL_TEMPLATE_OUTPUT_MISSING'));
