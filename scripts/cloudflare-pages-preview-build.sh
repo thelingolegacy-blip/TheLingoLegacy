@@ -5,6 +5,7 @@ echo "SKIP_DEPENDENCY_INSTALL=${SKIP_DEPENDENCY_INSTALL:-unset}"
 
 # Verify this script parses before starting any preview work.
 bash -n "$0"
+node --test scripts/tests/mobile-platform-readiness.test.mjs
 
 # Fail fast on platform readiness and release-boundary regressions before Flutter setup.
 npm test
