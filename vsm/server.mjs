@@ -231,7 +231,7 @@ const server = http.createServer(async (req, res) => {
       await writeReleases(releases); await audit("release.accepted", { id, accepted_by: OWNER_IDENTITY.id, signature_algorithm: "Ed25519" });
       return send(res, 200, { release, message: "Accepted for local workflow only. No deployment was performed." });
     }
-    if (req.method === "GET" && (url.pathname === "/" || url.pathname.startsWith("/style.css") || url.pathname.startsWith("/app.js"))) {
+    if (req.method === "GET" && (url.pathname === "/" || url.pathname.startsWith("/style.css") || url.pathname.startsWith("/app.js") || url.pathname === "/portfolio-evidence.json")) {
       const name = url.pathname === "/" ? "index.html" : path.basename(url.pathname);
       return serveFile(res, path.join(process.cwd(), "dashboard", name));
     }
