@@ -26,8 +26,8 @@ test("repository evidence has unique names and valid status classifications", ()
 test("sampled startup failures are never represented as executed passes", () => {
   assert.equal(evidence.latest_actions_samples.length, 3);
   const coreRun = evidence.latest_actions_samples.find(run => run.repo === "TheLingoLegacy");
-  assert.equal(coreRun.run_id, 48706811785);
-  assert.equal(coreRun.commit, "df6782fe3d4c425bdaef80153de53f29398b1581");
+  assert.equal(coreRun.run_id, 48707960207);
+  assert.equal(coreRun.commit, "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa");
   for (const run of evidence.latest_actions_samples) {
     assert.equal(run.conclusion, "startup_failure");
     assert.equal(run.jobs, 0);
@@ -40,8 +40,8 @@ test("follow-up PR validation runs preserve pre-job failure semantics", () => {
   assert.equal(evidence.followup_pr_validation_runs.length, 2);
   for (const run of evidence.followup_pr_validation_runs) {
     assert.equal(run.pr, 775);
-    assert.ok([48706811785, 48706810437].includes(run.run_id));
-    assert.equal(run.commit, "df6782fe3d4c425bdaef80153de53f29398b1581");
+    assert.ok([48707960207, 48707958787].includes(run.run_id));
+    assert.equal(run.commit, "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa");
     assert.equal(run.conclusion, "startup_failure");
     assert.equal(run.jobs, 0);
     assert.equal(run.artifacts, 0);
