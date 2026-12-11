@@ -1,9 +1,27 @@
 name: LINGObundle Validation
 
 on:
+  push:
+    branches: [feat/lingobundle-toolchain-bootstrap]
+    paths:
+      - 'lingo-bundle.yaml'
+      - 'scripts/lingobundle-doctor.sh'
+      - 'scripts/lingobundle-init-local.sh'
+      - 'scripts/tests/lingobundle.test.mjs'
+      - 'package.json'
+      - 'docs/lingobundle/**'
+      - '.github/workflows/lingobundle-validation.yml'
   pull_request:
     branches: [main]
     paths:
+      - 'lingo-bundle.yaml'
+      - 'scripts/lingobundle-doctor.sh'
+      - 'scripts/lingobundle-init-local.sh'
+      - 'scripts/tests/lingobundle.test.mjs'
+      - 'package.json'
+      - 'docs/lingobundle/**'
+      - '.github/workflows/lingobundle-validation.yml'
+  workflow_dispatch:
       - 'lingo-bundle.yaml'
       - 'scripts/lingobundle-doctor.sh'
       - 'scripts/lingobundle-init-local.sh'
