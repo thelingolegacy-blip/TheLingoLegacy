@@ -37,4 +37,5 @@ test('npm scripts expose doctor and local evidence initialization', () => {
   const pkg = JSON.parse(read('package.json'));
   assert.equal(pkg.scripts['lingobundle:doctor'], 'bash scripts/lingobundle-doctor.sh');
   assert.equal(pkg.scripts['lingobundle:init'], 'bash scripts/lingobundle-init-local.sh');
+  assert.match(pkg.scripts.test, /scripts\/tests\/\*\.test\.mjs/);
 });
