@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           printf 'commit=%s\nrun_id=%s\nrunner=%s/%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$RUNNER_OS" "$RUNNER_ARCH" | tee lingobundle-ci-evidence.txt
 
-      - name: Validate doctor shell syntax
-        run: bash -n scripts/lingobundle-doctor.sh
+      - name: Validate bundle shell syntax
+        run: bash -n scripts/lingobundle-doctor.sh scripts/lingobundle-init-local.sh
 
       - name: Validate bundle manifest and repository contracts
         shell: bash
@@ -54,9 +54,16 @@ jobs:
       - name: Run read-only environment doctor
         run: bash scripts/lingobundle-doctor.sh
 
-      - name: Run existing Node.js regression suite
+      - name: Initialize local SQLite evidence store
         run: |
-          npm test
+          bash scripts/lingobundle-init-local.sh
+          sqlite3 .lingobundle/evidence.sqlite3 'PRAGMA integrity_check;'
+
+      - name: Run existing Node.js regression suite
+        run: npm test
+
+      - name: Run focused LINGObundle tests
+        run: node --test scripts/tests/lingobundle.test.mjs
 
       - name: Upload non-sensitive validation evidence
         if: always()
