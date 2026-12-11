@@ -33,6 +33,18 @@ test("sampled startup failures are never represented as executed passes", () => 
   }
 });
 
+test("follow-up PR validation runs preserve pre-job failure semantics", () => {
+  assert.equal(evidence.followup_pr_validation_runs.length, 2);
+  for (const run of evidence.followup_pr_validation_runs) {
+    assert.equal(run.pr, 775);
+    assert.equal(run.commit, "04d57ddca521be91aede157eea4e9e4cae0b43b5");
+    assert.equal(run.conclusion, "startup_failure");
+    assert.equal(run.jobs, 0);
+    assert.equal(run.artifacts, 0);
+    assert.ok(run.url.startsWith("https://github.com/"));
+  }
+});
+
 test("production and G02 remain fail-closed in the evidence snapshot", () => {
   assert.equal(evidence.release_posture.production, "PROTECTED HOLD");
   assert.equal(evidence.release_posture.g02, "FAIL / UNVERIFIED");
