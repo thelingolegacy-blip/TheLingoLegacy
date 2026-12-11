@@ -11,6 +11,7 @@ if [[ ! "$CI_BASE_IMAGE" =~ @sha256:[a-f0-9]{64}$ ]]; then
   echo "ERROR: CI_BASE_IMAGE must end in @sha256:<64 lowercase hex characters>." >&2
   exit 2
 fi
+if [[ "$(id -u)" -eq 0 ]]; then echo "ERROR: do not run Forge CI as root." >&2; exit 2; fi
 command -v docker >/dev/null || { echo "ERROR: Docker is required on the Forge host." >&2; exit 2; }
 command -v sha256sum >/dev/null || { echo "ERROR: sha256sum is required." >&2; exit 2; }
 
@@ -41,7 +42,9 @@ printf 'image_id=%s\n' "$IMAGE_ID" >> "$EVIDENCE/host-metadata.txt"
 set +e
 docker run --rm --network=none --read-only \
   --tmpfs /tmp:rw,nosuid,nodev,size=1g \
+  --user "$(id -u):$(id -g)" \
   --mount "type=bind,src=$EVIDENCE,dst=/evidence" \
+  --env "HOME=/tmp/forge-home" \
   --env "SOURCE_COMMIT_SHA=$ACTUAL" \
   --env "FORGE_RUN_ID=$RUN_ID" \
   --env "FORGE_BASE_IMAGE=$CI_BASE_IMAGE" \
