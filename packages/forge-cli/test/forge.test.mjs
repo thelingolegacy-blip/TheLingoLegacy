@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,9 +17,13 @@ test("status reports protected mode and G02 hold", () => {
 });
 
 test("G02 verification fails closed when evidence is absent", () => {
-  const dir = ".forge/test-artifacts-empty";
-  const result = spawnSync(process.execPath, [cli, "verify", "--gate", "G02", "--artifacts-dir", dir], { cwd: root, encoding: "utf8" });
-  assert.equal(result.status, 1);
-  assert.match(result.stdout, /Decision: BLOCKED/);
-  assert.match(result.stderr, /cannot grant clearance/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lingo-forge-empty-"));
+  try {
+    const result = spawnSync(process.execPath, [cli, "verify", "--gate", "G02", "--artifacts-dir", dir], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /Decision: BLOCKED/);
+    assert.match(result.stderr, /cannot grant clearance/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
