@@ -63,9 +63,12 @@ The exact-root and wildcard mappings overlap intentionally or historically; reta
 - Latest uploaded version: **378**.
 - Latest uploaded version ID: `cf7059ef-a9af-47f0-8f9f-49c5a3cad759`.
 - Latest upload timestamp: `2026-11-21T18:33:17Z`.
+- Active v137 alias: `security-lingo-shield-agent-access-control`.
+- Latest uploaded v378 alias: `feature-tml-option2-preview-safe-rules-m-41a0`.
+- Both version records currently expose the same three binding names: `ASSETS`, `CANONICAL_DOMAIN`, and `PUBLIC_SITE_URL`.
 - Difference: 241 version numbers between active v137 and uploaded v378.
 
-This is an observed upload/deployment gap, not permission to deploy v378. No deployment was attempted.
+This is an observed upload/deployment gap, not permission to deploy v378. The different aliases mean their code intent differs; identical binding names do not prove equivalent behavior. No deployment was attempted.
 
 ### `lingo-flagship-root`
 
