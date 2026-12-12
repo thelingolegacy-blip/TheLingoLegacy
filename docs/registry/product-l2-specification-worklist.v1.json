@@ -1,0 +1,2407 @@
+{
+  "schema_version": "1.0.0",
+  "created_on": "2026-12-12",
+  "authority": [
+    "Master Completion Control #704",
+    "Master Execution Work Order #612",
+    "CORE V2 #597"
+  ],
+  "portfolio_products": 62,
+  "portfolio_divisions": 15,
+  "purpose": "Product-by-product L2 design completion worklist. This is an execution aid, not evidence that L2 has been achieved.",
+  "governing_rule": "A product remains L1 until its own approved brief, architecture, UX, data/API contracts, design system, security/privacy model and test plan are complete and reviewed.",
+  "class_design_controls": {
+    "platform": {
+      "design": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "tests": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ]
+    },
+    "game": {
+      "design": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "tests": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ]
+    },
+    "commerce": {
+      "design": [
+        "Catalog, SKU/variant, pricing and inventory model",
+        "Customer purchase, order, fulfillment, cancellation and returns journeys",
+        "Merchant/admin permissions and audit model",
+        "Tax, shipping, refund, dispute and reconciliation requirements",
+        "Payment provider sandbox boundary and idempotent order/payment events",
+        "Unit economics, customer support, privacy and acceptance plan"
+      ],
+      "tests": [
+        "Cart/checkout/order state-machine tests",
+        "Inventory concurrency and oversell tests",
+        "Tax/shipping/refund calculation tests",
+        "Payment sandbox and webhook replay/idempotency tests",
+        "Role, privacy, accessibility and fraud-abuse tests",
+        "No live payment or billing activation without separate approval"
+      ]
+    },
+    "publishing": {
+      "design": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "tests": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ]
+    },
+    "media": {
+      "design": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "tests": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ]
+    },
+    "device": {
+      "design": [
+        "Product requirements and hardware feasibility envelope",
+        "Industrial design, ergonomics, materials, battery and thermal constraints",
+        "Sensor/camera/data minimization and privacy threat model",
+        "Firmware, mobile companion, connectivity and update architecture",
+        "Accessibility, safety, reliability and repairability requirements",
+        "Prototype test matrix, supplier/IP constraints and lifecycle cost model"
+      ],
+      "tests": [
+        "Hardware-in-loop and connectivity tests",
+        "Battery, thermal, drop/water and environmental tests as applicable",
+        "Secure pairing, update and recovery tests",
+        "Sensor permission, data minimization and deletion tests",
+        "Accessibility and companion-app compatibility tests",
+        "No unsupported holographic capability claims; validate physical feasibility"
+      ]
+    },
+    "membership": {
+      "design": [
+        "Membership value proposition, audience and tier/benefit matrix",
+        "Entitlement lifecycle, eligibility and precedence rules",
+        "Identity/account linking and cross-product access model",
+        "Billing, renewal, cancellation, refund and support requirements",
+        "Fraud/abuse, privacy, audit and financial reconciliation model",
+        "Member UX, API/event contract and acceptance test plan"
+      ],
+      "tests": [
+        "Entitlement grant/revoke/expiry tests",
+        "Cross-product identity and authorization tests",
+        "Tier transition, renewal and cancellation tests",
+        "Billing sandbox, refund and reconciliation tests",
+        "Abuse, privacy, audit and accessibility tests",
+        "No live billing activation without explicit authorization"
+      ]
+    },
+    "operations": {
+      "design": [
+        "Operator personas, task boundaries and operational workflows",
+        "Role/permission matrix and dual-control approval paths",
+        "Provider integration and credential custody boundaries",
+        "Audit/event schema, evidence retention and observability plan",
+        "Incident, rollback, backup and recovery runbooks",
+        "Cost, rate-limit, change-control and acceptance model"
+      ],
+      "tests": [
+        "Least-privilege and separation-of-duties tests",
+        "Approval, denial, expiry and audit-trail tests",
+        "Provider outage, timeout and retry tests",
+        "Backup/restore and rollback exercises",
+        "Secret redaction and data-retention tests",
+        "Cost/rate-limit guardrail tests"
+      ]
+    },
+    "concept": {
+      "design": [
+        "Concept brief, intended users and measurable outcomes",
+        "Feasibility, scope boundaries and options analysis",
+        "Operating model, ownership and dependency map",
+        "Location/property/legal/IP constraints where applicable",
+        "Cost bands, funding assumptions and risk register",
+        "Stage-gated prototype and validation plan"
+      ],
+      "tests": [
+        "Assumption and feasibility evidence review",
+        "Stakeholder/user validation plan",
+        "Cost and dependency sensitivity review",
+        "Legal, safety and operational risk review",
+        "Prototype acceptance criteria",
+        "No purchase, lease, construction or public launch without separate authorization"
+      ]
+    },
+    "program": {
+      "design": [
+        "Mission, target population, needs and intended outcomes",
+        "Program model, eligibility and beneficiary journey",
+        "Governance, accountable roles and partner responsibilities",
+        "Funding, resource, sustainability and reporting model",
+        "Safeguarding, privacy, consent and referral boundaries",
+        "Measurement framework, operational playbook and acceptance plan"
+      ],
+      "tests": [
+        "Eligibility and equitable-access tests",
+        "Safeguarding and privacy review",
+        "Partner/role authorization tests",
+        "Outcome metric definitions and reporting validation",
+        "Incident/referral and complaint handling drills",
+        "Funding and operational sustainability review"
+      ]
+    },
+    "financial": {
+      "design": [
+        "Product scope and explicit non-custodial/custodial boundaries",
+        "Ledger account model, double-entry invariants and reconciliation design",
+        "Custody/key management, identity and transaction authorization",
+        "Fraud, sanctions/compliance, disputes and consumer-risk assessment",
+        "Payment/settlement rails, fee model and provider contracts",
+        "Threat model, recovery, audit, test vectors and release controls"
+      ],
+      "tests": [
+        "Double-entry balance and conservation invariants",
+        "Idempotency, concurrency and replay protection",
+        "Reconciliation and exception handling tests",
+        "Custody/key recovery and authorization tests",
+        "Fraud/security/compliance review",
+        "Sandbox-only transaction tests; no live funds, custody or payments without approval"
+      ]
+    }
+  },
+  "products": [
+    {
+      "product_id": "DIV-01-P01",
+      "canonical_name": "THE LINGO LEGACY flagship website",
+      "division_id": "DIV-01",
+      "division_name": "LINGOlegacy",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-01-P02",
+      "canonical_name": "Portfolio gateway",
+      "division_id": "DIV-01",
+      "division_name": "LINGOlegacy",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-01-P03",
+      "canonical_name": "Shared design system",
+      "division_id": "DIV-01",
+      "division_name": "LINGOlegacy",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-01-P04",
+      "canonical_name": "LINGO ID entry",
+      "division_id": "DIV-01",
+      "division_name": "LINGOlegacy",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-02-P01",
+      "canonical_name": "Loyalty Lane Apparel",
+      "division_id": "DIV-02",
+      "division_name": "LINGOlane",
+      "product_class": "commerce",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Catalog, SKU/variant, pricing and inventory model",
+        "Customer purchase, order, fulfillment, cancellation and returns journeys",
+        "Merchant/admin permissions and audit model",
+        "Tax, shipping, refund, dispute and reconciliation requirements",
+        "Payment provider sandbox boundary and idempotent order/payment events",
+        "Unit economics, customer support, privacy and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Cart/checkout/order state-machine tests",
+        "Inventory concurrency and oversell tests",
+        "Tax/shipping/refund calculation tests",
+        "Payment sandbox and webhook replay/idempotency tests",
+        "Role, privacy, accessibility and fraud-abuse tests",
+        "No live payment or billing activation without separate approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-02-P02",
+      "canonical_name": "Designs & Promotions",
+      "division_id": "DIV-02",
+      "division_name": "LINGOlane",
+      "product_class": "commerce",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Catalog, SKU/variant, pricing and inventory model",
+        "Customer purchase, order, fulfillment, cancellation and returns journeys",
+        "Merchant/admin permissions and audit model",
+        "Tax, shipping, refund, dispute and reconciliation requirements",
+        "Payment provider sandbox boundary and idempotent order/payment events",
+        "Unit economics, customer support, privacy and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Cart/checkout/order state-machine tests",
+        "Inventory concurrency and oversell tests",
+        "Tax/shipping/refund calculation tests",
+        "Payment sandbox and webhook replay/idempotency tests",
+        "Role, privacy, accessibility and fraud-abuse tests",
+        "No live payment or billing activation without separate approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-02-P03",
+      "canonical_name": "Laundry-Cycle",
+      "division_id": "DIV-02",
+      "division_name": "LINGOlane",
+      "product_class": "commerce",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Catalog, SKU/variant, pricing and inventory model",
+        "Customer purchase, order, fulfillment, cancellation and returns journeys",
+        "Merchant/admin permissions and audit model",
+        "Tax, shipping, refund, dispute and reconciliation requirements",
+        "Payment provider sandbox boundary and idempotent order/payment events",
+        "Unit economics, customer support, privacy and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Cart/checkout/order state-machine tests",
+        "Inventory concurrency and oversell tests",
+        "Tax/shipping/refund calculation tests",
+        "Payment sandbox and webhook replay/idempotency tests",
+        "Role, privacy, accessibility and fraud-abuse tests",
+        "No live payment or billing activation without separate approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-02-P04",
+      "canonical_name": "Loyalty Lane Cycle",
+      "division_id": "DIV-02",
+      "division_name": "LINGOlane",
+      "product_class": "commerce",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Catalog, SKU/variant, pricing and inventory model",
+        "Customer purchase, order, fulfillment, cancellation and returns journeys",
+        "Merchant/admin permissions and audit model",
+        "Tax, shipping, refund, dispute and reconciliation requirements",
+        "Payment provider sandbox boundary and idempotent order/payment events",
+        "Unit economics, customer support, privacy and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Cart/checkout/order state-machine tests",
+        "Inventory concurrency and oversell tests",
+        "Tax/shipping/refund calculation tests",
+        "Payment sandbox and webhook replay/idempotency tests",
+        "Role, privacy, accessibility and fraud-abuse tests",
+        "No live payment or billing activation without separate approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-03-P01",
+      "canonical_name": "That’s My Lingo",
+      "division_id": "DIV-03",
+      "division_name": "LINGOslots",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-03-P02",
+      "canonical_name": "Spades Is My Lingo",
+      "division_id": "DIV-03",
+      "division_name": "LINGOslots",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-03-P03",
+      "canonical_name": "Uhno Lingo U-No",
+      "division_id": "DIV-03",
+      "division_name": "LINGOslots",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-03-P04",
+      "canonical_name": "Lingo Lions Eruptions",
+      "division_id": "DIV-03",
+      "division_name": "LINGOslots",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-03-P05",
+      "canonical_name": "Cashman Lingo Mania",
+      "division_id": "DIV-03",
+      "division_name": "LINGOslots",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-04-P01",
+      "canonical_name": "Tricias Escape",
+      "division_id": "DIV-04",
+      "division_name": "LINGOarcade",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-04-P02",
+      "canonical_name": "Doughboys Oasis",
+      "division_id": "DIV-04",
+      "division_name": "LINGOarcade",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-04-P03",
+      "canonical_name": "Crazy Weasols",
+      "division_id": "DIV-04",
+      "division_name": "LINGOarcade",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-04-P04",
+      "canonical_name": "Silly in Philly",
+      "division_id": "DIV-04",
+      "division_name": "LINGOarcade",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-04-P05",
+      "canonical_name": "Jersey Shore: The Undead",
+      "division_id": "DIV-04",
+      "division_name": "LINGOarcade",
+      "product_class": "game",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Game-specific player promise, audience, core loop and session length",
+        "Rules, state machine, turn/action resolution and edge-case matrix",
+        "Controls, onboarding, tutorial, accessibility and device matrix",
+        "Progression, rewards and economy rules with no hidden real-money assumptions",
+        "Matchmaking/social/safety and moderation boundaries where applicable",
+        "Game architecture, save/state persistence and analytics event contract"
+      ],
+      "required_l2_test_design": [
+        "Deterministic rules/state transition tests",
+        "Reconnect, pause, resume and corrupted-save tests",
+        "Input/device/aspect-ratio coverage",
+        "Abuse, exploit and fairness checks",
+        "Performance, crash and accessibility checks",
+        "Economy/reward invariant tests; wagering/cashout/prize flows stay disabled unless separately authorized"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-05-P01",
+      "canonical_name": "KottonsCode",
+      "division_id": "DIV-05",
+      "division_name": "LINGOlibrary",
+      "product_class": "publishing",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "required_l2_test_design": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-05-P02",
+      "canonical_name": "The Block I Grew Up On",
+      "division_id": "DIV-05",
+      "division_name": "LINGOlibrary",
+      "product_class": "publishing",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "required_l2_test_design": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-05-P03",
+      "canonical_name": "Say It Again",
+      "division_id": "DIV-05",
+      "division_name": "LINGOlibrary",
+      "product_class": "publishing",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "required_l2_test_design": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-05-P04",
+      "canonical_name": "Dice Shift Hotel",
+      "division_id": "DIV-05",
+      "division_name": "LINGOlibrary",
+      "product_class": "publishing",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "required_l2_test_design": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-05-P05",
+      "canonical_name": "Legacy Legends",
+      "division_id": "DIV-05",
+      "division_name": "LINGOlibrary",
+      "product_class": "publishing",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Editorial premise, audience, format, canon and content boundaries",
+        "Series/chapter/episode structure and editorial workflow",
+        "Character/world/style bible and continuity rules where applicable",
+        "Rights, permissions, contributor releases and asset provenance",
+        "Reader/player UX, distribution formats and accessibility",
+        "Content moderation, privacy and versioned publishing contract"
+      ],
+      "required_l2_test_design": [
+        "Canon/continuity and metadata validation",
+        "Rights and asset manifest completeness",
+        "Responsive reader/player and accessibility checks",
+        "Draft/review/publish permission tests",
+        "Content safety and moderation tests",
+        "Export, archive and version-recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-06-P01",
+      "canonical_name": "Rise of Zavione",
+      "division_id": "DIV-06",
+      "division_name": "LINGOmedia",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-06-P02",
+      "canonical_name": "Film",
+      "division_id": "DIV-06",
+      "division_name": "LINGOmedia",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-06-P03",
+      "canonical_name": "Music",
+      "division_id": "DIV-06",
+      "division_name": "LINGOmedia",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-06-P04",
+      "canonical_name": "Animation",
+      "division_id": "DIV-06",
+      "division_name": "LINGOmedia",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-06-P05",
+      "canonical_name": "Storytelling",
+      "division_id": "DIV-06",
+      "division_name": "LINGOmedia",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P01",
+      "canonical_name": "askLINGO",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P02",
+      "canonical_name": "LINGOboom",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P03",
+      "canonical_name": "Travel",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P04",
+      "canonical_name": "Campus",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P05",
+      "canonical_name": "Support",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P06",
+      "canonical_name": "WiFi",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P07",
+      "canonical_name": "Voice",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P08",
+      "canonical_name": "Shield",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P09",
+      "canonical_name": "Lounge",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-07-P10",
+      "canonical_name": "Donations",
+      "division_id": "DIV-07",
+      "division_name": "LINGOworld",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-08-P01",
+      "canonical_name": "MR. LINGO",
+      "division_id": "DIV-08",
+      "division_name": "LINGO LIFE",
+      "product_class": "device",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product requirements and hardware feasibility envelope",
+        "Industrial design, ergonomics, materials, battery and thermal constraints",
+        "Sensor/camera/data minimization and privacy threat model",
+        "Firmware, mobile companion, connectivity and update architecture",
+        "Accessibility, safety, reliability and repairability requirements",
+        "Prototype test matrix, supplier/IP constraints and lifecycle cost model"
+      ],
+      "required_l2_test_design": [
+        "Hardware-in-loop and connectivity tests",
+        "Battery, thermal, drop/water and environmental tests as applicable",
+        "Secure pairing, update and recovery tests",
+        "Sensor permission, data minimization and deletion tests",
+        "Accessibility and companion-app compatibility tests",
+        "No unsupported holographic capability claims; validate physical feasibility"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-08-P02",
+      "canonical_name": "LINGO ID",
+      "division_id": "DIV-08",
+      "division_name": "LINGO LIFE",
+      "product_class": "device",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product requirements and hardware feasibility envelope",
+        "Industrial design, ergonomics, materials, battery and thermal constraints",
+        "Sensor/camera/data minimization and privacy threat model",
+        "Firmware, mobile companion, connectivity and update architecture",
+        "Accessibility, safety, reliability and repairability requirements",
+        "Prototype test matrix, supplier/IP constraints and lifecycle cost model"
+      ],
+      "required_l2_test_design": [
+        "Hardware-in-loop and connectivity tests",
+        "Battery, thermal, drop/water and environmental tests as applicable",
+        "Secure pairing, update and recovery tests",
+        "Sensor permission, data minimization and deletion tests",
+        "Accessibility and companion-app compatibility tests",
+        "No unsupported holographic capability claims; validate physical feasibility"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-08-P03",
+      "canonical_name": "Smartwatch",
+      "division_id": "DIV-08",
+      "division_name": "LINGO LIFE",
+      "product_class": "device",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product requirements and hardware feasibility envelope",
+        "Industrial design, ergonomics, materials, battery and thermal constraints",
+        "Sensor/camera/data minimization and privacy threat model",
+        "Firmware, mobile companion, connectivity and update architecture",
+        "Accessibility, safety, reliability and repairability requirements",
+        "Prototype test matrix, supplier/IP constraints and lifecycle cost model"
+      ],
+      "required_l2_test_design": [
+        "Hardware-in-loop and connectivity tests",
+        "Battery, thermal, drop/water and environmental tests as applicable",
+        "Secure pairing, update and recovery tests",
+        "Sensor permission, data minimization and deletion tests",
+        "Accessibility and companion-app compatibility tests",
+        "No unsupported holographic capability claims; validate physical feasibility"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-08-P04",
+      "canonical_name": "Connected experiences",
+      "division_id": "DIV-08",
+      "division_name": "LINGO LIFE",
+      "product_class": "device",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product requirements and hardware feasibility envelope",
+        "Industrial design, ergonomics, materials, battery and thermal constraints",
+        "Sensor/camera/data minimization and privacy threat model",
+        "Firmware, mobile companion, connectivity and update architecture",
+        "Accessibility, safety, reliability and repairability requirements",
+        "Prototype test matrix, supplier/IP constraints and lifecycle cost model"
+      ],
+      "required_l2_test_design": [
+        "Hardware-in-loop and connectivity tests",
+        "Battery, thermal, drop/water and environmental tests as applicable",
+        "Secure pairing, update and recovery tests",
+        "Sensor permission, data minimization and deletion tests",
+        "Accessibility and companion-app compatibility tests",
+        "No unsupported holographic capability claims; validate physical feasibility"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-09-P01",
+      "canonical_name": "Creative production",
+      "division_id": "DIV-09",
+      "division_name": "LINGO Studios",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-09-P02",
+      "canonical_name": "Original IP",
+      "division_id": "DIV-09",
+      "division_name": "LINGO Studios",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-09-P03",
+      "canonical_name": "Studio production pipeline",
+      "division_id": "DIV-09",
+      "division_name": "LINGO Studios",
+      "product_class": "media",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Creative brief, audience, format, runtime and distribution targets",
+        "Story/production bible, pipeline stages and deliverable specifications",
+        "Cast/crew/voice/music/visual rights and release documentation",
+        "Asset naming, source provenance, versions and checksum manifest",
+        "Production storage, render, review and delivery architecture",
+        "Accessibility, localization, marketing boundaries and release test plan"
+      ],
+      "required_l2_test_design": [
+        "Asset provenance and license checks",
+        "Playback/render/export integrity tests",
+        "Audio/video accessibility and caption checks",
+        "Format, resolution, bitrate and device compatibility tests",
+        "Review/approval and version traceability tests",
+        "Distribution package and archive integrity tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-10-P01",
+      "canonical_name": "API registry",
+      "division_id": "DIV-10",
+      "division_name": "LINGO Nexus",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-10-P02",
+      "canonical_name": "Event contracts",
+      "division_id": "DIV-10",
+      "division_name": "LINGO Nexus",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-10-P03",
+      "canonical_name": "Service registry",
+      "division_id": "DIV-10",
+      "division_name": "LINGO Nexus",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-10-P04",
+      "canonical_name": "Identity and entitlement contracts",
+      "division_id": "DIV-10",
+      "division_name": "LINGO Nexus",
+      "product_class": "platform",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product brief: user problem, audience, outcomes, boundaries",
+        "Journey map and UX flows for primary, recovery and admin paths",
+        "Context/container/component architecture and service ownership",
+        "Identity, role, tenant, entitlement and authorization model",
+        "Versioned API/event schemas and data ownership/retention model",
+        "Threat model, privacy review, accessibility and SLO/test plan"
+      ],
+      "required_l2_test_design": [
+        "Unauthenticated and unauthorized access denied",
+        "Tenant/role boundary tests",
+        "API contract and event compatibility tests",
+        "Data retention/deletion and audit tests",
+        "Keyboard, screen-reader, reduced-motion and responsive checks",
+        "Failure, retry, idempotency and recovery tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-11-P01",
+      "canonical_name": "Membership",
+      "division_id": "DIV-11",
+      "division_name": "LegacyXclub",
+      "product_class": "membership",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Membership value proposition, audience and tier/benefit matrix",
+        "Entitlement lifecycle, eligibility and precedence rules",
+        "Identity/account linking and cross-product access model",
+        "Billing, renewal, cancellation, refund and support requirements",
+        "Fraud/abuse, privacy, audit and financial reconciliation model",
+        "Member UX, API/event contract and acceptance test plan"
+      ],
+      "required_l2_test_design": [
+        "Entitlement grant/revoke/expiry tests",
+        "Cross-product identity and authorization tests",
+        "Tier transition, renewal and cancellation tests",
+        "Billing sandbox, refund and reconciliation tests",
+        "Abuse, privacy, audit and accessibility tests",
+        "No live billing activation without explicit authorization"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-11-P02",
+      "canonical_name": "Loyalty",
+      "division_id": "DIV-11",
+      "division_name": "LegacyXclub",
+      "product_class": "membership",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Membership value proposition, audience and tier/benefit matrix",
+        "Entitlement lifecycle, eligibility and precedence rules",
+        "Identity/account linking and cross-product access model",
+        "Billing, renewal, cancellation, refund and support requirements",
+        "Fraud/abuse, privacy, audit and financial reconciliation model",
+        "Member UX, API/event contract and acceptance test plan"
+      ],
+      "required_l2_test_design": [
+        "Entitlement grant/revoke/expiry tests",
+        "Cross-product identity and authorization tests",
+        "Tier transition, renewal and cancellation tests",
+        "Billing sandbox, refund and reconciliation tests",
+        "Abuse, privacy, audit and accessibility tests",
+        "No live billing activation without explicit authorization"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-11-P03",
+      "canonical_name": "Community",
+      "division_id": "DIV-11",
+      "division_name": "LegacyXclub",
+      "product_class": "membership",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Membership value proposition, audience and tier/benefit matrix",
+        "Entitlement lifecycle, eligibility and precedence rules",
+        "Identity/account linking and cross-product access model",
+        "Billing, renewal, cancellation, refund and support requirements",
+        "Fraud/abuse, privacy, audit and financial reconciliation model",
+        "Member UX, API/event contract and acceptance test plan"
+      ],
+      "required_l2_test_design": [
+        "Entitlement grant/revoke/expiry tests",
+        "Cross-product identity and authorization tests",
+        "Tier transition, renewal and cancellation tests",
+        "Billing sandbox, refund and reconciliation tests",
+        "Abuse, privacy, audit and accessibility tests",
+        "No live billing activation without explicit authorization"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-12-P01",
+      "canonical_name": "Email",
+      "division_id": "DIV-12",
+      "division_name": "LINGORise",
+      "product_class": "operations",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Operator personas, task boundaries and operational workflows",
+        "Role/permission matrix and dual-control approval paths",
+        "Provider integration and credential custody boundaries",
+        "Audit/event schema, evidence retention and observability plan",
+        "Incident, rollback, backup and recovery runbooks",
+        "Cost, rate-limit, change-control and acceptance model"
+      ],
+      "required_l2_test_design": [
+        "Least-privilege and separation-of-duties tests",
+        "Approval, denial, expiry and audit-trail tests",
+        "Provider outage, timeout and retry tests",
+        "Backup/restore and rollback exercises",
+        "Secret redaction and data-retention tests",
+        "Cost/rate-limit guardrail tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-12-P02",
+      "canonical_name": "DNS",
+      "division_id": "DIV-12",
+      "division_name": "LINGORise",
+      "product_class": "operations",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Operator personas, task boundaries and operational workflows",
+        "Role/permission matrix and dual-control approval paths",
+        "Provider integration and credential custody boundaries",
+        "Audit/event schema, evidence retention and observability plan",
+        "Incident, rollback, backup and recovery runbooks",
+        "Cost, rate-limit, change-control and acceptance model"
+      ],
+      "required_l2_test_design": [
+        "Least-privilege and separation-of-duties tests",
+        "Approval, denial, expiry and audit-trail tests",
+        "Provider outage, timeout and retry tests",
+        "Backup/restore and rollback exercises",
+        "Secret redaction and data-retention tests",
+        "Cost/rate-limit guardrail tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-12-P03",
+      "canonical_name": "Marketing",
+      "division_id": "DIV-12",
+      "division_name": "LINGORise",
+      "product_class": "operations",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Operator personas, task boundaries and operational workflows",
+        "Role/permission matrix and dual-control approval paths",
+        "Provider integration and credential custody boundaries",
+        "Audit/event schema, evidence retention and observability plan",
+        "Incident, rollback, backup and recovery runbooks",
+        "Cost, rate-limit, change-control and acceptance model"
+      ],
+      "required_l2_test_design": [
+        "Least-privilege and separation-of-duties tests",
+        "Approval, denial, expiry and audit-trail tests",
+        "Provider outage, timeout and retry tests",
+        "Backup/restore and rollback exercises",
+        "Secret redaction and data-retention tests",
+        "Cost/rate-limit guardrail tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-12-P04",
+      "canonical_name": "Operations command center",
+      "division_id": "DIV-12",
+      "division_name": "LINGORise",
+      "product_class": "operations",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Operator personas, task boundaries and operational workflows",
+        "Role/permission matrix and dual-control approval paths",
+        "Provider integration and credential custody boundaries",
+        "Audit/event schema, evidence retention and observability plan",
+        "Incident, rollback, backup and recovery runbooks",
+        "Cost, rate-limit, change-control and acceptance model"
+      ],
+      "required_l2_test_design": [
+        "Least-privilege and separation-of-duties tests",
+        "Approval, denial, expiry and audit-trail tests",
+        "Provider outage, timeout and retry tests",
+        "Backup/restore and rollback exercises",
+        "Secret redaction and data-retention tests",
+        "Cost/rate-limit guardrail tests"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-13-P01",
+      "canonical_name": "Future physical/digital property concepts",
+      "division_id": "DIV-13",
+      "division_name": "LINGO Towers",
+      "product_class": "concept",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Concept brief, intended users and measurable outcomes",
+        "Feasibility, scope boundaries and options analysis",
+        "Operating model, ownership and dependency map",
+        "Location/property/legal/IP constraints where applicable",
+        "Cost bands, funding assumptions and risk register",
+        "Stage-gated prototype and validation plan"
+      ],
+      "required_l2_test_design": [
+        "Assumption and feasibility evidence review",
+        "Stakeholder/user validation plan",
+        "Cost and dependency sensitivity review",
+        "Legal, safety and operational risk review",
+        "Prototype acceptance criteria",
+        "No purchase, lease, construction or public launch without separate authorization"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-14-P01",
+      "canonical_name": "Community",
+      "division_id": "DIV-14",
+      "division_name": "Bridged Gap",
+      "product_class": "program",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Mission, target population, needs and intended outcomes",
+        "Program model, eligibility and beneficiary journey",
+        "Governance, accountable roles and partner responsibilities",
+        "Funding, resource, sustainability and reporting model",
+        "Safeguarding, privacy, consent and referral boundaries",
+        "Measurement framework, operational playbook and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Eligibility and equitable-access tests",
+        "Safeguarding and privacy review",
+        "Partner/role authorization tests",
+        "Outcome metric definitions and reporting validation",
+        "Incident/referral and complaint handling drills",
+        "Funding and operational sustainability review"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-14-P02",
+      "canonical_name": "Support initiatives",
+      "division_id": "DIV-14",
+      "division_name": "Bridged Gap",
+      "product_class": "program",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "NO_PUBLIC_ROUTE_ASSIGNED",
+      "required_l2_deliverables": [
+        "Mission, target population, needs and intended outcomes",
+        "Program model, eligibility and beneficiary journey",
+        "Governance, accountable roles and partner responsibilities",
+        "Funding, resource, sustainability and reporting model",
+        "Safeguarding, privacy, consent and referral boundaries",
+        "Measurement framework, operational playbook and acceptance plan"
+      ],
+      "required_l2_test_design": [
+        "Eligibility and equitable-access tests",
+        "Safeguarding and privacy review",
+        "Partner/role authorization tests",
+        "Outcome metric definitions and reporting validation",
+        "Incident/referral and complaint handling drills",
+        "Funding and operational sustainability review"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-15-P01",
+      "canonical_name": "Demo wallet",
+      "division_id": "DIV-15",
+      "division_name": "Universal Legacy Wallet",
+      "product_class": "financial",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product scope and explicit non-custodial/custodial boundaries",
+        "Ledger account model, double-entry invariants and reconciliation design",
+        "Custody/key management, identity and transaction authorization",
+        "Fraud, sanctions/compliance, disputes and consumer-risk assessment",
+        "Payment/settlement rails, fee model and provider contracts",
+        "Threat model, recovery, audit, test vectors and release controls"
+      ],
+      "required_l2_test_design": [
+        "Double-entry balance and conservation invariants",
+        "Idempotency, concurrency and replay protection",
+        "Reconciliation and exception handling tests",
+        "Custody/key recovery and authorization tests",
+        "Fraud/security/compliance review",
+        "Sandbox-only transaction tests; no live funds, custody or payments without approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-15-P02",
+      "canonical_name": "Future ledger architecture",
+      "division_id": "DIV-15",
+      "division_name": "Universal Legacy Wallet",
+      "product_class": "financial",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product scope and explicit non-custodial/custodial boundaries",
+        "Ledger account model, double-entry invariants and reconciliation design",
+        "Custody/key management, identity and transaction authorization",
+        "Fraud, sanctions/compliance, disputes and consumer-risk assessment",
+        "Payment/settlement rails, fee model and provider contracts",
+        "Threat model, recovery, audit, test vectors and release controls"
+      ],
+      "required_l2_test_design": [
+        "Double-entry balance and conservation invariants",
+        "Idempotency, concurrency and replay protection",
+        "Reconciliation and exception handling tests",
+        "Custody/key recovery and authorization tests",
+        "Fraud/security/compliance review",
+        "Sandbox-only transaction tests; no live funds, custody or payments without approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    },
+    {
+      "product_id": "DIV-15-P03",
+      "canonical_name": "LINGO Coins",
+      "division_id": "DIV-15",
+      "division_name": "Universal Legacy Wallet",
+      "product_class": "financial",
+      "baseline_maturity": "L1_REGISTERED_AND_GOVERNED",
+      "l2_design_state": "NOT_COMPLETE",
+      "source_mapping_state": "CANDIDATE_ONLY_REQUIRES_PROVENANCE",
+      "canonical_route_state": "DIVISION_ROUTE_ONLY_NOT_PRODUCT_ROUTE_VERIFIED",
+      "required_l2_deliverables": [
+        "Product scope and explicit non-custodial/custodial boundaries",
+        "Ledger account model, double-entry invariants and reconciliation design",
+        "Custody/key management, identity and transaction authorization",
+        "Fraud, sanctions/compliance, disputes and consumer-risk assessment",
+        "Payment/settlement rails, fee model and provider contracts",
+        "Threat model, recovery, audit, test vectors and release controls"
+      ],
+      "required_l2_test_design": [
+        "Double-entry balance and conservation invariants",
+        "Idempotency, concurrency and replay protection",
+        "Reconciliation and exception handling tests",
+        "Custody/key recovery and authorization tests",
+        "Fraud/security/compliance review",
+        "Sandbox-only transaction tests; no live funds, custody or payments without approval"
+      ],
+      "blocking_inputs": [
+        "Confirm product owner and intended customer outcome",
+        "Reconcile existing specs, assets, decisions and IP rights",
+        "Verify canonical repository/branch/commit or approved concept record",
+        "Approve product-specific scope, UX and architecture",
+        "Complete product-specific API/data/security and acceptance decisions"
+      ],
+      "next_action": "Perform product-specific discovery and source reconciliation; do not promote maturity until all L2 artifacts are approved."
+    }
+  ],
+  "global_blockers": [
+    "Product-specific ownership and repository provenance are not yet established for all 62 records.",
+    "Existing product materials must be reconciled before new requirements are invented or duplicated.",
+    "GitHub Actions job initialization/execution evidence is unavailable on the latest exact-head runs.",
+    "No independent reviewer has accepted the product-specific L2 packets."
+  ],
+  "protected_states": {
+    "acceptance": "NOT_ACCEPTED",
+    "authorization": "NOT_AUTHORIZED",
+    "release": "PROTECTED_HOLD"
+  },
+  "not_authorized": [
+    "Production deployment",
+    "DNS or route mutation",
+    "Cloudflare Worker/Pages promotion",
+    "G02 runner activation",
+    "Secrets or identity changes",
+    "Database migrations",
+    "Live payments, custody or billing",
+    "App-store submissions",
+    "Paid infrastructure or vendor commitments"
+  ]
+}
