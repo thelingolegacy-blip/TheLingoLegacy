@@ -81,7 +81,7 @@ Scores are illustrative local demo points. Production scoring and progression re
 - Invalid length and unknown words are rejected without consuming an attempt.
 - Duplicate-letter feedback is frequency-aware.
 - Correct answer ends the round; six failed attempts reveal the answer and end the round.
-- Restart creates a new round and resets local score.
+- Next Round creates a new puzzle while cumulative session points remain; reloading the page resets the local session.
 - Keyboard and touch interactions work.
 - Layout remains usable on narrow mobile and desktop widths.
 - Virtual-only/no-cash-value disclosure remains visible.
