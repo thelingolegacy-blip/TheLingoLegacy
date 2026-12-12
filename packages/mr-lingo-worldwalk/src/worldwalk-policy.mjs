@@ -112,7 +112,7 @@ export function authorizeWorldWalkAction({
 
   if (mode === WORLDWALK_AUTONOMY.ACCESSIBILITY_ASSIST) {
     if (consent.accessibilityAssist !== true) return deny('accessibility_assist_not_enabled');
-    if (!grant.accessibility === true) return deny('accessibility_grant_required');
+    if (grant.accessibility !== true) return deny('accessibility_grant_required');
     if (!SAFE_SESSION_KINDS.has(action.kind) || action.reversible !== true || action.risk === 'critical') {
       return deny('action_not_eligible_for_accessibility_assist');
     }
