@@ -1,6 +1,6 @@
 # LINGO TV + AITV Community Hub — API Contract v1 (staging proposal)
 
-**Status:** Contract proposal for review; not an implemented or deployed service.  
+**Status:** Contract plus isolated handler candidate committed for review; not wired into the canonical Worker or deployed.  
 **Authority:** ADR-003 — Firebase Authentication with Supabase PostgreSQL.  
 **Release posture:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.  
 **Scope:** Flutter client integration, TV schedule/feed reads, voting, and LingoBus ticketed realtime.
