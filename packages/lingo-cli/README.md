@@ -34,7 +34,7 @@ The extension launcher is `gh-lingo` at the repository root and delegates to the
 
 ## Commands
 
-`init`, `status`, `doctor`, `repair`, `github`, `g02`, `cloudflare`, `supabase`, `verify`, `report`, `release`.
+`init`, `status`, `doctor`, `repair`, `github`, `g02`, `cloudflare`, `supabase`, `liquidators`, `verify`, `report`, `release`.\n\nThe `liquidators` diagnostic recognizes the Bots, Workers, Hosts, and Supervisors role map. It reports whether `LINGO_LIQUIDATORS_URL` and `LINGO_LIQUIDATORS_TOKEN` are present without displaying secrets. It does not claim runtime connectivity or start/assign agents.
 
 ## Safety contract
 
