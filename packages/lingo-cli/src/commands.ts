@@ -7,7 +7,8 @@ const configPath = resolve(process.cwd(), ".lingo/config.json");
 const defaults: Config = {
   organization: "thelingolegacy-blip",
   repositories: { core: "thelingolegacy-blip/TheLingoLegacy", web: "thelingolegacy-blip/TheLingoLegacy-Web", enterprise: "thelingolegacy-blip/Lingo-enterprise" },
-  g02Workflow: "lingo-legacy-g02"
+  g02Workflow: "lingo-legacy-g02",
+  liquidators: { roles: ["bots", "workers", "hosts", "supervisors"], adapter: "external-agent-runtime" }
 };
 function readConfig(): Config {
   if (!existsSync(configPath)) return defaults;
@@ -33,7 +34,8 @@ function help() {
     "  github     Pass arguments directly to gh (example: lingo github pr list)",
     "  g02        Inspect recent G02 workflow runs; never dispatches or enables runners",
     "  cloudflare Check Wrangler availability and authentication status",
-    "  supabase   Check Supabase CLI availability and local project status",\n    "  liquidators Inspect LINGO LIQUIDATORS role map and adapter readiness",
+    "  supabase   Check Supabase CLI availability and local project status",
+    "  liquidators Inspect LINGO LIQUIDATORS role map and adapter readiness",
     "  verify     Run local package build/tests and governance checks",
     "  report     Print a timestamped JSON diagnostic report",
     "  release    Evaluate release gates; never deploys or changes production",
@@ -146,7 +148,8 @@ export async function run(command: string, args: string[]) {
     case "github": await github(args); break;
     case "g02": await g02(); break;
     case "cloudflare": await cloudflare(); break;
-    case "supabase": await supabase(); break;\n    case "liquidators": await liquidators(args); break;
+    case "supabase": await supabase(); break;
+    case "liquidators": await liquidators(args); break;
     case "verify": await verify(); break;
     case "report": await report(); break;
     case "release": await release(); break;
