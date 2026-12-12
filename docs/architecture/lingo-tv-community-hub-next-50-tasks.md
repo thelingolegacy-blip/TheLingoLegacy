@@ -4,9 +4,9 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client implementation SHA:** `44a8c4eaf3c7054d6e2443744bd0b58271812c39` (PR #816); the current branch head at this review is `cfb92e7dc12f2f6cf34e06eac6ad1a65ebc43ffc` after documentation-only follow-ups.  
-**Latest security branch SHA:** `1706254b7b8f115464887508c80018bb4f180f76` (PR #818; the latest follow-up is documentation-only).  
-**Latest evidence:** PR #816 exact-head runs on `44a8c4eaf3c7054d6e2443744bd0b58271812c39` include Hosted Runner Admission Smoke `49010021763`, Flutter staging validation `49010021820`, isolated runner probe `49010021729`, and Flutter Offline Preview `49010021917`; their jobs all report `runner_id: 0`, empty `runner_name`, and zero steps. `LINGObundle Validation` `49010023423` is `startup_failure`. PR #818 latest Worker Route Security run `49009770033` failed before steps. No source test/build pass or source test failure is established.
+**Latest client implementation SHA:** `b947c36517889f2dcf238c98fb104f90f18b8065` (WSS/API-origin binding); latest test/source follow-up SHA: `1904af0ae9e158f4abf7b42155047c0ff188b588`.  
+**Latest security implementation SHA:** `1706254b7b8f115464887508c80018bb4f180f76`.  
+**Latest exact-head evidence:** PR #816 on SHA `1904af0ae9e158f4abf7b42155047c0ff188b588`: Hosted Runner Admission Smoke `49010625831`, Flutter validation `49010625921`, and Isolated Hosted Runner Probe `49010625956` all fail with zero steps, `runner_id: 0`, and empty `runner_name`. `LINGObundle Validation` `49010627127` is `startup_failure`. PR #818 Worker Route Security remains blocked before steps on its latest inspected head. No Flutter/Dart or current Node CI pass/fail from executed test steps is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
 ## G01 repository protection observation
@@ -80,7 +80,7 @@ Read-only GitHub inspection on 2026-12-12 found:
 
 37. **Partially implemented—unverified** — Handler gates ticket issuance behind G05, rate limits, binds verified UID, staging environment, `lingo-bus` audience, approved browser origin/native-app marker, allowed event scopes, and a maximum 60-second lifetime. Atomic single-use ticket store and security review remain open.
 38. **Blocked** — Cloudflare inventory found only the existing SAAAE staging ControlSession namespace and no LingoBus namespace. Do not repurpose the SAAAE namespace; an isolated LingoBus DO requires a separate staging design and approval.
-39. **Partially implemented—unverified (client only)** — Flutter client enforces WSS, ticket format, 64 KiB text-frame limit, event allow-list, payload shape, and timestamp validation. Reconnect backoff is capped at 30 seconds and resets only after a 60-second stable session. Server-side origin, authorization, rate limits, replay protection, and publication remain open.
+39. **Partially implemented—unverified (client only)** — Flutter client enforces WSS, ticket format, 64 KiB text-frame limit, event allow-list, payload shape, and timestamp validation. WSS host, port and exact /bus path are bound to the configured HTTPS API origin to prevent ticket exfiltration to a different host. Reconnect backoff is capped at 30 seconds and resets only after a 60-second stable session. Server-side origin, authorization, rate limits, replay protection, and publication remain open.
 40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
 41. **Partially implemented—unverified** — Twenty-three isolated handler tests cover G05, identity, signed Supabase role claim, account-state, SAAAE denial, vote idempotency delegation, ticket issuance/expiry, origin, rate-limit failure, malformed/oversized payloads, and preflight. Real Durable Object replay, reconnect-storm, authorization, quota, and cross-isolate tests remain open.
 
@@ -98,6 +98,14 @@ Read-only GitHub inspection on 2026-12-12 found:
 48. **Blocked** — Perform a restore rehearsal after a verified backup and isolated staging database are available; record recovery time, recovery point, and evidence.
 49. **Open** — Obtain independent G01–G05 review against the exact candidate SHA, including security, observability, rollback, and evidence completeness.
 50. **Blocked** — Keep PR #816 draft and all production controls locked until G02 is proven, all gates are accepted, rollback is rehearsed, and explicit human release authorization is separately recorded.
+
+## Dependency and platform compatibility audit — 2026-12-12
+
+- The current toolchain pin is Flutter 3.50.3 / Dart 3.14.3. The repository's current package constraints remain older major/minor lines: firebase_core ^2.24.0, firebase_auth ^4.17.8, cloud_firestore ^4.15.8, http ^1.2.2, web_socket_channel ^3.0.1, video_player ^2.9.2, and flutter_lints ^3.0.0.
+- The current FlutterFire BoM 5.2.0 lists firebase_core 5.2.0, firebase_auth 7.1.0, and cloud_firestore 7.2.0, with Dart ^3.12.0 and Flutter >=3.44.0; the pinned toolchain satisfies those minimums. Dependency upgrades still require a coordinated resolution and API/test review. Source: https://firebase.google.com/support/release-notes/flutter
+- http 1.7.0, web_socket_channel 3.0.3, and flutter_lints 6.0.0 are current package releases surfaced by pub.dev. No lockfile or successful dependency resolution is present, so no package update is accepted yet. Sources: https://pub.dev/packages/http ; https://pub.dev/packages/web_socket_channel ; https://pub.dev/packages/flutter_lints
+- video_player 2.14.1 includes a late-position-update-after-dispose fix and declares Android SDK 24+ / iOS 13+ support. The current Android project explicitly preserves minSdk = 21; upgrading video_player without a platform-floor decision would silently drop Android 21–23 compatibility. Keep the current constraint until the owner accepts either the existing device floor or a reviewed increase to API 24. Sources: https://pub.dev/packages/video_player/changelog ; https://pub.dev/packages/video_player
+- Flutter/Dart are not installed in the current execution container, pubspec.lock is absent, and hosted runner jobs have no assigned runner. Do not fabricate a lockfile. Resolve dependencies and generate/commit the lockfile only on an actual Flutter runner, then review the full dependency diff and platform builds.
 
 ## Non-negotiable controls
 
