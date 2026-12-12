@@ -8,38 +8,41 @@ import 'package:lingo_legacy/services/lingo_api_client.dart';
 
 void main() {
   group('LingoApiClient', () {
-    test('refuses to run without an explicitly configured API origin', () async {
-      final api = LingoApiClient(tokenProvider: () async => 'test-token');
-      await expectLater(
-        api.fetchCommunityFeed(),
-        throwsA(isA<LingoApiException>()),
-      );
-      api.close();
-    });
+    test(
+      'refuses to run without an explicitly configured API origin',
+      () async {
+        final api = LingoApiClient(tokenProvider: () async => 'test-token');
+        await expectLater(
+          api.fetchCommunityFeed(),
+          throwsA(isA<LingoApiException>()),
+        );
+        api.close();
+      },
+    );
 
     test(
       'rejects plaintext HTTP API origins before sending credentials',
       () async {
-      var tokenRequested = false;
-      var requestCount = 0;
-      final api = LingoApiClient(
-        baseUri: Uri.parse('http://staging-api.example.test'),
-        tokenProvider: () async {
-          tokenRequested = true;
-          return 'test-token';
-        },
-        client: MockClient((request) async {
-          requestCount += 1;
-          return http.Response('{\"submissions\":[]}', 200);
-        }),
-      );
+        var tokenRequested = false;
+        var requestCount = 0;
+        final api = LingoApiClient(
+          baseUri: Uri.parse('http://staging-api.example.test'),
+          tokenProvider: () async {
+            tokenRequested = true;
+            return 'test-token';
+          },
+          client: MockClient((request) async {
+            requestCount += 1;
+            return http.Response('{"submissions":[]}', 200);
+          }),
+        );
 
-      await expectLater(
-        api.fetchCommunityFeed(),
-        throwsA(isA<LingoApiException>()),
-      );
-      expect(tokenRequested, isFalse);
-      expect(requestCount, 0);
+        await expectLater(
+          api.fetchCommunityFeed(),
+          throwsA(isA<LingoApiException>()),
+        );
+        expect(tokenRequested, isFalse);
+        expect(requestCount, 0);
         api.close();
       },
     );
