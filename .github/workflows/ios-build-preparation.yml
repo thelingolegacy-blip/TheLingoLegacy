@@ -67,7 +67,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/lingo-ios-template"
           flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-ios-template"
           mkdir -p ios
           cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
