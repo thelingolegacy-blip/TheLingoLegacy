@@ -103,6 +103,8 @@ class LingoApiClient {
     Map<String, String>? additionalHeaders,
   }) async {
     if (!baseUri.hasAuthority ||
+        baseUri.host.isEmpty ||
+        (baseUri.path.isNotEmpty && baseUri.path != '/') ||
         baseUri.scheme != 'https' ||
         baseUri.userInfo.isNotEmpty ||
         baseUri.hasQuery ||
