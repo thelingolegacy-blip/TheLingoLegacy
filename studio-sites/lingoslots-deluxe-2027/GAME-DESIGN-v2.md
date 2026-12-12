@@ -21,7 +21,7 @@ A premium, television-game-show-inspired word challenge presented through five a
 6. Reveal position-aware feedback: green = exact position; gold = present elsewhere; gray = absent, accounting for duplicate-letter frequency.
 7. Continue for up to six attempts.
 8. Complete the word or see the answer after the final attempt.
-9. Earn a skill-based score and non-monetary XP for completion, accuracy and attempts used.
+9. Earn local skill-based points for completion, accuracy and attempts used. Persistent XP/achievement progression is a later, server-backed feature.
 10. Start another round or exit.
 
 ## Modes (planned)
