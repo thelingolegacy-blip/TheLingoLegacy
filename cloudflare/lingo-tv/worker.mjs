@@ -95,9 +95,6 @@ async function recordAudit(env, actorId, type, resourceType, resourceId, decisio
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(crypto.randomUUID(), actorId ?? null, type, resourceType, resourceId, decision, correlationId, JSON.stringify(details)).run();
 }
-function requireStaging(env) {
-  return env.DEPLOYMENT_ENV === 'staging' && env.TV_NETWORK_ENABLED === 'true' && env.EMERGENCY_LOCK !== 'true';
-}
 async function upload(request, env) {
   const auth = await resolveActor(request, env, 'tv:upload');
   if (auth.error) return auth.error;
@@ -182,11 +179,39 @@ async function nextSegment(request, env) {
   const channelId = new URL(request.url).searchParams.get('channel') || 'ch-indie-rotation';
   if (!/^[a-z0-9-]{3,64}$/.test(channelId)) return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
   if (!env.BROADCAST_COORDINATOR) return fail('SCHEDULER_UNAVAILABLE', 503, 'Broadcast scheduler is not configured.');
+  const geoZip = String(request.headers.get('CF-Postal-Code') || '').replace(/[^0-9]/g, '').slice(0, 10) || null;
   const id = env.BROADCAST_COORDINATOR.idFromName(channelId);
   return env.BROADCAST_COORDINATOR.get(id).fetch('https://broadcast.internal/claim', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ channelId }),
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ channelId, geoZip }),
   });
 }
+async function acknowledgeDelivery(request, env) {
+  const auth = await resolveActor(request, env, 'tv:delivery:write');
+  if (auth.error) return auth.error;
+  const parsed = await readJson(request, 4096);
+  if (parsed.error) return parsed.error;
+  const claimId = parsed.value.claim_id;
+  if (typeof claimId !== 'string' || !/^[0-9a-f-]{36}$/i.test(claimId)) return fail('INVALID_CLAIM', 400, 'A valid claim_id is required.');
+  const claim = await env.DB.prepare("SELECT claim_id, channel_id, submission_id, ad_id, status, expires_at FROM broadcast_claims WHERE claim_id = ?").bind(claimId).first();
+  if (!claim) return fail('CLAIM_NOT_FOUND', 404, 'Broadcast claim was not found.');
+  if (claim.status !== 'LEASED' || claim.expires_at < Math.floor(Date.now() / 1000)) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim is no longer eligible for delivery acknowledgement.');
+  const deliveryId = crypto.randomUUID();
+  try {
+    await env.DB.batch([
+      env.DB.prepare("UPDATE broadcast_claims SET status = 'DELIVERED' WHERE claim_id = ? AND status = 'LEASED' AND expires_at >= unixepoch()").bind(claimId),
+      env.DB.prepare("UPDATE rotation_queue SET plays_remaining = CASE WHEN plays_remaining > 0 THEN plays_remaining - 1 ELSE 0 END, last_played_at = unixepoch() WHERE submission_id = (SELECT submission_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED')").bind(claimId),
+      env.DB.prepare("UPDATE sponsored_ads SET impressions_delivered = impressions_delivered + 1 WHERE ad_id = (SELECT ad_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED') AND impressions_delivered < impressions_purchased").bind(claimId),
+      env.DB.prepare("INSERT INTO delivery_events (delivery_id, claim_id, channel_id, submission_id, ad_id) SELECT ?, claim_id, channel_id, submission_id, ad_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED'").bind(deliveryId, claimId),
+    ]);
+  } catch {
+    return fail('DELIVERY_ALREADY_RECORDED', 409, 'Delivery was already recorded or the claim expired.');
+  }
+  const doId = env.BROADCAST_COORDINATOR?.idFromName(claim.channel_id);
+  if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', body: JSON.stringify({ claimId }) }).catch(() => {});
+  await recordAudit(env, auth.actor.principalId, 'BROADCAST_DELIVERED', 'broadcast_claim', claimId, 'ALLOW', crypto.randomUUID(), { channelId: claim.channel_id, submissionId: claim.submission_id, adId: claim.ad_id });
+  return response({ ok: true, delivery_id: deliveryId, claim_id: claimId, status: 'DELIVERED' });
+}
+
 async function handle(request, env) {
   if (!isStagingEnabled(env)) return fail('TV_NETWORK_LOCKED', 423, 'LINGO TV staging API is disabled or locked.');
   if (!env.DB) return fail('DATABASE_UNAVAILABLE', 503, 'Staging D1 is not configured.');
@@ -196,6 +221,7 @@ async function handle(request, env) {
     return response({ ok: true, channels: results ?? [] });
   }
   if (request.method === 'GET' && path === '/api/tv/next-segment') return nextSegment(request, env);
+  if (request.method === 'POST' && path === '/api/tv/delivery') return acknowledgeDelivery(request, env);
   if (request.method === 'POST' && path === '/api/tv/uploads') return upload(request, env);
   if (request.method === 'POST' && path === '/api/tv/submissions') return submit(request, env);
   if (request.method === 'GET' && path === '/api/hub/feed') return feed(env);
@@ -206,7 +232,18 @@ async function handle(request, env) {
 export class BroadcastCoordinator {
   constructor(state, env) { this.state = state; this.env = env; }
   async fetch(request) {
-    if (request.method !== 'POST' || new URL(request.url).pathname !== '/claim') return fail('NOT_FOUND', 404, 'Route not found.');
+    const path = new URL(request.url).pathname;
+    if (request.method === 'POST' && path === '/release') {
+      const body = await readJson(request, 2048);
+      if (body.error) return body.error;
+      const claimId = body.value.claimId;
+      return this.state.storage.transaction(async (txn) => {
+        const lease = await txn.get('lease:' + this.env.CHANNEL_ID);
+        if (lease?.claimId === claimId) await txn.delete('lease:' + this.env.CHANNEL_ID);
+        return response({ ok: true });
+      });
+    }
+    if (request.method !== 'POST' || path !== '/claim') return fail('NOT_FOUND', 404, 'Route not found.');
     if (!isStagingEnabled(this.env)) return fail('TV_NETWORK_LOCKED', 423, 'Broadcast scheduler is locked.');
     if (!this.env.DB) return fail('DATABASE_UNAVAILABLE', 503, 'Staging D1 is not configured.');
     const body = await readJson(request, 2048);
@@ -227,14 +264,23 @@ export class BroadcastCoordinator {
           AND s.submission_status = 'ACTIVE' AND a.moderation_status = 'APPROVED' AND a.rights_status = 'APPROVED'
         ORDER BY q.rotation_weight DESC, COALESCE(q.last_played_at, 0) ASC, q.submission_id ASC LIMIT 1`).bind(channelId).first();
       if (!candidate) return fail('NO_APPROVED_CONTENT', 404, 'No approved broadcast content is currently available.');
+      const ad = await this.env.DB.prepare(`SELECT ad_id, sponsor_name, campaign_title, slot_tier
+        FROM sponsored_ads
+        WHERE campaign_status = 'ACTIVE'
+          AND payment_status IN ('NOT_REQUIRED','VERIFIED')
+          AND impressions_delivered < impressions_purchased
+          AND (target_genre IS NULL OR target_genre = (SELECT genre FROM tv_channels WHERE channel_id = ?))
+          AND (target_geo_zip IS NULL OR target_geo_zip = ?)
+        ORDER BY CASE slot_tier WHEN 'TAKEOVER' THEN 1 WHEN 'PRIMETIME' THEN 2 ELSE 3 END, ad_id ASC
+        LIMIT 1`).bind(channelId, body.value.geoZip ?? '').first();
       const claimId = crypto.randomUUID();
       const expiresAt = now + 90_000;
-      await this.env.DB.prepare(`INSERT INTO broadcast_claims (claim_id, channel_id, submission_id, status, expires_at)
-        VALUES (?, ?, ?, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, Math.floor(expiresAt / 1000)).run();
+      await this.env.DB.prepare(`INSERT INTO broadcast_claims (claim_id, channel_id, submission_id, ad_id, status, expires_at)
+        VALUES (?, ?, ?, ?, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, ad?.ad_id ?? null, Math.floor(expiresAt / 1000)).run();
       await txn.put(leaseKey, { claimId, expiresAt });
       return response({ ok: true, claim_id: claimId, channel_id: channelId, asset_id: candidate.asset_id,
         title: candidate.title, media_type: candidate.media_type, playback_url: null,
-        playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
+        sponsored_break: ad ?? null, playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
     });
   }
 }
