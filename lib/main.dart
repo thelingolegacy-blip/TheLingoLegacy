@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'features/lingo_tv/lingo_tv_hub.dart';
+import 'screens/lingo_tv_hub_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'firebase/firebase_configuration.dart';
@@ -291,7 +291,7 @@ class _UniverseHomeState extends State<UniverseHome> {
   void _openDestination(Destination d) {
     if (d.title == 'LINGO TV') {
       Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) => const LingoTvHub(),
+        builder: (_) => const LingoTvHubScreen(),
       ));
       return;
     }
