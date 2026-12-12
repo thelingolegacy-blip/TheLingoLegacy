@@ -32,13 +32,14 @@
 - PR #792 — [hosted CI action-policy repair](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/792): merged. This removes selected external action dependencies from the CLI/Forge smoke workflows; it does not repair billing restrictions or all other workflows.
 - PR #793 — [iOS build preparation](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/793): open draft. Head `372aa6d9b45d54c45ff4bae1761038f68b294b36`.
 - iOS workflow run: [48931724477](https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48931724477). Conclusion: failure. Job `150495359485` exists, but the job API returned no step records; logs could not be retrieved; artifacts list was empty. Therefore the macOS/Xcode/Flutter build steps are NOT VERIFIED as executed.
+- Other workflows triggered by the same PR head also concluded failure: #48931724493 (Core CI), #48931724499 (Crimson Smoke UI), #48931724580 (Forge bootstrap), and #48931724495 (Firebase/Flutter staging). No causal attribution is made where step logs/annotations are unavailable.
 
 ### Web repository
 - Current main ref: `8feab49af0d996e91d0e1cc4736f6957d1805524`.
 - PR #72 — [preview smoke test and regression script repair](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/72): open draft. Head `6e928d5a1416257ebc69a1a52200914cb6d3d85b`.
 - PR #72 workflow run [48931986656](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/actions/runs/48931986656): `startup_failure`; job list empty; no artifacts. This is an admission failure, not an executed test result.
-- PR #73 — [native checkout / action-policy repair](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/73): open draft. It removes marketplace actions from the PR-triggered DX360, Jekyll, execution staging, Forge, staging, runner-gate, studio, and verify workflows. Its new head was not yet associated with any workflow run at the time of this update.
-- PR #73's runner gate deliberately reports `BLOCKED_NO_ALLOWED_ARTIFACT_UPLOADER`; it must not certify the hosted runner without a retrievable artifact. Manual-only workflows still include external actions and need separate review.
+- PR #73 — [native checkout / action-policy repair](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/73): open draft. Latest branch commit `2aa601e9412713d158faa8d214b05a1a3bee92c1`. It removes marketplace actions from the PR-triggered DX360, Jekyll, execution staging, Forge, staging, runner-gate, studio, and verify workflows. No workflow run was returned for its latest head at the time of this update.
+- PR #73's runner gate deliberately reports `BLOCKED_NO_ALLOWED_ARTIFACT_UPLOADER` and is manual-dispatch only; it must not certify the hosted runner without a retrievable artifact. Manual-only SLSA and isolated-preflight workflows still include external actions and need separate review.
 - Source defects observed on Web main:
   1. `scripts/preview-smoke-test.mjs` contains two incompatible implementations concatenated together, including an incomplete route declaration and duplicate declarations.
   2. `package.json` declares `scripts.test` twice; JSON parsing silently selects the later value, which omits the LINGOzap preview suite.
@@ -68,6 +69,8 @@
 - No production secrets, DNS, Worker routes, Firebase project settings, Supabase schema, or financial configuration were changed during this inspection.
 
 ## CI admission diagnosis
+
+The Web PR #72 run [48931986656](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/actions/runs/48931986656) is explicitly `startup_failure`, with an empty job list and no artifacts. The Web PR #73 source repair addresses the observed action ownership pattern in PR-triggered workflows, but has not yet executed on a hosted runner.
 
 Two previously observed admission blockers remain distinct:
 1. **Actions ownership allow-list:** workflows using GitHub-owned actions such as checkout/setup/upload may be rejected when policy permits only actions owned by thelingolegacy-blip. PR #792 repairs selected workflows only; the Web repository still has multiple workflows using GitHub-owned actions.
