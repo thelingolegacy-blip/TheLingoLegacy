@@ -404,7 +404,7 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
                     style: const TextStyle(color: _muted, fontSize: 12)),
                 const Spacer(),
                 OutlinedButton.icon(
-                  onPressed: _voting ? null : () => _vote(item),
+                  onPressed: _voting || item.status != 'APPROVED' ? null : () => _vote(item),
                   icon: const Icon(Icons.thumb_up_alt_outlined, size: 16),
                   label: const Text('Vote'),
                 ),
