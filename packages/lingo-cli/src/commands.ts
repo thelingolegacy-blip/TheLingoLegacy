@@ -11,7 +11,8 @@ const defaults: Config = {
 };
 function readConfig(): Config {
   if (!existsSync(configPath)) return defaults;
-  return { ...defaults, ...JSON.parse(readFileSync(configPath, "utf8")) } as Config;
+  const loaded = JSON.parse(readFileSync(configPath, "utf8")) as Partial<Config>;
+  return { ...defaults, ...loaded, repositories: { ...defaults.repositories, ...loaded.repositories }, liquidators: { ...defaults.liquidators, ...loaded.liquidators } };
 }
 function cmd(bin: string, args: string[], allowFailure = false): string {
   const result = spawnSync(bin, args, { encoding: "utf8", stdio: ["inherit", "pipe", "pipe"] });
