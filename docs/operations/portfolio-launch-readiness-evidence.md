@@ -46,6 +46,34 @@
 - PR #72 proposes a single fail-closed preview test and one consolidated test command. Its first workflow run failed at startup before any job was created; source changes are not test-accepted.
 - Web `package-lock.json` is present (lockfileVersion 3); do not report the Web repository as missing a lockfile.
 
+
+## Repository portfolio inventory — metadata-only reconciliation
+
+A GitHub repository listing exposed several overlapping names and empty shells. Repository size is metadata, not a measure of completeness, and no product is accepted based on repository existence alone.
+
+| Repository | GitHub size metadata | Initial disposition |
+|---|---:|---|
+| `TheLingoLegacy` | 10,077 | Canonical Core candidate; active source and governance. |
+| `TheLingoLegacy-Web` | 6,307 | Active Web application repository; source repair PRs open. |
+| `LINGO_LEGACY_HQ` | 576 | Significant HQ source; needs canonical ownership and integration mapping. |
+| `Lingo-enterprise` | 377 | Enterprise source; needs canonical architecture, build, and release reconciliation. |
+| `THATS-MY-LINGO` | 201 | Non-empty game repository; needs product-level code and release reconciliation. |
+| `Spades-is-my_Lingo` | 192 | Non-empty Spades repository; needs product-level code and release reconciliation. |
+| `thelingolegacy-hub` | 95 | Hub repository; default branch name is nonstandard and needs branch/governance review. |
+| `LingoLegacy-MasterBlueprint` | 62 | Blueprint repository; reconcile against current Core registry. |
+| `Lingofi-core` | 43 | Financial product source; remains subject to financial/security/compliance gates. |
+| `Loyaltylaneapparel` | 37 | Apparel source; reconcile with the separate Loyalty Lane business boundary. |
+| `-the-lingo-legacy-master` | 5 | Small master/placeholder repository; canonical status unknown. |
+| `thats_my_lingo_app` | 0 | Empty repository shell. |
+| `lingo_backend` | 0 | Empty repository shell. |
+| `lingo_website` | 0 | Empty repository shell. |
+| `lingo_admin_console` | 1 | Near-empty repository shell. |
+| `Spades_is_my-lingo` | 0 | Empty duplicate-name shell. |
+| `Tv-os` | 0 | Empty platform shell. |
+| `Games` | 0 | Empty portfolio shell. |
+
+**Required reconciliation:** designate one canonical repository per product; map aliases/duplicates to it; record default branch, source owner, build system, deployment target, product ID, and evidence pointer; then archive or redirect only after review. Do not delete or overwrite repositories as part of this inventory.
+
 ## Mobile build preparation
 
 ### Flutter / iOS
