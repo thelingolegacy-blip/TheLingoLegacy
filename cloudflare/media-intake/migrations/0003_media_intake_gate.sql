@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS media_moderation_cases (
   owner_principal_id TEXT NOT NULL,
   case_status TEXT NOT NULL DEFAULT 'OPEN' CHECK (case_status IN ('OPEN','IN_REVIEW','APPROVED','REJECTED','ESCALATED','WITHDRAWN')),
   automated_safety_status TEXT NOT NULL DEFAULT 'UNVERIFIED' CHECK (automated_safety_status IN ('SAFE','REVIEW_REQUIRED','BLOCKED','UNVERIFIED')),
+  child_safety_status TEXT NOT NULL DEFAULT 'UNVERIFIED' CHECK (child_safety_status IN ('CLEAR','BLOCKED','UNVERIFIED')),
   rights_status TEXT NOT NULL DEFAULT 'UNVERIFIED' CHECK (rights_status IN ('VERIFIED','REJECTED','UNVERIFIED')),
   reviewer_principal_id TEXT,
   reviewer_reason_code TEXT,
