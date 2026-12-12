@@ -65,3 +65,63 @@ For each entry, record:
 ## Exit criteria
 
 Identity reconciliation is complete only when every entry has an approved canonical ID, entity type, parent/division, authoritative source and accountable owner role, with conflicts resolved or explicitly retained as blocked decisions. No rename, merge, split, public route or release follows from this document alone.
+
+
+## 44-entry source-alignment pass — 2026-12-12
+
+**Method:** Read-only comparison against Core `README.md`, `docs/master-program/PORTFOLIO-PLAN-CROSSWALK-AND-DECISION-REGISTER.md` and `docs/master-program/PORTFOLIO-DOMAIN-MASTER-PLAN-PACKETS.md` on the PR's `main` base snapshot (`cf49678572ddcf69d50608926119e9b2212dac62`). This is a source-alignment inventory, not a creator-approved rename, entity classification, ownership assignment or route authorization.
+
+| # | Preserved LINGO EVOLVE initiative identity | Existing source alignment | Reconciliation disposition |
+|---:|---|---|---|
+| 1 | Dice Shift Hotel | Listed in LINGOlibrary in the supplied portfolio map and publishing domain D08. | Attach the feature concept to the existing title record; preserve publishing/game scope distinction. |
+| 2 | Lingo Lions Eruptions | Games domain D05 identifies “Lingo Eruptions / Lingo Lions” as unresolved title identity. | BLOCKED pending creator decision; do not merge, split or rename. |
+| 3 | Crazy Weasols | Listed under LINGOarcade; D07 covers the arcade title family. | Attach to existing game title inventory and game bible. |
+| 4 | Cashman Lingo Mania | Listed under LINGOslots; D05 defines virtual-credit slot entertainment boundaries. | Attach to existing title; virtual-only, no wagering, cashout or prize redemption. |
+| 5 | Rise of Zavione | Listed under LINGOmedia in Core README. | Attach to existing media/IP record; rights, canon and publication status remain separately evidenced. |
+| 6 | Tricia's Escape | Listed as “Tricias Escape” in Core README; D07 uses “Tricia's Escape”. | Preserve supplied display alias; reconcile punctuation against title canon without creating a second game. |
+| 7 | LINGOarena | Core README explicitly marks this as a superseded historical label. | HISTORICAL / NOT ACTIVE PRODUCT; retain only as a legacy alias unless formally reopened. |
+| 8 | Obsidian Closet & Design | No matching canonical product entry found in the reviewed Core README or domain packets. | UNMAPPED; preserve concept and feature identity; require portfolio decision before assigning a product ID or route. |
+| 9 | Say It Again | Listed under LINGOlibrary; D08 covers publishing/catalog responsibilities. | Attach to existing library title record; distinguish title/IP from reader/catalog features. |
+| 10 | SonicLINGOboom | D12 requires reconciliation of LINGOvox / SOUNDLAUNCH-NEXUSSONICBOOM naming, askLINGO overlap and media ownership. | BLOCKED pending canonical name, scope, rights and owner decision. |
+| 11 | LINGOfi | Not listed in Core README; connectivity/infrastructure work is within D04/D18 boundaries. | UNMAPPED PROPOSAL; compare against LINGOwifi and existing connectivity work; do not assume equivalence or authorize network operations. |
+| 12 | Silly in Philly | Listed under LINGOarcade; D07 names “Silly in Philly: The Streets Run on Loyalty”. | Attach to existing game title; preserve supplied short name as alias pending canon confirmation. |
+| 13 | The Block I Grew Up On | Listed under LINGOlibrary; D08 covers publishing. | Attach to existing title/IP and publishing record; community-memory features need separate consent/provenance controls. |
+| 14 | LINGOproJtec | Not in the Core README product map; D18 covers wearables/device feasibility and physical infrastructure boundaries. | Preserve as R&D/product concept; map to existing wearable specs before implementation. Holographic projection remains feasibility research. |
+| 15 | LINGOarcade | Portfolio architecture uses LINGOarcade as a game realm/division; D07 is its domain plan. | Treat as a parent realm/domain, not a duplicate individual game. Child titles retain their own identities. |
+| 16 | Uhno Lingo U-No | Core README uses “Uhno Lingo U-No”; D05 uses “UhNo Lingo University / U-No”. | BLOCKED pending canonical title, short name and product-vs-mode decision. |
+| 17 | LegacyXclub | Listed as an additional portfolio concept; D15 covers community/LegacyXclub/impact boundaries. | Preserve as a distinct community/club concept; legal structure, eligibility and operating model remain unverified. |
+| 18 | LINGOslots | Core README places individual slot titles under LINGOslots; D05 is the domain authority. | Treat as a game realm/domain, not a duplicate slot title. |
+| 19 | LINGOvoice | Listed under LINGOworld; D04 includes LINGOvoice / LINGOphone telecom boundaries. | Classify as a bounded service candidate within LINGOworld; provider, telecom and emergency-calling obligations remain open. |
+| 20 | LINGOlibrary | Core README identifies LINGOlibrary as a portfolio realm; D08 governs catalog/publishing. | Treat as a parent realm/domain, not a duplicate book or reader product. |
+| 21 | Jersey Shore: The Undead | Listed under LINGOarcade; D07 includes this title family. | Attach to existing game title and canon inventory. |
+| 22 | KottonsCode Children's Book & Audio | D08 covers Kotton's Code publishing catalog; D09 separately governs Kotton's Code IP, Studio and family experience; crosswalk #652 confirms separate responsibilities. | Preserve as a content-line initiative linked to KottonsCode; do not create a second IP or family app before catalog/experience ownership is resolved. |
+| 23 | LINGOmedia | Core README lists LINGOmedia and Rise of Zavione; D12 governs media, LINGOvox and Creator Studio. | Treat as a media realm/domain with rights-aware creator/distribution modules; not a competing catalog or rights authority. |
+| 24 | LINGOsupport | Listed under LINGOworld; D04 defines bounded support service functions. | Classify as a service candidate within LINGOworld; operator, SLA, case data and support process require verification. |
+| 25 | LINGO Rise | No matching entry in the reviewed Core README or domain packets. | UNMAPPED; compare against existing email/DNS/campaign command-center work before assigning a product identity or creating a parallel operations console. |
+| 26 | LINGO LIQUIDATORS | Existing governance describes bounded agent/workforce roles; portfolio crosswalk separates operating centers and financial controls. | Treat as an operating-program/agent-workforce candidate, not an independent financial-liquidation product. No trading, payout or liquidation authority. |
+| 27 | Spades Is My Lingo | D06 is the Spades/card-games domain plan; the Core README places it under LINGOslots. | Attach to existing card-game title record; rules correctness and virtual-only boundaries apply. |
+| 28 | AZORA | Separate AZORA creative-series canon exists; it is not a Core README portfolio realm entry. | Preserve as distinct creative IP and companion experience; maintain its own canon, audience and child-safety gates. |
+| 29 | LINGO Studios | Listed as an additional portfolio concept; D13 consolidates Studio and Enterprise Operations into one governed operating interface. | Classify the specific feature scope as a bounded creator module or operating program; do not create a second control plane. |
+| 30 | LINGOacademy | Not listed in the Core README product map; D16 governs campus/education. | UNMAPPED; reconcile against LINGOcampus and existing curriculum before creating a separate education service. |
+| 31 | Doughboys Oasis | Listed under LINGOarcade; D07 uses “Doughboy's Oasis” while the Core README uses “Doughboys Oasis”. | Preserve alias; confirm apostrophe/title canon against existing game bible. |
+| 32 | KottonsCode | Core README lists KottonsCode under LINGOlibrary; D08 and D09 explicitly separate publishing from IP/Studio/family experience. | Preserve one IP/brand authority with linked publishing and family-experience workstreams; do not collapse them into one undifferentiated app. |
+| 33 | Lingo Coins / Universal Legacy Wallet | Core README lists Universal Legacy Wallet / Lingo Coins as additional concepts; D02 and portfolio crosswalk define shared identity/wallet and separate ledger boundaries. | PLATFORM CAPABILITY candidate; no second wallet, ledger or identity source. Keep virtual, promotional, gift-card, merchant, payment and payroll records separate. |
+| 34 | Loyalty Lane Apparel | Core README places Loyalty Lane Apparel under LINGOlane; crosswalk identifies #650 and separates Apparel from Cycle. D10 governs apparel/design commerce. | Attach to LINGOlane/Apparel authority; keep distinct from Loyalty Lane Cycle and verify supplier/SKU/merchant integrations. |
+| 35 | Lingo City / Legacy Legends | Legacy Legends is listed under LINGOlibrary; Lingo City is not in the Core README product map. | SPLIT DECISION REQUIRED: preserve Legacy Legends as existing library title; keep Lingo City as separate unmapped world/concept until creator decision. |
+| 36 | LINGO Enterprise | Crosswalk D13 consolidates Enterprise Operations, Studio and EMS into one control-plane experience. | Resolve whether this label names the enterprise-facing product surface or operating program; no second control plane or approval ledger. |
+| 37 | LINGO Nexus | Listed as an additional portfolio concept; crosswalk describes Nexus as shared integration/API/event infrastructure. | PLATFORM CAPABILITY candidate; use existing integration authority and avoid duplicate registries, APIs or event control planes. |
+| 38 | Loyalty Lane Cycle | Crosswalk identifies #604/#649/#690 and separates Cycle from Apparel; D11 governs Cycle operations. | Attach to existing Cycle product authority; hubs, machine integrations, rewards and funded ledgers require independent verification. |
+| 39 | LINGOworld | Core README identifies LINGOworld as a service realm containing bounded services. | Treat as a parent realm/domain, not a duplicate individual service or monolithic app. |
+| 40 | askLINGO / LINGOai | Core README lists askLINGO/LINGOai under LINGOworld; D03 is the intelligence platform authority and crosswalk says production facade remains disabled. | Attach to existing AI platform; preserve disabled facade, exact-scope tools and staging/security gates. |
+| 41 | LINGO ID | Core README and D02 identify shared portfolio identity; crosswalk ADR-008 requires one canonical identity contract. | PLATFORM CAPABILITY candidate; one issuer/claims/session authority, no duplicate account product or identity provider. |
+| 42 | LINGObooking | Not listed in Core README; D17 defines travel booking responsibilities and provider/agency boundaries. | UNMAPPED; determine whether this is a planning feature within LINGOtravel or a distinct service before any second booking engine. |
+| 43 | LINGOtravel | Listed under LINGOworld; D04 and D17 govern travel discovery, provider handoff and booking/agency boundaries. | Classify as a bounded service within LINGOworld; do not infer booking, agency or reseller authority without contracts. |
+| 44 | THAT'S MY LINGO | Core README places it under LINGOslots; D05 defines its virtual-credit game boundary and title-specific work. | Attach to existing flagship game authority; retain virtual-credit demo only, with no real-money wagering, cashout or prize redemption. |
+
+### Reconciliation pass outcome
+
+- **44 of 44** supplied initiative identities were enumerated and compared against the reviewed Core README and domain-plan sources.
+- **44 of 44** retain their original initiative display names and feature concepts in the registry.
+- This pass records source alignment and disposition only. It does **not** mark any identity canonical, approve an entity type, assign an owner, verify a repository/runtime/route, or authorize implementation or release.
+- Explicitly unresolved decisions remain open: Lingo Lions/Eruptions; Uhno/UhNo; Tricia's/Tricias; Doughboys/Doughboy's; SonicLINGOboom/LINGOvox/SOUNDLAUNCH-NEXUSSONICBOOM; KottonsCode publishing/IP/family boundaries; Lingo City vs Legacy Legends; LINGO Enterprise/Enterprise Operations; LINGObooking/LINGOtravel; LINGOacademy/LINGOcampus; LINGOfi/LINGOwifi; and unmapped concepts.
+- The next authority step is to inspect the linked domain-specific issues and source inventories, then obtain creator/owner decisions for unresolved names and boundaries. Until then, registry identity and entity-type fields remain pending by design.
