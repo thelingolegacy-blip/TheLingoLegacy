@@ -1,4 +1,4 @@
-# The Lingo ⭐️ Legacy — Master Production Context
+# THE LINGO LEGACY — Master Production Context
 
 **Canonical date:** 2026-08-17  
 **Production authority:** Cloudflare Edge → Next.js origin → Firestore durable truth / Redis cache + telemetry  

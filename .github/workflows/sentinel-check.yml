@@ -27,8 +27,15 @@ jobs:
       FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_STAGING_PROJECT_ID }}
       G02_EVIDENCE_DIR: g02-staging-evidence
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
       - name: Verify staging runner identity
         shell: bash
@@ -70,11 +77,18 @@ jobs:
             exit 1
           fi
 
-      - name: Upload correlated staging evidence
+      - name: Publish evidence manifest without external artifact action
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: g02-staging-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: g02-staging-evidence/
-          if-no-files-found: error
-          retention-days: 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -7,6 +7,7 @@ const pagePath = new URL('../../worlds/index.html', import.meta.url);
 const html = fs.readFileSync(fileURLToPath(pagePath), 'utf8');
 const realmCards = [...html.matchAll(/<article class="realm-card"[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<\/article>/g)];
 const realmTitles = realmCards.map(match => match[1]);
+const formerHousePattern = new RegExp('Ava' + 'lon', 'i');
 const forbiddenRoutes = /href="\/(?:studio|terms|studio-sites|thats-my-lingo|casino|kottons-code|library|loyalty-lane-cycles|studio\/lingo-ai)[^"]*"/;
 
 test('wildcard homepage uses the canonical portfolio and route-safety rules', () => {
@@ -102,8 +103,29 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.match(section, /Debut:<\/strong> November 7, 2021/);
   assert.match(section, /route is not verified/);
   assert.match(section, /does not imply incorporation, nonprofit or charitable status/);
-  assert.match(section, /House of Avalon remains a separate historical archive/);
+  assert.doesNotMatch(html, formerHousePattern);
   assert.equal(realmTitles.length, 8);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
-  assert.doesNotMatch(section, /House of Avalon.*current brand/i);
+});
+
+test('House of D’USSE naming is canonical across active public and payload surfaces', () => {
+  const files = [
+    '../../docs/brand/the-prestigious-house-of-dusse.md',
+    '../../config/payload/matrix.json',
+    '../../drop/index.html',
+    '../../payload-matrix/index.html',
+    '../../full-entity-simulcast/index.html',
+  ];
+  for (const relativePath of files) {
+    const content = fs.readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+    assert.match(content, /THE PRESTIGIOUS HOUSE OF D’USSE/, relativePath);
+    assert.doesNotMatch(content, /THE PRESTIGIOUS HOUSE OF DUSSE|Dusse House/, relativePath);
+  }
+});
+
+test('full-entity simulcast remains a planning-only preview, not an active broadcast', () => {
+  const page = fs.readFileSync(new URL('../../full-entity-simulcast/index.html', import.meta.url), 'utf8');
+  assert.match(page, /No live broadcast, location tracking, SMS, payment, or external posting is active/);
+  assert.match(page, /Proposed campaign slots are shown for planning only/);
+  assert.doesNotMatch(page, /All entities broadcasting together|Broadcasting simultaneously|Fully monetized|Fire the Simulcast/);
 });

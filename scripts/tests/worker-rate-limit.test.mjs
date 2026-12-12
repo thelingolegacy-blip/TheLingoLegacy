@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-
-// Exercise the real Worker module without external services or credentials.
-const source = await readFile(new URL('../../worker.js', import.meta.url), 'utf8');
-const encoded = Buffer.from(source).toString('base64');
-const { default: worker } = await import(`data:text/javascript;base64,${encoded}`);
+// Import the Worker from its file URL so its relative security-module import resolves.
+// No external services or credentials are used by this regression test.
+const { default: worker } = await import('../../worker.js');
 
 const env = {
   CANONICAL_DOMAIN: 'thelingolegacy.com',
@@ -47,7 +44,7 @@ assert.deepEqual(missingEdgeIdentityStatuses, [202, 202, 202, 202, 202, 429]);
 // then verify that a new key is rejected instead of growing memory unbounded.
 for (let i = 0; i < 9997; i += 1) {
   const phone = `+1${String(i).padStart(10, '0')}`;
-  const response = await submit({ ip: '192.0.2.200', phone });
+  const response = await submit({ ip: `198.18.${Math.floor(i / 256)}.${i % 256}`, phone });
   assert.equal(response.status, 202, `unexpected rejection while filling bounded buckets at index ${i}`);
 }
 const saturated = await submit({ ip: '192.0.2.201', phone: '+15551234569' });

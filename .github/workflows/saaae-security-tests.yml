@@ -1,53 +1,48 @@
 name: SAAAE Master Acceptance Tests
-
 on:
   pull_request:
-    branches:
-      - main
-    paths:
-      - "src/security/saaae/**"
-      - "docs/security/evidence-chamber-live-target-cage/**"
-      - ".github/workflows/saaae-security-tests.yml"
-      - "package.json"
+    branches: [main]
+    paths: ["src/security/saaae/**", "docs/security/evidence-chamber-live-target-cage/**", ".github/workflows/saaae-security-tests.yml", "package.json"]
   push:
-    branches:
-      - main
-    paths:
-      - "src/security/saaae/**"
-      - "docs/security/evidence-chamber-live-target-cage/**"
-      - ".github/workflows/saaae-security-tests.yml"
-      - "package.json"
+    branches: [main]
+    paths: ["src/security/saaae/**", "docs/security/evidence-chamber-live-target-cage/**", ".github/workflows/saaae-security-tests.yml", "package.json"]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: saaae-master-acceptance-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
-
 jobs:
   saaae-master-tests:
-    name: SAAAE consolidated Node 20 acceptance suite
+    name: SAAAE consolidated Node 22 acceptance suite
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout exact tested commit
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: "20"
-
+      - name: Checkout exact tested commit without third-party actions
+        shell: bash
+        env:
+          TESTED_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$TESTED_COMMIT_SHA"
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "$TESTED_COMMIT_SHA"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$TESTED_COMMIT_SHA"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Record execution identity
         shell: bash
         env:
           TESTED_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          set -euo pipefail
           mkdir -p saaae-evidence
           {
             echo "repository=${GITHUB_REPOSITORY}"
@@ -63,30 +58,23 @@ jobs:
             echo "node_version=$(node --version)"
             echo "npm_version=$(npm --version)"
           } | tee saaae-evidence/execution-metadata.txt
-
       - name: Run complete SAAAE suite
         shell: bash
         run: |
           set -o pipefail
           npm run test:saaae 2>&1 | tee saaae-evidence/saaae-test.log
-
-      - name: Create evidence checksums
+      - name: Publish checksummed evidence to job summary
         if: always()
         shell: bash
         run: |
+          set -euo pipefail
           cd saaae-evidence
           : > SHA256SUMS
           for file in execution-metadata.txt saaae-test.log; do
-            if [ -f "$file" ]; then
-              sha256sum "$file" >> SHA256SUMS
-            fi
+            if [ -f "$file" ]; then sha256sum "$file" >> SHA256SUMS; fi
           done
-
-      - name: Upload commit-bound SAAAE evidence
-        if: always()
-        uses: actions/upload-artifact@c7d193f32edcb7bfad88892161225aeda64e9392
-        with:
-          name: saaae-master-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: saaae-evidence/
-          if-no-files-found: error
-          retention-days: 30
+          {
+            echo "SAAAE commit-bound evidence"
+            cat execution-metadata.txt SHA256SUMS
+            if [ -f saaae-test.log ]; then echo "SAAAE test log captured; full output is in the job log."; else echo "SAAAE test log was not created."; fi
+          } >> "$GITHUB_STEP_SUMMARY"

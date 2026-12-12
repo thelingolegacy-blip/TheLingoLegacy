@@ -1,7 +1,5 @@
 import fs from "node:fs/promises";
-import path from "node:path";
-
-const REGISTRY = path.join(process.cwd(), "ai", "bots.json");
+const REGISTRY = new URL("./bots.json", import.meta.url);
 const ALLOWED_TASKS = {
   "lingo://id/bot-release": ["prepare_release_draft", "review_release"],
   "lingo://id/bot-probe": ["system_snapshot"],
