@@ -93,6 +93,7 @@ BEGIN
       AND c.case_status = 'APPROVED'
       AND c.reviewer_principal_id = NEW.reviewer_principal_id
       AND c.automated_safety_status = 'SAFE'
+      AND c.child_safety_status = 'CLEAR'
       AND c.rights_status = 'VERIFIED'
       AND i.integrity_status = 'PASS'
       AND i.malware_status = 'CLEAN'
@@ -140,3 +141,14 @@ BEGIN
       AND a.rights_status = 'APPROVED'
   ) THEN RAISE(ABORT, 'broadcast eligibility requires verified media approval receipt') END;
 END;
+
+CREATE TRIGGER IF NOT EXISTS media_asset_identity_immutable
+BEFORE UPDATE OF asset_id, owner_principal_id, r2_object_key, sha256 ON media_assets
+BEGIN SELECT RAISE(ABORT, 'media asset identity and content digest are immutable'); END;
+
+CREATE TRIGGER IF NOT EXISTS media_moderation_events_no_update
+BEFORE UPDATE ON media_moderation_events
+BEGIN SELECT RAISE(ABORT, 'moderation events are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS media_moderation_events_no_delete
+BEFORE DELETE ON media_moderation_events
+BEGIN SELECT RAISE(ABORT, 'moderation events are append-only'); END;
