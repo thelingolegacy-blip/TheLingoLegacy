@@ -45,6 +45,21 @@ test("explicit startup_failure is classified as runner admission failure", () =>
   assert.equal(result.gate, "HOLD");
 });
 
+test("artifact manifest rejects duplicate basenames from different directories", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "forge-artifact-collision-"));
+  try {
+    const first = join(dir, "one");
+    const second = join(dir, "two");
+    await import("node:fs/promises").then(({ mkdir }) => Promise.all([mkdir(first), mkdir(second)]));
+    await writeFile(join(first, "report.json"), "{}");
+    await writeFile(join(second, "report.json"), "{ }");
+    await assert.rejects(
+      buildArtifactManifest([join(first, "report.json"), join(second, "report.json")]),
+      /Duplicate artifact basename/
+    );
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test("artifact manifest records byte size and SHA-256", async () => {
   const dir = await mkdtemp(join(tmpdir(), "forge-artifacts-"));
   try {
