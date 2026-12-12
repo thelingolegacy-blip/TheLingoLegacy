@@ -16,12 +16,34 @@ function fail(code, status, message) { return response({ ok: false, code, error:
 function jsonRequest(request) {
   return request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'application/json';
 }
+async function readBoundedBytes(request, maxBytes) {
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return bytes;
+}
 async function readJson(request, maxBytes = 16_384) {
   if (!jsonRequest(request)) return { error: fail('UNSUPPORTED_MEDIA_TYPE', 415, 'Use application/json.') };
   const length = Number(request.headers.get('content-length') || 0);
   if (length > maxBytes) return { error: fail('BODY_TOO_LARGE', 413, 'Request body exceeds the allowed size.') };
-  const raw = await request.arrayBuffer();
-  if (raw.byteLength > maxBytes) return { error: fail('BODY_TOO_LARGE', 413, 'Request body exceeds the allowed size.') };
+  let raw;
+  try { raw = await readBoundedBytes(request, maxBytes); }
+  catch { return { error: fail('INVALID_BODY', 400, 'Request body could not be read.') }; }
+  if (!raw) return { error: fail('BODY_TOO_LARGE', 413, 'Request body exceeds the allowed size.') };
   try {
     const value = JSON.parse(new TextDecoder().decode(raw));
     if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error('object required');
@@ -39,6 +61,9 @@ export function detectVideoType(bytes) {
   if (isMp4(bytes)) return 'video/mp4';
   if (isWebm(bytes)) return 'video/webm';
   return null;
+}
+export function isStagingEnabled(env) {
+  return env.DEPLOYMENT_ENV === 'staging' && env.TV_NETWORK_ENABLED === 'true' && env.EMERGENCY_LOCK !== 'true';
 }
 export function normalizeTitle(value) {
   return String(value ?? '').normalize('NFKC').trim().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120);
@@ -81,8 +106,10 @@ async function upload(request, env) {
   if (!ALLOWED_VIDEO_TYPES.has(declaredType)) return fail('UNSUPPORTED_MEDIA_TYPE', 415, 'Only MP4 and WebM video uploads are accepted.');
   const declaredLength = Number(request.headers.get('content-length') || 0);
   if (declaredLength > MAX_UPLOAD_BYTES) return fail('UPLOAD_TOO_LARGE', 413, 'Maximum upload size is 25 MiB.');
-  const bytes = new Uint8Array(await request.arrayBuffer());
-  if (!bytes.length || bytes.length > MAX_UPLOAD_BYTES) return fail('UPLOAD_TOO_LARGE', 413, 'Upload is empty or exceeds 25 MiB.');
+  let bytes;
+  try { bytes = await readBoundedBytes(request, MAX_UPLOAD_BYTES); }
+  catch { return fail('INVALID_UPLOAD', 400, 'Upload stream could not be read.'); }
+  if (!bytes || !bytes.length) return fail('UPLOAD_TOO_LARGE', 413, 'Upload is empty or exceeds 25 MiB.');
   const detectedType = detectVideoType(bytes);
   if (detectedType !== declaredType) return fail('MEDIA_TYPE_MISMATCH', 415, 'File signature does not match the declared video type.');
   const digest = await crypto.subtle.digest('SHA-256', bytes);
@@ -123,12 +150,16 @@ async function submit(request, env) {
   const submissionId = crypto.randomUUID();
   const postId = crypto.randomUUID();
   await env.DB.batch([
-    env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description)
-      VALUES (?, ?, ?, ?, ?, ?)`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description),
-    env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
-      VALUES (?, ?, ?, 'PENDING_REVIEW')`).bind(postId, submissionId, auth.actor.principalId),
-    env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW' WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
+    env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW'
+      WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
       .bind(assetId, auth.actor.principalId),
+    env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description)
+      SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (
+        SELECT 1 FROM media_assets WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'PENDING_REVIEW'
+      )`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description, assetId, auth.actor.principalId),
+    env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
+      SELECT ?, ?, ?, 'PENDING_REVIEW' WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
+      .bind(postId, submissionId, auth.actor.principalId, submissionId),
   ]);
   await recordAudit(env, auth.actor.principalId, 'SUBMISSION_CREATED', 'tv_submission', submissionId, 'PENDING', crypto.randomUUID(), { postId, channelId });
   return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
@@ -157,7 +188,8 @@ async function nextSegment(request, env) {
   });
 }
 async function handle(request, env) {
-  if (!requireStaging(env)) return fail('TV_NETWORK_LOCKED', 423, 'LINGO TV staging API is disabled or locked.');
+  if (!isStagingEnabled(env)) return fail('TV_NETWORK_LOCKED', 423, 'LINGO TV staging API is disabled or locked.');
+  if (!env.DB) return fail('DATABASE_UNAVAILABLE', 503, 'Staging D1 is not configured.');
   const path = new URL(request.url).pathname;
   if (request.method === 'GET' && path === '/api/tv/channels') {
     const { results } = await env.DB.prepare('SELECT channel_id, slug, title, genre, lifecycle_status FROM tv_channels ORDER BY title').all();
@@ -175,7 +207,8 @@ export class BroadcastCoordinator {
   constructor(state, env) { this.state = state; this.env = env; }
   async fetch(request) {
     if (request.method !== 'POST' || new URL(request.url).pathname !== '/claim') return fail('NOT_FOUND', 404, 'Route not found.');
-    if (!requireStaging(this.env)) return fail('TV_NETWORK_LOCKED', 423, 'Broadcast scheduler is locked.');
+    if (!isStagingEnabled(this.env)) return fail('TV_NETWORK_LOCKED', 423, 'Broadcast scheduler is locked.');
+    if (!this.env.DB) return fail('DATABASE_UNAVAILABLE', 503, 'Staging D1 is not configured.');
     const body = await readJson(request, 2048);
     if (body.error) return body.error;
     const channelId = body.value.channelId;
@@ -189,7 +222,8 @@ export class BroadcastCoordinator {
         FROM rotation_queue q
         JOIN tv_submissions s ON s.submission_id = q.submission_id
         JOIN media_assets a ON a.asset_id = s.asset_id
-        WHERE q.channel_id = ? AND q.status = 'ACTIVE' AND q.plays_remaining > 0
+        JOIN tv_channels c ON c.channel_id = q.channel_id
+        WHERE q.channel_id = ? AND c.lifecycle_status = 'ACTIVE' AND q.status = 'ACTIVE' AND q.plays_remaining > 0
           AND s.submission_status = 'ACTIVE' AND a.moderation_status = 'APPROVED' AND a.rights_status = 'APPROVED'
         ORDER BY q.rotation_weight DESC, COALESCE(q.last_played_at, 0) ASC, q.submission_id ASC LIMIT 1`).bind(channelId).first();
       if (!candidate) return fail('NO_APPROVED_CONTENT', 404, 'No approved broadcast content is currently available.');
