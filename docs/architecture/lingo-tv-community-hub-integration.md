@@ -41,10 +41,10 @@ The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. 
 
 ## Client files
 
-- `lib/screens/lingo_tv_hub_screen.dart` — responsive two-panel desktop / tabbed mobile UI, playback controls, channel selection, creator feed, vote action, loading/error/retry states.
+- `lib/screens/lingo_tv_hub_screen.dart` — responsive two-panel desktop / tabbed mobile UI, controller-listened playback controls, channel selection, creator feed, vote action, bounded player initialization, stale-request suppression, loading/error/retry states.
 - `lib/models/lingo_tv_models.dart` — typed channel, segment, submission and feed models with strict required-field checks and safe media URL parsing.
 - `lib/services/lingo_api_client.dart` — authenticated JSON API client. Firebase ID token is sent only in the HTTPS Authorization header.
-- `lib/services/lingo_bus_client.dart` — WebSocket client that first requests a short-lived ticket over HTTPS; it never places a Firebase ID token in a WebSocket URL.
+- `lib/services/lingo_bus_client.dart` — WebSocket client that first requests a short-lived ticket over HTTPS; it never places a Firebase ID token in a WebSocket URL; reconnect backoff caps at 30 seconds and resets only after a 60-second stable session.
 - `test/lingo_tv_models_test.dart` — model contract tests.
 - `test/lingo_api_client_test.dart` — API transport, response bounds, auth header, redirect, and idempotency tests.
 - `test/lingo_bus_client_test.dart` — LingoBus frame and event validation tests.
@@ -83,7 +83,7 @@ This inventory means there is currently no accepted TV/Hub persistence schema, m
 
 ## Client UI regression coverage
 
-Flutter widget tests cover the wide dual-panel TV/Community layout, narrow-screen tab navigation, and screen disposal when no staging API origin is configured. These tests are source-only until a real Flutter runner executes them; player replacement and live WebSocket reconnect/disconnect stress coverage remain outstanding.
+Flutter widget tests cover the wide dual-panel TV/Community layout, narrow-screen tab navigation, and screen disposal when no staging API origin is configured. These tests are source-only until a real Flutter runner executes them; live WebSocket reconnect/disconnect stress coverage and video-player plugin lifecycle tests remain outstanding.
 
 ## Platform readiness boundaries
 
