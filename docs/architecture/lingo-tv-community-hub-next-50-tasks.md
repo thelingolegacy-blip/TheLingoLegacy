@@ -31,7 +31,7 @@
 10. **Observed** — Inspected the Flutter validation workflow: pull-request path filters, read-only contents permission, and explicit job definitions are present.
 11. **Observed** — Flutter source validation uses GitHub-hosted `ubuntu-latest`; native lanes use GitHub-hosted `macos-15` and `ubuntu-latest`, not the quarantined self-hosted G02 runner.
 12. **Observed** — Existing Flutter and native workflow checkout steps fetch `${GITHUB_SHA}` and assert the checked-out HEAD equals that exact SHA.
-13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.3 stable (bundled Dart 3.14.3); official Flutter changelog confirms the 3.50.2 hotfix and Dart update, but CI has not executed.
+13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.3 stable (bundled Dart 3.14.3), verifying source commit `493b58a7f990b9f69491a0116208c713946ece77`; official Flutter 3.50.3 changelog confirms the Dart 3.14.3 update. CI is still executing/blocked.
 14. **Open** — Run dependency resolution, formatter check, static analysis, and unit tests in remote CI.
 15. **Open** — Retain raw logs, job summaries, test output, toolchain versions, and checksums as reviewable artifacts.
 
@@ -40,7 +40,7 @@
 16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled. URI-prefix and response-size audits remain open.
 17. **Implemented—unverified** — API send and response-body collection now have 15-second timeouts with user-safe timeout errors.
 18. **Implemented—unverified** — API responses that require JSON now enforce the JSON content type; required model fields remain strict.
-19. **Partially implemented—unverified** — Added tests for HTTPS-only API transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, and HTTPS-only media URLs; remaining response-size and broader contract cases stay open.
+19. **Partially implemented—unverified** — API tests cover HTTPS-only transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, and HTTPS-only media URLs. LingoBus now enforces WSS, ticket format, a 64 KiB message cap, typed payloads, timestamps, and an event allow-list with six parser tests. Response-size and live server contract tests remain open.
 20. **Open** — Add stable client-generated idempotency keys for vote submissions; server remains authoritative.
 21. **Open** — Prevent duplicate in-flight votes per submission and make UI state recover after network failure.
 22. **Open** — Test disposal, route changes, player replacement, and WebSocket reconnect lifecycle for leaks and stale state.
