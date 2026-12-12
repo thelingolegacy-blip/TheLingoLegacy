@@ -30,7 +30,7 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 - `POST /api/tv/submissions`: owner-bound submission to PENDING_REVIEW.
 - `POST /api/tv/delivery`: service-authorized delivery acknowledgement; records one delivery event and decrements one eligible play only after acknowledgement.
 - `GET /api/hub/feed`: approved-only community feed.
-- `GET /api/tv/next-segment?channel=<slug-id>`: serialized reservation of approved content; no public playback URL is returned until a separately reviewed media-delivery adapter exists.
+- `POST /api/tv/next-segment`: authenticated, `tv:playback:claim`-scoped serialized reservation of approved content; GET is rejected with 405 because reservation mutates scheduler state. No public playback URL is returned until a separately reviewed media-delivery adapter exists.
 - `POST /api/hub/boost`: intentionally disabled pending authoritative virtual-credit ledger integration.
 - `POST /api/webhooks/stripe`: intentionally disabled; no live payments or paid airtime.
 
