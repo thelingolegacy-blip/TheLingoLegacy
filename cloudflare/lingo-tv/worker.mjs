@@ -180,13 +180,21 @@ async function feed(env) {
   return response({ ok: true, trending: results ?? [] });
 }
 async function nextSegment(request, env) {
-  const channelId = new URL(request.url).searchParams.get('channel') || 'ch-indie-rotation';
-  if (!/^[a-z0-9-]{3,64}$/.test(channelId)) return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
+  const auth = await resolveActor(request, env, 'tv:playback:claim');
+  if (auth.error) return auth.error;
+  const parsed = await readJson(request, 2048);
+  if (parsed.error) return parsed.error;
+  const channelId = parsed.value.channel_id || 'ch-indie-rotation';
+  if (typeof channelId !== 'string' || !/^[a-z0-9-]{3,64}$/.test(channelId)) {
+    return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
+  }
   if (!env.BROADCAST_COORDINATOR) return fail('SCHEDULER_UNAVAILABLE', 503, 'Broadcast scheduler is not configured.');
   const geoZip = String(request.headers.get('CF-Postal-Code') || '').replace(/[^0-9]/g, '').slice(0, 10) || null;
   const id = env.BROADCAST_COORDINATOR.idFromName(channelId);
   return env.BROADCAST_COORDINATOR.get(id).fetch('https://broadcast.internal/claim', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ channelId, geoZip }),
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ channelId, geoZip, principalId: auth.actor.principalId }),
   });
 }
 async function acknowledgeDelivery(request, env) {
@@ -230,7 +238,10 @@ async function handle(request, env) {
     const { results } = await env.DB.prepare('SELECT channel_id, slug, title, genre, lifecycle_status FROM tv_channels ORDER BY title').all();
     return response({ ok: true, channels: results ?? [] });
   }
-  if (request.method === 'GET' && path === '/api/tv/next-segment') return nextSegment(request, env);
+  if (path === '/api/tv/next-segment' && request.method === 'GET') {
+    return fail('METHOD_NOT_ALLOWED', 405, 'Broadcast reservations require POST.');
+  }
+  if (path === '/api/tv/next-segment' && request.method === 'POST') return nextSegment(request, env);
   if (request.method === 'POST' && path === '/api/tv/delivery') return acknowledgeDelivery(request, env);
   if (request.method === 'POST' && path === '/api/tv/uploads') return upload(request, env);
   if (request.method === 'POST' && path === '/api/tv/submissions') return submit(request, env);
