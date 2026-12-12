@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
-type Config = { organization: string; repositories: { core: string; web: string; enterprise: string }; g02Workflow?: string };
+type Config = { organization: string; repositories: { core: string; web: string; enterprise: string }; g02Workflow?: string; liquidators?: { roles?: string[]; adapter?: string } };
 const configPath = resolve(process.cwd(), ".lingo/config.json");
 const defaults: Config = {
   organization: "thelingolegacy-blip",
@@ -32,7 +32,7 @@ function help() {
     "  github     Pass arguments directly to gh (example: lingo github pr list)",
     "  g02        Inspect recent G02 workflow runs; never dispatches or enables runners",
     "  cloudflare Check Wrangler availability and authentication status",
-    "  supabase   Check Supabase CLI availability and local project status",
+    "  supabase   Check Supabase CLI availability and local project status",\n    "  liquidators Inspect LINGO LIQUIDATORS role map and adapter readiness",
     "  verify     Run local package build/tests and governance checks",
     "  report     Print a timestamped JSON diagnostic report",
     "  release    Evaluate release gates; never deploys or changes production",
@@ -90,6 +90,21 @@ async function supabase() {
   console.log("Supabase CLI:", cmd("supabase", ["--version"], true).trim() || "NOT INSTALLED");
   console.log("Local status:", cmd("supabase", ["status"], true).trim() || "No local Supabase stack detected; remote database state is not inferred.");
 }
+async function liquidators(args: string[]) {
+  const c = readConfig();
+  const configured = c.liquidators ?? defaults.liquidators!;
+  heading("LINGO LIQUIDATORS");
+  console.log("Adapter:", configured.adapter ?? "external-agent-runtime");
+  console.log("Roles:", (configured.roles ?? defaults.liquidators!.roles!).join(", "));
+  console.log("Endpoint configured:", process.env.LINGO_LIQUIDATORS_URL ? "yes" : "no");
+  console.log("Credential configured:", process.env.LINGO_LIQUIDATORS_TOKEN ? "yes (value hidden)" : "no");
+  console.log("Runtime connection: NOT VERIFIED");
+  console.log("No agents are started, assigned, or modified by this diagnostic.");
+  if (args.includes("--require-config") && (!process.env.LINGO_LIQUIDATORS_URL || !process.env.LINGO_LIQUIDATORS_TOKEN)) {
+    console.error("Liquidators adapter configuration is incomplete.");
+    process.exitCode = 2;
+  }
+}
 async function repair(args: string[]) {
   heading("SAFE REPAIR");
   console.log("No automatic repair is authorized. Suggested first steps: preserve logs/artifacts; inspect workflow run and job records; verify branch and runner labels; reproduce on GitHub-hosted ubuntu-latest.");
@@ -130,7 +145,7 @@ export async function run(command: string, args: string[]) {
     case "github": await github(args); break;
     case "g02": await g02(); break;
     case "cloudflare": await cloudflare(); break;
-    case "supabase": await supabase(); break;
+    case "supabase": await supabase(); break;\n    case "liquidators": await liquidators(args); break;
     case "verify": await verify(); break;
     case "report": await report(); break;
     case "release": await release(); break;
