@@ -201,8 +201,33 @@ test('creates a short-lived realtime ticket only after G05 authorization', async
   }));
   assert.equal(response.status, 200);
   assert.equal(issued.uid, goodUid);
-  assert.equal(issued.ttlSeconds, 60);
+  assert.equal(issued.environment, 'staging');
   assert.equal(issued.audience, 'lingo-bus');
+  assert.equal(issued.origin, 'native-app');
+  assert.deepEqual(issued.scopes, ['tv.rotation.updated', 'hub.feed.updated']);
+  assert.equal(issued.ttlSeconds, 60);
+});
+
+
+test('binds browser realtime tickets to the exact approved Origin', async () => {
+  let issued;
+  const { handler } = fixture({
+    isMutationAuthorized: async () => true,
+    issueRealtimeTicket: async (args) => {
+      issued = args;
+      return {
+        ticket: 'opaque-short-lived-ticket-123456',
+        expires_at: new Date(Date.now() + 60_000).toISOString(),
+      };
+    },
+  });
+  const response = await handler.fetch(req('/api/realtime/ticket', {
+    method: 'POST',
+    headers: { origin: allowOrigins[0] },
+    body: {},
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(issued.origin, allowOrigins[0]);
 });
 
 test('fails closed when rate-limit service is unavailable', async () => {
