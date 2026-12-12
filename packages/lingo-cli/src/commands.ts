@@ -15,7 +15,7 @@ function readConfig(): Config {
 }
 function cmd(bin: string, args: string[], allowFailure = false): string {
   const result = spawnSync(bin, args, { encoding: "utf8", stdio: ["inherit", "pipe", "pipe"] });
-  if (result.error) throw result.error;
+  if (result.error) { if (allowFailure) return ""; throw result.error; }
   if (result.status !== 0 && !allowFailure) throw new Error(result.stderr || `${bin} exited ${result.status}`);
   return (result.stdout || "") + (result.stderr || "");
 }
