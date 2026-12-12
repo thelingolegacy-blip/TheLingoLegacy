@@ -31,24 +31,44 @@ const MUTATION_ROUTE_PREFIXES = Object.freeze([
   '/api/simulcast',
 ]);
 
+function normalizeSecurityPathname(pathname) {
+  if (typeof pathname !== 'string' || !pathname.startsWith('/')) return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  if (decoded.includes('%') || decoded.includes('\\\\') ||
+      /[\\u0000-\\u001f\\u007f]/.test(decoded)) return null;
+  const segments = decoded.split('/');
+  if (segments.some((segment) => segment === '.' || segment === '..')) return null;
+  return `/${segments.filter(Boolean).join('/')}`.toLowerCase();
+}
+
 function pathMatchesPrefix(pathname, prefix) {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
 
 function isProtectedHoldPath(pathname) {
+  const normalized = normalizeSecurityPathname(pathname);
+  if (normalized === null) return true;
   return ['/drop', '/full-entity-simulcast'].some((prefix) =>
-    pathMatchesPrefix(pathname, prefix)
+    pathMatchesPrefix(normalized, prefix)
   );
 }
 
 function isAlwaysLockedPath(pathname) {
+  const normalized = normalizeSecurityPathname(pathname);
+  if (normalized === null) return true;
   return ['/api/payments', '/api/simulcast'].some((prefix) =>
-    pathMatchesPrefix(pathname, prefix)
+    pathMatchesPrefix(normalized, prefix)
   );
 }
 
 function isMutationRequest(request, url) {
-  const pathname = url.pathname.replace(/\/+$/, '') || '/';
+  const pathname = normalizeSecurityPathname(url.pathname);
+  if (pathname === null) return true;
   if (MUTATION_ROUTE_PREFIXES.some((prefix) => pathMatchesPrefix(pathname, prefix))) {
     return true;
   }
