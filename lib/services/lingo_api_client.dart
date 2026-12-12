@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
 import '../models/lingo_tv_models.dart';
 
 typedef AccessTokenProvider = Future<String?> Function();
+
+const _maxApiResponseBytes = 2 * 1024 * 1024;
 
 class LingoApiException implements Exception {
   const LingoApiException(this.message, {this.statusCode});
@@ -120,7 +123,7 @@ class LingoApiClient {
       final streamed = await _client
           .send(request)
           .timeout(_requestTimeout);
-      response = await http.Response.fromStream(streamed)
+      response = await _readBoundedResponse(streamed)
           .timeout(_requestTimeout);
     } on TimeoutException {
       throw const LingoApiException(
@@ -152,6 +155,39 @@ class LingoApiClient {
       }
     }
     return response;
+  }
+
+  Future<http.Response> _readBoundedResponse(
+    http.StreamedResponse streamed,
+  ) async {
+    final declaredLength = streamed.contentLength;
+    if (declaredLength != null && declaredLength > _maxApiResponseBytes) {
+      throw const LingoApiException(
+        'LINGO service response exceeded the allowed size.',
+      );
+    }
+
+    final bytes = BytesBuilder(copy: false);
+    var totalBytes = 0;
+    await for (final chunk in streamed.stream) {
+      totalBytes += chunk.length;
+      if (totalBytes > _maxApiResponseBytes) {
+        throw const LingoApiException(
+          'LINGO service response exceeded the allowed size.',
+        );
+      }
+      bytes.add(chunk);
+    }
+
+    return http.Response.bytes(
+      bytes.takeBytes(),
+      streamed.statusCode,
+      request: streamed.request,
+      headers: streamed.headers,
+      isRedirect: streamed.isRedirect,
+      persistentConnection: streamed.persistentConnection,
+      reasonPhrase: streamed.reasonPhrase,
+    );
   }
 
   Map<String, dynamic> _decodeObject(String value) {
