@@ -4,10 +4,16 @@ import { dirname, basename } from "node:path";
 
 export async function buildArtifactManifest(paths, { commitSha, correlationId } = {}) {
   const artifacts = [];
+  const names = new Set();
   for (const path of [...paths].sort()) {
+    const name = basename(path);
+    if (names.has(name)) {
+      throw new Error(`Duplicate artifact basename is not allowed: ${name}`);
+    }
+    names.add(name);
     const bytes = await readFile(path);
     artifacts.push({
-      name: basename(path),
+      name,
       path,
       size_bytes: bytes.byteLength,
       sha256: createHash("sha256").update(bytes).digest("hex")
