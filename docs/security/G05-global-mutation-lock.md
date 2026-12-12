@@ -37,6 +37,6 @@ The path normalizer decodes once, rejects residual percent-encoding, backslashes
 
 ## Verification plan
 
-The Node regression test covers GET/HEAD/POST/PUT/PATCH/DELETE to a mutation path, direct GETs to Hub mutation routes, payment/simulcast lock behavior, PROTECTED HOLD 403 paths, encoded path aliases, method-override headers/query parameters, safe GETs, health checks, mutation-path OPTIONS preflight with `Idempotency-Key`, each release assertion independently failing closed, and an explicit authorized fixture. The existing beacon rate-limit regression uses an isolated test-only environment with explicit accepted-gate flags; no runtime configuration is changed.
+The Node regression test covers GET/HEAD/POST/PUT/PATCH/DELETE to a mutation path, direct GETs to every enumerated mutation route (beacon, checkout, Hub, realtime, media, commerce, payments, simulcast), payment/simulcast lock behavior, PROTECTED HOLD 403 paths, encoded path aliases, method-override headers/query parameters, safe GETs, health checks, mutation-path OPTIONS preflight with `Idempotency-Key`, each release assertion independently failing closed, and an explicit authorized fixture. The existing beacon rate-limit regression uses an isolated test-only environment with explicit accepted-gate flags; no runtime configuration is changed.
 
 Remote CI must execute the tests and provide logs/artifacts for the exact PR SHA. No merge, Worker deployment, route/DNS change, secret write, or production mutation is authorized by this draft.
