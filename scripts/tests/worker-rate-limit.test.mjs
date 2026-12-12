@@ -6,6 +6,12 @@ const { default: worker } = await import('../../worker.js');
 const env = {
   CANONICAL_DOMAIN: 'thelingolegacy.com',
   ASSETS: { fetch: async () => new Response('asset') },
+  PROTECTED_HOLD: 'false',
+  HUMAN_AUTHORIZE: 'true',
+  G02_ACCEPTED: 'true',
+  G03_ACCEPTED: 'true',
+  G04_ACCEPTED: 'true',
+  G05_RELEASE_ACCEPTED: 'true',
 };
 
 async function submit({ ip, forwarded, phone = '+15551234567' } = {}) {
