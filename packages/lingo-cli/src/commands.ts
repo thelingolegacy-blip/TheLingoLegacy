@@ -118,7 +118,7 @@ async function verify() {
   heading("VERIFY");
   const pkg = resolve(process.cwd(), "packages/lingo-cli/package.json");
   if (!existsSync(pkg)) { console.log("Run from repository root or install the CLI package first."); process.exitCode = 1; return; }
-  const result = cmd("npm", ["test", "--prefix", "packages/lingo-cli"], true);
+  const result = cmd("npm", ["test", "--prefix", "packages/lingo-cli"]);
   console.log(result);
   console.log("Governance: release remains blocked unless independent G02 acceptance and explicit human authorization are recorded.");
 }
