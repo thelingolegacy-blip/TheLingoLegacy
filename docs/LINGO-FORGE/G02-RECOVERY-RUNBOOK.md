@@ -175,3 +175,16 @@ The canary workflow is active, uses `ubuntu-latest`, has read-only `contents: re
 - Do not blindly rerun, alter Actions settings, change billing, register a runner, or change branch protection as a diagnostic shortcut.
 
 Follow-up diagnostic records were posted to issues #705 and #782 on 2026-12-12. G02 remains HOLD / UNVERIFIED; PR #781 remains draft; production remains BLOCKED.
+
+
+## 9. Exact current PR-head verification — 2026-12-12 UTC
+
+After the runbook reconciliation commit, GitHub registered 12 pull-request workflow runs for PR #781 head `eb0154fd56c6bcaf98aa7773bcc300698333d643`:
+
+- Eleven workflows concluded `startup_failure` (including Core CI Validation run `48909026027`, Forge Bootstrap run `48909022358`, and G02 Gatekeeper run `48909029950`); each inspected representative job listing returned zero jobs.
+- Hosted Runner Admission Smoke run `48909018467` concluded `failure` and created job `150419281684`; the job returned no step records, job-log retrieval returned `BlobNotFound`, and the run had zero artifacts.
+- No test result can be inferred from these admissions. The runbook documentation commit itself did not reach an executable test step.
+
+This is a new exact-head confirmation that the admission problem persists on the current PR candidate. It is not a source-code regression diagnosis. Preserve these IDs with the earlier post-merge observations and escalate them to the GitHub repository/organization administrator and GitHub Support. Do not use blind reruns as a substitute for Actions policy, runner-group, billing/usage, and provider-side diagnostics.
+
+**Current exact candidate:** `eb0154fd56c6bcaf98aa7773bcc300698333d643`. PR #781 remains draft/unmerged. G02 remains HOLD / UNVERIFIED; production remains BLOCKED.
