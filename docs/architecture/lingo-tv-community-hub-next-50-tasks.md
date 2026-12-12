@@ -47,7 +47,7 @@
 
 ## Wave D — Identity, membership, and authorization (23–29)
 
-23. **Blocked** — Confirm the authoritative identity contract: LINGO ID versus the existing Firebase identity bridge.
+23. **Observed—direction accepted** — ADR-003 names Firebase Authentication as the sole user identity provider; LINGO ID remains the product/account and entitlement namespace with server-side SAAAE authorization, not a second credential store.
 24. **Open** — Document project IDs, issuer, audience, environment separation, key rotation, and token revocation expectations.
 25. **Open** — Implement server-side token verification with signature, issuer, audience, expiry, subject, and environment checks.
 26. **Open** — Define account-state and session-revocation behavior for disabled, suspended, or deleted accounts.
@@ -59,10 +59,10 @@
 
 30. **Open** — Create a staging-only Worker service design that is additive to the current production Worker/Next.js runtime.
 31. **Open** — Define versioned D1 migrations for channels, schedules, segments, creators, submissions, votes, moderation, audit events, and idempotency.
-32. **Open** — Add foreign keys, unique constraints, indexes, retention fields, and migration rollback notes.
-33. **Open** — Implement read-only TV schedule and next-segment endpoints with validated query parameters.
-34. **Open** — Implement community feed reads with approved/published visibility filters and pagination.
-35. **Open** — Implement vote writes with authenticated identity, unique per-user/submission constraints, replay protection, and atomic transaction semantics.
+32. **Open** — If a D1 projection is approved, define versioned projection migrations, constraints, retention, rebuild/reconciliation, and rollback; otherwise keep durable application records in Supabase.
+33. **Open** — Implement read-only TV schedule and next-segment endpoints from the approved Supabase source of truth, with a D1 read projection only if separately approved.
+34. **Open** — Implement community feed reads from Supabase with approved/published visibility filters, RLS, and pagination.
+35. **Open** — Implement vote writes transactionally in Supabase with authenticated identity, RLS, unique per-user/submission constraints, replay protection, and authoritative audit; D1 must not become a competing write authority.
 36. **Open** — Apply G05 to every effective mutation, including GET routes, aliases, method overrides, scheduled jobs, and internal service paths.
 
 ## Wave F — LingoBus realtime and moderation (37–41)
@@ -77,8 +77,8 @@
 
 42. **Open** — Define media ingest, moderation, transcoding, HLS delivery, signed playback URL, and takedown contracts.
 43. **Open** — Verify R2 object access, upload authorization, content-type validation, malware scanning strategy, lifecycle, and deletion policy.
-44. **Blocked** — Confirm whether Supabase is a source of truth, read replica, analytics sink, or optional integration before implementing any sync.
-45. **Open** — Define sync direction, conflict resolution, retry/dead-letter handling, credential scope, and row-level security before enabling Supabase mirroring.
+44. **Observed—decision recorded; operationally blocked** — ADR-003 establishes Supabase PostgreSQL as the authoritative relational application database. Current DB credential/authentication failures mean schema, RLS, backups, and operational readiness remain unverified.
+45. **Open** — If an edge D1 projection is approved, define one-way Supabase-to-D1 sync, conflict handling, retry/dead-letter behavior, rebuild/reconciliation, least-privilege credentials, and RLS; no dual-primary writes.
 46. **Open** — Build a cost and quota circuit breaker for Worker, D1, R2, Durable Objects, Firebase, and optional Supabase workloads.
 
 ## Wave H — Recovery, acceptance, and release decision (47–50)
