@@ -59,6 +59,13 @@ class LingoBusEvent {
     }
     return LingoBusEvent.fromJson(decoded);
   }
+
+  static LingoBusEvent decodeFrame(Object frame) {
+    if (frame is! String) {
+      throw const FormatException('LingoBus message must be text JSON.');
+    }
+    return decode(frame);
+  }
 }
 
 /// Authenticated WebSocket client. It obtains a short-lived ticket over HTTPS;
@@ -128,10 +135,7 @@ class LingoBusClient {
       _subscription = channel.stream.listen(
         (message) {
           try {
-            if (message is! String) {
-              throw const FormatException('LingoBus message must be text JSON.');
-            }
-            _events.add(LingoBusEvent.decode(message));
+            _events.add(LingoBusEvent.decodeFrame(message));
           } catch (error, stackTrace) {
             _events.addError(error, stackTrace);
           }
