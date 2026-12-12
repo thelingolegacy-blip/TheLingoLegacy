@@ -43,7 +43,7 @@
 19. **Partially implemented—unverified** — API tests cover HTTPS-only transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, 2 MiB response limit, idempotency header validation, and HTTPS-only media URLs. LingoBus enforces WSS, ticket format, a 64 KiB message cap, typed payloads, timestamps, and an event allow-list with eight parser tests. Live server contract tests remain open.
 20. **Implemented—unverified (client only)** — Generate a cryptographically secure 128-bit idempotency key per logical vote and send it in `Idempotency-Key`; backend persistence/replay enforcement remains open.
 21. **Implemented—unverified (client only)** — Prevent duplicate in-flight votes per submission and retain the same idempotency key after ambiguous network failure so retries can be safely deduplicated by the future server.
-22. **Open** — Test disposal, route changes, player replacement, and WebSocket reconnect lifecycle for leaks and stale state.
+22. **Partially implemented—unverified** — Added Flutter widget tests for wide dual-panel layout, narrow tab navigation, and screen disposal with no configured API origin. Player replacement and live WebSocket reconnect/disconnect stress tests remain open.
 
 ## Wave D — Identity, membership, and authorization (23–29)
 
