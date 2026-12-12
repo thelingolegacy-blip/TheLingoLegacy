@@ -1,0 +1,140 @@
+name: LINGO iOS Build Preparation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "ios/**"
+      - ".github/workflows/ios-build-preparation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "ios/**"
+      - ".github/workflows/ios-build-preparation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-ios-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-unsigned:
+    name: Flutter iOS compile and test (unsigned; macOS)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify Apple build host
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          xcodebuild -version
+          pod --version
+          git --version
+
+      - name: Install pinned Flutter SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" config --no-analytics
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
+          "$RUNNER_TEMP/flutter-sdk/bin/dart" --version
+          git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD
+
+      - name: Generate an ephemeral iOS Xcode scaffold
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lingo-ios"
+          if [ -f ios/README.md ]; then cp ios/README.md "$RUNNER_TEMP/lingo-ios/README.md"; fi
+          rm -rf ios
+          flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy .
+          perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
+          mkdir -p ios
+          if [ -f "$RUNNER_TEMP/lingo-ios/README.md" ]; then cp "$RUNNER_TEMP/lingo-ios/README.md" ios/README.md; fi
+          test -s ios/Runner.xcodeproj/project.pbxproj
+          grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;' ios/Runner.xcodeproj/project.pbxproj
+          test -s ios/Runner/Info.plist
+
+      - name: Resolve Flutter dependencies
+        id: dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get
+          shasum -a 256 pubspec.lock
+
+      - name: Analyze Flutter source
+        id: analyze
+        shell: bash
+        run: flutter analyze
+
+      - name: Run unit and widget tests
+        id: tests
+        shell: bash
+        run: flutter test
+
+      - name: Compile unsigned iOS release app
+        id: ios_build
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build ios --release --no-codesign
+          test -d build/ios/iphoneos/Runner.app
+          echo "Unsigned iOS app bundle compiled successfully."
+
+      - name: Publish build evidence and limitations
+        if: always()
+        shell: bash
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          BUILD_OUTCOME: ${{ steps.ios_build.outcome }}
+        run: |
+          set -euo pipefail
+          if git ls-files --error-unmatch pubspec.lock >/dev/null 2>&1; then
+            lock_state="TRACKED"
+          else
+            lock_state="BLOCKED: pubspec.lock is not committed; generated resolver output is ephemeral"
+          fi
+          {
+            echo "## LINGO iOS build preparation"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Run: ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "- Runner: ${RUNNER_NAME} / ${RUNNER_OS} / ${RUNNER_ARCH}"
+            echo "- Xcode: $(xcodebuild -version 2>/dev/null | tr '\n' ' ' || echo unavailable)"
+            echo "- Flutter: $(flutter --version 2>/dev/null | head -n 1 || echo unavailable)"
+            echo "- Dependencies: ${DEPENDENCIES_OUTCOME:-not-started}"
+            echo "- Analyze: ${ANALYZE_OUTCOME:-not-started}"
+            echo "- Tests: ${TEST_OUTCOME:-not-started}"
+            echo "- iOS compile: ${BUILD_OUTCOME:-not-started}"
+            echo "- Lockfile: ${lock_state}"
+            echo "- Bundle ID contract: com.thelingolegacy.app"
+            echo "- Signing: deliberately disabled; no certificates or provisioning profiles used"
+            echo "- Distribution: no IPA, App Store upload, or TestFlight submission"
+            echo "- Scaffold: generated ephemerally; this workflow does not claim a committed Xcode project"
+            echo "- Artifact: not uploaded; job summary/logs are interim evidence only"
+          } >> "${GITHUB_STEP_SUMMARY}"
