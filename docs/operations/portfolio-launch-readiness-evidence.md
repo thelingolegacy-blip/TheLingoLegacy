@@ -36,10 +36,13 @@
 ### Web repository
 - Current main ref: `8feab49af0d996e91d0e1cc4736f6957d1805524`.
 - PR #72 — [preview smoke test and regression script repair](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/72): open draft. Head `6e928d5a1416257ebc69a1a52200914cb6d3d85b`.
+- PR #72 workflow run [48931986656](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/actions/runs/48931986656): `startup_failure`; job list empty; no artifacts. This is an admission failure, not an executed test result.
+- PR #73 — [native checkout / action-policy repair](https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/73): open draft. It removes marketplace actions from the PR-triggered DX360, Jekyll, execution staging, Forge, staging, runner-gate, studio, and verify workflows. Its new head was not yet associated with any workflow run at the time of this update.
+- PR #73's runner gate deliberately reports `BLOCKED_NO_ALLOWED_ARTIFACT_UPLOADER`; it must not certify the hosted runner without a retrievable artifact. Manual-only workflows still include external actions and need separate review.
 - Source defects observed on Web main:
   1. `scripts/preview-smoke-test.mjs` contains two incompatible implementations concatenated together, including an incomplete route declaration and duplicate declarations.
   2. `package.json` declares `scripts.test` twice; JSON parsing silently selects the later value, which omits the LINGOzap preview suite.
-- PR #72 proposes a single fail-closed preview test and one consolidated test command. It has not been run or independently accepted.
+- PR #72 proposes a single fail-closed preview test and one consolidated test command. Its first workflow run failed at startup before any job was created; source changes are not test-accepted.
 - Web `package-lock.json` is present (lockfileVersion 3); do not report the Web repository as missing a lockfile.
 
 ## Mobile build preparation
