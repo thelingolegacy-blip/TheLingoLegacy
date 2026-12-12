@@ -78,7 +78,7 @@ async function uploadContent(request, env, sessionId) {
   const session=await env.DB.prepare('SELECT * FROM media_upload_sessions WHERE session_id=?').bind(sessionId).first();
   if(!session||session.status!=='OPEN')return fail('SESSION_INVALID',404,'Upload session is unavailable.');
   if(session.expires_at<Math.floor(Date.now()/1000)){await env.DB.prepare("UPDATE media_upload_sessions SET status='EXPIRED' WHERE session_id=? AND status='OPEN'").bind(sessionId).run();return fail('SESSION_EXPIRED',410,'Upload session expired.');}
-  if(await digest(new TextEncoder().encode(secret))!==session.token_sha256)return fail('UPLOAD_TOKEN_INVALID',403,'Upload-session token is invalid.');
+  const presentedHash=await digest(new TextEncoder().encode(secret));\n  if(presentedHash.length!==session.token_sha256.length||![...presentedHash].every((ch,i)=>ch===session.token_sha256[i]))return fail('UPLOAD_TOKEN_INVALID',403,'Upload-session token is invalid.');
   const declared=Number(request.headers.get('content-length')||0);
   if(declared&&declared!==session.declared_byte_length)return fail('LENGTH_MISMATCH',400,'Upload length does not match the session declaration.');
   const bytes=await bounded(request,MAX_BYTES);
@@ -132,6 +132,24 @@ async function uploadContent(request, env, sessionId) {
   await audit(env,session.owner_principal_id,'MEDIA_QUARANTINED',assetId,'PENDING',{caseId,sha256:sha,c2paStatus:c2pa});
   return json({ok:true,asset_id:assetId,moderation_case_id:caseId,status:'PENDING_REVIEW',c2pa_status:c2pa,sha256:sha},201);
 }
+async function reviewQueue(request,env) {
+  const who=await actor(request,env,'media:moderate');if(who.error)return who.error;
+  const rows=await env.DB.prepare(`SELECT c.case_id,c.asset_id,c.case_status,c.automated_safety_status,c.child_safety_status,c.rights_status,c.created_at,
+      i.detected_media_type,i.byte_length,i.duration_seconds,i.width,i.height,i.aspect_ratio,i.c2pa_status
+    FROM media_moderation_cases c JOIN media_inspection_results i ON i.asset_id=c.asset_id
+    WHERE c.case_status IN ('OPEN','IN_REVIEW','ESCALATED') ORDER BY c.created_at ASC LIMIT 100`).all();
+  return json({ok:true,cases:rows.results??[]});
+}
+async function assetStatus(request,env,assetId) {
+  const who=await actor(request,env,'media:upload');if(who.error)return who.error;
+  const row=await env.DB.prepare(`SELECT a.asset_id,a.moderation_status,a.c2pa_status,a.rights_status,c.case_id,c.case_status,c.reviewer_reason_code,
+      r.receipt_id,r.approval_policy_version,r.approved_at
+    FROM media_assets a LEFT JOIN media_moderation_cases c ON c.asset_id=a.asset_id
+    LEFT JOIN media_approval_receipts r ON r.asset_id=a.asset_id
+    WHERE a.asset_id=? AND a.owner_principal_id=?`).bind(assetId,who.principalId).first();
+  if(!row)return fail('ASSET_NOT_FOUND',404,'Asset was not found for this account.');
+  return json({ok:true,...row});
+}
 async function decideCase(request,env,caseId) {
   const who=await actor(request,env,'media:moderate');if(who.error)return who.error;
   let body;try{body=await request.json();}catch{return fail('INVALID_JSON',400,'A JSON object is required.');}
@@ -174,10 +192,10 @@ export async function handleMediaIntake(request,env) {
     return fail('MEDIA_INTAKE_LOCKED',423,'Media intake is disabled or emergency-locked.');
   if(!env.DB)return fail('DATABASE_UNAVAILABLE',503,'Staging D1 is not configured.');
   const path=new URL(request.url).pathname;
-  if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);
+  if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);\n  if(request.method==='GET'&&path==='/api/media-intake/review-queue')return reviewQueue(request,env);
   const uploadMatch=path.match(/^\/api\/media-intake\/sessions\/([0-9a-f-]{36})\/content$/i);
   if(request.method==='PUT'&&uploadMatch)return uploadContent(request,env,uploadMatch[1]);
-  const reviewMatch=path.match(/^\/api\/media-intake\/cases\/([0-9a-f-]{36})\/decision$/i);
+  const assetMatch=path.match(/^\\/api\\/media-intake\\/assets\\/([0-9a-f-]{36})$/i);\n  if(request.method==='GET'&&assetMatch)return assetStatus(request,env,assetMatch[1]);\n  const reviewMatch=path.match(/^\/api\/media-intake\/cases\/([0-9a-f-]{36})\/decision$/i);
   if(request.method==='POST'&&reviewMatch)return decideCase(request,env,reviewMatch[1]);
   return null;
 }
