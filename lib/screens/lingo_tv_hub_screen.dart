@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
 import '../models/lingo_tv_models.dart';
 import '../services/lingo_api_client.dart';
+import '../services/lingo_bus_client.dart';
 
 const _ink = Color(0xFF08090E);
 const _panel = Color(0xFF141824);
@@ -27,6 +30,8 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   TvSegment? _segment;
   HubFeed? _feed;
   VideoPlayerController? _player;
+  LingoBusClient? _bus;
+  StreamSubscription<LingoBusEvent>? _busSubscription;
   bool _loadingTv = false;
   bool _loadingHub = false;
   String? _tvError;
@@ -44,14 +49,42 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
     _tabs = TabController(length: 2, vsync: this);
     _loadTv();
     _loadHub();
+    _connectBus();
   }
 
   @override
   void dispose() {
     _tabs.dispose();
     _player?.dispose();
+    _busSubscription?.cancel();
+    unawaited(_bus?.dispose());
     if (widget.api == null) _api.close();
     super.dispose();
+  }
+
+  Future<void> _connectBus() async {
+    if (!_api.baseUri.hasAuthority) return;
+    final websocketUri = _api.baseUri.replace(
+      scheme: _api.baseUri.scheme == 'https' ? 'wss' : 'ws',
+      path: '/bus',
+      queryParameters: null,
+    );
+    final bus = LingoBusClient(api: _api, websocketBaseUri: websocketUri);
+    _bus = bus;
+    _busSubscription = bus.events.listen(
+      (event) {
+        if (event.type == 'tv.rotation.updated') _loadTv();
+        if (event.type == 'hub.feed.updated') _loadHub();
+      },
+      onError: (_) {
+        if (mounted) _notice('Live updates are reconnecting. Manual refresh remains available.');
+      },
+    );
+    try {
+      await bus.connect();
+    } catch (_) {
+      if (mounted) _notice('Live updates are unavailable; reconnect will be retried.');
+    }
   }
 
   Future<void> _loadTv() async {
