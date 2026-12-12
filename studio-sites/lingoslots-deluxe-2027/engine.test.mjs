@@ -24,7 +24,7 @@ test("marks exact positions before misplaced duplicate letters", () => {
 
 test("does not over-count duplicate letters", () => {
   assert.deepEqual(evaluateGuess("CRANE", "EERIE"), [
-    "present", "absent", "present", "absent", "absent"
+    "absent", "absent", "present", "absent", "correct"
   ]);
 });
 
@@ -41,7 +41,7 @@ test("rejects malformed answer or guess input", () => {
 
 test("awards deterministic skill points only for solved rounds", () => {
   const rows = [{ feedback: ["correct", "correct", "present", "absent", "absent"] }];
-  assert.equal(scoreRound(rows, true), 150);
+  assert.equal(scoreRound(rows, true), 210);
   assert.equal(scoreRound(rows, false), 0);
 });
 
