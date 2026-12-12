@@ -17,6 +17,7 @@ on:
       - "firestore.rules"
       - "firestore.indexes.json"
       - ".github/workflows/firebase-flutter-validation.yml"
+      - ".github/workflows/ios-build-preparation.yml"
   push:
     branches:
       - "feat/firebase-staging-foundation-mainline-20261201"
@@ -35,13 +36,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout exact workflow commit without third-party actions
+      - name: Checkout exact private-repository commit without third-party actions
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git init --quiet
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
           git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
@@ -98,3 +103,9 @@ jobs:
             fi
             echo "No production deployment was performed."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  mobile-builds:
+    name: Parallel iOS and Android compile lanes
+    uses: ./.github/workflows/ios-build-preparation.yml
+    permissions:
+      contents: read
