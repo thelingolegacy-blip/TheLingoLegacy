@@ -54,6 +54,17 @@ All API requests require a verified Firebase ID token. Backend verification must
 7. G02 remains PROTECTED HOLD / FAIL-UNVERIFIED until real remote CI job execution, logs, artifacts and independent acceptance are available.
 8. No production Worker, route, DNS, database, secret, payment or app-store mutation is part of this branch.
 
+## Platform readiness boundaries
+
+| Target | Current repository evidence | Status for this feature |
+|---|---|---|
+| Flutter web | Existing web preview history belongs to earlier SHAs; no new preview for this PR is accepted. | UI source added; current PR build/preview unverified. |
+| Android | Existing Kotlin Gradle scaffold and app ID are present; no successful APK/AAB build is evidenced. | Build unverified; release signing and store submission are not authorized. |
+| iOS | No committed Xcode project at standard Flutter paths. The existing native workflow generates an ephemeral scaffold for validation. | Native build remains unverified; no IPA/archive or App Store submission. |
+| LG webOS | Repository has documentation only; no app manifest/package or remote-focus navigation implementation is evidenced. | Separate TV packaging and remote-navigation implementation required; not delivered by this Flutter screen. |
+
+The repository's `pubspec.lock` is absent. A real Flutter dependency resolution must generate and review it before reproducible application builds are accepted. Do not hand-author or fabricate a lockfile.
+
 ## Acceptance still required
 
 - Run `flutter pub get`, `dart format`, `flutter analyze`, `flutter test`, and supported web/iOS/Android build checks in a real CI runner.
