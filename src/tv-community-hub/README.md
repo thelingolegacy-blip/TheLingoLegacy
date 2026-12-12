@@ -8,7 +8,8 @@ runtime.
 ## Required core adapters
 
 - `verifyIdentity(token, firebaseProjectId)`: verifies Firebase signature, issuer,
-  audience, expiry, subject, and environment.
+  audience, expiry, subject, environment, and the signed `role: 'authenticated'`
+  custom claim required by Supabase Third-Party Auth.
 - `isAccountActive(uid)`: checks disabled/deleted/suspended status and revocation
   policy; fail closed when unavailable.
 - `authorize({ uid, permission, resourceId })`: SAAAE/LINGO ID authorization and
@@ -19,10 +20,10 @@ runtime.
 ## Route-specific adapters
 
 - `rateLimit({ uid, ip, action })`: shared rate limiter; required for every authenticated read or mutation and fails closed on service error.
-- `repository.getNextSegment({ channelId, uid })` and
-  `repository.getCommunityFeed({ uid })`: read-only Supabase-backed adapters with
+- `repository.getNextSegment({ channelId, uid, accessToken })` and
+  `repository.getCommunityFeed({ uid, accessToken, limit })`: read-only Supabase-backed adapters with
   published/approved visibility filters and RLS.
-- `repository.createVoteTransactional({ uid, submissionId, vote, idempotencyKey })`:
+- `repository.createVoteTransactional({ uid, submissionId, vote, idempotencyKey, accessToken })`:
   one PostgreSQL transaction that enforces moderation, entitlement, unique vote,
   idempotency replay/mismatch, audit, and outbox invariants.
 - `issueRealtimeTicket({ uid, environment, audience, origin, scopes, ttlSeconds })`:
