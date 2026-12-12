@@ -27,3 +27,15 @@ test("G02 verification fails closed when evidence is absent", () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("non-G02 prechecks also fail closed when evidence is absent", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lingo-forge-g03-empty-"));
+  try {
+    const result = spawnSync(process.execPath, [cli, "verify", "--gate", "G03", "--artifacts-dir", dir], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 1);
+    assert.match(result.stdout, /Decision: BLOCKED/);
+    assert.match(result.stderr, /precheck is blocked/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

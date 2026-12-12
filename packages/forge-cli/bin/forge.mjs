@@ -128,6 +128,11 @@ function verify(artifactsDir, gate) {
   const verifiedCount = predicateLines.filter(line => /verified: true/.test(line)).length;
   add("g02:checklist", predicateLines.length === 12 && verifiedCount === 12, `${verifiedCount}/12 checklist predicates marked verified; markings alone are not independent verification`);
 
+  const blockedChecks = checks.filter(c => c.status !== "PASS").length;
+  const decision = blockedChecks === 0 && missing.length === 0 && invalid.length === 0
+    ? "PRECHECK_PASS_G02_HOLD"
+    : "BLOCKED";
+
   const report = {
     schema_version: "1.0.0",
     generated_at: new Date().toISOString(),
@@ -137,20 +142,22 @@ function verify(artifactsDir, gate) {
     requested_gate: gate,
     active_hold: "G02",
     production_deployments: "BLOCKED",
-    decision: "BLOCKED",
+    decision,
     checks,
     missing_evidence: missing,
     invalid_evidence: invalid,
-    note: "File presence and locally computed SHA-256 are preliminary checks only; they do not establish signed provenance, runner eligibility, artifact-source authenticity, or independent acceptance."
+    note: "PRECHECK_PASS_G02_HOLD means local evidence structure checks passed only. It does not establish signed provenance, runner eligibility, artifact-source authenticity, independent acceptance, G02 clearance, or release authority."
   };
 
   const output = path.join(absolute, "forge-verification-report.json");
   writeJson(output, report);
   console.log(`Forge verification report: ${path.relative(ROOT, output)}`);
-  console.log(`Decision: BLOCKED | ${checks.filter(c => c.status !== "PASS").length} blocked check(s) | ${missing.length} missing artifact(s) | ${invalid.length} invalid evidence item(s)`);
-  if (gate === "G02") {
-    console.error("G02 remains HOLD. The CLI cannot grant clearance or authorize a release.");
+  console.log(`Decision: ${decision} | ${blockedChecks} blocked check(s) | ${missing.length} missing artifact(s) | ${invalid.length} invalid evidence item(s)`);
+  if (decision === "BLOCKED") {
+    console.error(`Gate ${gate} precheck is blocked. G02 remains HOLD; the CLI cannot grant clearance or authorize a release.`);
     process.exitCode = 1;
+  } else {
+    console.log("Local precheck passed. G02 remains HOLD pending independent acceptance and human release authorization.");
   }
 }
 
