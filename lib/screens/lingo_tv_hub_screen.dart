@@ -40,6 +40,8 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   String _channelId = 'featured';
   final Set<String> _votingSubmissionIds = <String>{};
   final Map<String, String> _voteIdempotencyKeys = <String, String>{};
+  int _tvRequestGeneration = 0;
+  int _hubRequestGeneration = 0;
 
   @override
   void initState() {
@@ -92,22 +94,24 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   }
 
   Future<void> _loadTv() async {
+    if (!mounted) return;
+    final generation = ++_tvRequestGeneration;
+    VideoPlayerController? nextPlayer;
     setState(() {
       _loadingTv = true;
       _tvError = null;
     });
     try {
       final segment = await _api.fetchNextSegment(channelId: _channelId);
-      VideoPlayerController? nextPlayer;
       if (segment.playbackUrl != null) {
         nextPlayer = VideoPlayerController.networkUrl(segment.playbackUrl!);
         await nextPlayer.initialize();
       }
-      final oldPlayer = _player;
-      if (!mounted) {
+      if (!mounted || generation != _tvRequestGeneration) {
         await nextPlayer?.dispose();
         return;
       }
+      final oldPlayer = _player;
       setState(() {
         _segment = segment;
         _player = nextPlayer;
@@ -115,7 +119,8 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
       });
       await oldPlayer?.dispose();
     } catch (error) {
-      if (mounted) {
+      await nextPlayer?.dispose();
+      if (mounted && generation == _tvRequestGeneration) {
         setState(() {
           _loadingTv = false;
           _tvError = error.toString();
@@ -125,19 +130,21 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   }
 
   Future<void> _loadHub() async {
+    if (!mounted) return;
+    final generation = ++_hubRequestGeneration;
     setState(() {
       _loadingHub = true;
       _hubError = null;
     });
     try {
       final feed = await _api.fetchCommunityFeed();
-      if (!mounted) return;
+      if (!mounted || generation != _hubRequestGeneration) return;
       setState(() {
         _feed = feed;
         _loadingHub = false;
       });
     } catch (error) {
-      if (mounted) {
+      if (mounted && generation == _hubRequestGeneration) {
         setState(() {
           _loadingHub = false;
           _hubError = error.toString();
