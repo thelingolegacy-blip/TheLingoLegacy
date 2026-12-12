@@ -26,6 +26,17 @@ void main() {
     tester.view.resetDevicePixelRatio();
   });
 
+  testWidgets('screen disposes cleanly without a configured API origin', (tester) async {
+    final api = LingoApiClient(tokenProvider: () async => 'test-token');
+    await tester.pumpWidget(MaterialApp(home: LingoTvHubScreen(api: api)));
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    api.close();
+  });
+
   testWidgets('narrow layouts provide separate TV and community tabs', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
