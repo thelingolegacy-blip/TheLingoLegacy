@@ -105,11 +105,12 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
     // Keep its controller alive until the new segment is ready so a failed fetch
     // does not destroy the last usable player instance.
     try { await _player?.pause(); } catch (_) {}
+    if (!mounted || generation != _tvRequestGeneration) return;
     try {
       final segment = await _api.fetchNextSegment(channelId: _channelId);
       if (segment.playbackUrl != null) {
         nextPlayer = VideoPlayerController.networkUrl(segment.playbackUrl!);
-        await nextPlayer.initialize();
+        await nextPlayer.initialize().timeout(const Duration(seconds: 20));
       }
       if (!mounted || generation != _tvRequestGeneration) {
         await nextPlayer?.dispose();
