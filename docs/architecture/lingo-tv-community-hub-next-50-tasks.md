@@ -20,8 +20,8 @@
 4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
 5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
 6. **Observed** — Inspect PR #816 workflow runs and job execution records across the latest source commits, including Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview.
-7. **Observed** — Latest exact-head workflows on `5a98b9163dcc1d52e0d99149c3ae5e3f0622e054` still fail before executing steps. Isolated runner job `150739355491`, Flutter validation jobs `150739359533` / `150739360421` / `150739359969`, and Node/Python CI jobs `150739355510` / `150739355860` / `150739355922` have null/empty step records; no runner execution evidence is available.
-8. **Observed** — Latest Flutter run `49007784865` and isolated runner run `49007784838` produced no executed steps or usable logs/artifacts. No source test failure or pass is established. Exact GitHub-side admission cause and billing/runner reason remain unavailable through the current read-only connection.
+7. **Observed** — Latest exact-head workflows on `bc67b501e0f9c1e657135c513be07d88afdb8d6d` still fail before executing steps. Isolated runner job `150739554135`, Flutter validation jobs `150739554407` / `150739554668` / `150739554697`, and Node/Python CI jobs `150739554068` / `150739554232` / `150739554284` have null/empty step records; no runner execution evidence is available.
+8. **Observed** — Latest Flutter run `49007845379` and isolated runner run `49007845352` produced no executed steps or usable logs/artifacts. No source test failure or pass is established. Exact GitHub-side admission cause and billing/runner reason remain unavailable through the current read-only connection.
 
 **Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
 
