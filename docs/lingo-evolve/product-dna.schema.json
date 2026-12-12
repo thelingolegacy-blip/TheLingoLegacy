@@ -49,7 +49,8 @@
           "activities",
           "product_specific_kpis",
           "safety_and_governance_constraints",
-          "feature_status"
+          "feature_status",
+          "portfolio_entity_type"
         ],
         "properties": {
           "product_id": {
@@ -140,10 +141,24 @@
             "items": {
               "type": "string"
             }
+          },
+          "portfolio_entity_type": {
+            "enum": [
+              "UNCLASSIFIED_PENDING_RECONCILIATION",
+              "PRODUCT",
+              "SERVICE",
+              "PLATFORM_CAPABILITY",
+              "CREATIVE_IP",
+              "OPERATING_PROGRAM",
+              "SUBPRODUCT"
+            ]
           }
         },
         "additionalProperties": false
       }
+    },
+    "portfolio_count_label": {
+      "type": "string"
     }
   },
   "additionalProperties": true
