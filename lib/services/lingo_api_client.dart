@@ -21,8 +21,7 @@ class LingoApiException implements Exception {
 
 /// Authenticated client for the TV and Community Hub API contract.
 ///
-/// The API origin is configurable at build time. No endpoint is assumed live:
-/// requests fail visibly until the corresponding staging API is implemented.
+/// The API origin is explicit and HTTPS-only. No production origin is assumed.
 class LingoApiClient {
   LingoApiClient({
     Uri? baseUri,
@@ -43,6 +42,9 @@ class LingoApiClient {
   final Duration _requestTimeout;
 
   Future<TvSegment> fetchNextSegment({required String channelId}) async {
+    if (channelId.isEmpty || channelId.length > 80) {
+      throw const LingoApiException('A valid channel ID is required.');
+    }
     final response = await _send(
       'GET',
       '/api/tv/next-segment',
@@ -65,7 +67,12 @@ class LingoApiClient {
     String submissionId, {
     required String idempotencyKey,
   }) async {
-    if (!RegExp(r'^[a-f0-9]{32}
+    if (submissionId.isEmpty || submissionId.length > 128) {
+      throw const LingoApiException('A valid submission ID is required.');
+    }
+    if (!RegExp(r'^[a-f0-9]{32}$').hasMatch(idempotencyKey)) {
+      throw const LingoApiException('A valid vote idempotency key is required.');
+    }
     await _send(
       'POST',
       '/api/hub/votes',
@@ -78,7 +85,10 @@ class LingoApiClient {
   Future<String> requestRealtimeTicket() async {
     final response = await _send('POST', '/api/realtime/ticket', body: const {});
     final ticket = _decodeObject(response.body)['ticket'];
-    if (ticket is! String || ticket.isEmpty) {
+    if (ticket is! String ||
+        ticket.length < 16 ||
+        ticket.length > 4096 ||
+        ticket.contains(RegExp(r'[\s\x00-\x1f]'))) {
       throw const LingoApiException('Realtime ticket was not returned.');
     }
     return ticket;
@@ -101,14 +111,17 @@ class LingoApiClient {
         'A valid HTTPS LINGO staging API origin is required for this build.',
       );
     }
+
     final token = await tokenProvider();
     if (token == null || token.isEmpty) {
       throw const LingoApiException(
         'Sign in is required to use LINGO TV and the Community Hub.',
       );
     }
+
+    final basePath = baseUri.path.replaceFirst(RegExp(r'/$'), '');
     final uri = baseUri.replace(
-      path: '${baseUri.path.replaceFirst(RegExp(r'/$'), '')}$path',
+      path: '$basePath$path',
       queryParameters: query,
     );
     final headers = <String, String>{
@@ -127,160 +140,14 @@ class LingoApiClient {
 
     late final http.Response response;
     try {
-      final streamed = await _client
-          .send(request)
-          .timeout(_requestTimeout);
-      response = await _readBoundedResponse(streamed)
-          .timeout(_requestTimeout);
+      final streamed = await _client.send(request).timeout(_requestTimeout);
+      response = await _readBoundedResponse(streamed).timeout(_requestTimeout);
     } on TimeoutException {
       throw const LingoApiException(
         'The LINGO service request timed out. Please try again.',
       );
-    } catch (_) {
-      throw const LingoApiException(
-        'The LINGO service could not be reached. Check your connection and try again.',
-      );
-    }
-
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw LingoApiException(
-        'LINGO service request failed (HTTP ${response.statusCode}).',
-        statusCode: response.statusCode,
-      );
-    }
-
-    if (expectJson) {
-      final contentType = (response.headers['content-type'] ?? '')
-          .split(';')
-          .first
-          .trim()
-          .toLowerCase();
-      if (contentType != 'application/json') {
-        throw const LingoApiException(
-          'LINGO service returned an unexpected content type.',
-        );
-      }
-    }
-    return response;
-  }
-
-  Future<http.Response> _readBoundedResponse(
-    http.StreamedResponse streamed,
-  ) async {
-    final declaredLength = streamed.contentLength;
-    if (declaredLength != null && declaredLength > _maxApiResponseBytes) {
-      throw const LingoApiException(
-        'LINGO service response exceeded the allowed size.',
-      );
-    }
-
-    final bytes = BytesBuilder(copy: false);
-    var totalBytes = 0;
-    await for (final chunk in streamed.stream) {
-      totalBytes += chunk.length;
-      if (totalBytes > _maxApiResponseBytes) {
-        throw const LingoApiException(
-          'LINGO service response exceeded the allowed size.',
-        );
-      }
-      bytes.add(chunk);
-    }
-
-    return http.Response.bytes(
-      bytes.takeBytes(),
-      streamed.statusCode,
-      request: streamed.request,
-      headers: streamed.headers,
-      isRedirect: streamed.isRedirect,
-      persistentConnection: streamed.persistentConnection,
-      reasonPhrase: streamed.reasonPhrase,
-    );
-  }
-
-  Map<String, dynamic> _decodeObject(String value) {
-    try {
-      final decoded = jsonDecode(value);
-      if (decoded is Map<String, dynamic>) return decoded;
-    } on FormatException {
-      // Converted to a stable, user-safe API error below.
-    }
-    throw const LingoApiException(
-      'LINGO service returned an invalid response.',
-    );
-  }
-
-  void close() => _client.close();
-}
-).hasMatch(idempotencyKey)) {
-      throw const LingoApiException('A valid vote idempotency key is required.');
-    }
-    await _send(
-      'POST',
-      '/api/hub/votes',
-      body: {'submission_id': submissionId, 'vote': 'UP'},
-      expectJson: false,
-    );
-  }
-
-  Future<String> requestRealtimeTicket() async {
-    final response = await _send('POST', '/api/realtime/ticket', body: const {});
-    final ticket = _decodeObject(response.body)['ticket'];
-    if (ticket is! String || ticket.isEmpty) {
-      throw const LingoApiException('Realtime ticket was not returned.');
-    }
-    return ticket;
-  }
-
-  Future<http.Response> _send(
-    String method,
-    String path, {
-    Map<String, String>? query,
-    Map<String, dynamic>? body,
-    bool expectJson = true,
-  }) async {
-    if (!baseUri.hasAuthority ||
-        baseUri.scheme != 'https' ||
-        baseUri.userInfo.isNotEmpty ||
-        baseUri.hasQuery ||
-        baseUri.hasFragment) {
-      throw const LingoApiException(
-        'A valid HTTPS LINGO staging API origin is required for this build.',
-      );
-    }
-    final token = await tokenProvider();
-    if (token == null || token.isEmpty) {
-      throw const LingoApiException(
-        'Sign in is required to use LINGO TV and the Community Hub.',
-      );
-    }
-    final uri = baseUri.replace(
-      path: '${baseUri.path.replaceFirst(RegExp(r'/$'), '')}$path',
-      queryParameters: query,
-    );
-    final headers = <String, String>{
-      'Accept': 'application/json',
-      'Authorization': 'Bearer $token',
-    };
-    final encodedBody = body == null ? null : jsonEncode(body);
-    if (encodedBody != null) headers['Content-Type'] = 'application/json';
-
-    final request = http.Request(method, uri)
-      ..headers.addAll(headers)
-      ..followRedirects = false
-      ..maxRedirects = 0;
-    if (encodedBody != null) request.body = encodedBody;
-
-    late final http.Response response;
-    try {
-      final streamed = await _client
-          .send(request)
-          .timeout(_requestTimeout);
-      response = await _readBoundedResponse(streamed)
-          .timeout(_requestTimeout);
-    } on TimeoutException {
-      throw const LingoApiException(
-        'The LINGO service request timed out. Please try again.',
-      );
+    } on LingoApiException {
+      rethrow;
     } catch (_) {
       throw const LingoApiException(
         'The LINGO service could not be reached. Check your connection and try again.',
