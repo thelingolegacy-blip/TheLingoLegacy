@@ -19,9 +19,9 @@
 3. **Implemented—unverified** — Remove the duplicate API-origin guard in `LingoApiClient`.
 4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
 5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
-6. **Observed** — Inspect all six latest workflow runs associated with current PR head `feabb52ae61ca37028bf45867f0eeef058e1eddc` (Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview).
-7. **Observed** — All six workflows failed before executing steps; the Flutter workflow's three jobs and the hosted-runner probe have empty step arrays.
-8. **Observed** — Flutter run `48994343360` has no artifacts or job log URLs; do not label this a code test failure or pass.
+6. **Observed** — Inspect PR #816 workflow runs and job execution records across the latest source commits, including Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview.
+7. **Observed** — Rerun failed hosted jobs; Flutter, Node/Python, UI, preview, Forge, and isolated hosted-runner workflows continue to report failures before job steps, with empty step arrays on inspected jobs.
+8. **Observed** — Latest inspected Flutter runs have no artifacts or job log URLs; no source test failure or pass is established. Exact GitHub-side failure annotation and billing/runner admission reason remain unavailable through the current read-only connection.
 
 **Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
 
@@ -31,13 +31,13 @@
 10. **Observed** — Inspected the Flutter validation workflow: pull-request path filters, read-only contents permission, and explicit job definitions are present.
 11. **Observed** — Flutter source validation uses GitHub-hosted `ubuntu-latest`; native lanes use GitHub-hosted `macos-15` and `ubuntu-latest`, not the quarantined self-hosted G02 runner.
 12. **Observed** — Existing Flutter and native workflow checkout steps fetch `${GITHUB_SHA}` and assert the checked-out HEAD equals that exact SHA.
-13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.3 stable (bundled Dart 3.14.3), verifying source commit `493b58a7f990b9f69491a0116208c713946ece77`; official Flutter 3.50.3 changelog confirms the Dart 3.14.3 update. CI is still executing/blocked.
-14. **Open** — Run dependency resolution, formatter check, static analysis, and unit tests in remote CI.
-15. **Open** — Retain raw logs, job summaries, test output, toolchain versions, and checksums as reviewable artifacts.
+13. **Implemented—unverified** — Pin all four Flutter validation/preview/native workflows to Flutter 3.50.3 stable (Dart 3.14.3), verify exact source commit `493b58a7f990b9f69491a0116208c713946ece77`; CI execution is still blocked before steps.
+14. **Blocked** — Run dependency resolution, formatter check, static analysis, and unit tests after GitHub-hosted jobs execute; current attempts stop before steps.
+15. **Blocked** — Retain raw logs, job summaries, test output, toolchain versions, and checksums after runner admission is restored; no artifacts are produced by pre-step failures.
 
 ## Wave C — Client contract hardening (16–22)
 
-16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled; responses are capped at 2 MiB before JSON decoding. URI-prefix and additional request-contract audits remain open.
+16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled; response bodies are capped at 2 MiB before JSON decoding. URI-prefix and additional request-contract audits remain open.
 17. **Implemented—unverified** — API send and response-body collection now have 15-second timeouts with user-safe timeout errors.
 18. **Implemented—unverified** — API responses that require JSON now enforce the JSON content type; required model fields remain strict.
 19. **Partially implemented—unverified** — API tests cover HTTPS-only transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, 2 MiB response limit, idempotency header validation, and HTTPS-only media URLs. LingoBus enforces WSS, ticket format, a 64 KiB message cap, typed payloads, timestamps, and an event allow-list with eight parser tests. Live server contract tests remain open.
@@ -57,7 +57,7 @@
 
 ## Wave E — Staging API and D1 data model (30–36)
 
-30. **Open** — Create a staging-only Worker service design that is additive to the current production Worker/Next.js runtime.
+30. **Implemented—design only** — Additive staging Worker/API contract is documented in `lingo-tv-community-hub-api-contract-v1.md`; actual Worker service implementation and staging binding remain open.
 31. **Blocked** — Reconcile persistence with accepted ADR-003: Supabase PostgreSQL is the authoritative relational application database; D1 may be considered only as a bounded edge projection/cache or operational index after a separate decision. No competing primary or dual-primary writes.
 32. **Open** — If a D1 projection is approved, define versioned projection migrations, constraints, retention, rebuild/reconciliation, and rollback; otherwise keep durable application records in Supabase.
 33. **Open** — Implement read-only TV schedule and next-segment endpoints from the approved Supabase source of truth, with a D1 read projection only if separately approved.
@@ -67,7 +67,7 @@
 
 ## Wave F — LingoBus realtime and moderation (37–41)
 
-37. **Open** — Define a short-lived, single-use, audience-bound, environment-bound WebSocket ticket contract.
+37. **Implemented—proposal only** — API contract defines a short-lived, single-use, UID/environment/audience/origin-bound WebSocket ticket; TTL and implementation require security review.
 38. **Open** — Implement ticket consumption and connection authorization in an isolated Durable Object staging service.
 39. **Open** — Enforce origin policy, message-size limits, strict schemas, per-connection and per-user rate limits, and event authorization.
 40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
@@ -83,8 +83,8 @@
 
 ## Wave H — Recovery, acceptance, and release decision (47–50)
 
-47. **Open** — Produce complete encrypted backups with inventory, schema version, checksums, retention policy, and integrity verification.
-48. **Open** — Perform a restore rehearsal in an isolated staging environment and record recovery time, recovery point, and evidence.
+47. **Blocked** — Produce complete encrypted backups only after Supabase inventory and approved staging schema exist; include schema version, checksums, retention, and integrity verification.
+48. **Blocked** — Perform a restore rehearsal after a verified backup and isolated staging database are available; record recovery time, recovery point, and evidence.
 49. **Open** — Obtain independent G01–G05 review against the exact candidate SHA, including security, observability, rollback, and evidence completeness.
 50. **Blocked** — Keep PR #816 draft and all production controls locked until G02 is proven, all gates are accepted, rollback is rehearsed, and explicit human release authorization is separately recorded.
 
