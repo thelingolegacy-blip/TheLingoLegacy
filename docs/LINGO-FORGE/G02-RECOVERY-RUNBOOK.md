@@ -136,3 +136,42 @@ The CLI may report a local evidence precheck. It cannot mark the gate accepted, 
 - Preserve the sequence: Preserve → Repair → Verify → Accept → Authorize → Release.
 
 **Current disposition:** LINGOforge build scaffolding exists in PR #781, but exact-head GitHub Actions admission remains non-executable and no dedicated G02 runner admission is verified. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked.
+
+
+## 8. Latest post-bootstrap admission diagnostics — 2026-12-12 UTC
+
+The current PR #781 head is `03b57dd18877808037866283060ff8b461214eae` (31 commits, 19 changed files; PR remains open, draft, and unmerged). Earlier head references in this runbook are historical snapshots, not the current candidate.
+
+### Merged PR #787 push runs
+
+| Run | Workflow ID | Workflow path | Result |
+|---|---:|---|---|
+| `48740566458` | `435860964` | `.github/workflows/ci-validation.yml` | `startup_failure`, 0 jobs |
+| `48740407615` | `449325656` | `.github/workflows/forge-bootstrap.yml` | `startup_failure` |
+
+For run `48740566458`, GitHub reports the workflow as active and identifies its exact workflow path, event, branch, and SHA `c773135938d343b66cf4f10560525a290a220295`. This rules out a missing/deleted workflow file as the explanation for that run, but does not establish the underlying platform-side cause.
+
+### Hosted zero-dependency canary
+
+- Run: `48740405091`, attempt 2
+- Workflow ID: `432672906`, active workflow path `.github/workflows/hosted-zero-dependency-canary.yml`
+- Exact SHA: `c773135938d343b66cf4f10560525a290a220295`
+- Job: `149834645407`
+- Conclusion: `failure`
+- Runner label: `ubuntu-latest`
+- Runner ID: `0`; runner name: empty; runner group ID: `0`; runner group name: empty
+- Steps: zero
+- Job logs: unavailable; log endpoint returned `BlobNotFound`
+- Artifacts: zero
+
+The canary workflow is active, uses `ubuntu-latest`, has read-only `contents: read` permission, and contains no third-party actions. Its job record has no assigned runner identity and no instantiated steps. This narrows the observed failure to runner assignment/job initialization, but does not prove why GitHub failed to assign a runner.
+
+### Diagnostic disposition
+
+- Workflow identity/path is confirmed for the sampled runs; do not classify this as a stale/deleted workflow.
+- The canary's zero runner ID/name and zero steps are direct evidence that execution did not reach the workflow commands.
+- No source test result can be inferred from these failed admissions.
+- The connected GitHub integration does not expose the required organization/repository Actions policy, runner-group administration, billing/usage controls, or provider request diagnostics. A repository/organization administrator and GitHub Support must inspect those sources using the exact run IDs above.
+- Do not blindly rerun, alter Actions settings, change billing, register a runner, or change branch protection as a diagnostic shortcut.
+
+Follow-up diagnostic records were posted to issues #705 and #782 on 2026-12-12. G02 remains HOLD / UNVERIFIED; PR #781 remains draft; production remains BLOCKED.
