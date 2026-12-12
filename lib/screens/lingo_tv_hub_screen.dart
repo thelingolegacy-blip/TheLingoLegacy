@@ -63,11 +63,13 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   }
 
   Future<void> _connectBus() async {
-    if (!_api.baseUri.hasAuthority) return;
+    if (!_api.baseUri.hasAuthority || _api.baseUri.scheme != 'https') return;
     final websocketUri = _api.baseUri.replace(
-      scheme: _api.baseUri.scheme == 'https' ? 'wss' : 'ws',
+      scheme: 'wss',
       path: '/bus',
       queryParameters: null,
+      fragment: '',
+      userInfo: '',
     );
     final bus = LingoBusClient(api: _api, websocketBaseUri: websocketUri);
     _bus = bus;
