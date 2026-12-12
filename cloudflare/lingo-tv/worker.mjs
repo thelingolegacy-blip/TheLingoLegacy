@@ -153,10 +153,10 @@ async function submit(request, env) {
     env.DB.prepare(`UPDATE media_assets SET moderation_status = CASE WHEN moderation_status = 'QUARANTINED' THEN 'PENDING_REVIEW' ELSE moderation_status END
       WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status IN ('QUARANTINED','PENDING_REVIEW','APPROVED')`)
       .bind(assetId, auth.actor.principalId),
-    env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description)
-      SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (
-        SELECT 1 FROM media_assets WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'PENDING_REVIEW'
-      )`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description, assetId, auth.actor.principalId),
+    env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description, submission_status)
+      SELECT ?, ?, ?, ?, ?, ?, ? WHERE EXISTS (
+        SELECT 1 FROM media_assets WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status IN ('PENDING_REVIEW','APPROVED')
+      )`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description, initialStatus, assetId, auth.actor.principalId),
     env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
       SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
       .bind(postId, submissionId, auth.actor.principalId, initialStatus, submissionId),
@@ -167,7 +167,7 @@ async function submit(request, env) {
       .bind(crypto.randomUUID(), auth.actor.principalId, submissionId, correlationId, JSON.stringify({ postId, channelId }), submissionId),
   ]);
   if ((submissionResults?.[1]?.meta?.changes ?? 0) !== 1) return fail('ASSET_ALREADY_SUBMITTED', 409, 'The asset was already submitted or is no longer eligible.');
-  return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
+  return response({ ok: true, submission_id: submissionId, post_id: postId, status: initialStatus }, 201);
 }
 async function feed(env) {
   const { results } = await env.DB.prepare(`SELECT h.post_id, h.upvotes, h.featured_rank, s.title, s.channel_id,
