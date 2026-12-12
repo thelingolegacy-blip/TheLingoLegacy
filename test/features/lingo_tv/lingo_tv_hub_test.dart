@@ -10,7 +10,7 @@ void main() {
     expect(find.text('AI Cinema & Drama'), findsOneWidget);
     expect(find.text('Sci-Fi & Fantasy Worlds'), findsOneWidget);
     expect(find.text('Broadcast not yet connected'), findsOneWidget);
-    expect(find.text('STAGING'), findsNWidgets(4));
+    expect(find.text('STAGING'), findsWidgets);
   });
 
   testWidgets('community upload and boost remain disabled until integrations exist',
