@@ -192,7 +192,8 @@ export async function handleMediaIntake(request,env) {
     return fail('MEDIA_INTAKE_LOCKED',423,'Media intake is disabled or emergency-locked.');
   if(!env.DB)return fail('DATABASE_UNAVAILABLE',503,'Staging D1 is not configured.');
   const path=new URL(request.url).pathname;
-  if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);\n  if(request.method==='GET'&&path==='/api/media-intake/review-queue')return reviewQueue(request,env);
+  if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);
+  if(request.method==='GET'&&path==='/api/media-intake/review-queue')return reviewQueue(request,env);
   const uploadMatch=path.match(/^\/api\/media-intake\/sessions\/([0-9a-f-]{36})\/content$/i);
   if(request.method==='PUT'&&uploadMatch)return uploadContent(request,env,uploadMatch[1]);
   const assetMatch=path.match(/^\/api\/media-intake\/assets\/([0-9a-f-]{36})$/i);
