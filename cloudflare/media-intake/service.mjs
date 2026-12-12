@@ -120,8 +120,8 @@ async function uploadContent(request, env, sessionId) {
       env.DB.prepare(`INSERT INTO media_inspection_results(asset_id,detected_media_type,byte_length,sha256,integrity_status,malware_status,duration_seconds,width,height,aspect_ratio,c2pa_status,c2pa_manifest_hash,inspector_version)
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .bind(assetId,type,bytes.length,sha,inspection.integrity_status,inspection.malware_status,inspection.duration_seconds,inspection.width,inspection.height,inspection.aspect_ratio??(inspection.width/inspection.height),c2pa,inspection.c2pa_manifest_hash??null,String(inspection.inspector_version||'unknown')),
-      env.DB.prepare(`INSERT INTO media_moderation_cases(case_id,asset_id,owner_principal_id,case_status,automated_safety_status,rights_status)
-        VALUES(?,?,?,'OPEN',?,'UNVERIFIED')`)
+      env.DB.prepare(`INSERT INTO media_moderation_cases(case_id,asset_id,owner_principal_id,case_status,automated_safety_status,child_safety_status,rights_status)
+        VALUES(?,?,?,'OPEN',?,?,'UNVERIFIED')`)
         .bind(caseId,assetId,session.owner_principal_id,['SAFE','REVIEW_REQUIRED','BLOCKED'].includes(moderation.status)?moderation.status:'UNVERIFIED',moderation.child_safety_status==='CLEAR'?'CLEAR':moderation.child_safety_status==='BLOCKED'?'BLOCKED':'UNVERIFIED'),
       env.DB.prepare("UPDATE media_upload_sessions SET status='CONSUMED',consumed_at=unixepoch() WHERE session_id=? AND status='OPEN'").bind(sessionId)
     ]);
@@ -195,7 +195,9 @@ export async function handleMediaIntake(request,env) {
   if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);\n  if(request.method==='GET'&&path==='/api/media-intake/review-queue')return reviewQueue(request,env);
   const uploadMatch=path.match(/^\/api\/media-intake\/sessions\/([0-9a-f-]{36})\/content$/i);
   if(request.method==='PUT'&&uploadMatch)return uploadContent(request,env,uploadMatch[1]);
-  const assetMatch=path.match(/^\\/api\\/media-intake\\/assets\\/([0-9a-f-]{36})$/i);\n  if(request.method==='GET'&&assetMatch)return assetStatus(request,env,assetMatch[1]);\n  const reviewMatch=path.match(/^\/api\/media-intake\/cases\/([0-9a-f-]{36})\/decision$/i);
+  const assetMatch=path.match(/^\/api\/media-intake\/assets\/([0-9a-f-]{36})$/i);
+  if(request.method==='GET'&&assetMatch)return assetStatus(request,env,assetMatch[1]);
+  const reviewMatch=path.match(/^\/api\/media-intake\/cases\/([0-9a-f-]{36})\/decision$/i);
   if(request.method==='POST'&&reviewMatch)return decideCase(request,env,reviewMatch[1]);
   return null;
 }
