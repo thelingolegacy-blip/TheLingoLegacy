@@ -281,3 +281,14 @@ Change committed as `df509d23eba6a29d2ef2f7d6c0f262f3fd465886`. This is a static
 These are separate repositories and exact commit identities. They reinforce a cross-repository Actions admission symptom, but do not prove a shared provider root cause. Updates were posted to both PR conversations. Neither PR is accepted or authorized for production by these observations.
 
 **Current Core PR #781 branch:** classifier correction, regression tests, runbook evidence reconciliation, and bootstrap policy hardening are committed. The branch remains open/draft/unmerged. New commits must still obtain workflow execution, code-test results, policy evaluation, and independent review. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
+
+
+## 13. Artifact identity hardening — 2026-12-12 UTC
+
+Static review found that `buildArtifactManifest` used only `basename(path)` as the artifact identity. Two input files from different directories with the same basename could therefore produce ambiguous manifest entries. The manifest builder now rejects duplicate basenames, and a regression test covers the collision case.
+
+Commits:
+- Manifest correction: `3ecea876f4ae54802a9d65430ddb537478ec8dd9`
+- Regression test: `f2fc5ca06031fcfd058f93ed0f2c6521e9a12c23`
+
+The change is committed but not yet executed in CI or an approved Forge host. It does not change G02 state.
