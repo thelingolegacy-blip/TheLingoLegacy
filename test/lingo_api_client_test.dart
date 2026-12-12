@@ -47,6 +47,32 @@ void main() {
       },
     );
 
+
+    test('rejects an API URL containing a path prefix before requesting a token', () async {
+      var tokenRequested = false;
+      var requestCount = 0;
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test/untrusted-prefix'),
+        tokenProvider: () async {
+          tokenRequested = true;
+          return 'firebase-id-token';
+        },
+        client: MockClient((request) async {
+          requestCount += 1;
+          return http.Response('{"submissions":[]}', 200,
+              headers: {'content-type': 'application/json'});
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
+      expect(tokenRequested, isFalse);
+      expect(requestCount, 0);
+      api.close();
+    });
+
     test('requires an authenticated token before making a request', () async {
       var requestCount = 0;
       final api = LingoApiClient(
