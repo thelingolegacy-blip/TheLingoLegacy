@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -38,40 +39,77 @@ class LingoBusClient {
   final Uri _websocketBaseUri;
   WebSocketChannel? _channel;
   StreamSubscription<dynamic>? _subscription;
+  Timer? _retryTimer;
   final _events = StreamController<LingoBusEvent>.broadcast();
+  bool _closed = false;
+  int _retryAttempt = 0;
 
   Stream<LingoBusEvent> get events => _events.stream;
   bool get isConnected => _channel != null;
 
   Future<void> connect() async {
-    await disconnect();
-    final ticket = await _api.requestRealtimeTicket();
-    final uri = _websocketBaseUri.replace(
-      scheme: _websocketBaseUri.scheme == 'https' ? 'wss' : 'ws',
-      queryParameters: {'ticket': ticket},
-    );
-    final channel = WebSocketChannel.connect(uri);
-    _channel = channel;
-    await channel.ready;
-    _subscription = channel.stream.listen(
-      (message) {
-        try {
-          final decoded = jsonDecode(message as String);
-          if (decoded is Map<String, dynamic>) {
+    _closed = false;
+    _retryTimer?.cancel();
+    await _open();
+  }
+
+  Future<void> _open() async {
+    if (_closed || _events.isClosed) return;
+    try {
+      final ticket = await _api.requestRealtimeTicket();
+      if (_closed) return;
+      final uri = _websocketBaseUri.replace(
+        scheme: _websocketBaseUri.scheme == 'https' ? 'wss' : 'ws',
+        queryParameters: {'ticket': ticket},
+      );
+      final channel = WebSocketChannel.connect(uri);
+      _channel = channel;
+      await channel.ready;
+      _retryAttempt = 0;
+      _subscription = channel.stream.listen(
+        (message) {
+          try {
+            if (message is! String) {
+              throw const FormatException('LingoBus message must be text JSON.');
+            }
+            final decoded = jsonDecode(message);
+            if (decoded is! Map<String, dynamic>) {
+              throw const FormatException('LingoBus message must be a JSON object.');
+            }
             _events.add(LingoBusEvent.fromJson(decoded));
+          } catch (error, stackTrace) {
+            _events.addError(error, stackTrace);
           }
-        } catch (_) {
-          _events.addError(const FormatException('Invalid LingoBus message.'));
-        }
-      },
-      onError: _events.addError,
-      onDone: () {
-        _channel = null;
-      },
-    );
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          _events.addError(error, stackTrace);
+          _channel = null;
+          _scheduleReconnect();
+        },
+        onDone: () {
+          _channel = null;
+          _scheduleReconnect();
+        },
+        cancelOnError: true,
+      );
+    } catch (error, stackTrace) {
+      _events.addError(error, stackTrace);
+      _channel = null;
+      _scheduleReconnect();
+    }
+  }
+
+  void _scheduleReconnect() {
+    if (_closed || _events.isClosed || _retryTimer?.isActive == true) return;
+    final seconds = math.min(30, 1 << math.min(_retryAttempt, 5));
+    _retryAttempt += 1;
+    _retryTimer = Timer(Duration(seconds: seconds), _open);
   }
 
   Future<void> disconnect() async {
+    _closed = true;
+    _retryTimer?.cancel();
+    _retryTimer = null;
     await _subscription?.cancel();
     _subscription = null;
     final channel = _channel;
