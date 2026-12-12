@@ -1,0 +1,101 @@
+{
+  "inventory_version": "1.0.0",
+  "as_of": "2026-12-12",
+  "account_label": "THE LINGO LEGACY",
+  "method": "read-only Cloudflare API",
+  "mutations": false,
+  "counts": {
+    "worker_scripts": 15,
+    "pages_project_records": 7,
+    "dns_records": 35,
+    "worker_routes": 28,
+    "access_applications": 19
+  },
+  "production_site": {
+    "route_owner": "thelingolegacyv-5",
+    "patterns": [
+      "thelingolegacy.com/*",
+      "www.thelingolegacy.com/*",
+      "thelingolegacy.com/"
+    ],
+    "active_deployment": {
+      "deployment_id": "ecd71a70-e476-4318-92a7-35249ced360b",
+      "version": 137,
+      "version_id": "2d161fa5-598f-4998-ada8-7ac4c72c3461",
+      "traffic_percent": 100
+    },
+    "latest_uploaded": {
+      "version": 378,
+      "version_id": "cf7059ef-a9af-47f0-8f9f-49c5a3cad759",
+      "uploaded_at": "2026-11-21T18:33:17.016235Z"
+    },
+    "version_gap": 241,
+    "release_state": "PROTECTED_HOLD",
+    "deployment_authorized": false
+  },
+  "workers": [
+    {"name":"asklingo-v2-staging","tags":["asklingo","staging","disabled","no-inference"],"routes":[]},
+    {"name":"lingo-ecosystem-atlas","routes":["atlas.thelingolegacy.com/*"]},
+    {"name":"lingo-execution-staging","tags":["lingo","execution","staging","default-deny","saaae","no-production-release"],"routes":[]},
+    {"name":"lingo-flagship-root","versions":3,"routes":[],"access_app_present":true},
+    {"name":"lingo-flagship-site-preview","routes":[]},
+    {"name":"lingo-integration-config-404","routes":["www.thelingolegacy.com/integration-configurations/*","thelingolegacy.com/integration-configurations/","thelingolegacy.com/integration-configurations/*","www.thelingolegacy.com/integration-configurations","thelingolegacy.com/integration-configurations","www.thelingolegacy.com/integration-configurations/"]},
+    {"name":"lingo-liquidator-runtime-staging","routes":[]},
+    {"name":"lingo-resilience-gateway","routes":[]},
+    {"name":"lingo-saaae-staging","tags":["lingo","staging","saaae","asklingo","default-deny"],"routes":["saaae-staging.thelingolegacy.com/*"]},
+    {"name":"lingo-sentinel-staging","tags":["lingo","sentinel","staging","read-only","no-repair","no-production-access"],"routes":[]},
+    {"name":"lingo-static-backup-proxy","routes":["launch.thelingolegacy.com/*"]},
+    {"name":"lingo-studio-control-center-staging","tags":["lingo","staging","read-only","studio-control-center"],"routes":[]},
+    {"name":"lingo-unified-control-tower-preview","routes":[]},
+    {"name":"thelingolegacy-web","versions":3,"routes":[]},
+    {"name":"thelingolegacyv-5","routes":["thelingolegacy.com/*","www.thelingolegacy.com/*","thelingolegacy.com/"],"active_version":137,"latest_uploaded_version":378}
+  ],
+  "pages_projects": {
+    "count": 7,
+    "named": [
+      "lingo-web-worker-verification",
+      "lingo-flutter-firebase-preview",
+      "lingo-storyworlds-verification-20261205",
+      "lingo-legacy-github-integration-test",
+      "lingo-execution-center-preview",
+      "thelingolegacy-static-backup"
+    ],
+    "unidentified_records": 1
+  },
+  "access": {
+    "count": 19,
+    "saaae_staging_executor": {
+      "mfa_disabled": false,
+      "allowed_authenticators": ["security_key","totp"],
+      "session_duration": "1h",
+      "policy_count": 1
+    },
+    "execution_pipeline_staging": {
+      "mfa_required": true,
+      "session_duration": "1h"
+    },
+    "public_website_routes": {
+      "policy_decision": "bypass",
+      "note": "Expected public site surface only; private APIs and data still require server-side authorization."
+    }
+  },
+  "dns_highlights": [
+    {"name":"thelingolegacy.com","type":"A","target":"192.0.2.0","proxied":true},
+    {"name":"www.thelingolegacy.com","type":"CNAME","target":"thelingolegacy.com","proxied":true},
+    {"name":"app.thelingolegacy.com","type":"CNAME","target":"my-flutter-app.pages.dev","proxied":false},
+    {"name":"admin.thelingolegacy.com","type":"CNAME","target":"admin-thelingolegacy.firebaseapp.com","proxied":false},
+    {"name":"atlas.thelingolegacy.com","type":"CNAME","target":"thelingolegacy.com","proxied":true},
+    {"name":"casino.thelingolegacy.com","type":"CNAME","target":"proxy-v2.appdeploy.ai","proxied":true},
+    {"name":"launch.thelingolegacy.com","type":"CNAME","target":"thelingolegacy-static-backup.pages.dev","proxied":true}
+  ],
+  "priority_reconciliation": [
+    "Map active Worker v137 to immutable source and build artifact.",
+    "Review uploaded Worker v378 versus active v137 without deploying.",
+    "Verify the exact source-to-preview path for Web PR #75.",
+    "Resolve unreferenced lingo-flagship-root Access application.",
+    "Resolve thelingolegacy-web Worker with no zone route.",
+    "Reconcile 28 route patterns and 35 DNS records.",
+    "Identify the unnamed Pages record.",
+    "Test public/private route boundaries."
+  ]
+}
