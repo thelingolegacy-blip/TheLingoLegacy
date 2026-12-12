@@ -188,9 +188,23 @@ async function decideCase(request,env,caseId) {
   await audit(env,who.principalId,'MODERATION_'+body.decision,c.asset_id,approved?'APPROVE':rejected?'REJECT':'PENDING',{caseId,reasonCode:body.reason_code,receiptId:approved?receiptId:null});
   return json({ok:true,case_id:caseId,status:approved?'APPROVED':rejected?'REJECTED':'ESCALATED',approval_receipt_id:approved?receiptId:null,approval_policy_version:approved?POLICY_VERSION:null});
 }
+async function governanceAllowsMediaIntake(env) {
+  if(!env.GOVERNANCE_GATE?.fetch)return false;
+  try {
+    const result=await env.GOVERNANCE_GATE.fetch('https://governance.internal/v1/authorize',{
+      method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({resource:'lingo-media-intake',action:'staging-write',environment:'staging'})
+    });
+    if(!result.ok)return false;
+    const state=await result.json();
+    return state?.authorized===true&&state?.emergencyLock===false&&state?.environment==='staging';
+  } catch { return false; }
+}
 export async function handleMediaIntake(request,env) {
   if(env.DEPLOYMENT_ENV!=='staging'||env.MEDIA_INTAKE_ENABLED!=='true'||env.EMERGENCY_LOCK!=='false')
     return fail('MEDIA_INTAKE_LOCKED',423,'Media intake is disabled or emergency-locked.');
+  if(!(await governanceAllowsMediaIntake(env)))
+    return fail('GOVERNANCE_LOCKED',423,'The authoritative governance service did not authorize staging media intake.');
   if(!env.DB)return fail('DATABASE_UNAVAILABLE',503,'Staging D1 is not configured.');
   const path=new URL(request.url).pathname;
   if(request.method==='POST'&&path==='/api/media-intake/sessions')return createSession(request,env);
