@@ -78,7 +78,8 @@ async function uploadContent(request, env, sessionId) {
   const session=await env.DB.prepare('SELECT * FROM media_upload_sessions WHERE session_id=?').bind(sessionId).first();
   if(!session||session.status!=='OPEN')return fail('SESSION_INVALID',404,'Upload session is unavailable.');
   if(session.expires_at<Math.floor(Date.now()/1000)){await env.DB.prepare("UPDATE media_upload_sessions SET status='EXPIRED' WHERE session_id=? AND status='OPEN'").bind(sessionId).run();return fail('SESSION_EXPIRED',410,'Upload session expired.');}
-  const presentedHash=await digest(new TextEncoder().encode(secret));\n  if(presentedHash.length!==session.token_sha256.length||![...presentedHash].every((ch,i)=>ch===session.token_sha256[i]))return fail('UPLOAD_TOKEN_INVALID',403,'Upload-session token is invalid.');
+  const presentedHash=await digest(new TextEncoder().encode(secret));
+  if(presentedHash.length!==session.token_sha256.length||![...presentedHash].every((ch,i)=>ch===session.token_sha256[i]))return fail('UPLOAD_TOKEN_INVALID',403,'Upload-session token is invalid.');
   const declared=Number(request.headers.get('content-length')||0);
   if(declared&&declared!==session.declared_byte_length)return fail('LENGTH_MISMATCH',400,'Upload length does not match the session declaration.');
   const bytes=await bounded(request,MAX_BYTES);
