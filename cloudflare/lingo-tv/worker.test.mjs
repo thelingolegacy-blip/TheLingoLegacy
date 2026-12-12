@@ -50,3 +50,35 @@ test('D1 migration defaults channels and creator assets to non-public states', (
   assert.match(migration, /asset_id TEXT NOT NULL UNIQUE REFERENCES media_assets/);
   assert.match(migration, /lingo_tv_audit_no_delete/);
 });
+
+test('broadcast reservation rejects GET because it mutates scheduler state', async () => {
+  const result = await worker.fetch(
+    new Request('https://tv.test/api/tv/next-segment?channel=ch-indie-rotation'),
+    {
+      DEPLOYMENT_ENV: 'staging',
+      TV_NETWORK_ENABLED: 'true',
+      EMERGENCY_LOCK: 'false',
+      DB: {},
+    },
+  );
+  assert.equal(result.status, 405);
+  assert.equal((await result.json()).code, 'METHOD_NOT_ALLOWED');
+});
+
+test('broadcast reservation POST fails closed without the identity gateway', async () => {
+  const result = await worker.fetch(
+    new Request('https://tv.test/api/tv/next-segment', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ channel_id: 'ch-indie-rotation' }),
+    }),
+    {
+      DEPLOYMENT_ENV: 'staging',
+      TV_NETWORK_ENABLED: 'true',
+      EMERGENCY_LOCK: 'false',
+      DB: {},
+    },
+  );
+  assert.equal(result.status, 503);
+  assert.equal((await result.json()).code, 'IDENTITY_UNAVAILABLE');
+});
