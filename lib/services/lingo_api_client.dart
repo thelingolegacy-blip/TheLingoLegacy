@@ -94,7 +94,9 @@ class LingoApiClient {
     }
     final token = await tokenProvider();
     if (token == null || token.isEmpty) {
-      throw const LingoApiException('Sign in is required to use LINGO TV and the Community Hub.');
+      throw const LingoApiException(
+        'Sign in is required to use LINGO TV and the Community Hub.',
+      );
     }
     final uri = baseUri.replace(
       path: '${baseUri.path.replaceFirst(RegExp(r'/$'), '')}$path',
@@ -159,7 +161,9 @@ class LingoApiClient {
     } on FormatException {
       // Converted to a stable, user-safe API error below.
     }
-    throw const LingoApiException('LINGO service returned an invalid response.');
+    throw const LingoApiException(
+      'LINGO service returned an invalid response.',
+    );
   }
 
   void close() => _client.close();
