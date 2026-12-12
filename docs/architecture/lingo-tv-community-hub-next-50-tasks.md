@@ -27,20 +27,20 @@
 
 ## Wave B — CI recovery and reproducible client validation (09–15)
 
-9. **Open** — Identify whether runner admission failures are repository-wide or specific to workflow configuration.
-10. **Open** — Inspect the Flutter validation workflow's trigger, permissions, runner labels, and job-level conditions.
-11. **Open** — Verify that the Flutter job runs on GitHub-hosted `ubuntu-latest`, not the quarantined self-hosted G02 runner.
-12. **Open** — Ensure checkout verifies the exact event SHA and does not silently test the default branch.
-13. **Open** — Pin or constrain the Flutter/Dart toolchain to a verified available stable release; do not assume future version numbers.
+9. **Observed—likely repository-wide** — Multiple unrelated workflows (Flutter, Forge, Node/Python validation, UI smoke, and runner probe) show jobs with zero executed steps; the exact platform-side cause remains unproven.
+10. **Observed** — Inspected the Flutter validation workflow: pull-request path filters, read-only contents permission, and explicit job definitions are present.
+11. **Observed** — Flutter source validation uses GitHub-hosted `ubuntu-latest`; native lanes use GitHub-hosted `macos-15` and `ubuntu-latest`, not the quarantined self-hosted G02 runner.
+12. **Observed** — Existing Flutter and native workflow checkout steps fetch `${GITHUB_SHA}` and assert the checked-out HEAD equals that exact SHA.
+13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.2 stable (bundled Dart 3.14.2); official Flutter changelog confirms the 3.50.2 hotfix and Dart update, but CI has not executed.
 14. **Open** — Run dependency resolution, formatter check, static analysis, and unit tests in remote CI.
 15. **Open** — Retain raw logs, job summaries, test output, toolchain versions, and checksums as reviewable artifacts.
 
 ## Wave C — Client contract hardening (16–22)
 
-16. **Open** — Audit API URI joining, path-prefix handling, redirect policy, response-size limits, and timeout behavior.
-17. **Open** — Add bounded request and connection timeouts with user-safe errors.
+16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled. URI-prefix and response-size audits remain open.
+17. **Implemented—unverified** — API send and response-body collection now have 15-second timeouts with user-safe timeout errors.
 18. **Open** — Validate response content types and required JSON fields consistently.
-19. **Open** — Add malformed payload, non-2xx, timeout, and redirect tests.
+19. **Partially implemented—unverified** — Added tests for HTTPS-only API transport, redirect refusal, and HTTPS-only media URLs; malformed payload, non-2xx, and timeout test coverage remains open.
 20. **Open** — Add stable client-generated idempotency keys for vote submissions; server remains authoritative.
 21. **Open** — Prevent duplicate in-flight votes per submission and make UI state recover after network failure.
 22. **Open** — Test disposal, route changes, player replacement, and WebSocket reconnect lifecycle for leaks and stale state.
@@ -58,7 +58,7 @@
 ## Wave E — Staging API and D1 data model (30–36)
 
 30. **Open** — Create a staging-only Worker service design that is additive to the current production Worker/Next.js runtime.
-31. **Open** — Define versioned D1 migrations for channels, schedules, segments, creators, submissions, votes, moderation, audit events, and idempotency.
+31. **Blocked** — Reconcile persistence with accepted ADR-003: Supabase PostgreSQL is the authoritative relational application database; D1 may be considered only as a bounded edge projection/cache or operational index after a separate decision. No competing primary or dual-primary writes.
 32. **Open** — If a D1 projection is approved, define versioned projection migrations, constraints, retention, rebuild/reconciliation, and rollback; otherwise keep durable application records in Supabase.
 33. **Open** — Implement read-only TV schedule and next-segment endpoints from the approved Supabase source of truth, with a D1 read projection only if separately approved.
 34. **Open** — Implement community feed reads from Supabase with approved/published visibility filters, RLS, and pagination.
