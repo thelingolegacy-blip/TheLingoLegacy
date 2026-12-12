@@ -159,8 +159,8 @@ async function submit(request, env) {
       .bind(postId, submissionId, auth.actor.principalId, submissionId),
     env.DB.prepare(`INSERT INTO lingo_tv_audit_events
       (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
-      VALUES (?, ?, 'SUBMISSION_CREATED', 'tv_submission', ?, 'PENDING', ?, ?)`)
-      .bind(crypto.randomUUID(), auth.actor.principalId, submissionId, correlationId, JSON.stringify({ postId, channelId })),
+      SELECT ?, ?, 'SUBMISSION_CREATED', 'tv_submission', ?, 'PENDING', ?, ? WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
+      .bind(crypto.randomUUID(), auth.actor.principalId, submissionId, correlationId, JSON.stringify({ postId, channelId }), submissionId),
   ]);
   if ((submissionResults?.[1]?.meta?.changes ?? 0) !== 1) return fail('ASSET_ALREADY_SUBMITTED', 409, 'The asset was already submitted or is no longer eligible.');
   return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
