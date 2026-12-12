@@ -180,6 +180,7 @@ export function createTvCommunityHubHandler({
         && typeof verifyIdentity === 'function'
         && typeof isAccountActive === 'function'
         && typeof authorize === 'function'
+        && typeof rateLimit === 'function'
       );
       if (!identityReady) {
         return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
@@ -199,12 +200,10 @@ export function createTvCommunityHubHandler({
       if (isHubRead && typeof repository?.getCommunityFeed !== 'function') {
         return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
       }
-      if (isVote && (typeof rateLimit !== 'function'
-        || typeof repository?.createVoteTransactional !== 'function')) {
+      if (isVote && typeof repository?.createVoteTransactional !== 'function') {
         return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
       }
-      if (isTicket && (typeof rateLimit !== 'function'
-        || typeof issueRealtimeTicket !== 'function')) {
+      if (isTicket && typeof issueRealtimeTicket !== 'function') {
         return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
       }
 
@@ -230,6 +229,19 @@ export function createTvCommunityHubHandler({
       const permission = isTvRead ? 'tv:watch'
         : isHubRead ? 'hub:read'
           : isVote ? 'hub:vote' : 'realtime:connect';
+
+      let rateAllowed = false;
+      try {
+        rateAllowed = await rateLimit({
+          uid: identity.uid,
+          ip: request.headers.get('cf-connecting-ip') || '',
+          action: permission,
+        });
+      } catch {
+        return json({ ok: false, code: 'RATE_LIMIT_UNAVAILABLE' }, 503, id, cors.headers);
+      }
+      if (!rateAllowed) return json({ ok: false, code: 'RATE_LIMITED' }, 429, id, cors.headers);
+
       let allowed = false;
       try {
         allowed = await authorize({
@@ -259,16 +271,6 @@ export function createTvCommunityHubHandler({
         }
       }
 
-      let rateAllowed = false;
-      try {
-        rateAllowed = await rateLimit({
-          uid: identity.uid,
-          ip: request.headers.get('cf-connecting-ip') || '',
-          action: isVote ? 'hub:vote' : 'realtime:ticket',
-        });
-      } catch { rateAllowed = false; }
-      if (!rateAllowed) return json({ ok: false, code: 'RATE_LIMITED' }, 429, id, cors.headers);
-
       if (isVote) {
         const idempotencyKey = request.headers.get('idempotency-key') || '';
         if (!/^[a-f0-9]{32}$/.test(idempotencyKey)) {
@@ -294,6 +296,14 @@ export function createTvCommunityHubHandler({
         }
       }
 
+      const ticketRequest = await readJson(request);
+      if (!ticketRequest.ok) {
+        return json({ ok: false, code: ticketRequest.code }, ticketRequest.status, id, cors.headers);
+      }
+      if (Object.keys(ticketRequest.value).length !== 0) {
+        return json({ ok: false, code: 'INVALID_TICKET_REQUEST' }, 400, id, cors.headers);
+      }
+
       try {
         const ticket = await issueRealtimeTicket({
           uid: identity.uid,
@@ -303,7 +313,9 @@ export function createTvCommunityHubHandler({
           scopes: ['tv.rotation.updated', 'hub.feed.updated'],
           ttlSeconds: 60,
         });
-        const expiresAt = Date.parse(ticket?.expires_at || '');
+        const expiresAt = typeof ticket?.expires_at === 'string'
+          ? Date.parse(ticket.expires_at)
+          : Number.NaN;
         const now = Date.now();
         if (!ticket || typeof ticket.ticket !== 'string'
           || ticket.ticket.length < 16 || ticket.ticket.length > 4096
