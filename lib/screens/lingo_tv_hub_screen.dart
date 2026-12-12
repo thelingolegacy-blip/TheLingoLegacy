@@ -176,7 +176,9 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
       if (mounted) _notice(error.toString());
     } finally {
       if (mounted) {
-        setState(() => _votingSubmissionIds.remove(submission.id));
+        setState(() {
+          _votingSubmissionIds.remove(submission.id);
+        });
       }
     }
   }
