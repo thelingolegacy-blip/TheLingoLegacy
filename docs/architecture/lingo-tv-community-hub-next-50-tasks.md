@@ -4,7 +4,7 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client branch SHA:** `8c94cbb9f6c9f2c5010cd3454ff4413d332fee05` (PR #816).  
+**Latest client branch SHA:** pending refresh after the latest auth/handler updates (PR #816).  
 **Latest security branch SHA:** `f72b70120107a583cbc52265528e73a15986e335` (PR #818).  
 **Latest evidence:** PR #816 runs `49009467235` (bundle validation startup_failure), `49009465675` (hosted runner smoke), `49009465750` (Flutter validation), `49009465760` (SAAAE acceptance), and `49009465695` (Node/Python CI) have no executed steps or readable job logs. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also have empty step records. No full CI pass is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
