@@ -20,8 +20,8 @@
 4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
 5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
 6. **Observed** — Inspect PR #816 workflow runs and job execution records across the latest source commits, including Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview.
-7. **Observed** — Rerun failed hosted jobs; Flutter, Node/Python, UI, preview, Forge, and isolated hosted-runner workflows continue to report failures before job steps, with empty step arrays on inspected jobs.
-8. **Observed** — Latest inspected Flutter runs have no artifacts or job log URLs; no source test failure or pass is established. Exact GitHub-side failure annotation and billing/runner admission reason remain unavailable through the current read-only connection.
+7. **Observed** — Rerun failed hosted jobs; Flutter, Node/Python, UI, preview, Forge, and isolated hosted-runner workflows continue to fail before steps. Latest isolated runner job `150737215130` reports `runner_id: 0`, empty runner name, and `steps: []`; Flutter jobs `150737217125` and `150737217301` also have no executed steps.
+8. **Observed** — Flutter run `49007111543` and isolated runner run `49007111632` produced no executed steps or usable artifacts/logs. No source test failure or pass is established. Exact GitHub-side admission cause and billing/runner reason remain unavailable through the current read-only connection.
 
 **Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
 
@@ -32,7 +32,7 @@
 11. **Observed** — Flutter source validation uses GitHub-hosted `ubuntu-latest`; native lanes use GitHub-hosted `macos-15` and `ubuntu-latest`, not the quarantined self-hosted G02 runner.
 12. **Observed** — Existing Flutter and native workflow checkout steps fetch `${GITHUB_SHA}` and assert the checked-out HEAD equals that exact SHA.
 13. **Implemented—unverified** — Pin all four Flutter validation/preview/native workflows to Flutter 3.50.3 stable (Dart 3.14.3), verify exact source commit `493b58a7f990b9f69491a0116208c713946ece77`; CI execution is still blocked before steps.
-14. **Blocked** — Run dependency resolution, formatter check, static analysis, and unit tests after GitHub-hosted jobs execute; current attempts stop before steps.
+14. **Blocked** — Run dependency resolution, formatter check, static analysis, and unit tests after GitHub-hosted jobs execute; current attempts stop before steps. The current execution container has Node.js 22.16.0 but no Flutter or Dart binary.
 15. **Blocked** — Retain raw logs, job summaries, test output, toolchain versions, and checksums after runner admission is restored; no artifacts are produced by pre-step failures.
 
 ## Wave C — Client contract hardening (16–22)
@@ -40,7 +40,7 @@
 16. **Implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled; response bodies are streamed with a 2 MiB hard cap before JSON decoding; TV channel IDs and submission IDs are bounded. Dart execution remains blocked.
 17. **Implemented—unverified** — API send and response-body collection have 15-second timeouts with user-safe timeout errors.
 18. **Implemented—unverified** — API responses that require JSON enforce the JSON content type; authenticated redirects are refused; malformed response objects fail closed.
-19. **Implemented—unverified** — API test source covers HTTPS-only transport, no token leakage on invalid origin, missing-token refusal, redirect refusal, JSON content type, malformed JSON, non-success status, bounded timeout, 2 MiB response limit, idempotency header validation, and bearer-header forwarding. LingoBus parser test source covers supported events, invalid types/payloads/timestamps, oversized frames, binary frames, and malformed JSON. Live server contract tests remain open.
+19. **Implemented—unverified** — API test source covers HTTPS-only transport, no token leakage on invalid origin, missing-token refusal, redirect refusal, JSON content type, malformed JSON, non-success status, bounded timeout, 2 MiB response limit, idempotency header validation, and bearer-header forwarding. LingoBus parser test source covers supported events, invalid types/payloads/timestamps, oversized frames, binary frames, and malformed JSON. A source audit found a malformed vote-method edit; commit `5f03251a8b4d850c43e300e373b000dea5c01a31` replaced the API client with one consolidated implementation, restoring the 32-character idempotency-key check and header forwarding. Static inspection only; Dart tests remain unexecuted. Live server contract tests remain open.
 20. **Implemented—unverified (client only)** — Generate a cryptographically secure 128-bit idempotency key per logical vote and send it in `Idempotency-Key`; backend persistence/replay enforcement remains open.
 21. **Implemented—unverified (client only)** — Prevent duplicate in-flight votes per submission and retain the same idempotency key after ambiguous network failure so retries can be safely deduplicated by the future server.
 22. **Partially implemented—unverified** — Added Flutter widget tests for wide dual-panel layout, narrow tab navigation, and screen disposal with no configured API origin. Player replacement and live WebSocket reconnect/disconnect stress tests remain open.
