@@ -16,7 +16,7 @@ function fail(code, status, message) { return response({ ok: false, code, error:
 function jsonRequest(request) {
   return request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'application/json';
 }
-async function readBoundedBytes(request, maxBytes) {
+export async function readBoundedBytes(request, maxBytes) {
   if (!request.body) return null;
   const reader = request.body.getReader();
   const chunks = [];
@@ -209,7 +209,7 @@ async function acknowledgeDelivery(request, env) {
   }
   if ((batchResults?.[0]?.meta?.changes ?? 0) !== 1) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim expired before delivery could be recorded.');
   const doId = env.BROADCAST_COORDINATOR?.idFromName(claim.channel_id);
-  if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', body: JSON.stringify({ claimId, channelId: claim.channel_id }) }).catch(() => {});
+  if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ claimId, channelId: claim.channel_id }) }).catch(() => {});
   await recordAudit(env, auth.actor.principalId, 'BROADCAST_DELIVERED', 'broadcast_claim', claimId, 'ALLOW', crypto.randomUUID(), { channelId: claim.channel_id, submissionId: claim.submission_id, adId: claim.ad_id });
   return response({ ok: true, delivery_id: deliveryId, claim_id: claimId, status: 'DELIVERED' });
 }
