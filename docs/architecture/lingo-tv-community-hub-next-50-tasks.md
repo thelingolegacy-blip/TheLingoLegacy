@@ -1,0 +1,99 @@
+# LINGO TV + AITV Community Hub — Next 50 Execution Tasks
+
+**Workstream:** PR #816 — Flutter TV + Community Hub client and staging service
+**Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
+**Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
+**Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
+
+## Status semantics
+
+- **Implemented—unverified:** source change exists, but no successful remote validation evidence yet.
+- **Observed:** evidence was retrieved, but it is not acceptance.
+- **Open:** work remains.
+- **Blocked:** must not proceed until the stated prerequisite is met.
+
+## Wave A — Preserve, baseline, and CI evidence (01–08)
+
+1. **Observed** — Re-fetch PR #816 metadata, base SHA, head SHA, and draft state before further edits.
+2. **Observed** — Confirm PR #816 remains isolated from `main` and is not merged.
+3. **Implemented—unverified** — Remove the duplicate API-origin guard in `LingoApiClient`.
+4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
+5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
+6. **Observed** — Inspect all six current workflow runs associated with the previous PR head.
+7. **Observed** — Confirm selected Flutter and hosted-runner jobs report zero executed steps.
+8. **Observed** — Confirm the Flutter run has no artifacts and job-log retrieval is unavailable; do not label this a code test failure or pass.
+
+**Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
+
+## Wave B — CI recovery and reproducible client validation (09–15)
+
+9. **Open** — Identify whether runner admission failures are repository-wide or specific to workflow configuration.
+10. **Open** — Inspect the Flutter validation workflow's trigger, permissions, runner labels, and job-level conditions.
+11. **Open** — Verify that the Flutter job runs on GitHub-hosted `ubuntu-latest`, not the quarantined self-hosted G02 runner.
+12. **Open** — Ensure checkout verifies the exact event SHA and does not silently test the default branch.
+13. **Open** — Pin or constrain the Flutter/Dart toolchain to a verified available stable release; do not assume future version numbers.
+14. **Open** — Run dependency resolution, formatter check, static analysis, and unit tests in remote CI.
+15. **Open** — Retain raw logs, job summaries, test output, toolchain versions, and checksums as reviewable artifacts.
+
+## Wave C — Client contract hardening (16–22)
+
+16. **Open** — Audit API URI joining, path-prefix handling, redirect policy, response-size limits, and timeout behavior.
+17. **Open** — Add bounded request and connection timeouts with user-safe errors.
+18. **Open** — Validate response content types and required JSON fields consistently.
+19. **Open** — Add malformed payload, non-2xx, timeout, and redirect tests.
+20. **Open** — Add stable client-generated idempotency keys for vote submissions; server remains authoritative.
+21. **Open** — Prevent duplicate in-flight votes per submission and make UI state recover after network failure.
+22. **Open** — Test disposal, route changes, player replacement, and WebSocket reconnect lifecycle for leaks and stale state.
+
+## Wave D — Identity, membership, and authorization (23–29)
+
+23. **Blocked** — Confirm the authoritative identity contract: LINGO ID versus the existing Firebase identity bridge.
+24. **Open** — Document project IDs, issuer, audience, environment separation, key rotation, and token revocation expectations.
+25. **Open** — Implement server-side token verification with signature, issuer, audience, expiry, subject, and environment checks.
+26. **Open** — Define account-state and session-revocation behavior for disabled, suspended, or deleted accounts.
+27. **Open** — Resolve Free, PLUS, LegacyXclub BLACK, and SOVEREIGN entitlements from a trusted server-side source.
+28. **Open** — Enforce entitlement checks for creator submission, voting, moderation, and any future premium functionality.
+29. **Open** — Add authorization-denial, expired-token, wrong-project, revoked-session, and privilege-escalation tests.
+
+## Wave E — Staging API and D1 data model (30–36)
+
+30. **Open** — Create a staging-only Worker service design that is additive to the current production Worker/Next.js runtime.
+31. **Open** — Define versioned D1 migrations for channels, schedules, segments, creators, submissions, votes, moderation, audit events, and idempotency.
+32. **Open** — Add foreign keys, unique constraints, indexes, retention fields, and migration rollback notes.
+33. **Open** — Implement read-only TV schedule and next-segment endpoints with validated query parameters.
+34. **Open** — Implement community feed reads with approved/published visibility filters and pagination.
+35. **Open** — Implement vote writes with authenticated identity, unique per-user/submission constraints, replay protection, and atomic transaction semantics.
+36. **Open** — Apply G05 to every effective mutation, including GET routes, aliases, method overrides, scheduled jobs, and internal service paths.
+
+## Wave F — LingoBus realtime and moderation (37–41)
+
+37. **Open** — Define a short-lived, single-use, audience-bound, environment-bound WebSocket ticket contract.
+38. **Open** — Implement ticket consumption and connection authorization in an isolated Durable Object staging service.
+39. **Open** — Enforce origin policy, message-size limits, strict schemas, per-connection and per-user rate limits, and event authorization.
+40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
+41. **Open** — Test disconnect/reconnect storms, replayed tickets, malformed frames, oversized payloads, unauthorized events, and quota exhaustion.
+
+## Wave G — Media, storage, and data synchronization (42–46)
+
+42. **Open** — Define media ingest, moderation, transcoding, HLS delivery, signed playback URL, and takedown contracts.
+43. **Open** — Verify R2 object access, upload authorization, content-type validation, malware scanning strategy, lifecycle, and deletion policy.
+44. **Blocked** — Confirm whether Supabase is a source of truth, read replica, analytics sink, or optional integration before implementing any sync.
+45. **Open** — Define sync direction, conflict resolution, retry/dead-letter handling, credential scope, and row-level security before enabling Supabase mirroring.
+46. **Open** — Build a cost and quota circuit breaker for Worker, D1, R2, Durable Objects, Firebase, and optional Supabase workloads.
+
+## Wave H — Recovery, acceptance, and release decision (47–50)
+
+47. **Open** — Produce complete encrypted backups with inventory, schema version, checksums, retention policy, and integrity verification.
+48. **Open** — Perform a restore rehearsal in an isolated staging environment and record recovery time, recovery point, and evidence.
+49. **Open** — Obtain independent G01–G05 review against the exact candidate SHA, including security, observability, rollback, and evidence completeness.
+50. **Blocked** — Keep PR #816 draft and all production controls locked until G02 is proven, all gates are accepted, rollback is rehearsed, and explicit human release authorization is separately recorded.
+
+## Non-negotiable controls
+
+- Preserve → Repair → Verify → Accept → Authorize → Release.
+- OBSERVED is not PROVEN; PROVEN is not ACCEPTED; ACCEPTED is not AUTHORIZED.
+- Do not change production Worker, routes, DNS, secrets, databases, payments, or app-store state in this workstream.
+- Do not provision paid services or enable billing without explicit approval.
+- Stripe remains out of scope for this client foundation. Any later payment work requires a separate reviewed design for signature verification, idempotency, authoritative payment-status validation, and atomic fulfillment.
+- Free-tier quotas are not a zero-cost guarantee. No keepalive workaround is presumed permissible or effective.
+- The current PR is a client foundation, not a completed backend or a launch-ready service.
