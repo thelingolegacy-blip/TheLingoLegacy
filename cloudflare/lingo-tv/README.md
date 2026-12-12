@@ -26,7 +26,7 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 ## API contract
 
 - `GET /api/tv/channels`: channel inventory.
-- `POST /api/tv/uploads`: authenticated MP4/WebM upload to private quarantine (25 MiB max); verifies basic file signature and SHA-256; never publishes.
+- `POST /api/media-intake/sessions`: create a principal-bound, expiring, single-use upload session.\n- `PUT /api/media-intake/sessions/:id/content`: upload MP4/WebM bytes to private R2 quarantine; requires the session token and all inspector/moderator service checks.\n- `GET /api/media-intake/review-queue`: scoped human-review queue.\n- `POST /api/media-intake/cases/:id/decision`: scoped approve/reject/escalate action; approval requires verified rights and every inspection/child-safety gate.\n- `GET /api/media-intake/assets/:id`: owner-only moderation and receipt status.\n- `POST /api/tv/uploads`: disabled (410); the legacy direct-upload path cannot bypass the shared intake pipeline.
 - `POST /api/tv/submissions`: owner-bound submission to PENDING_REVIEW.
 - `POST /api/tv/delivery`: service-authorized delivery acknowledgement; records one delivery event and decrements one eligible play only after acknowledgement.
 - `GET /api/hub/feed`: approved-only community feed.
