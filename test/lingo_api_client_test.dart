@@ -164,6 +164,26 @@ void main() {
       api.close();
     });
 
+    test('rejects response bodies larger than the client limit', () async {
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          return http.Response(
+            'x' * (2 * 1024 * 1024 + 1),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
+      api.close();
+    });
+
     test('times out a stalled request within the configured bound', () async {
       final pending = Completer<http.Response>();
       final api = LingoApiClient(
