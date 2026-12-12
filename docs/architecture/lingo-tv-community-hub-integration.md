@@ -1,0 +1,53 @@
+# LINGO TV + AITV Community Hub — Integration Contract
+
+Status: **Flutter client foundation committed to an isolated feature branch; backend integration and release acceptance remain pending.**
+
+## Architecture decision
+
+The canonical production runtime remains the existing Cloudflare Worker `thelingolegacyv-5` with `worker.js` and `wrangler.jsonc`, plus the existing Next.js/React/TypeScript application architecture documented in the repository README. This Flutter TV/Hub surface is an additive cross-platform client implementation. It does not replace the current production site, Worker, routing, identity provider, or deployment pipeline.
+
+The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. It has no production API default. Do not point it at the production domain until a separately reviewed production integration is authorized.
+
+## Client files
+
+- `lib/screens/lingo_tv_hub_screen.dart` — responsive two-panel desktop / tabbed mobile UI, playback controls, channel selection, creator feed, vote action, loading/error/retry states.
+- `lib/models/lingo_tv_models.dart` — typed channel, segment, submission and feed models with strict required-field checks and safe media URL parsing.
+- `lib/services/lingo_api_client.dart` — authenticated JSON API client. Firebase ID token is sent only in the HTTPS Authorization header.
+- `lib/services/lingo_bus_client.dart` — WebSocket client that first requests a short-lived ticket over HTTPS; it never places a Firebase ID token in a WebSocket URL.
+- `test/lingo_tv_models_test.dart` — model contract tests.
+
+## Required staging API
+
+| Method | Path | Contract |
+|---|---|---|
+| GET | `/api/tv/next-segment?channel_id={id}` | Returns `{ "segment": { "id", "title", "channel_id", "description", "playback_url", "creator_name", "starts_at" } }`. |
+| GET | `/api/hub/feed` | Returns `{ "submissions": [...], "generated_at": "..." }`. |
+| POST | `/api/hub/votes` | Accepts `{ "submission_id": "...", "vote": "UP" }`; server authenticates user, applies per-user idempotency and eligibility, and updates vote/rotation values transactionally. |
+| POST | `/api/realtime/ticket` | Accepts an authenticated Firebase ID token and returns a short-lived, single-use WebSocket ticket. |
+| WS | `/bus?ticket={opaque-ticket}` | Consumes the ticket exactly once, authenticates the connection, validates message schemas, rate-limits clients and emits only authorized events. |
+
+All API requests require a verified Firebase ID token. Backend verification must validate signature against current Firebase signing keys, `iss`, `aud`, `exp`, `sub`, project/environment, revocation policy and allowed account state. Client-side Firebase session state is not server authorization.
+
+## Server-side invariants
+
+1. No client-supplied vote count, boost balance, rotation weight, membership entitlement, creator identity or payment status is authoritative.
+2. Vote writes must be idempotent and transactionally constrained; a unique key on (authenticated user, submission) prevents replay inflation.
+3. Boost credits require an authoritative ledger debit and entitlement check. This release does not implement paid boosts or payments.
+4. WebSocket tickets are short-lived, single-use, audience-bound and environment-bound. Long-lived ID tokens are never placed in URLs.
+5. Durable Object admission validates ticket, origin, schema, message size, per-connection and per-user rate limits, and reconnect behavior.
+6. G05 applies to effective mutations, not merely HTTP verbs. Any GET route with side effects is prohibited; method override and alternate route aliases must not bypass the lock.
+7. G02 remains PROTECTED HOLD / FAIL-UNVERIFIED until real remote CI job execution, logs, artifacts and independent acceptance are available.
+8. No production Worker, route, DNS, database, secret, payment or app-store mutation is part of this branch.
+
+## Acceptance still required
+
+- Run `flutter pub get`, `dart format`, `flutter analyze`, `flutter test`, and supported web/iOS/Android build checks in a real CI runner.
+- Add API contract tests and staging Worker/D1/Durable Object implementation.
+- Verify Firebase project/environment and server-side token verification.
+- Verify CORS, origin policy, WebSocket ticket lifecycle, replay protection, rate limits, moderation and audit trail.
+- Verify media HLS/browser compatibility and accessibility with physical-device tests.
+- Complete independent G01–G05 evidence review and rollback rehearsal before any release authorization.
+
+## Cost and platform assumptions
+
+Free-tier quotas are ceilings, not a guarantee of zero cost or uninterrupted availability. Do not add keepalive jobs, external paid APIs, or provision new resources solely to avoid platform suspension without checking current provider policy and actual account limits. Budget circuit breakers must stop optional workloads before quota exhaustion; production secrets and billing settings remain untouched.
