@@ -39,8 +39,8 @@ function normalizeSecurityPathname(pathname) {
   } catch {
     return null;
   }
-  if (decoded.includes('%') || decoded.includes('\\\\') ||
-      /[\\u0000-\\u001f\\u007f]/.test(decoded)) return null;
+  if (decoded.includes('%') || decoded.includes('\\') ||
+      /[\u0000-\u001f\u007f]/.test(decoded)) return null;
   const segments = decoded.split('/');
   if (segments.some((segment) => segment === '.' || segment === '..')) return null;
   return `/${segments.filter(Boolean).join('/')}`.toLowerCase();
