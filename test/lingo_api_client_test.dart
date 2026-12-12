@@ -59,6 +59,38 @@ void main() {
       api.close();
     });
 
+    test('does not follow redirects with authenticated requests', () async {
+      var followRedirects = true;
+      var maxRedirects = -1;
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          followRedirects = request.followRedirects;
+          maxRedirects = request.maxRedirects;
+          return http.Response(
+            '',
+            302,
+            headers: {'location': 'https://other-origin.example.test/collect'},
+          );
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(
+          isA<LingoApiException>().having(
+            (error) => error.statusCode,
+            'statusCode',
+            302,
+          ),
+        ),
+      );
+      expect(followRedirects, isFalse);
+      expect(maxRedirects, 0);
+      api.close();
+    });
+
     test('sends Firebase token in the Authorization header', () async {
       var authorization = '';
       final api = LingoApiClient(
