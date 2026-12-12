@@ -18,7 +18,7 @@ runtime.
 
 ## Route-specific adapters
 
-- `rateLimit({ uid, ip, action })`: shared rate limiter; required for vote and ticket issuance, and fail closed on service error.
+- `rateLimit({ uid, ip, action })`: shared rate limiter; required for every authenticated read or mutation and fails closed on service error.
 - `repository.getNextSegment({ channelId, uid })` and
   `repository.getCommunityFeed({ uid })`: read-only Supabase-backed adapters with
   published/approved visibility filters and RLS.
@@ -28,7 +28,7 @@ runtime.
 - `issueRealtimeTicket({ uid, environment, audience, origin, scopes, ttlSeconds })`:
   atomic, opaque, single-use ticket issuance bound to identity and approved origin.
 
-Missing core identity adapters fail closed for every route. Missing route-specific adapters fail closed only for the route that needs them, so an independently configured read path is not blocked by an unrelated missing mutation adapter. Failed account-state checks, failed authorization, rate-limit errors, and unavailable persistence all fail closed. No client-provided UID, vote
+Identity, account-state, authorization, and shared rate-limit adapters are required for every authenticated route. Missing route-specific persistence/ticket adapters fail closed only for the route that needs them, so an independently configured read path is not blocked by an unrelated missing mutation adapter. Failed account-state checks, failed authorization, rate-limit errors, and unavailable persistence all fail closed. No client-provided UID, vote
 count, role, entitlement, or moderation state is trusted.
 
 ## Routes
