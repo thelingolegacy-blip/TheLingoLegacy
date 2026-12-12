@@ -31,7 +31,7 @@ The candidate verifier fetches signing keys from Google's secure-token JWK endpo
 
 The PR validation and native build workflows are pinned to Flutter **3.50.3 stable**, bundled with Dart **3.14.3** (verified source tag commit `493b58a7f990b9f69491a0116208c713946ece77`). The version pin is verified against the Flutter repository changelog, but no current PR workflow has executed its steps yet.
 
-Vote requests carry a client-generated 128-bit cryptographically secure idempotency key in the `Idempotency-Key` header. The client retains the key after an ambiguous transport failure and reuses it for a retry, while preventing duplicate in-flight votes for the same submission. The backend must persist and enforce this key transactionally; client-side protection is not server-side idempotency.
+Vote requests carry a client-generated 128-bit cryptographically secure idempotency key in the `Idempotency-Key` header. The Worker CORS allow-header list must include `Idempotency-Key` for Flutter Web preflight requests. The client retains the key after an ambiguous transport failure and reuses it for a retry, while preventing duplicate in-flight votes for the same submission. The backend must persist and enforce this key transactionally; client-side protection is not server-side idempotency.
 
 API responses are capped at 2 MiB before JSON decoding. The UI only permits voting on submissions marked `APPROVED`, but the backend must independently enforce moderation state, account identity, membership entitlements, and per-user vote uniqueness.
 
