@@ -38,7 +38,7 @@ The lock is enforced server-side; hiding a button or disabling a client route is
 
 - HTTPS only for API calls; WSS only for realtime.
 - Firebase ID token in `Authorization: Bearer <token>`; never put the long-lived Firebase token in a URL.
-- Enforce CORS origin allow-list, content type, request-body byte limits, pagination bounds, and per-user/IP rate limits.
+- Enforce CORS origin allow-list, content type, request-body byte limits, pagination bounds, and per-user/IP rate limits. The browser CORS allow-header list must include `Content-Type`, `Authorization`, and `Idempotency-Key`; the allow-method list includes `GET`, `POST`, and `OPTIONS`.
 - Reject redirects on authenticated client requests.
 - Return `application/json` for JSON responses and `Cache-Control: no-store` for authenticated or user-specific data.
 - Use stable, machine-readable error codes; do not return stack traces, secrets, SQL, or raw provider errors.
