@@ -49,11 +49,11 @@
 
 23. **Observed—direction accepted** — ADR-003 names Firebase Authentication as the sole user identity provider; LINGO ID remains the product/account and entitlement namespace with server-side SAAAE authorization, not a second credential store.
 24. **Open** — Document project IDs, issuer, audience, environment separation, key rotation, and token revocation expectations.
-25. **Open** — Implement server-side token verification with signature, issuer, audience, expiry, subject, and environment checks.
+25. **Partially implemented—unverified** — Existing `src/auth/firebase-id-token.mjs` verifies RS256 signature, issuer, audience, expiry, subject, issued-at, and auth-time against a configured project. Added nine tests in `src/auth/firebase-id-token.test.mjs`; an isolated Node 22.16.0 harness passed 9/9. Worker integration, staging project binding, revocation/account-state checks, and independent security review remain open.
 26. **Open** — Define account-state and session-revocation behavior for disabled, suspended, or deleted accounts.
 27. **Open** — Resolve Free, PLUS, LegacyXclub BLACK, and SOVEREIGN entitlements from a trusted server-side source.
 28. **Open** — Enforce entitlement checks for creator submission, voting, moderation, and any future premium functionality.
-29. **Open** — Add authorization-denial, expired-token, wrong-project, revoked-session, and privilege-escalation tests.
+29. **Partially implemented—unverified** — Added token-verifier tests for invalid signature, wrong issuer/audience, expired/future-issued token, unsupported algorithm, malformed token, invalid project ID, and signing-key retrieval failure. SAAAE denial, revoked/disabled account, entitlement, and privilege-escalation integration tests remain open.
 
 ## Wave E — Staging API and D1 data model (30–36)
 
