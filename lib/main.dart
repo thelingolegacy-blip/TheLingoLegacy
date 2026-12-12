@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'features/lingo_tv/lingo_tv_hub.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'firebase/firebase_configuration.dart';
@@ -71,6 +72,8 @@ const destinations = <Destination>[
       'askLINGO', 'AI discovery; availability depends on runtime.', '◎', 'ai'),
   Destination('Creator Studio', 'Creative tools and project discovery.', '🎨',
       'studio'),
+  Destination('LINGO TV', 'Watch original media and discover creators.', '📺',
+      'tv'),
   Destination('Community', 'Spotlights, projects, and future events.', '◎',
       'community'),
 ];
@@ -286,6 +289,12 @@ class _UniverseHomeState extends State<UniverseHome> {
   }
 
   void _openDestination(Destination d) {
+    if (d.title == 'LINGO TV') {
+      Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => const LingoTvHub(),
+      ));
+      return;
+    }
     final known = {
       'Worlds': '/worlds/',
       'Games & Play': '/games/',
