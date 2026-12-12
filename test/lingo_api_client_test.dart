@@ -16,6 +16,30 @@ void main() {
       api.close();
     });
 
+    test('rejects plaintext HTTP API origins before sending credentials', () async {
+      var tokenRequested = false;
+      var requestCount = 0;
+      final api = LingoApiClient(
+        baseUri: Uri.parse('http://staging-api.example.test'),
+        tokenProvider: () async {
+          tokenRequested = true;
+          return 'test-token';
+        },
+        client: MockClient((request) async {
+          requestCount += 1;
+          return http.Response('{\"submissions\":[]}', 200);
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
+      expect(tokenRequested, isFalse);
+      expect(requestCount, 0);
+      api.close();
+    });
+
     test('requires an authenticated token before making a request', () async {
       var requestCount = 0;
       final api = LingoApiClient(
