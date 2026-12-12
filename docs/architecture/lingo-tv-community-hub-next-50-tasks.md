@@ -31,7 +31,7 @@
 10. **Observed** — Inspected the Flutter validation workflow: pull-request path filters, read-only contents permission, and explicit job definitions are present.
 11. **Observed** — Flutter source validation uses GitHub-hosted `ubuntu-latest`; native lanes use GitHub-hosted `macos-15` and `ubuntu-latest`, not the quarantined self-hosted G02 runner.
 12. **Observed** — Existing Flutter and native workflow checkout steps fetch `${GITHUB_SHA}` and assert the checked-out HEAD equals that exact SHA.
-13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.2 stable (bundled Dart 3.14.2); official Flutter changelog confirms the 3.50.2 hotfix and Dart update, but CI has not executed.
+13. **Implemented—unverified** — Pin Flutter validation and both native lanes to Flutter 3.50.3 stable (bundled Dart 3.14.3); official Flutter changelog confirms the 3.50.2 hotfix and Dart update, but CI has not executed.
 14. **Open** — Run dependency resolution, formatter check, static analysis, and unit tests in remote CI.
 15. **Open** — Retain raw logs, job summaries, test output, toolchain versions, and checksums as reviewable artifacts.
 
