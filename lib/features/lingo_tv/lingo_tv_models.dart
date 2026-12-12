@@ -19,7 +19,8 @@ class LingoTvChannel {
       slug: _requiredString(json, 'slug'),
       title: _requiredString(json, 'title'),
       genre: _optionalString(json, 'genre'),
-      lifecycleStatus: _optionalString(json, 'lifecycle_status', fallback: 'PLANNED'),
+      lifecycleStatus:
+          _optionalString(json, 'lifecycle_status', fallback: 'PLANNED'),
     );
   }
 }
@@ -52,6 +53,43 @@ class LingoHubPost {
       assetId: _requiredString(json, 'asset_id'),
       upvotes: _intValue(json['upvotes']),
       featuredRank: _intValue(json['featured_rank']),
+    );
+  }
+}
+
+class LingoBroadcastClaim {
+  const LingoBroadcastClaim({
+    required this.claimId,
+    required this.channelId,
+    required this.assetId,
+    required this.title,
+    required this.mediaType,
+    required this.playbackStatus,
+    required this.expiresAt,
+    this.playbackUrl,
+  });
+
+  final String claimId;
+  final String channelId;
+  final String assetId;
+  final String title;
+  final String mediaType;
+  final String playbackStatus;
+  final String expiresAt;
+  final Uri? playbackUrl;
+
+  factory LingoBroadcastClaim.fromJson(Map<String, dynamic> json) {
+    final rawUrl = json['playback_url'];
+    final parsedUrl = rawUrl is String ? Uri.tryParse(rawUrl) : null;
+    return LingoBroadcastClaim(
+      claimId: _requiredString(json, 'claim_id'),
+      channelId: _requiredString(json, 'channel_id'),
+      assetId: _requiredString(json, 'asset_id'),
+      title: _requiredString(json, 'title'),
+      mediaType: _optionalString(json, 'media_type'),
+      playbackStatus: _optionalString(json, 'playback_status'),
+      expiresAt: _requiredString(json, 'expires_at'),
+      playbackUrl: parsedUrl != null && parsedUrl.hasAuthority ? parsedUrl : null,
     );
   }
 }
