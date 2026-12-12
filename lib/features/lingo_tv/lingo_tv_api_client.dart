@@ -18,11 +18,10 @@ class LingoTvApiException implements Exception {
   String toString() => message;
 }
 
-/// Read-only client for the staging TV and approved Community Hub APIs.
+/// Read-only directory/feed client plus explicitly authenticated queue claims.
 ///
-/// It deliberately does not call /api/tv/next-segment: the current Worker
-/// implements that GET as a state-changing broadcast reservation. That
-/// endpoint must be changed to an authenticated POST before a player can use it.
+/// The client does not invent playback URLs. A queue claim is a reservation,
+/// not proof that an HLS stream or media-delivery adapter is available.
 class LingoTvApiClient {
   LingoTvApiClient({
     required this.baseUrl,
@@ -37,7 +36,7 @@ class LingoTvApiClient {
   final http.Client _http;
 
   Future<List<LingoTvChannel>> fetchChannels() async {
-    final body = await _get('/api/tv/channels');
+    final body = await _request('/api/tv/channels');
     final values = body['channels'];
     if (values is! List) {
       throw const LingoTvApiException('The channel response was invalid.');
@@ -49,10 +48,12 @@ class LingoTvApiClient {
   }
 
   Future<List<LingoHubPost>> fetchApprovedFeed() async {
-    final body = await _get('/api/hub/feed');
+    final body = await _request('/api/hub/feed');
     final values = body['trending'];
     if (values is! List) {
-      throw const LingoTvApiException('The Community Hub response was invalid.');
+      throw const LingoTvApiException(
+        'The Community Hub response was invalid.',
+      );
     }
     return values
         .whereType<Map>()
@@ -60,7 +61,24 @@ class LingoTvApiClient {
         .toList(growable: false);
   }
 
-  Future<Map<String, dynamic>> _get(String path) async {
+  Future<LingoBroadcastClaim> claimNextSegment({
+    required String channelId,
+  }) async {
+    final body = await _request(
+      '/api/tv/next-segment',
+      method: 'POST',
+      body: jsonEncode({'channel_id': channelId}),
+      requireAuthentication: true,
+    );
+    return LingoBroadcastClaim.fromJson(body);
+  }
+
+  Future<Map<String, dynamic>> _request(
+    String path, {
+    String method = 'GET',
+    String? body,
+    bool requireAuthentication = false,
+  }) async {
     final normalizedBase = baseUrl.trim();
     final base = Uri.tryParse(normalizedBase);
     if (base == null ||
@@ -75,15 +93,26 @@ class LingoTvApiClient {
     }
 
     final token = await tokenProvider?.call();
+    if (requireAuthentication && (token == null || token.isEmpty)) {
+      throw const LingoTvApiException(
+        'Sign in with an approved LINGO ID account before requesting a broadcast reservation.',
+        statusCode: 401,
+        code: 'AUTH_REQUIRED',
+      );
+    }
     final headers = <String, String>{
       'accept': 'application/json',
+      if (body != null) 'content-type': 'application/json',
       if (token != null && token.isNotEmpty) 'authorization': 'Bearer $token',
     };
 
     try {
-      final response = await _http
-          .get(base.resolve(path), headers: headers)
-          .timeout(timeout);
+      final uri = base.resolve(path);
+      final response = method == 'POST'
+          ? await _http
+              .post(uri, headers: headers, body: body)
+              .timeout(timeout)
+          : await _http.get(uri, headers: headers).timeout(timeout);
       Map<String, dynamic> decoded;
       try {
         final value = jsonDecode(response.body);
@@ -92,7 +121,9 @@ class LingoTvApiClient {
         }
         decoded = Map<String, dynamic>.from(value);
       } on FormatException {
-        throw const LingoTvApiException('The LINGO TV API returned invalid data.');
+        throw const LingoTvApiException(
+          'The LINGO TV API returned invalid data.',
+        );
       }
 
       if (response.statusCode < 200 || response.statusCode >= 300) {
@@ -106,16 +137,22 @@ class LingoTvApiClient {
       }
       if (decoded['ok'] == false) {
         throw LingoTvApiException(
-          _safeMessage(decoded['message']) ?? 'The request was not accepted.',
+          _safeMessage(decoded['message']) ??
+              _safeMessage(decoded['error']) ??
+              'The request was not accepted.',
           statusCode: response.statusCode,
           code: decoded['code'] is String ? decoded['code'] as String : null,
         );
       }
       return decoded;
     } on TimeoutException {
-      throw const LingoTvApiException('The LINGO TV service timed out. Try again.');
+      throw const LingoTvApiException(
+        'The LINGO TV service timed out. Try again.',
+      );
     } on http.ClientException {
-      throw const LingoTvApiException('Could not reach the LINGO TV service.');
+      throw const LingoTvApiException(
+        'Could not reach the LINGO TV service.',
+      );
     }
   }
 
