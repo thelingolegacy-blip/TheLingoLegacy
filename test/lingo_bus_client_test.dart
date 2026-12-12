@@ -53,5 +53,13 @@ void main() {
       final message = ' ' * (LingoBusEvent.maxMessageBytes + 1);
       expect(() => LingoBusEvent.decode(message), throwsFormatException);
     });
+
+    test('rejects binary WebSocket frames', () {
+      expect(() => LingoBusEvent.decodeFrame([1, 2, 3]), throwsFormatException);
+    });
+
+    test('rejects malformed JSON text', () {
+      expect(() => LingoBusEvent.decodeFrame('{'), throwsFormatException);
+    });
   });
 }
