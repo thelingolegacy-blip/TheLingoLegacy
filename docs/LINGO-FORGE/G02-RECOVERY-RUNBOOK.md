@@ -1,0 +1,138 @@
+# LINGOforge G02 Recovery Runbook
+
+**State:** G02 = HOLD / UNVERIFIED  
+**Mode:** Protected build and recovery; staging/diagnostic only  
+**Production:** BLOCKED  
+**Last reconciled:** 2026-12-11
+
+## 1. Purpose and boundary
+
+This runbook separates three different controls that must not be conflated:
+
+1. GitHub Actions service and hosted-runner startup.
+2. The dedicated self-hosted G02 runner named `lingo-legacy-g02`.
+3. LINGOforge build/test execution and evidence validation.
+
+A hosted `ubuntu-latest` smoke is a provider baseline only. It is not G02 evidence. A local Docker run is a deterministic build lane only. Neither grants G02 clearance or production authority.
+
+## 2. Verified admission observations
+
+### Merged hosted admission bootstrap
+
+- PR: #787 (merged)
+- Commit: `1263cdbb749d16163f7122586aa6ae702e64062f`
+- Run: `48727251900`
+- Workflow: LINGO Legacy CI Validation
+- Conclusion: `startup_failure`
+- Jobs: 0
+- Artifacts: 0
+
+The bootstrap workflow is present on the default branch. The observed push run did not produce a job or artifact.
+
+### LINGOforge split-gate candidate
+
+- PR: #781 (open draft)
+- Exact head: `5f62e076d8c8ac9c3d264352871015d49b3f2937`
+
+The exact-head pull-request query returned 12 runs:
+
+| Workflow | Run ID | Result |
+|---|---:|---|
+| LINGO Legacy CI Validation | 48839151852 | startup_failure; 0 jobs |
+| Firebase and Flutter staging validation | 48839150053 | startup_failure; 0 jobs |
+| Forge Observability Smoke | 48839148203 | startup_failure; 0 jobs |
+| LINGO Slot Engine Contract Tests | 48839146374 | startup_failure; 0 jobs |
+| LINGO Command Center Staging CI | 48839144749 | startup_failure; 0 jobs |
+| LINGO Forge - Bootstrap Baseline (Non-G02) | 48839141338 | startup_failure; 0 jobs |
+| Isolated Hosted Runner Probe | 48839143052 | startup_failure; 0 jobs |
+| Crimson Smoke UI — static validation | 48839139468 | startup_failure; 0 jobs |
+| LINGO Forge - G02 Gatekeeper (Fail Closed) | 48839135141 | startup_failure; 0 jobs |
+| LINGObundle Validation | 48839137408 | startup_failure; 0 jobs |
+| SAAAE Master Acceptance Tests | 48839132912 | startup_failure; 0 jobs |
+| Hosted Runner Admission Smoke | 48839130655 | failure; 1 job ID, 0 steps |
+
+For Hosted Runner Admission Smoke:
+- Job ID: `150173949546`
+- Steps returned: 0
+- Retrievable job logs: unavailable (the log endpoint returned BlobNotFound)
+- Artifacts: 0
+
+**Interpretation:** the evidence places the failure at or before job-step initialization. It does not identify whether the underlying cause is GitHub Actions service capacity, runner provisioning, workflow dispatch/configuration, or another platform-side initialization fault. It does establish that repository tests did not execute in these runs. Do not label this a code-test failure or a provider root cause without further evidence.
+
+## 3. LINGOforge build lane
+
+PR #781 adds the split-gate container lane:
+- `Dockerfile.ci` requires a Node 20+ base image pinned by immutable SHA-256 digest.
+- `scripts/forge-ci/run.sh` requires a clean worktree and exact source SHA.
+- Container execution uses `--network=none`, `--read-only`, a non-root UID, and a temporary filesystem.
+- The run captures Docker build output, container output, run metadata, test logs, a JSON report, and SHA-256 checksums.
+- Optional GitHub status reporting is disabled unless an operator explicitly enables it and supplies a narrowly scoped token from a host secret manager.
+
+This lane is not yet executed. It requires an approved Linux Forge host with Docker and an independently verified immutable image digest. Do not substitute a mutable image tag or a guessed digest.
+
+## 4. Dedicated G02 runner host admission
+
+The existing G02 workflow requires:
+- Runner name: `lingo-legacy-g02`
+- OS / architecture: Linux / X64
+- Labels: `self-hosted, linux, x64, lingo-g02`
+
+Provision the host only through the authorized repository/organization owner path.
+
+### Host baseline
+
+- Dedicated, patched Ubuntu LTS x86_64 VM or physical host.
+- Dedicated unprivileged service account for the GitHub Actions runner.
+- Separate runner group restricted to the canonical Core repository and authorized workflows.
+- No production credentials, deployment tokens, database passwords, Firebase service accounts, payment credentials, or customer data on the host.
+- No Docker socket or privileged container access exposed to repository jobs unless separately reviewed.
+- Restrict execution to trusted protected-branch workflows; never execute untrusted fork pull-request code on this runner.
+- Apply outbound network policy required for GitHub Actions runner communication; no inbound public listener is required.
+- Enable time synchronization, disk monitoring, patching, service restart monitoring, and host audit logging.
+- Keep the runner work directory isolated and clean between jobs.
+
+### Registration sequence
+
+1. Owner creates a short-lived runner registration token in the approved GitHub runner settings UI immediately before setup.
+2. Transfer that token directly to the host operator through an approved secret channel. Never paste it into chat, an issue, a workflow file, a shell transcript, or a committed file.
+3. Install the official GitHub Actions runner release and verify its published checksum/signature using the approved host procedure.
+4. Configure the runner with the exact name and labels above, targeting the restricted runner group.
+5. Install and start the runner service under the dedicated unprivileged account.
+6. Confirm the runner is online in GitHub runner settings and capture the runner ID, name, group, labels, OS, architecture, and last-seen status.
+7. Keep the G02 workflow quarantined until steps 1–6 are independently confirmed.
+
+No registration token, host credentials, or runner-admin endpoint is available in this repository workflow. This runbook does not claim that a runner has been provisioned or registered.
+
+## 5. G02 execution and acceptance sequence
+
+After host admission is independently confirmed:
+
+1. Review the exact G02 workflow diff and its permissions. Preserve least privilege and the existing production hold.
+2. An authorized owner may enable only the G02 sentinel job after confirming the registered runner identity and protected-branch dispatch restrictions. Do not remove the quarantine before this confirmation.
+3. Dispatch against an exact, recorded commit SHA.
+4. Require a real GitHub run ID and numeric job ID, the expected runner ID/name, Linux/X64/self-hosted identity, and non-empty step records.
+5. Require complete job logs, a G02 sentinel result, host diagnostics, an uploaded evidence artifact, and a SHA-256 manifest verified after download.
+6. Correlate every artifact to the exact repository, branch, commit SHA, workflow, run, attempt, and job.
+7. Repeat the approved admission/sentinel protocol on three separate fresh executions if required by the active G02 acceptance checklist; do not retry a failed run into a pass.
+8. Obtain independent reviewer acceptance and record the accepted evidence references.
+
+The CLI may report a local evidence precheck. It cannot mark the gate accepted, issue a G02 clearance certificate, or authorize release.
+
+## 6. Recovery decision tree
+
+- **No workflow run:** verify workflow file on default branch, event, branch/path filters, Actions policy, and dispatch permissions.
+- **Run = startup_failure, zero jobs:** preserve run metadata; compare independent workflow definitions and exact-head runs; escalate to GitHub Actions support/owner because repository steps have not executed.
+- **Job exists, zero steps/logs:** preserve job ID and run metadata; treat as runner/job initialization failure until logs prove otherwise.
+- **Steps execute and tests fail:** diagnose the actual failing step from logs; repair source or environment in an isolated branch; rerun on the same exact source SHA after a new commit is recorded.
+- **Hosted smoke passes but self-hosted G02 is absent:** hosted baseline is restored; G02 remains HOLD.
+- **Self-hosted sentinel passes:** validate runner identity, exact SHA, logs, artifact bytes/checksums, and independent acceptance before changing gate state.
+
+## 7. Non-negotiable controls
+
+- Do not change production DNS, Worker routes, deployments, payments, databases, Firebase users, secrets, or billing.
+- Do not activate the self-hosted sentinel merely to see whether a runner exists.
+- Do not use a hosted runner, local Docker run, Pages preview, or source-only test as a substitute for G02.
+- Do not mark evidence accepted because a file exists or a checklist says `verified: true`.
+- Preserve the sequence: Preserve → Repair → Verify → Accept → Authorize → Release.
+
+**Current disposition:** LINGOforge build scaffolding exists in PR #781, but exact-head GitHub Actions admission remains non-executable and no dedicated G02 runner admission is verified. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked.
