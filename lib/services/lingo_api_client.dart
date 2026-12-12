@@ -77,11 +77,14 @@ class LingoApiClient {
     Map<String, String>? query,
     Map<String, dynamic>? body,
   }) async {
-    if (!baseUri.hasAuthority || !['https', 'http'].contains(baseUri.scheme)) {
-      throw const LingoApiException('LINGO staging API is not configured for this build.');
-    }
-    if (!baseUri.hasAuthority || !['https', 'http'].contains(baseUri.scheme)) {
-      throw const LingoApiException('LINGO staging API is not configured for this build.');
+    if (!baseUri.hasAuthority ||
+        baseUri.scheme != 'https' ||
+        baseUri.userInfo.isNotEmpty ||
+        baseUri.hasQuery ||
+        baseUri.hasFragment) {
+      throw const LingoApiException(
+        'A valid HTTPS LINGO staging API origin is required for this build.',
+      );
     }
     final token = await tokenProvider();
     if (token == null || token.isEmpty) {
