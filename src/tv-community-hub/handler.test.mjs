@@ -95,6 +95,16 @@ test('requires active account state before authorization', async () => {
   assert.equal((await response.json()).code, 'ACCOUNT_UNAVAILABLE');
 });
 
+
+test('returns 429 when the shared rate limiter denies a user action', async () => {
+  const { handler } = fixture({
+    rateLimit: async () => false,
+  });
+  const response = await handler.fetch(req('/api/hub/feed'));
+  assert.equal(response.status, 429);
+  assert.equal((await response.json()).code, 'RATE_LIMITED');
+});
+
 test('requires SAAAE authorization for the requested capability', async () => {
   const { handler } = fixture({ authorize: async () => false });
   const response = await handler.fetch(req('/api/hub/feed'));
@@ -194,8 +204,8 @@ test('fails closed when rate-limit service is unavailable', async () => {
     method: 'POST',
     body: {},
   }));
-  assert.equal(response.status, 429);
-  assert.equal((await response.json()).code, 'RATE_LIMITED');
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'RATE_LIMIT_UNAVAILABLE');
 });
 
 test('does not accept query-string identity tokens', async () => {
@@ -238,7 +248,6 @@ test('rejects malformed and oversized vote bodies', async () => {
 
 test('serves read routes when unrelated mutation adapters are not configured', async () => {
   const { handler } = fixture({
-    rateLimit: undefined,
     issueRealtimeTicket: undefined,
     repository: {
       getNextSegment: async () => ({ id: 's', title: 'TV', channel_id: 'featured' }),
@@ -262,6 +271,17 @@ test('rejects invalid channel identifiers before repository access', async () =>
   assert.equal(response.status, 400);
   assert.equal((await response.json()).code, 'INVALID_CHANNEL_ID');
   assert.equal(reads, 0);
+});
+
+
+test('requires an empty JSON body for realtime ticket issuance', async () => {
+  const { handler } = fixture({ isMutationAuthorized: async () => true });
+  const response = await handler.fetch(req('/api/realtime/ticket', {
+    method: 'POST',
+    body: { requested_scopes: ['admin:rotate'] },
+  }));
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, 'INVALID_TICKET_REQUEST');
 });
 
 test('rejects realtime tickets outside the approved 60-second lifetime', async () => {
