@@ -100,9 +100,13 @@ async function uploadContent(request, env, sessionId) {
   const c2pa=['VERIFIED','INVALID','NOT_PRESENT','UNSUPPORTED','UNVERIFIED'].includes(inspection.c2pa_status)?inspection.c2pa_status:'UNVERIFIED';
   const assetC2paStatus=c2pa==='UNSUPPORTED'?'UNVERIFIED':c2pa;
   const validInspection=inspection.integrity_status==='PASS'&&inspection.malware_status==='CLEAN'&&
-    Number.isFinite(inspection.duration_seconds)&&inspection.duration_seconds>0&&
+    Number.isFinite(inspection.duration_seconds)&&inspection.duration_seconds>0&&inspection.duration_seconds<=Number(env.MEDIA_MAX_DURATION_SECONDS||3600)&&
     Number.isInteger(inspection.width)&&inspection.width>0&&Number.isInteger(inspection.height)&&inspection.height>0&&
-    ['VERIFIED','NOT_PRESENT','UNSUPPORTED'].includes(c2pa);
+    Number.isFinite(inspection.aspect_ratio??(inspection.width/inspection.height))&&
+    (inspection.aspect_ratio??(inspection.width/inspection.height))>=Number(env.MEDIA_MIN_ASPECT_RATIO||0.25)&&
+    (inspection.aspect_ratio??(inspection.width/inspection.height))<=Number(env.MEDIA_MAX_ASPECT_RATIO||4)&&
+    ['VERIFIED','NOT_PRESENT','UNSUPPORTED'].includes(c2pa)&&
+    (c2pa!=='VERIFIED'||/^[a-f0-9]{64}$/i.test(inspection.c2pa_manifest_hash||''));
   if(!validInspection||inspection.sha256!==sha||inspection.byte_length!==bytes.length||inspection.detected_media_type!==type){
     await env.MEDIA_BUCKET.delete(objectKey).catch(()=>{});
     return fail('MEDIA_INSPECTION_REJECTED',422,'Media inspection did not meet integrity, malware, metadata, or C2PA evidence requirements.');
@@ -118,7 +122,7 @@ async function uploadContent(request, env, sessionId) {
         .bind(assetId,type,bytes.length,sha,inspection.integrity_status,inspection.malware_status,inspection.duration_seconds,inspection.width,inspection.height,inspection.aspect_ratio??(inspection.width/inspection.height),c2pa,inspection.c2pa_manifest_hash??null,String(inspection.inspector_version||'unknown')),
       env.DB.prepare(`INSERT INTO media_moderation_cases(case_id,asset_id,owner_principal_id,case_status,automated_safety_status,rights_status)
         VALUES(?,?,?,'OPEN',?,'UNVERIFIED')`)
-        .bind(caseId,assetId,session.owner_principal_id,['SAFE','REVIEW_REQUIRED','BLOCKED'].includes(moderation.status)?moderation.status:'UNVERIFIED'),
+        .bind(caseId,assetId,session.owner_principal_id,['SAFE','REVIEW_REQUIRED','BLOCKED'].includes(moderation.status)?moderation.status:'UNVERIFIED',moderation.child_safety_status==='CLEAR'?'CLEAR':moderation.child_safety_status==='BLOCKED'?'BLOCKED':'UNVERIFIED'),
       env.DB.prepare("UPDATE media_upload_sessions SET status='CONSUMED',consumed_at=unixepoch() WHERE session_id=? AND status='OPEN'").bind(sessionId)
     ]);
   } catch {
@@ -139,7 +143,7 @@ async function decideCase(request,env,caseId) {
     JOIN media_inspection_results i ON i.asset_id=a.asset_id WHERE c.case_id=?`).bind(caseId).first();
   if(!c)return fail('CASE_NOT_FOUND',404,'Moderation case was not found.');
   if(c.case_status!=='OPEN'&&c.case_status!=='IN_REVIEW')return fail('CASE_CLOSED',409,'Moderation case has already been decided.');
-  if(body.decision==='APPROVE'&&(c.automated_safety_status!=='SAFE'||c.integrity_status!=='PASS'||c.malware_status!=='CLEAN'||!c.duration_seconds||!c.width||!c.height||['INVALID','UNVERIFIED'].includes(c.c2pa_status)))
+  if(body.decision==='APPROVE'&&(c.automated_safety_status!=='SAFE'||c.child_safety_status!=='CLEAR'||c.integrity_status!=='PASS'||c.malware_status!=='CLEAN'||!c.duration_seconds||!c.width||!c.height||['INVALID','UNVERIFIED'].includes(c.c2pa_status)))
     return fail('APPROVAL_GATES_UNMET',409,'Automated safety, integrity, malware, media metadata, and C2PA gates must pass before human approval.');
   const approved=body.decision==='APPROVE', rejected=body.decision==='REJECT';
   const receiptId=uuid(), receiptPayload={assetId:c.asset_id,caseId,reviewer:who.principalId,inspectionSha256:c.sha256,policy:POLICY_VERSION,decision:body.decision};
@@ -151,10 +155,14 @@ async function decideCase(request,env,caseId) {
       VALUES(?,?,?,'HUMAN_REVIEW',?,?,?)`).bind(uuid(),caseId,who.principalId,body.decision,body.reason_code,JSON.stringify({rightsStatus:body.rights_status||'UNVERIFIED'}))
   ];
   if(approved){
+    statements.push(env.DB.prepare("UPDATE tv_submissions SET submission_status='APPROVED',approved_at=unixepoch(),approved_by=? WHERE asset_id=? AND submission_status='PENDING_REVIEW'").bind(who.principalId,c.asset_id));
+    statements.push(env.DB.prepare("UPDATE community_hub_posts SET moderation_status='APPROVED',updated_at=unixepoch() WHERE submission_id=(SELECT submission_id FROM tv_submissions WHERE asset_id=?)").bind(c.asset_id));
     statements.push(env.DB.prepare(`INSERT INTO media_approval_receipts(receipt_id,asset_id,case_id,reviewer_principal_id,inspection_sha256,approval_policy_version,receipt_sha256)
       VALUES(?,?,?,?,?,?,?)`).bind(receiptId,c.asset_id,caseId,who.principalId,c.sha256,POLICY_VERSION,receiptHash));
     statements.push(env.DB.prepare("UPDATE media_assets SET moderation_status='APPROVED',rights_status='APPROVED',reviewed_at=unixepoch(),reviewed_by=? WHERE asset_id=? AND moderation_status='PENDING_REVIEW'").bind(who.principalId,c.asset_id));
   } else if(rejected) {
+    statements.push(env.DB.prepare("UPDATE tv_submissions SET submission_status='REJECTED' WHERE asset_id=? AND submission_status='PENDING_REVIEW'").bind(c.asset_id));
+    statements.push(env.DB.prepare("UPDATE community_hub_posts SET moderation_status='REJECTED',updated_at=unixepoch() WHERE submission_id=(SELECT submission_id FROM tv_submissions WHERE asset_id=?)").bind(c.asset_id));
     statements.push(env.DB.prepare("UPDATE media_assets SET moderation_status='REJECTED',rights_status=? WHERE asset_id=?").bind(body.rights_status==='REJECTED'?'REJECTED':'UNVERIFIED',c.asset_id));
   }
   try{await env.DB.batch(statements);}catch{return fail('REVIEW_COMMIT_FAILED',409,'Review could not be committed; approval was not issued.');}
