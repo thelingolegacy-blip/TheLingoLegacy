@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "id": "lingolane.store.demo",
+  "name": "LINGOlane Clothing Store Demo",
+  "ageBand": "general",
+  "contentRating": "everyone",
+  "navigation": [
+    { "id": "entrance", "label": "Store entrance", "kind": "waypoint" },
+    { "id": "tops", "label": "Tops and shirts", "kind": "aisle" },
+    { "id": "bottoms", "label": "Pants and bottoms", "kind": "aisle" },
+    { "id": "accessories", "label": "Accessories", "kind": "aisle" },
+    { "id": "fitting-room", "label": "Virtual outfit preview", "kind": "zone" }
+  ],
+  "capabilities": ["semantic_navigation", "catalog_read", "outfit_builder"],
+  "actions": [
+    { "id": "navigate-to-aisle", "kind": "navigation", "risk": "low", "reversible": true },
+    { "id": "present-catalog-item", "kind": "retail", "risk": "low", "reversible": true },
+    { "id": "build-outfit-preview", "kind": "retail", "risk": "low", "reversible": true },
+    { "id": "add-to-cart", "kind": "purchase", "risk": "high", "reversible": false }
+  ],
+  "avatarBehaviors": ["walk", "turn", "point", "pick_up", "present", "idle"],
+  "accessibility": ["keyboard", "touch", "screen_reader", "captions", "reduced_motion", "2d_fallback"],
+  "permissions": {
+    "catalog": "read_only",
+    "cart": "explicit_user_confirmation",
+    "checkout": "existing_checkout_authorization"
+  }
+}
