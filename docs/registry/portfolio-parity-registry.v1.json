@@ -1,0 +1,933 @@
+{
+  "registry_version": "1.0.0",
+  "baseline_date": "2026-12-12",
+  "authority": [
+    "Master Completion Control #704",
+    "Master Execution Work Order #612",
+    "CORE V2 #597"
+  ],
+  "portfolio_level": "L1_REGISTERED_AND_GOVERNED",
+  "maturity_ladder": [
+    {
+      "level": 0,
+      "id": "L0",
+      "name": "UNREGISTERED"
+    },
+    {
+      "level": 1,
+      "id": "L1",
+      "name": "REGISTERED_AND_GOVERNED",
+      "required": "Canonical identity, scope, source candidates, owner boundary, dependencies, risk, lifecycle, evidence contract and acceptance criteria."
+    },
+    {
+      "level": 2,
+      "id": "L2",
+      "name": "DESIGNED_AND_SPECIFIED",
+      "required": "Approved brief, architecture, UX, data/API contracts, design system and test plan."
+    },
+    {
+      "level": 3,
+      "id": "L3",
+      "name": "IMPLEMENTED",
+      "required": "Source changes, build/setup scripts, asset provenance and authorized config."
+    },
+    {
+      "level": 4,
+      "id": "L4",
+      "name": "EXECUTED",
+      "required": "Exact-SHA build/tests run with job, step, log and artifact evidence."
+    },
+    {
+      "level": 5,
+      "id": "L5",
+      "name": "VERIFIED",
+      "required": "Reproducible pass, runtime/preview and security/accessibility/performance checks."
+    },
+    {
+      "level": 6,
+      "id": "L6",
+      "name": "ACCEPTED",
+      "required": "Independent product and technical acceptance."
+    },
+    {
+      "level": 7,
+      "id": "L7",
+      "name": "AUTHORIZED",
+      "required": "Explicit human authorization for defined release scope and environment."
+    },
+    {
+      "level": 8,
+      "id": "L8",
+      "name": "RELEASED_AND_OPERATED",
+      "required": "Controlled deployment, post-release checks, monitoring, recovery and support."
+    }
+  ],
+  "division_count": 15,
+  "division_records": [
+    {
+      "id": "DIV-01",
+      "name": "LINGOlegacy",
+      "products": [
+        "THE LINGO LEGACY flagship website",
+        "Portfolio gateway",
+        "Shared design system",
+        "LINGO ID entry"
+      ],
+      "repos": [
+        "TheLingoLegacy",
+        "TheLingoLegacy-Web",
+        "Lingo-enterprise"
+      ],
+      "route": "/",
+      "class": "platform",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-02",
+      "name": "LINGOlane",
+      "products": [
+        "Loyalty Lane Apparel",
+        "Designs & Promotions",
+        "Laundry-Cycle",
+        "Loyalty Lane Cycle"
+      ],
+      "repos": [
+        "Loyaltylaneapparel"
+      ],
+      "route": "/worlds/loyalty-lane",
+      "class": "commerce",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-03",
+      "name": "LINGOslots",
+      "products": [
+        "That’s My Lingo",
+        "Spades Is My Lingo",
+        "Uhno Lingo U-No",
+        "Lingo Lions Eruptions",
+        "Cashman Lingo Mania"
+      ],
+      "repos": [
+        "THATS-MY-LINGO",
+        "thats_my_lingo_app",
+        "Spades_is_my-lingo",
+        "Spades-is-my_Lingo"
+      ],
+      "route": "/games",
+      "class": "game",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-04",
+      "name": "LINGOarcade",
+      "products": [
+        "Tricias Escape",
+        "Doughboys Oasis",
+        "Crazy Weasols",
+        "Silly in Philly",
+        "Jersey Shore: The Undead"
+      ],
+      "repos": [
+        "Tricia-escape-",
+        "Games"
+      ],
+      "route": "/games",
+      "class": "game",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-05",
+      "name": "LINGOlibrary",
+      "products": [
+        "KottonsCode",
+        "The Block I Grew Up On",
+        "Say It Again",
+        "Dice Shift Hotel",
+        "Legacy Legends"
+      ],
+      "repos": [
+        "Kotton-code-engine",
+        "kottens-code-engine",
+        "Lingolegends"
+      ],
+      "route": "/lingoreads",
+      "class": "publishing",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-06",
+      "name": "LINGOmedia",
+      "products": [
+        "Rise of Zavione",
+        "Film",
+        "Music",
+        "Animation",
+        "Storytelling"
+      ],
+      "repos": [
+        "Theriseofzavione",
+        "Tv-os"
+      ],
+      "route": "/media",
+      "class": "media",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-07",
+      "name": "LINGOworld",
+      "products": [
+        "askLINGO",
+        "LINGOboom",
+        "Travel",
+        "Campus",
+        "Support",
+        "WiFi",
+        "Voice",
+        "Shield",
+        "Lounge",
+        "Donations"
+      ],
+      "repos": [
+        "Backend",
+        "lingo_backend",
+        "chatbot"
+      ],
+      "route": "/worlds",
+      "class": "platform",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-08",
+      "name": "LINGO LIFE",
+      "products": [
+        "MR. LINGO",
+        "LINGO ID",
+        "Smartwatch",
+        "Connected experiences"
+      ],
+      "repos": [
+        "Tv-os",
+        "thelingolegacy-hub"
+      ],
+      "route": "/ecosystem",
+      "class": "device",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-09",
+      "name": "LINGO Studios",
+      "products": [
+        "Creative production",
+        "Original IP",
+        "Studio production pipeline"
+      ],
+      "repos": [
+        "LINGO_LEGACY_HQ"
+      ],
+      "route": "/theater",
+      "class": "media",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-10",
+      "name": "LINGO Nexus",
+      "products": [
+        "API registry",
+        "Event contracts",
+        "Service registry",
+        "Identity and entitlement contracts"
+      ],
+      "repos": [
+        "Backend",
+        "lingo_backend",
+        "Lingo-enterprise"
+      ],
+      "route": "Internal platform",
+      "class": "platform",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-11",
+      "name": "LegacyXclub",
+      "products": [
+        "Membership",
+        "Loyalty",
+        "Community"
+      ],
+      "repos": [
+        "Lingo-enterprise",
+        "TheLingoLegacy"
+      ],
+      "route": "/ecosystem",
+      "class": "membership",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-12",
+      "name": "LINGORise",
+      "products": [
+        "Email",
+        "DNS",
+        "Marketing",
+        "Operations command center"
+      ],
+      "repos": [
+        "lingo_documentation",
+        "Lingo-enterprise"
+      ],
+      "route": "Internal control surface",
+      "class": "operations",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-13",
+      "name": "LINGO Towers",
+      "products": [
+        "Future physical/digital property concepts"
+      ],
+      "repos": [
+        "LingoLegacy-MasterBlueprint"
+      ],
+      "route": "Product registry",
+      "class": "concept",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-14",
+      "name": "Bridged Gap",
+      "products": [
+        "Community",
+        "Support initiatives"
+      ],
+      "repos": [
+        "LINGO_LEGACY_HQ"
+      ],
+      "route": "Program registry",
+      "class": "program",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    },
+    {
+      "id": "DIV-15",
+      "name": "Universal Legacy Wallet",
+      "products": [
+        "Demo wallet",
+        "Future ledger architecture",
+        "LINGO Coins"
+      ],
+      "repos": [
+        "Lingofi-core",
+        "Backend"
+      ],
+      "route": "/wallet",
+      "class": "financial",
+      "canonical_repo_status": "CANDIDATE_MAPPING_REQUIRES_PROVENANCE",
+      "maturity_level": 1,
+      "maturity_state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "NOT_ASSERTED_BY_THIS_BASELINE",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD",
+      "next_milestone": "Verify product-level source ownership, baseline SHA, setup reproducibility and product brief.",
+      "required_record_fields": [
+        "product_id",
+        "canonical_name",
+        "division_id",
+        "version",
+        "owner",
+        "source_repository",
+        "source_branch",
+        "source_sha",
+        "artifact",
+        "route_or_no_public_route",
+        "environments",
+        "dependencies",
+        "data_classification",
+        "security_boundary",
+        "design_assets",
+        "rights_status",
+        "setup",
+        "test_matrix",
+        "evidence_manifest",
+        "acceptance_criteria",
+        "independent_reviewer",
+        "rollback",
+        "next_milestone"
+      ]
+    }
+  ],
+  "shared_phase_gates": [
+    {
+      "gate": "G0",
+      "description": "G0 Inventory and preservation: canonical product ID, product brief, source repo/branch/SHA, artifact inventory, accountable owner, data classification, IP/rights and dependencies."
+    },
+    {
+      "gate": "G1",
+      "description": "G1 Design and contract: user journey, information architecture, design tokens, API/event/data contracts, threat model, accessibility requirements and acceptance tests."
+    },
+    {
+      "gate": "G2",
+      "description": "G2 Build and setup: isolated branch, reproducible local setup, pinned toolchain, environment separation, build scripts, generated assets with provenance, configuration template and rollback plan."
+    },
+    {
+      "gate": "G3",
+      "description": "G3 Static verification: formatting, lint, type checks, schema validation, route checks, dependency and secret scans, policy tests with exact command output."
+    },
+    {
+      "gate": "G4",
+      "description": "G4 Runtime verification: exact-head CI, unit/integration/E2E, preview, service health, logs, artifacts and checksums."
+    },
+    {
+      "gate": "G5",
+      "description": "G5 Product acceptance: functional walkthrough, mobile/browser/device QA, accessibility, privacy, security, performance, rights and user acceptance."
+    },
+    {
+      "gate": "G6",
+      "description": "G6 Independent acceptance: reviewer independent of implementation, evidence review, findings and explicit accept/reject."
+    },
+    {
+      "gate": "G7",
+      "description": "G7 Release readiness: immutable artifact, SBOM, environment mapping, rollback, support and monitoring plan, approvals."
+    },
+    {
+      "gate": "G8",
+      "description": "G8 Authorization and release: separate human authorization, controlled rollout, smoke test, telemetry and rollback trigger."
+    },
+    {
+      "gate": "G9",
+      "description": "G9 Operate and improve: incident/support process, SLO/SLA, backup/restore, data retention, versioning and next backlog."
+    }
+  ],
+  "shared_sprints": [
+    {
+      "id": "S00",
+      "sequence": 0,
+      "exit_artifact": "Source inventory, baseline SHA, owner, dependency/risk/rollback"
+    },
+    {
+      "id": "S01",
+      "sequence": 1,
+      "exit_artifact": "Approved product brief, user journey, architecture, design and acceptance tests"
+    },
+    {
+      "id": "S02",
+      "sequence": 2,
+      "exit_artifact": "Isolated implementation, setup guide, config templates, asset registry"
+    },
+    {
+      "id": "S03",
+      "sequence": 3,
+      "exit_artifact": "Static checks with captured output"
+    },
+    {
+      "id": "S04",
+      "sequence": 4,
+      "exit_artifact": "Exact-head runtime build, tests, logs, artifacts and preview"
+    },
+    {
+      "id": "S05",
+      "sequence": 5,
+      "exit_artifact": "Functional, mobile/device, accessibility, security, privacy, performance and rights QA"
+    },
+    {
+      "id": "S06",
+      "sequence": 6,
+      "exit_artifact": "Independent acceptance report"
+    },
+    {
+      "id": "S07",
+      "sequence": 7,
+      "exit_artifact": "Release candidate, SBOM, rollback, support and approvals"
+    },
+    {
+      "id": "S08",
+      "sequence": 8,
+      "exit_artifact": "Explicit human authorization and controlled release"
+    },
+    {
+      "id": "S09",
+      "sequence": 9,
+      "exit_artifact": "Monitoring, incident/support, backup/restore and next iteration"
+    }
+  ],
+  "protected_changes": [
+    "production deployment",
+    "DNS/Worker route/Pages promotion",
+    "secret or credential changes",
+    "identity/privilege changes",
+    "database migrations or destructive data operations",
+    "live payment or wallet transfer",
+    "billing commitments",
+    "app-store submission",
+    "G02 activation"
+  ],
+  "notes": [
+    "L1 parity is governance/registration parity only; it does not assert equal implementation maturity.",
+    "Portfolio maturity is the minimum verified level across in-scope products, not an average.",
+    "Repository mappings are candidate names and must be verified through provenance before being treated as canonical.",
+    "No production release or privileged infrastructure change is authorized."
+  ]
+}
