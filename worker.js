@@ -80,13 +80,28 @@ function isMutationRequest(request, url) {
   return !SAFE_HTTP_METHODS.has(request.method.toUpperCase());
 }
 
+function currentReleaseGates(env) {
+  const gates = { ...RELEASE_GATES };
+  if (env.G02_ACCEPTED === 'true') gates.G02_RUNNER = 'PASS';
+  if (env.G03_ACCEPTED === 'true') gates.G03_CI_EXECUTION = 'PASS';
+  if (env.G04_ACCEPTED === 'true') gates.G04_CERTIFICATION = 'PASS';
+  if (env.G05_RELEASE_ACCEPTED === 'true' &&
+      gates.G02_RUNNER === 'PASS' &&
+      gates.G03_CI_EXECUTION === 'PASS' &&
+      gates.G04_CERTIFICATION === 'PASS') {
+    gates.G05_RELEASE_CANDIDATE = 'PASS';
+  }
+  return gates;
+}
+
 function isG05MutationAuthorized(env) {
+  const gates = currentReleaseGates(env);
   return env.PROTECTED_HOLD === 'false' &&
     env.HUMAN_AUTHORIZE === 'true' &&
-    env.G02_ACCEPTED === 'true' &&
-    env.G03_ACCEPTED === 'true' &&
-    env.G04_ACCEPTED === 'true' &&
-    env.G05_RELEASE_ACCEPTED === 'true';
+    gates.G02_RUNNER === 'PASS' &&
+    gates.G03_CI_EXECUTION === 'PASS' &&
+    gates.G04_CERTIFICATION === 'PASS' &&
+    gates.G05_RELEASE_CANDIDATE === 'PASS';
 }
 
 function releaseLockedResponse(request, env) {
@@ -318,7 +333,7 @@ function platformStatus(request, env) {
     release_policy: 'fail-closed',
     production_mutation: 'FROZEN',
     lkg: 'PROTECTED',
-    gates: RELEASE_GATES,
+    gates: currentReleaseGates(env),
     authorization: { production_promotion: false, activation: false, real_money_gameplay: false, cash_out: false, billing: false },
     acceptance_predicate: 'P1..P9 all true required for G02 PASS',
     dynamic_contract: 'active',
@@ -359,7 +374,7 @@ export default {
       if (url.pathname === '/healthz') return withSecurityHeaders(new Response('ok\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } }), request, env);
       if (url.pathname === '/api/v1/runtime' || url.pathname === '/api/v1/platform/manifest') return json(runtimeManifest(request, env), 200, request, env);
       if (url.pathname === '/api/v1/platform/status') return json(platformStatus(request, env), 200, request, env);
-      if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: RELEASE_GATES, fail_closed: true, mutation_freeze: true, lkg: 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);
+      if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: currentReleaseGates(env), fail_closed: true, mutation_freeze: !isG05MutationAuthorized(env), lkg: env.PROTECTED_HOLD === 'false' ? 'REVIEW' : 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);
       if (url.pathname === '/api/v1/platform/modules') return json({ ok: true, modules: PLATFORM_MODULES, generated_at: new Date().toISOString() }, 200, request, env);
       if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: false, live_ops: false, ask_lingo: false, analytics: false, staging_preview: true } }, 200, request, env);
       if (url.pathname === '/api/create-checkout-session') return await createCheckout(request, env);
