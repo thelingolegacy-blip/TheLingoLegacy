@@ -25,16 +25,19 @@ class LingoApiClient {
     Uri? baseUri,
     AccessTokenProvider? tokenProvider,
     http.Client? client,
+    Duration requestTimeout = const Duration(seconds: 15),
   })  : baseUri = baseUri ??
             (const String.fromEnvironment('LINGO_API_BASE_URL').isEmpty
                 ? Uri()
                 : Uri.parse(const String.fromEnvironment('LINGO_API_BASE_URL'))),
         tokenProvider = tokenProvider ?? (() async => null),
-        _client = client ?? http.Client();
+        _client = client ?? http.Client(),
+        _requestTimeout = requestTimeout;
 
   final Uri baseUri;
   final AccessTokenProvider tokenProvider;
   final http.Client _client;
+  final Duration _requestTimeout;
 
   Future<TvSegment> fetchNextSegment({required String channelId}) async {
     final response = await _send(
@@ -60,6 +63,7 @@ class LingoApiClient {
       'POST',
       '/api/hub/votes',
       body: {'submission_id': submissionId, 'vote': 'UP'},
+      expectJson: false,
     );
   }
 
@@ -77,6 +81,7 @@ class LingoApiClient {
     String path, {
     Map<String, String>? query,
     Map<String, dynamic>? body,
+    bool expectJson = true,
   }) async {
     if (!baseUri.hasAuthority ||
         baseUri.scheme != 'https' ||
@@ -112,9 +117,9 @@ class LingoApiClient {
     try {
       final streamed = await _client
           .send(request)
-          .timeout(const Duration(seconds: 15));
+          .timeout(_requestTimeout);
       response = await http.Response.fromStream(streamed)
-          .timeout(const Duration(seconds: 15));
+          .timeout(_requestTimeout);
     } on TimeoutException {
       throw const LingoApiException(
         'The LINGO service request timed out. Please try again.',
@@ -123,6 +128,19 @@ class LingoApiClient {
       throw const LingoApiException(
         'The LINGO service could not be reached. Check your connection and try again.',
       );
+    }
+
+    if (expectJson) {
+      final contentType = (response.headers['content-type'] ?? '')
+          .split(';')
+          .first
+          .trim()
+          .toLowerCase();
+      if (contentType != 'application/json') {
+        throw const LingoApiException(
+          'LINGO service returned an unexpected content type.',
+        );
+      }
     }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
