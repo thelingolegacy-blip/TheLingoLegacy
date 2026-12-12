@@ -53,7 +53,7 @@ export async function verifyFirebaseIdToken(token, projectId, options = {}) {
     const signedData = new TextEncoder().encode(parts[0] + '.' + parts[1]);
     const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, signature, signedData);
     return valid
-      ? { ok: true, uid: claims.sub, claims: { aud: claims.aud, iss: claims.iss, exp: claims.exp, auth_time: claims.auth_time } }
+      ? { ok: true, uid: claims.sub, claims: { aud: claims.aud, iss: claims.iss, exp: claims.exp, auth_time: claims.auth_time, role: typeof claims.role === 'string' ? claims.role : null } }
       : { ok: false, code: 'INVALID_TOKEN' };
   } catch {
     return { ok: false, code: 'INVALID_TOKEN' };
