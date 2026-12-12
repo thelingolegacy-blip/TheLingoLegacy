@@ -58,26 +58,26 @@
 ## Wave E — Staging API and D1 data model (30–36)
 
 30. **Implemented—design only** — Additive staging Worker/API contract is documented in `lingo-tv-community-hub-api-contract-v1.md`; actual Worker service implementation and staging binding remain open.
-31. **Blocked** — Reconcile persistence with accepted ADR-003: Supabase PostgreSQL is the authoritative relational application database; D1 may be considered only as a bounded edge projection/cache or operational index after a separate decision. No competing primary or dual-primary writes.
-32. **Open** — If a D1 projection is approved, define versioned projection migrations, constraints, retention, rebuild/reconciliation, and rollback; otherwise keep durable application records in Supabase.
-33. **Open** — Implement read-only TV schedule and next-segment endpoints from the approved Supabase source of truth, with a D1 read projection only if separately approved.
-34. **Open** — Implement community feed reads from Supabase with approved/published visibility filters, RLS, and pagination.
-35. **Open** — Implement vote writes transactionally in Supabase with authenticated identity, RLS, unique per-user/submission constraints, replay protection, and authoritative audit; D1 must not become a competing write authority.
-36. **Open** — Apply G05 to every effective mutation, including GET routes, aliases, method overrides, scheduled jobs, and internal service paths.
+31. **Blocked** — Supabase PostgreSQL remains the authoritative relational application database. Read-only Cloudflare inventory found six existing D1 databases, each reporting zero tables; none is accepted as TV/Hub storage. D1 may only be a bounded projection/cache after a separate decision; no competing primary or dual-primary writes.
+32. **Blocked** — No D1 schema/migrations exist in the inspected account inventory; define projection migrations only after approval and Supabase source-of-truth readiness.
+33. **Blocked** — Implement read-only TV schedule and next-segment endpoints only after Supabase inspection is restored and the staging service can read the accepted schema.
+34. **Blocked** — Implement community feed reads from Supabase with approved/published visibility filters, RLS, and pagination after DB access and policy inventory are available.
+35. **Blocked** — Implement vote writes transactionally in Supabase with authenticated identity, RLS, unique per-user/submission constraints, replay protection, and authoritative audit only after approved staging DB access and transaction tests.
+36. **Partially implemented—unverified** — Draft PR #818 adds the central Worker G05 gate, method-agnostic mutation routes, aliases, method overrides, and encoded-path checks; CI did not execute steps, so acceptance and merge remain blocked.
 
 ## Wave F — LingoBus realtime and moderation (37–41)
 
 37. **Implemented—proposal only** — API contract defines a short-lived, single-use, UID/environment/audience/origin-bound WebSocket ticket; TTL and implementation require security review.
-38. **Open** — Implement ticket consumption and connection authorization in an isolated Durable Object staging service.
-39. **Open** — Enforce origin policy, message-size limits, strict schemas, per-connection and per-user rate limits, and event authorization.
+38. **Blocked** — Cloudflare inventory found only the existing SAAAE staging ControlSession namespace and no LingoBus namespace. Do not repurpose the SAAAE namespace; an isolated LingoBus DO requires a separate staging design and approval.
+39. **Partially implemented—unverified (client only)** — Flutter client enforces WSS, ticket format, 64 KiB text-frame limit, event allow-list, payload shape, and timestamp validation. Server-side origin, authorization, rate limits, replay protection, and publication remain open.
 40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
 41. **Open** — Test disconnect/reconnect storms, replayed tickets, malformed frames, oversized payloads, unauthorized events, and quota exhaustion.
 
 ## Wave G — Media, storage, and data synchronization (42–46)
 
 42. **Open** — Define media ingest, moderation, transcoding, HLS delivery, signed playback URL, and takedown contracts.
-43. **Open** — Verify R2 object access, upload authorization, content-type validation, malware scanning strategy, lifecycle, and deletion policy.
-44. **Observed—decision recorded; operationally blocked** — ADR-003 establishes Supabase PostgreSQL as authoritative. Current project metadata says ACTIVE_HEALTHY (PostgreSQL 17.6.1, us-west-2), but table/migration/extension inspection timed out and security/performance/health checks reported unavailable with a hibernation notice; schema, RLS, backups, and write readiness remain unverified.
+43. **Blocked** — Cloudflare R2 API reports R2 is not enabled for the account; no bucket inventory is available. Activation requires an explicit account-level decision and cost review.
+44. **Observed—decision recorded; operationally blocked** — ADR-003 establishes Supabase PostgreSQL as authoritative. Project metadata says ACTIVE_HEALTHY (PostgreSQL 17.6.1, us-west-2), but table/migration/extension inspection timed out and security/performance/health checks report unavailable because the project is hibernated; schema, RLS, backups, and write readiness remain unverified.
 45. **Open** — If an edge D1 projection is approved, define one-way Supabase-to-D1 sync, conflict handling, retry/dead-letter behavior, rebuild/reconciliation, least-privilege credentials, and RLS; no dual-primary writes.
 46. **Open** — Build a cost and quota circuit breaker for Worker, D1, R2, Durable Objects, Firebase, and optional Supabase workloads.
 
