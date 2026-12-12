@@ -111,19 +111,19 @@ class LingoBusClient {
   }
 
   Future<void> _open() async {
-    if (_closed || _events.isClosed || _connecting) return;
+    if (_closed || _events.isClosed || _connecting || _channel != null) return;
     _connecting = true;
     try {
       final ticket = await _api.requestRealtimeTicket();
       if (_closed) return;
       final uri = _ticketedUri(ticket);
       final channel = WebSocketChannel.connect(uri);
-      _channel = channel;
       await channel.ready;
       if (_closed) {
         await channel.sink.close();
         return;
       }
+      _channel = channel;
       _retryAttempt = 0;
       _subscription = channel.stream.listen(
         (message) {
