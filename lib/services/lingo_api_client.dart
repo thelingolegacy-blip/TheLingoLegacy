@@ -130,6 +130,13 @@ class LingoApiClient {
       );
     }
 
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw LingoApiException(
+        'LINGO service request failed (HTTP ${response.statusCode}).',
+        statusCode: response.statusCode,
+      );
+    }
+
     if (expectJson) {
       final contentType = (response.headers['content-type'] ?? '')
           .split(';')
@@ -141,13 +148,6 @@ class LingoApiClient {
           'LINGO service returned an unexpected content type.',
         );
       }
-    }
-
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw LingoApiException(
-        'LINGO service request failed (HTTP ${response.statusCode}).',
-        statusCode: response.statusCode,
-      );
     }
     return response;
   }
