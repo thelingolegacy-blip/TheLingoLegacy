@@ -71,3 +71,16 @@ This preserves the existing Firebase sign-in experience while establishing one r
 - Canonical Flutter repository: https://github.com/thelingolegacy-blip/TheLingoLegacy
 - Current Flutter Firebase session gate: `lib/auth/firebase_entry.dart`
 - Current Firestore deny-all rules: `firestore.rules`
+
+
+## Verified Supabase Third-Party Auth prerequisites (2026-12-12)
+
+The current Supabase Firebase Auth guide confirms that hosted Supabase supports Firebase Auth as a standalone third-party identity provider. The Supabase project must register the Firebase Project ID as a Third-Party Auth integration, and Firebase ID tokens must include the server-assigned custom claim `role: 'authenticated'` so the Data API uses the Postgres `authenticated` role. The Flutter client supplies the Firebase ID token through the Supabase client's `accessToken` callback; the client does not use a Supabase service-role key. Newly assigned asynchronous claims require a forced ID-token refresh, and existing users need a controlled Admin SDK claim backfill. Hosted Supabase rejects Firebase tokens from unregistered Firebase projects; ordinary table-level RLS is still mandatory.
+
+Official references:
+- https://supabase.com/docs/guides/auth/third-party/firebase-auth
+- https://supabase.com/docs/guides/database/postgres/row-level-security
+
+**Free-first constraint:** Firebase Cloud Functions deployment requires the Blaze billing plan; Firebase Authentication blocking functions additionally require Firebase Authentication with Identity Platform. Those are not assumed available under a Spark-only/no-billing requirement. Do not deploy functions, enable Identity Platform, link a billing account, or backfill claims until the Firebase project plan and cost/authority are confirmed. A non-Cloud-Functions claim provisioning path would require a separately reviewed trusted Admin SDK design and credential custody.
+
+The connected Supabase organization currently reports the Free plan. Supabase documents that Free projects may pause after seven days of low activity and can be restored within 90 days. This is not a promise of continuous availability; do not use synthetic keepalive traffic as a substitute for an approved availability/cost decision.
