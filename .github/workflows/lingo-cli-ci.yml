@@ -1,4 +1,5 @@
 name: LINGO CLI CI
+
 on:
   pull_request:
     paths:
@@ -11,16 +12,66 @@ on:
       - "packages/lingo-cli/**"
       - "gh-lingo"
       - ".github/workflows/lingo-cli-ci.yml"
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: lingo-cli-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    name: Build and test LINGO CLI (hosted; no external actions)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install --prefix packages/lingo-cli
-      - run: npm test --prefix packages/lingo-cli
-      - run: sh -n gh-lingo
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify hosted toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) { console.error("Node.js 22 or newer is required"); process.exit(1); }'
+          npm --version
+          test -f packages/lingo-cli/package.json
+          test ! -f packages/lingo-cli/package-lock.json && echo "NOTICE: package-lock.json is not committed; dependency resolution is not yet reproducible."
+
+      - name: Install, build, and test
+        id: cli_tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix packages/lingo-cli --no-audit --no-fund
+          npm test --prefix packages/lingo-cli
+          sh -n gh-lingo
+
+      - name: Publish execution evidence to job summary
+        if: always()
+        shell: bash
+        env:
+          TEST_OUTCOME: ${{ steps.cli_tests.outcome }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## LINGO CLI hosted CI"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Run: ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "- Runner: ${RUNNER_OS}/${RUNNER_ARCH} (${RUNNER_NAME})"
+            echo "- Node: $(node --version 2>/dev/null || echo unavailable)"
+            echo "- npm: $(npm --version 2>/dev/null || echo unavailable)"
+            echo "- Test/build step outcome: ${TEST_OUTCOME:-not-started}"
+            echo "- External actions: none"
+            echo "- Artifact upload: unavailable while external actions are prohibited; use job logs and this summary as interim evidence only."
+            echo "- Reproducibility: BLOCKED until packages/lingo-cli/package-lock.json is committed and npm ci is used."
+          } >> "${GITHUB_STEP_SUMMARY}"

@@ -19,10 +19,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Checkout exact source
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
       - name: Inspect toolchain and repository baseline
         id: baseline
@@ -39,12 +44,13 @@ jobs:
           node packages/forge-cli/bin/forge.mjs status
           node --test packages/forge-cli/test/forge.test.mjs
 
-      - name: Emit baseline diagnostic
+      - name: Emit and publish baseline diagnostic
         if: always()
         shell: bash
         env:
           BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
         run: |
+          set -euo pipefail
           mkdir -p .forge/artifacts/cicd
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -63,13 +69,12 @@ jobs:
             status: process.env.BASELINE_OUTCOME === "success" ? "PASS" : "FAIL"
           };
           fs.writeFileSync(".forge/artifacts/cicd/ci-startup-diagnostic.json", JSON.stringify(report, null, 2) + "\n");
+          process.stdout.write(JSON.stringify(report, null, 2) + "\n");
           NODE
-
-      - name: Upload baseline diagnostic
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: forge-bootstrap-baseline-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .forge/artifacts/cicd/ci-startup-diagnostic.json
-          retention-days: 90
-          if-no-files-found: error
+          {
+            echo "## Forge hosted bootstrap diagnostic"
+            cat .forge/artifacts/cicd/ci-startup-diagnostic.json
+            echo "- External actions: none"
+            echo "- Artifact upload: unavailable while external actions are prohibited; diagnostic is preserved in job logs and summary."
+            echo "- G02 evidence: explicitly excluded."
+          } >> "${GITHUB_STEP_SUMMARY}"
