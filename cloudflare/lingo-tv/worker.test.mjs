@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { detectVideoType, normalizeTitle } from './worker.mjs';
+import { detectVideoType, normalizeTitle, isStagingEnabled } from './worker.mjs';
 
 test('detects MP4 by file signature, not filename or client MIME', () => {
   const bytes = new Uint8Array(16);
@@ -18,4 +18,11 @@ test('normalizes and bounds user-provided titles', () => {
   assert.equal(normalizeTitle('  Hello\\u0000 World  '), 'Hello World');
   assert.equal(normalizeTitle('x'.repeat(150)).length, 120);
   assert.equal(normalizeTitle('  '), '');
+});
+
+test('staging activation is fail-closed by default and respects emergency lock', () => {
+  assert.equal(isStagingEnabled({}), false);
+  assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'production', TV_NETWORK_ENABLED: 'true' }), false);
+  assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'staging', TV_NETWORK_ENABLED: 'true', EMERGENCY_LOCK: 'true' }), false);
+  assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'staging', TV_NETWORK_ENABLED: 'true', EMERGENCY_LOCK: 'false' }), true);
 });
