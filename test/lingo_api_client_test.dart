@@ -200,6 +200,44 @@ void main() {
       api.close();
     });
 
+    test('sends a validated idempotency key with vote requests', () async {
+      var idempotencyHeader = '';
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          idempotencyHeader = request.headers['idempotency-key'] ?? '';
+          return http.Response('', 204);
+        }),
+      );
+
+      await api.voteForSubmission(
+        'submission-1',
+        idempotencyKey: '0123456789abcdef0123456789abcdef',
+      );
+      expect(idempotencyHeader, '0123456789abcdef0123456789abcdef');
+      api.close();
+    });
+
+    test('rejects malformed vote idempotency keys before sending', () async {
+      var requestCount = 0;
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          requestCount += 1;
+          return http.Response('', 204);
+        }),
+      );
+
+      await expectLater(
+        api.voteForSubmission('submission-1', idempotencyKey: 'not-a-key'),
+        throwsA(isA<LingoApiException>()),
+      );
+      expect(requestCount, 0);
+      api.close();
+    });
+
     test('sends Firebase token in the Authorization header', () async {
       var authorization = '';
       final api = LingoApiClient(
