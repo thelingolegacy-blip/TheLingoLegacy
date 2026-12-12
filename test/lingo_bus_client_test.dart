@@ -25,6 +25,22 @@ void main() {
       },
     );
 
+    test('rejects an API base URL containing a path prefix', () {
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://api.staging.example.test/untrusted'),
+        tokenProvider: () async => 'firebase-id-token',
+      );
+
+      expect(
+        () => LingoBusClient(
+          api: api,
+          websocketBaseUri: Uri.parse('wss://api.staging.example.test/bus'),
+        ),
+        throwsA(isA<LingoApiException>()),
+      );
+      api.close();
+    });
+
     test('requires the exact /bus path on the same HTTPS API origin', () {
       final api = LingoApiClient(
         baseUri: Uri.parse('https://api.staging.example.test'),
