@@ -28,7 +28,7 @@ function fixture(overrides = {}) {
     },
     issueRealtimeTicket: async () => ({
       ticket: 'opaque-short-lived-ticket-123456',
-      expires_at: '2026-12-12T00:01:00.000Z',
+      expires_at: new Date(Date.now() + 60_000).toISOString(),
     }),
     allowedOrigins: allowOrigins,
     requestId: () => 'test-request-id',
@@ -172,7 +172,7 @@ test('creates a short-lived realtime ticket only after G05 authorization', async
     isMutationAuthorized: async () => true,
     issueRealtimeTicket: async (args) => {
       issued = args;
-      return { ticket: 'opaque-short-lived-ticket-123456', expires_at: '2026-12-12T00:01:00Z' };
+      return { ticket: 'opaque-short-lived-ticket-123456', expires_at: new Date(Date.now() + 60_000).toISOString() };
     },
   });
   const response = await handler.fetch(req('/api/realtime/ticket', {
@@ -233,6 +233,51 @@ test('rejects malformed and oversized vote bodies', async () => {
   const oversized = await handler.fetch(huge);
   assert.equal(oversized.status, 413);
   assert.equal((await oversized.json()).code, 'BODY_TOO_LARGE');
+});
+
+
+test('serves read routes when unrelated mutation adapters are not configured', async () => {
+  const { handler } = fixture({
+    rateLimit: undefined,
+    issueRealtimeTicket: undefined,
+    repository: {
+      getNextSegment: async () => ({ id: 's', title: 'TV', channel_id: 'featured' }),
+      getCommunityFeed: async () => ({ submissions: [] }),
+    },
+  });
+  const response = await handler.fetch(req('/api/hub/feed'));
+  assert.equal(response.status, 200);
+});
+
+test('rejects invalid channel identifiers before repository access', async () => {
+  let reads = 0;
+  const { handler } = fixture({
+    repository: {
+      getNextSegment: async () => { reads += 1; return null; },
+      getCommunityFeed: async () => ({ submissions: [] }),
+      createVoteTransactional: async () => ({ ok: true }),
+    },
+  });
+  const response = await handler.fetch(req('/api/tv/next-segment?channel_id=../../private'));
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, 'INVALID_CHANNEL_ID');
+  assert.equal(reads, 0);
+});
+
+test('rejects realtime tickets outside the approved 60-second lifetime', async () => {
+  const { handler } = fixture({
+    isMutationAuthorized: async () => true,
+    issueRealtimeTicket: async () => ({
+      ticket: 'opaque-short-lived-ticket-123456',
+      expires_at: new Date(Date.now() + 10 * 60_000).toISOString(),
+    }),
+  });
+  const response = await handler.fetch(req('/api/realtime/ticket', {
+    method: 'POST',
+    body: {},
+  }));
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'TICKET_UNAVAILABLE');
 });
 
 test('requires G05 authorization for realtime ticket issuance', async () => {
