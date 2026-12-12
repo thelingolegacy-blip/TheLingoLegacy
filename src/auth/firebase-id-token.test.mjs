@@ -45,6 +45,7 @@ function validClaims(overrides = {}) {
     exp: NOW + 3600,
     iat: NOW - 30,
     auth_time: NOW - 60,
+    role: 'authenticated',
     ...overrides,
   };
 }
@@ -85,6 +86,7 @@ test('accepts a correctly signed Firebase ID token for the configured project', 
   assert.equal(result.ok, true);
   assert.equal(result.uid, 'firebase-user-123');
   assert.equal(result.claims.aud, 'lingo-staging-project');
+  assert.equal(result.claims.role, 'authenticated');
 });
 
 test('rejects a token for a different audience without fetching keys', async () => {
@@ -250,6 +252,22 @@ test('bounds repeated unknown-key refreshes to one request per minute', async ()
   );
   assert.deepEqual(first, { ok: false, code: 'TOKEN_VERIFICATION_UNAVAILABLE' });
   assert.equal(fetchCount, 1);
+});
+
+
+test('surfaces a missing Supabase role claim without inventing one', async () => {
+  const pair = await createKeyPair();
+  const jwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  const claims = validClaims();
+  delete claims.role;
+  const token = await signToken(pair, claims);
+  const result = await verifyFirebaseIdToken(token, 'lingo-staging-project', {
+    nowSeconds: NOW,
+    fetchImpl: keyFetcher(jwk),
+    certUrl: certUrl(),
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.claims.role, null);
 });
 
 test('rejects malformed tokens and invalid project identifiers', async () => {
