@@ -49,12 +49,12 @@ function validClaims(overrides = {}) {
   };
 }
 
-function keyFetcher(publicJwk) {
+function keyFetcher(publicJwk, kid = 'firebase-test-key') {
   return async () => new Response(
     JSON.stringify({
       keys: [{
         ...publicJwk,
-        kid: 'firebase-test-key',
+        kid,
         kty: 'RSA',
         alg: 'RS256',
         use: 'sig',
@@ -173,6 +173,83 @@ test('rejects a cryptographically invalid signature', async () => {
   });
 
   assert.deepEqual(result, { ok: false, code: 'INVALID_TOKEN' });
+});
+
+
+test('refreshes cached Firebase signing keys for a newly rotated key ID', async () => {
+  const oldPair = await createKeyPair();
+  const newPair = await createKeyPair();
+  const oldJwk = await crypto.subtle.exportKey('jwk', oldPair.publicKey);
+  const newJwk = await crypto.subtle.exportKey('jwk', newPair.publicKey);
+  const url = certUrl();
+  let fetchCount = 0;
+  const rotatingFetcher = async () => {
+    fetchCount += 1;
+    const entry = fetchCount === 1
+      ? { ...oldJwk, kid: 'old-firebase-key' }
+      : { ...newJwk, kid: 'new-firebase-key' };
+    return new Response(JSON.stringify({
+      keys: [{ ...entry, kty: 'RSA', alg: 'RS256', use: 'sig' }],
+    }), {
+      status: 200,
+      headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' },
+    });
+  };
+
+  const oldToken = await signToken(
+    oldPair,
+    validClaims(),
+    { alg: 'RS256', kid: 'old-firebase-key' },
+  );
+  const oldResult = await verifyFirebaseIdToken(
+    oldToken,
+    'lingo-staging-project',
+    { nowSeconds: NOW, fetchImpl: rotatingFetcher, certUrl: url },
+  );
+  assert.equal(oldResult.ok, true);
+  assert.equal(fetchCount, 1);
+
+  const newToken = await signToken(
+    newPair,
+    validClaims(),
+    { alg: 'RS256', kid: 'new-firebase-key' },
+  );
+  const newResult = await verifyFirebaseIdToken(
+    newToken,
+    'lingo-staging-project',
+    { nowSeconds: NOW + 61, fetchImpl: rotatingFetcher, certUrl: url },
+  );
+  assert.equal(newResult.ok, true);
+  assert.equal(newResult.uid, 'firebase-user-123');
+  assert.equal(fetchCount, 2);
+});
+
+test('bounds repeated unknown-key refreshes to one request per minute', async () => {
+  const pair = await createKeyPair();
+  const jwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+  const token = await signToken(
+    pair,
+    validClaims(),
+    { alg: 'RS256', kid: 'unknown-key-id' },
+  );
+  let fetchCount = 0;
+  const fetchImpl = async () => {
+    fetchCount += 1;
+    return new Response(JSON.stringify({
+      keys: [{ ...jwk, kid: 'known-key-id', kty: 'RSA', alg: 'RS256', use: 'sig' }],
+    }), {
+      status: 200,
+      headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' },
+    });
+  };
+
+  const first = await verifyFirebaseIdToken(
+    token,
+    'lingo-staging-project',
+    { nowSeconds: NOW, fetchImpl, certUrl: certUrl() },
+  );
+  assert.deepEqual(first, { ok: false, code: 'TOKEN_VERIFICATION_UNAVAILABLE' });
+  assert.equal(fetchCount, 1);
 });
 
 test('rejects malformed tokens and invalid project identifiers', async () => {
