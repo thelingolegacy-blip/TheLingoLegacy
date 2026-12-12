@@ -64,6 +64,14 @@ All API requests require a verified Firebase ID token. Backend verification must
 7. G02 remains PROTECTED HOLD / FAIL-UNVERIFIED until real remote CI job execution, logs, artifacts and independent acceptance are available.
 8. No production Worker, route, DNS, database, secret, payment or app-store mutation is part of this branch.
 
+## Current Cloudflare resource inventory (read-only, 2026-12-12 17:58 UTC)
+
+The deployed `thelingolegacyv-5` Worker is active, but the inspected production script exposes only its `ASSETS` resource binding; no D1, KV, or Durable Object binding is attached to this Worker. Existing domain routes (including the Hub and That's My Lingo subdomains) do not establish that TV/Hub API services are implemented behind those routes.
+
+Account-level inventory found six existing D1 databases, each reporting **zero tables**. The only discovered Durable Object namespace is `lingo-saaae-staging_SAAAEControlSession`; no LingoBus namespace exists. The R2 bucket-list API returned Cloudflare error 10042, stating that R2 must first be enabled in the Cloudflare Dashboard. No resource was created, enabled, bound, or modified.
+
+This inventory means there is currently no accepted TV/Hub persistence schema, media bucket, or realtime Durable Object. Do not repurpose the SAAAE ControlSession namespace or treat an empty D1 database as an approved application store. R2 activation and any new staging resources require separate cost/permission review.
+
 ## Client UI regression coverage
 
 Flutter widget tests cover the wide dual-panel TV/Community layout, narrow-screen tab navigation, and screen disposal when no staging API origin is configured. These tests are source-only until a real Flutter runner executes them; player replacement and live WebSocket reconnect/disconnect stress coverage remain outstanding.
