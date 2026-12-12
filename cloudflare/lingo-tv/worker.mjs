@@ -9,7 +9,7 @@ const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm']);
 function response(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY', ...headers },
   });
 }
 function fail(code, status, message) { return response({ ok: false, code, error: message }, status); }
@@ -83,7 +83,7 @@ async function resolveActor(request, env, requiredScope) {
   if (!result.ok) return { error: fail('AUTH_DENIED', 401, 'Identity could not be verified.') };
   let actor;
   try { actor = await result.json(); } catch { return { error: fail('AUTH_DENIED', 401, 'Identity response was invalid.') }; }
-  if (!actor || typeof actor.principalId !== 'string' || actor.status !== 'active' ||
+  if (!actor || typeof actor.principalId !== 'string' || !/^[A-Za-z0-9:_-]{1,128}$/.test(actor.principalId) || actor.status !== 'active' ||
       !Array.isArray(actor.scopes) || !actor.scopes.includes(requiredScope)) {
     return { error: fail('AUTH_DENIED', 403, 'The verified identity lacks the required permission.') };
   }
@@ -271,23 +271,14 @@ export class BroadcastCoordinator {
           AND s.submission_status = 'ACTIVE' AND a.moderation_status = 'APPROVED' AND a.rights_status = 'APPROVED'
         ORDER BY q.rotation_weight DESC, COALESCE(q.last_played_at, 0) ASC, q.submission_id ASC LIMIT 1`).bind(channelId).first();
       if (!candidate) return fail('NO_APPROVED_CONTENT', 404, 'No approved broadcast content is currently available.');
-      const ad = await this.env.DB.prepare(`SELECT ad_id, sponsor_name, campaign_title, slot_tier
-        FROM sponsored_ads
-        WHERE campaign_status = 'ACTIVE'
-          AND payment_status IN ('NOT_REQUIRED','VERIFIED')
-          AND impressions_delivered < impressions_purchased
-          AND (target_genre IS NULL OR target_genre = (SELECT genre FROM tv_channels WHERE channel_id = ?))
-          AND (target_geo_zip IS NULL OR target_geo_zip = ?)
-        ORDER BY CASE slot_tier WHEN 'TAKEOVER' THEN 1 WHEN 'PRIMETIME' THEN 2 ELSE 3 END, ad_id ASC
-        LIMIT 1`).bind(channelId, body.value.geoZip ?? '').first();
       const claimId = crypto.randomUUID();
       const expiresAt = now + 90_000;
       await this.env.DB.prepare(`INSERT INTO broadcast_claims (claim_id, channel_id, submission_id, ad_id, status, expires_at)
-        VALUES (?, ?, ?, ?, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, ad?.ad_id ?? null, Math.floor(expiresAt / 1000)).run();
+        VALUES (?, ?, ?, NULL, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, Math.floor(expiresAt / 1000)).run();
       await txn.put(leaseKey, { claimId, expiresAt });
       return response({ ok: true, claim_id: claimId, channel_id: channelId, asset_id: candidate.asset_id,
         title: candidate.title, media_type: candidate.media_type, playback_url: null,
-        sponsored_break: ad ?? null, playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
+        sponsored_break: null, playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
     });
   }
 }
