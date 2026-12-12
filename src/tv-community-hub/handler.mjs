@@ -30,7 +30,7 @@ function normalizePath(pathname) {
     return null;
   }
   if (decoded.includes('%') || decoded.includes('\\')
-    || /[\\u0000-\\u001f\\u007f]/.test(decoded)) return null;
+    || /[\u0000-\u001f\u007f]/.test(decoded)) return null;
   const segments = decoded.split('/');
   if (segments.some((segment) => segment === '.' || segment === '..')) return null;
   return `/${segments.filter(Boolean).join('/')}`.toLowerCase();
@@ -78,7 +78,7 @@ async function readJson(request) {
   }
   const contentLength = request.headers.get('content-length');
   if (contentLength !== null) {
-    if (!/^\\d+$/.test(contentLength)) {
+    if (!/^\d+$/.test(contentLength)) {
       return { ok: false, status: 400, code: 'INVALID_CONTENT_LENGTH' };
     }
     if (Number(contentLength) > MAX_BODY_BYTES) {
@@ -142,20 +142,6 @@ export function createTvCommunityHubHandler({
   requestId = () => crypto.randomUUID(),
 }) {
   const originSet = new Set(allowedOrigins);
-  const dependenciesReady = Boolean(
-    firebaseProjectId
-    && typeof verifyIdentity === 'function'
-    && typeof isAccountActive === 'function'
-    && typeof authorize === 'function'
-    && typeof isMutationAuthorized === 'function'
-    && typeof rateLimit === 'function'
-    && repository
-    && typeof repository.getNextSegment === 'function'
-    && typeof repository.getCommunityFeed === 'function'
-    && typeof repository.createVoteTransactional === 'function'
-    && typeof issueRealtimeTicket === 'function'
-  );
-
   return {
     async fetch(request) {
       const id = requestId();
@@ -189,7 +175,13 @@ export function createTvCommunityHubHandler({
         }
       }
 
-      if (!dependenciesReady) {
+      const identityReady = Boolean(
+        firebaseProjectId
+        && typeof verifyIdentity === 'function'
+        && typeof isAccountActive === 'function'
+        && typeof authorize === 'function'
+      );
+      if (!identityReady) {
         return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
       }
 
@@ -199,6 +191,26 @@ export function createTvCommunityHubHandler({
       const isTicket = path === '/api/realtime/ticket' && request.method === 'POST';
       if (!isTvRead && !isHubRead && !isVote && !isTicket) {
         return json({ ok: false, code: 'NOT_FOUND' }, 404, id, cors.headers);
+      }
+
+      if (isTvRead && typeof repository?.getNextSegment !== 'function') {
+        return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
+      }
+      if (isHubRead && typeof repository?.getCommunityFeed !== 'function') {
+        return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
+      }
+      if (isVote && (typeof rateLimit !== 'function'
+        || typeof repository?.createVoteTransactional !== 'function')) {
+        return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
+      }
+      if (isTicket && (typeof rateLimit !== 'function'
+        || typeof issueRealtimeTicket !== 'function')) {
+        return json({ ok: false, code: 'SERVICE_NOT_CONFIGURED' }, 503, id, cors.headers);
+      }
+
+      const channelId = isTvRead ? (url.searchParams.get('channel_id') || '') : '';
+      if (isTvRead && !/^[a-zA-Z0-9_-]{1,80}$/.test(channelId)) {
+        return json({ ok: false, code: 'INVALID_CHANNEL_ID' }, 400, id, cors.headers);
       }
 
       const authorization = request.headers.get('authorization') || '';
@@ -223,16 +235,12 @@ export function createTvCommunityHubHandler({
         allowed = await authorize({
           uid: identity.uid,
           permission,
-          resourceId: isTvRead ? url.searchParams.get('channel_id') : undefined,
+          resourceId: isTvRead ? channelId : undefined,
         });
       } catch { allowed = false; }
       if (!allowed) return json({ ok: false, code: 'FORBIDDEN' }, 403, id, cors.headers);
 
       if (isTvRead) {
-        const channelId = url.searchParams.get('channel_id') || '';
-        if (!/^[a-zA-Z0-9_-]{1,80}$/.test(channelId)) {
-          return json({ ok: false, code: 'INVALID_CHANNEL_ID' }, 400, id, cors.headers);
-        }
         try {
           const segment = await repository.getNextSegment({ channelId, uid: identity.uid });
           if (!segment) return json({ ok: false, code: 'SEGMENT_NOT_FOUND' }, 404, id, cors.headers);
@@ -291,13 +299,18 @@ export function createTvCommunityHubHandler({
           uid: identity.uid,
           environment: 'staging',
           audience: 'lingo-bus',
-          origin: url.origin,
+          origin: cors.headers['access-control-allow-origin'] || 'native-app',
           scopes: ['tv.rotation.updated', 'hub.feed.updated'],
           ttlSeconds: 60,
         });
+        const expiresAt = Date.parse(ticket?.expires_at || '');
+        const now = Date.now();
         if (!ticket || typeof ticket.ticket !== 'string'
           || ticket.ticket.length < 16 || ticket.ticket.length > 4096
-          || /[\\s\\x00-\\x1f]/.test(ticket.ticket)) {
+          || /[\s\x00-\x1f]/.test(ticket.ticket)
+          || !Number.isFinite(expiresAt)
+          || expiresAt <= now
+          || expiresAt > now + 65_000) {
           return json({ ok: false, code: 'TICKET_UNAVAILABLE' }, 503, id, cors.headers);
         }
         return json(ticket, 200, id, cors.headers);
