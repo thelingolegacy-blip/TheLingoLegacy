@@ -6,10 +6,11 @@ const baseEnv = {
   ASSETS: { fetch: async () => new Response('asset') },
 };
 
-async function request(path, { method = 'GET', headers = {}, env = baseEnv } = {}) {
+async function request(path, { method = 'GET', headers = {}, body, env = baseEnv } = {}) {
   return worker.fetch(new Request(`https://thelingolegacy.com${path}`, {
     method,
     headers,
+    body,
   }), env);
 }
 
@@ -69,6 +70,7 @@ const acceptedEnv = {
 const explicitlyAuthorizedMutation = await request('/api/beacon-text-alerts', {
   method: 'POST',
   headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ phone: '+15551234567', zone: 'delaware-crown-zone', consent: true }),
   env: acceptedEnv,
 });
 assert.equal(explicitlyAuthorizedMutation.status, 202, 'mutation requires every explicit release signal');
