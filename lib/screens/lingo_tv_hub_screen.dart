@@ -173,7 +173,7 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
         backgroundColor: _ink,
         title: const Text('LINGO TV + COMMUNITY HUB',
             style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .5)),
-        bottom: TabBar(
+        bottom: wide ? null : TabBar(
           controller: _tabs,
           indicatorColor: _gold,
           labelColor: _gold,
