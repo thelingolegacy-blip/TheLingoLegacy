@@ -143,6 +143,8 @@ async function submit(request, env) {
   const asset = await env.DB.prepare('SELECT asset_id, owner_principal_id, moderation_status FROM media_assets WHERE asset_id = ?').bind(assetId).first();
   if (!asset || asset.owner_principal_id !== auth.actor.principalId) return fail('ASSET_NOT_FOUND', 404, 'The asset was not found for this account.');
   if (!['QUARANTINED','PENDING_REVIEW','APPROVED'].includes(asset.moderation_status)) return fail('ASSET_NOT_ELIGIBLE', 409, 'Only quarantined or reviewed uploads can enter submission.');
+  const reviewCase = await env.DB.prepare('SELECT case_id FROM media_moderation_cases WHERE asset_id = ?').bind(assetId).first();
+  if (!reviewCase) return fail('MEDIA_REVIEW_CASE_REQUIRED', 409, 'Upload through LINGO MEDIA INTAKE before submitting this asset.');
   const channel = await env.DB.prepare('SELECT channel_id FROM tv_channels WHERE channel_id = ? AND lifecycle_status IN (\'PLANNED\',\'READY\')').bind(channelId).first();
   if (!channel) return fail('CHANNEL_UNAVAILABLE', 404, 'The requested channel is not available for submissions.');
   const submissionId = crypto.randomUUID();
@@ -240,7 +242,7 @@ async function handle(request, env) {
   }
   if (request.method === 'GET' && path === '/api/tv/next-segment') return nextSegment(request, env);
   if (request.method === 'POST' && path === '/api/tv/delivery') return acknowledgeDelivery(request, env);
-  if (request.method === 'POST' && path === '/api/tv/uploads') return upload(request, env);
+  if (request.method === 'POST' && path === '/api/tv/uploads') return fail('MEDIA_INTAKE_REQUIRED', 410, 'Use the authenticated LINGO MEDIA INTAKE upload-session flow.');
   if (request.method === 'POST' && path === '/api/tv/submissions') return submit(request, env);
   if (request.method === 'GET' && path === '/api/hub/feed') return feed(env);
   if (request.method === 'POST' && path === '/api/hub/boost') return fail('BOOST_LEDGER_NOT_CONFIGURED', 503, 'Boosting is disabled until the authoritative LINGO virtual-credit ledger is connected.');
