@@ -63,7 +63,7 @@ export function detectVideoType(bytes) {
   return null;
 }
 export function isStagingEnabled(env) {
-  return env.DEPLOYMENT_ENV === 'staging' && env.TV_NETWORK_ENABLED === 'true' && env.EMERGENCY_LOCK !== 'true';
+  return env.DEPLOYMENT_ENV === 'staging' && env.TV_NETWORK_ENABLED === 'true' && env.EMERGENCY_LOCK === 'false';
 }
 export function normalizeTitle(value) {
   return String(value ?? '').normalize('NFKC').trim().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120);
