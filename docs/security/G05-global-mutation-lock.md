@@ -31,12 +31,12 @@ The runtime gate manifest derives G02–G05 status from these explicit signals. 
 - Beacon alerts, checkout, Hub votes/submissions/moderation, realtime tickets, media ingest/upload, and commerce operations are mutation paths and remain 423 until G05 authorization is accepted.
 - Unknown non-safe methods also return 423 while the gate is closed.
 - Read-only health and platform status GETs remain available.
-- CORS OPTIONS preflight remains available and does not mutate state.
+- CORS OPTIONS preflight remains available and does not mutate state, including on known mutation paths; the preflight allow-list includes the Flutter vote client's `Idempotency-Key` header.
 
-The path normalizer decodes once, rejects residual percent-encoding, backslashes, control characters, and dot segments, then performs case-insensitive segment-boundary matching. Encoded path aliases cannot bypass the hold paths.
+The path normalizer decodes once, rejects residual percent-encoding, backslashes, control characters, and dot segments, then performs case-insensitive segment-boundary matching. Encoded path aliases cannot bypass the hold paths. The mutation classifier explicitly treats OPTIONS as a non-mutating preflight before checking mutation-route prefixes. The same source audit corrected the existing Content-Length decimal validation regex so valid numeric values are not rejected.
 
 ## Verification plan
 
-The Node regression test covers GET/HEAD/POST/PUT/PATCH/DELETE to a mutation path, payment/simulcast lock behavior, PROTECTED HOLD 403 paths, encoded path aliases, method-override headers/query parameters, safe GETs, health checks, OPTIONS preflight, and an explicit authorized fixture. The existing beacon rate-limit regression uses an isolated test-only environment with explicit accepted-gate flags; no runtime configuration is changed.
+The Node regression test covers GET/HEAD/POST/PUT/PATCH/DELETE to a mutation path, direct GETs to Hub mutation routes, payment/simulcast lock behavior, PROTECTED HOLD 403 paths, encoded path aliases, method-override headers/query parameters, safe GETs, health checks, mutation-path OPTIONS preflight with `Idempotency-Key`, each release assertion independently failing closed, and an explicit authorized fixture. The existing beacon rate-limit regression uses an isolated test-only environment with explicit accepted-gate flags; no runtime configuration is changed.
 
 Remote CI must execute the tests and provide logs/artifacts for the exact PR SHA. No merge, Worker deployment, route/DNS change, secret write, or production mutation is authorized by this draft.
