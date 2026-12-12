@@ -333,8 +333,8 @@ function platformStatus(request, env) {
     retired_providers: ['vercel'],
     domain_authority: 'cloudflare',
     release_policy: 'fail-closed',
-    production_mutation: 'FROZEN',
-    lkg: 'PROTECTED',
+    production_mutation: isG05MutationAuthorized(env) ? 'G05_ACCEPTED / G06_DEPLOYMENT_LOCKED' : 'FROZEN',
+    lkg: isG05MutationAuthorized(env) ? 'REVIEW' : 'PROTECTED',
     gates: currentReleaseGates(env),
     authorization: { production_promotion: false, activation: false, real_money_gameplay: false, cash_out: false, billing: false },
     acceptance_predicate: 'P1..P9 all true required for G02 PASS',
@@ -376,7 +376,7 @@ export default {
       if (url.pathname === '/healthz') return withSecurityHeaders(new Response('ok\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } }), request, env);
       if (url.pathname === '/api/v1/runtime' || url.pathname === '/api/v1/platform/manifest') return json(runtimeManifest(request, env), 200, request, env);
       if (url.pathname === '/api/v1/platform/status') return json(platformStatus(request, env), 200, request, env);
-      if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: currentReleaseGates(env), fail_closed: true, mutation_freeze: !isG05MutationAuthorized(env), lkg: env.PROTECTED_HOLD === 'false' ? 'REVIEW' : 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);
+      if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: currentReleaseGates(env), fail_closed: true, mutation_freeze: !isG05MutationAuthorized(env), lkg: isG05MutationAuthorized(env) ? 'REVIEW' : 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);
       if (url.pathname === '/api/v1/platform/modules') return json({ ok: true, modules: PLATFORM_MODULES, generated_at: new Date().toISOString() }, 200, request, env);
       if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: false, live_ops: false, ask_lingo: false, analytics: false, staging_preview: true } }, 200, request, env);
       if (url.pathname === '/api/create-checkout-session') return await createCheckout(request, env);
