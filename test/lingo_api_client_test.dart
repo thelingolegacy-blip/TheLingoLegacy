@@ -118,6 +118,26 @@ void main() {
       api.close();
     });
 
+    test('rejects malformed JSON responses', () async {
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          return http.Response(
+            'not-json',
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
+      api.close();
+    });
+
     test('preserves non-success HTTP status codes', () async {
       final api = LingoApiClient(
         baseUri: Uri.parse('https://staging-api.example.test'),
