@@ -6,6 +6,10 @@ Status: **Flutter client foundation committed to an isolated feature branch; bac
 
 The canonical production runtime remains the existing Cloudflare Worker `thelingolegacyv-5` with `worker.js` and `wrangler.jsonc`, plus the existing Next.js/React/TypeScript application architecture documented in the repository README. This Flutter TV/Hub surface is an additive cross-platform client implementation. It does not replace the current production site, Worker, routing, identity provider, or deployment pipeline.
 
+## API contract
+
+The versioned endpoint, payload, authorization, idempotency, realtime-ticket, error, and G05 contract is maintained in [LINGO TV + AITV Community Hub API Contract v1](lingo-tv-community-hub-api-contract-v1.md). It is a proposal for review, not a deployed Worker or live endpoint.
+
 ## Persistence and identity authority
 
 The accepted repository decision in `docs/architecture/ADR-003-FIREBASE-AUTH-SUPABASE-POSTGRES.md` governs this integration:
