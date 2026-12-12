@@ -14,7 +14,7 @@ finish_preview_build() {
     tail -n 40 "$LOG_FILE" >&3
   else
     printf 'LINGO_FLUTTER_BUILD_LOG_TAIL=FAILURE exit=%s\n' "$status" >&3
-    tail -n 500 "$LOG_FILE" >&3
+    tail -n 800 "$LOG_FILE" >&3
   fi
   exit "$status"
 }
@@ -93,9 +93,9 @@ fi
 
 flutter pub get
 for format_file in lib/features/lingo_tv/lingo_tv_hub.dart lib/main.dart test/features/lingo_tv/lingo_tv_hub_test.dart; do
-  printf 'DART_FORMAT_BEGIN=%s\\n' "$format_file"
+  printf 'DART_FORMAT_BEGIN=%s\n' "$format_file"
   dart format --output=show "$format_file"
-  printf 'DART_FORMAT_END=%s\\n' "$format_file"
+  printf 'DART_FORMAT_END=%s\n' "$format_file"
 done
 dart format lib test
 flutter analyze --no-fatal-infos lib test
