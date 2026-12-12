@@ -221,6 +221,9 @@ export function createTvCommunityHubHandler({
       if (!identity?.ok || typeof identity.uid !== 'string' || !identity.uid) {
         return json({ ok: false, code: 'INVALID_IDENTITY' }, 401, id, cors.headers);
       }
+      if (identity.claims?.role !== 'authenticated') {
+        return json({ ok: false, code: 'SUPABASE_ROLE_CLAIM_REQUIRED' }, 403, id, cors.headers);
+      }
 
       let active = false;
       try { active = await isAccountActive(identity.uid); } catch { active = false; }
@@ -254,7 +257,7 @@ export function createTvCommunityHubHandler({
 
       if (isTvRead) {
         try {
-          const segment = await repository.getNextSegment({ channelId, uid: identity.uid });
+          const segment = await repository.getNextSegment({ channelId, uid: identity.uid, accessToken: match[1] });
           if (!segment) return json({ ok: false, code: 'SEGMENT_NOT_FOUND' }, 404, id, cors.headers);
           return json({ segment }, 200, id, cors.headers);
         } catch {
@@ -264,7 +267,7 @@ export function createTvCommunityHubHandler({
 
       if (isHubRead) {
         try {
-          const feed = await repository.getCommunityFeed({ uid: identity.uid });
+          const feed = await repository.getCommunityFeed({ uid: identity.uid, accessToken: match[1], limit: 25 });
           return json(feed, 200, id, cors.headers);
         } catch {
           return json({ ok: false, code: 'DATA_UNAVAILABLE' }, 503, id, cors.headers);
@@ -289,6 +292,7 @@ export function createTvCommunityHubHandler({
             submissionId,
             vote: 'UP',
             idempotencyKey,
+            accessToken: match[1],
           });
           return json(result, result?.statusCode === 409 ? 409 : 201, id, cors.headers);
         } catch {
