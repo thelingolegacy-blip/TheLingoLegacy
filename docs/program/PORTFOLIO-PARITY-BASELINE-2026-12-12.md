@@ -156,3 +156,18 @@ No production deployment, DNS/route mutation, Worker/Pages promotion, secret cha
 ## 11. Definition of “same level”
 
 At this stage, every division is normalized to L1. The next portfolio balancing target is to bring every division to L2 (approved brief, architecture, UX/design system, data/API contracts, test plan) before allowing any division to be described as uniformly “designed.” Products may advance independently when evidence exists, but the dashboard must report actual per-product levels and the portfolio minimum. The portfolio level is the **lowest verified level among in-scope products**, not the average.
+
+## 12. Exact-head CI retry evidence — 2026-12-12
+
+The failed Core PR #800 workflow jobs were retried using GitHub's failed-job retry operation after the parity files were added. The retry operation was accepted by GitHub, but all resulting runs again concluded failure:
+
+| Run | Workflow | Jobs returned | Artifacts | Disposition |
+|---|---|---:|---:|---|
+| 48964723768 | Isolated Hosted Runner Probe | 1 | 0 | FAILED; steps unavailable |
+| 48964723783 | LINGO Forge Bootstrap Baseline (Non-G02) | 1 | 0 | FAILED; steps unavailable |
+| 48964723802 | Crimson Smoke UI static validation | 1 | 0 | FAILED; steps unavailable |
+| 48964723790 | LINGO Legacy CI Validation | 3 | 0 | FAILED; steps unavailable |
+
+The jobs API returned null step arrays for all five job records; no artifacts were produced. This does not establish a source-code test failure or a passing test. The CI execution blocker remains OPEN. The Web PR #75 workflow retry was rejected by GitHub with HTTP 403 because that run cannot be retried; no further claim is made for Web CI.
+
+**Disposition:** CI is still BLOCKED / UNVERIFIED. Preserve all run IDs. Continue provider/job-admission diagnosis; do not activate G02 or bypass required checks.
