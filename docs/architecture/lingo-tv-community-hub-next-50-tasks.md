@@ -4,9 +4,9 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client branch SHA:** `e8efad943649844a7a8fd662c881a03df6df0b78` (PR #816).  
+**Latest client branch SHA:** `8c94cbb9f6c9f2c5010cd3454ff4413d332fee05` (PR #816).  
 **Latest security branch SHA:** `f72b70120107a583cbc52265528e73a15986e335` (PR #818).  
-**Latest evidence:** PR #816 runs `49009331682` (bundle validation startup_failure), `49009330379` (hosted runner probe), `49009330398` (Flutter validation), and `49009330432` (Node/Python CI) all lack executed steps. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also lack executed steps. No full CI pass is established.
+**Latest evidence:** PR #816 runs `49009467235` (bundle validation startup_failure), `49009465675` (hosted runner smoke), `49009465750` (Flutter validation), `49009465760` (SAAAE acceptance), and `49009465695` (Node/Python CI) have no executed steps or readable job logs. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also have empty step records. No full CI pass is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
 ## Status semantics
@@ -61,7 +61,7 @@
 
 ## Wave E — Staging API and D1 data model (30–36)
 
-30. **Partially implemented—unverified** — Additive API contract plus isolated dependency-injected Worker handler now exist in `src/tv-community-hub/handler.mjs`, with Node tests. The handler is not wired into `worker.js`, has no Supabase adapter or staging binding, and is not deployed.
+30. **Partially implemented—unverified** — Additive API contract plus isolated dependency-injected Worker handler now exist in `src/tv-community-hub/handler.mjs`, with Node tests. The handler is not wired into `worker.js`, has no Supabase adapter or staging binding, and is not deployed. Its 22 Node test cases are included in the repository's main `npm test` script and focused `test:tv-hub` / `test:tv-hub:all` commands; execution remains blocked by runner admission.
 31. **Blocked** — Supabase PostgreSQL remains the authoritative relational application database. Read-only Cloudflare inventory found six existing D1 databases, each reporting zero tables; none is accepted as TV/Hub storage. D1 may only be a bounded projection/cache after a separate decision; no competing primary or dual-primary writes.
 32. **Blocked** — No D1 schema/migrations exist in the inspected account inventory; define projection migrations only after approval and Supabase source-of-truth readiness.
 33. **Partially implemented—unverified** — Handler routes and injected read adapter contract for `GET /api/tv/next-segment` exist with identity, active-account, SAAAE permission, and channel validation. Supabase adapter, accepted schema, staging binding, and live read tests remain blocked.
