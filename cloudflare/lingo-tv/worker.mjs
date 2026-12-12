@@ -89,12 +89,6 @@ async function resolveActor(request, env, requiredScope) {
   }
   return { actor };
 }
-async function recordAudit(env, actorId, type, resourceType, resourceId, decision, correlationId, details = {}) {
-  await env.DB.prepare(`INSERT INTO lingo_tv_audit_events
-    (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(crypto.randomUUID(), actorId ?? null, type, resourceType, resourceId, decision, correlationId, JSON.stringify(details)).run();
-}
 async function upload(request, env) {
   const auth = await resolveActor(request, env, 'tv:upload');
   if (auth.error) return auth.error;
@@ -117,17 +111,22 @@ async function upload(request, env) {
     httpMetadata: { contentType: detectedType, cacheControl: 'private, no-store' },
     customMetadata: { assetId, ownerPrincipalId: auth.actor.principalId, sha256, moderationStatus: 'QUARANTINED' },
   });
+  const correlationId = crypto.randomUUID();
   try {
-    await env.DB.prepare(`INSERT INTO media_assets
-      (asset_id, owner_principal_id, r2_object_key, sha256, media_type, byte_length, moderation_status, c2pa_status, rights_status)
-      VALUES (?, ?, ?, ?, ?, ?, 'QUARANTINED', 'UNVERIFIED', 'UNVERIFIED')`)
-      .bind(assetId, auth.actor.principalId, objectKey, sha256, detectedType, bytes.length).run();
+    await env.DB.batch([
+      env.DB.prepare(`INSERT INTO media_assets
+        (asset_id, owner_principal_id, r2_object_key, sha256, media_type, byte_length, moderation_status, c2pa_status, rights_status)
+        VALUES (?, ?, ?, ?, ?, ?, 'QUARANTINED', 'UNVERIFIED', 'UNVERIFIED')`)
+        .bind(assetId, auth.actor.principalId, objectKey, sha256, detectedType, bytes.length),
+      env.DB.prepare(`INSERT INTO lingo_tv_audit_events
+        (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
+        VALUES (?, ?, 'MEDIA_UPLOADED', 'media_asset', ?, 'PENDING', ?, ?)`)
+        .bind(crypto.randomUUID(), auth.actor.principalId, assetId, correlationId, JSON.stringify({ bytes: bytes.length, mediaType: detectedType, sha256 })),
+    ]);
   } catch (error) {
     await env.MEDIA_BUCKET.delete(objectKey).catch(() => {});
     throw error;
   }
-  const correlationId = crypto.randomUUID();
-  await recordAudit(env, auth.actor.principalId, 'MEDIA_UPLOADED', 'media_asset', assetId, 'PENDING', correlationId, { bytes: bytes.length, mediaType: detectedType, sha256 });
   return response({ ok: true, asset_id: assetId, status: 'QUARANTINED', c2pa_status: 'UNVERIFIED', next_step: 'MODERATION_AND_RIGHTS_REVIEW_REQUIRED' }, 201);
 }
 async function submit(request, env) {
@@ -146,6 +145,7 @@ async function submit(request, env) {
   if (!channel) return fail('CHANNEL_UNAVAILABLE', 404, 'The requested channel is not available for submissions.');
   const submissionId = crypto.randomUUID();
   const postId = crypto.randomUUID();
+  const correlationId = crypto.randomUUID();
   await env.DB.batch([
     env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW'
       WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
@@ -157,8 +157,11 @@ async function submit(request, env) {
     env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
       SELECT ?, ?, ?, 'PENDING_REVIEW' WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
       .bind(postId, submissionId, auth.actor.principalId, submissionId),
+    env.DB.prepare(`INSERT INTO lingo_tv_audit_events
+      (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
+      VALUES (?, ?, 'SUBMISSION_CREATED', 'tv_submission', ?, 'PENDING', ?, ?)`)
+      .bind(crypto.randomUUID(), auth.actor.principalId, submissionId, correlationId, JSON.stringify({ postId, channelId })),
   ]);
-  await recordAudit(env, auth.actor.principalId, 'SUBMISSION_CREATED', 'tv_submission', submissionId, 'PENDING', crypto.randomUUID(), { postId, channelId });
   return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
 }
 async function feed(env) {
@@ -196,6 +199,7 @@ async function acknowledgeDelivery(request, env) {
   if (!claim) return fail('CLAIM_NOT_FOUND', 404, 'Broadcast claim was not found.');
   if (claim.status !== 'LEASED' || claim.expires_at < Math.floor(Date.now() / 1000)) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim is no longer eligible for delivery acknowledgement.');
   const deliveryId = crypto.randomUUID();
+  const correlationId = crypto.randomUUID();
   let batchResults;
   try {
     batchResults = await env.DB.batch([
@@ -210,7 +214,6 @@ async function acknowledgeDelivery(request, env) {
   if ((batchResults?.[0]?.meta?.changes ?? 0) !== 1) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim expired before delivery could be recorded.');
   const doId = env.BROADCAST_COORDINATOR?.idFromName(claim.channel_id);
   if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ claimId, channelId: claim.channel_id }) }).catch(() => {});
-  await recordAudit(env, auth.actor.principalId, 'BROADCAST_DELIVERED', 'broadcast_claim', claimId, 'ALLOW', crypto.randomUUID(), { channelId: claim.channel_id, submissionId: claim.submission_id, adId: claim.ad_id });
   return response({ ok: true, delivery_id: deliveryId, claim_id: claimId, status: 'DELIVERED' });
 }
 
