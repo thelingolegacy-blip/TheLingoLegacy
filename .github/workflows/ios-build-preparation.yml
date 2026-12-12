@@ -67,16 +67,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/lingo-ios"
-          if [ -f ios/README.md ]; then cp ios/README.md "$RUNNER_TEMP/lingo-ios/README.md"; fi
-          rm -rf ios
-          flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy .
-          perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
+          mkdir -p "$RUNNER_TEMP/lingo-ios-template"
+          flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-ios-template"
           mkdir -p ios
-          if [ -f "$RUNNER_TEMP/lingo-ios/README.md" ]; then cp "$RUNNER_TEMP/lingo-ios/README.md" ios/README.md; fi
+          cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
+          perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
           test -s ios/Runner.xcodeproj/project.pbxproj
           grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;' ios/Runner.xcodeproj/project.pbxproj
           test -s ios/Runner/Info.plist
+          xcodebuild -list -project ios/Runner.xcodeproj
 
       - name: Resolve Flutter dependencies
         id: dependencies
@@ -101,9 +100,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          flutter build ios --simulator --debug --no-codesign
+          test -d build/ios/iphonesimulator/Runner.app
           flutter build ios --release --no-codesign
           test -d build/ios/iphoneos/Runner.app
-          echo "Unsigned iOS app bundle compiled successfully."
+          echo "Unsigned iOS simulator and device-target app bundles compiled successfully."
 
       - name: Publish build evidence and limitations
         if: always()
