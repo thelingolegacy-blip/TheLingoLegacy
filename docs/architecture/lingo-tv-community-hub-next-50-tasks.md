@@ -19,9 +19,9 @@
 3. **Implemented—unverified** — Remove the duplicate API-origin guard in `LingoApiClient`.
 4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
 5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
-6. **Observed** — Inspect all six current workflow runs associated with the previous PR head.
-7. **Observed** — Confirm selected Flutter and hosted-runner jobs report zero executed steps.
-8. **Observed** — Confirm the Flutter run has no artifacts and job-log retrieval is unavailable; do not label this a code test failure or pass.
+6. **Observed** — Inspect all six latest workflow runs associated with current PR head `feabb52ae61ca37028bf45867f0eeef058e1eddc` (Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview).
+7. **Observed** — All six workflows failed before executing steps; the Flutter workflow's three jobs and the hosted-runner probe have empty step arrays.
+8. **Observed** — Flutter run `48994343360` has no artifacts or job log URLs; do not label this a code test failure or pass.
 
 **Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
 
