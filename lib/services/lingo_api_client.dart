@@ -101,15 +101,27 @@ class LingoApiClient {
     final encodedBody = body == null ? null : jsonEncode(body);
     if (encodedBody != null) headers['Content-Type'] = 'application/json';
 
+    final request = http.Request(method, uri)
+      ..headers.addAll(headers)
+      ..followRedirects = false
+      ..maxRedirects = 0;
+    if (encodedBody != null) request.body = encodedBody;
+
     late final http.Response response;
     try {
-      if (method == 'POST') {
-        response = await _client.post(uri, headers: headers, body: encodedBody);
-      } else {
-        response = await _client.get(uri, headers: headers);
-      }
+      final streamed = await _client
+          .send(request)
+          .timeout(const Duration(seconds: 15));
+      response = await http.Response.fromStream(streamed)
+          .timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      throw const LingoApiException(
+        'The LINGO service request timed out. Please try again.',
+      );
     } catch (_) {
-      throw const LingoApiException('The LINGO service could not be reached. Check your connection and try again.');
+      throw const LingoApiException(
+        'The LINGO service could not be reached. Check your connection and try again.',
+      );
     }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
