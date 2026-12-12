@@ -75,7 +75,9 @@ class LingoBusClient {
     required LingoApiClient api,
     required Uri websocketBaseUri,
   })  : _api = api,
-        _websocketBaseUri = websocketBaseUri;
+        _websocketBaseUri = websocketBaseUri {
+    _validateWebSocketOrigin();
+  }
 
   final LingoApiClient _api;
   final Uri _websocketBaseUri;
@@ -98,7 +100,31 @@ class LingoBusClient {
     await _open();
   }
 
+  void _validateWebSocketOrigin() {
+    final apiUri = _api.baseUri;
+    if (apiUri.scheme != 'https' ||
+        !apiUri.hasAuthority ||
+        apiUri.host.isEmpty ||
+        apiUri.userInfo.isNotEmpty ||
+        apiUri.hasQuery ||
+        apiUri.hasFragment ||
+        _websocketBaseUri.scheme != 'wss' ||
+        !_websocketBaseUri.hasAuthority ||
+        _websocketBaseUri.host.isEmpty ||
+        _websocketBaseUri.userInfo.isNotEmpty ||
+        _websocketBaseUri.hasQuery ||
+        _websocketBaseUri.hasFragment ||
+        _websocketBaseUri.path != '/bus' ||
+        _websocketBaseUri.host.toLowerCase() != apiUri.host.toLowerCase() ||
+        _websocketBaseUri.port != apiUri.port) {
+      throw const LingoApiException(
+        'The LingoBus endpoint must use WSS on the configured HTTPS API origin.',
+      );
+    }
+  }
+
   Uri _ticketedUri(String ticket) {
+    _validateWebSocketOrigin();
     if (_websocketBaseUri.scheme != 'wss' ||
         !_websocketBaseUri.hasAuthority ||
         _websocketBaseUri.userInfo.isNotEmpty ||
