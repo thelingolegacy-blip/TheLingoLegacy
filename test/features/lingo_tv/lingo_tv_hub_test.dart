@@ -12,13 +12,14 @@ void main() {
       expect(find.text('LINGO TV + AITV'), findsOneWidget);
       expect(find.text('AI Cinema & Drama'), findsOneWidget);
       expect(find.text('Sci-Fi & Fantasy Worlds'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Broadcast not yet connected'),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Broadcast not yet connected'), findsOneWidget);
+      final broadcastStatus = find.text('Broadcast not yet connected');
+      for (var attempt = 0;
+          attempt < 6 && broadcastStatus.evaluate().isEmpty;
+          attempt++) {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+        await tester.pumpAndSettle();
+      }
+      expect(broadcastStatus, findsOneWidget);
       expect(find.text('STAGING'), findsWidgets);
     },
   );
