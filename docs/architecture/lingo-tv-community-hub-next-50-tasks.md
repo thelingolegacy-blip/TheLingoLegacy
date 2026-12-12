@@ -20,8 +20,8 @@
 4. **Implemented—unverified** — Require HTTPS and reject userinfo, query, and fragment in the configured API origin.
 5. **Implemented—unverified** — Add a test proving plaintext HTTP is rejected before credentials are requested or transmitted.
 6. **Observed** — Inspect PR #816 workflow runs and job execution records across the latest source commits, including Flutter, CI validation, hosted-runner probe, UI smoke, Forge baseline, and offline preview.
-7. **Observed** — Rerun failed hosted jobs; Flutter, Node/Python, UI, preview, Forge, and isolated hosted-runner workflows continue to fail before steps. Latest isolated runner job `150737215130` reports `runner_id: 0`, empty runner name, and `steps: []`; Flutter jobs `150737217125` and `150737217301` also have no executed steps.
-8. **Observed** — Flutter run `49007111543` and isolated runner run `49007111632` produced no executed steps or usable artifacts/logs. No source test failure or pass is established. Exact GitHub-side admission cause and billing/runner reason remain unavailable through the current read-only connection.
+7. **Observed** — Latest exact-head workflows on `8949e1ae221aaf3ad60ad57f6b5be720f42e5620` still fail before executing steps. Isolated runner job `150738588915`, Flutter validation jobs `150738588887` / `150738589210`, and Node/Python CI jobs `150738588791` / `150738589088` have null/empty step records; no runner execution evidence is available.
+8. **Observed** — Latest Flutter run `49007546971` and isolated runner run `49007546953` produced no executed steps or usable logs/artifacts. No source test failure or pass is established. Exact GitHub-side admission cause and billing/runner reason remain unavailable through the current read-only connection.
 
 **Wave exit:** CI runner execution must be demonstrated by non-empty steps, readable logs, and exact-SHA evidence. No bypass or weakened gate is permitted.
 
@@ -49,7 +49,7 @@
 
 23. **Observed—direction accepted** — ADR-003 names Firebase Authentication as the sole user identity provider; LINGO ID remains the product/account and entitlement namespace with server-side SAAAE authorization, not a second credential store.
 24. **Open** — Document project IDs, issuer, audience, environment separation, key rotation, and token revocation expectations.
-25. **Partially implemented—unverified** — Existing `src/auth/firebase-id-token.mjs` verifies RS256 signature, issuer, audience, expiry, subject, issued-at, and auth-time against a configured project. Added nine tests in `src/auth/firebase-id-token.test.mjs`; an isolated Node 22.16.0 harness passed 9/9. Worker integration, staging project binding, revocation/account-state checks, and independent security review remain open.
+25. **Partially implemented—unverified** — Existing `src/auth/firebase-id-token.mjs` verifies RS256 signature, issuer, audience, expiry, subject, issued-at, and auth-time against a configured project. Added nine tests in `src/auth/firebase-id-token.test.mjs`; an isolated Node 22.16.0 harness passed 9/9. Worker integration, staging project binding, revocation/account-state checks, and independent security review remain open. This local test does not replace exact-SHA GitHub CI.
 26. **Open** — Define account-state and session-revocation behavior for disabled, suspended, or deleted accounts.
 27. **Open** — Resolve Free, PLUS, LegacyXclub BLACK, and SOVEREIGN entitlements from a trusted server-side source.
 28. **Open** — Enforce entitlement checks for creator submission, voting, moderation, and any future premium functionality.
