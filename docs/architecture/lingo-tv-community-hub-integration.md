@@ -21,6 +21,12 @@ The accepted repository decision in `docs/architecture/ADR-003-FIREBASE-AUTH-SUP
 - `src/auth/firebase-id-token.mjs` is an existing candidate verifier and explicitly provides identity verification only. Nine focused tests now exercise its signature and core claim checks. It is not yet integrated into the TV/Hub Worker; revocation/account-state checks and SAAAE authorization are not implemented by this client PR. Every Worker endpoint must follow verified identity with SAAAE authorization and entitlement checks.
 - The ADR records that Supabase's Firebase third-party-auth integration requires an approved custom-claim path for `role: 'authenticated'`; ordinary Firebase ID tokens must not be assumed to satisfy Supabase RLS automatically. Verify the selected token exchange/claim design and supported plan before enabling data access. Never expose Supabase service-role credentials to Flutter.
 
+## Staging Firebase identity contract
+
+The repository declares the staging Firebase project as `lingo-legacy-staging` in `lib/firebase_options.dart` and `.firebaserc`. The corresponding Firebase ID-token audience is `lingo-legacy-staging`; issuer is `https://securetoken.google.com/lingo-legacy-staging`. Platform API keys, sender ID, and app IDs are expected as build-time defines; no production Firebase identifiers or credentials are embedded in this Flutter options file. The repository declaration does not independently prove that the Firebase project, app registrations, authentication providers, or staging credentials are active.
+
+The candidate verifier fetches signing keys from Google's secure-token JWK endpoint, respects the returned cache-control header with a 60-second to one-hour bound, and now refreshes a cached key set for an unknown `kid` no more than once per 60 seconds. Eleven isolated Node tests cover signature/claim failures, unavailable keys, key rotation, and refresh throttling (11/11 passed locally). The verifier does **not** yet check Firebase token revocation, disabled/deleted account state, session policy, or LINGO ID/SAAAE entitlements; it is not yet wired into the TV/Hub Worker.
+
 ## Toolchain baseline
 
 The PR validation and native build workflows are pinned to Flutter **3.50.3 stable**, bundled with Dart **3.14.3** (verified source tag commit `493b58a7f990b9f69491a0116208c713946ece77`). The version pin is verified against the Flutter repository changelog, but no current PR workflow has executed its steps yet.
