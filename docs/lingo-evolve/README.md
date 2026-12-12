@@ -7,6 +7,10 @@
 **Parent governance:** #612, #597, #480, #704 and the applicable product/domain plans  
 **Release posture:** PROTECTED HOLD; fail-closed
 
+## Platform deployment inventory
+
+See [the verified platform and DNS deployment inventory](platform-deployment-inventory.md) for current web, Flutter, LG webOS, LG ThinQ and Cloudflare routing status. This is a read-only snapshot and does not authorize production cutover.
+
 ## 1. Mandate
 
 LINGO EVOLVE establishes a governed portfolio-wide method for improving products and the intelligence systems that support them. Shared intelligence does not mean identical experiences. Every product retains its own purpose, audience, identity, learning philosophy, feature set, interaction model, feedback loops, KPIs and acceptance criteria.
