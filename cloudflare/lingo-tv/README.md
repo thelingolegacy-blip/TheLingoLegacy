@@ -8,7 +8,8 @@ This package is an isolated, staging-first implementation candidate. It is not c
 
 - `migrations/0002_lingo_tv_network.sql`: D1 schema for channels, quarantined assets, submissions, gated rotation, sponsored campaigns, community posts/votes/boost ledger, broadcast claims, delivery events, idempotency, and append-only audit.
 - `cloudflare/lingo-tv/worker.mjs`: API candidate with fail-closed staging lock, identity service binding contract, bounded MP4/WebM uploads to R2 quarantine, ownership checks, pending-review submissions, approved-only feed, and a Durable Object scheduler.
-- `cloudflare/lingo-tv/worker.test.mjs`: pure helper tests.
+- `cloudflare/lingo-tv/worker.test.mjs`: pure helper and fail-closed tests.
+- `lib/features/lingo_tv/lingo_tv_hub.dart`: Flutter dual-tab preview, linked from the Universe Hub; creator upload and boost controls remain disabled.
 
 ## Required staging bindings
 
@@ -27,6 +28,7 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 - `GET /api/tv/channels`: channel inventory.
 - `POST /api/tv/uploads`: authenticated MP4/WebM upload to private quarantine (25 MiB max); verifies basic file signature and SHA-256; never publishes.
 - `POST /api/tv/submissions`: owner-bound submission to PENDING_REVIEW.
+- `POST /api/tv/delivery`: service-authorized delivery acknowledgement; records one delivery event and decrements one eligible play only after acknowledgement.
 - `GET /api/hub/feed`: approved-only community feed.
 - `GET /api/tv/next-segment?channel=<slug-id>`: serialized reservation of approved content; no public playback URL is returned until a separately reviewed media-delivery adapter exists.
 - `POST /api/hub/boost`: intentionally disabled pending authoritative virtual-credit ledger integration.
@@ -36,8 +38,8 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 
 - MP4/WebM signature validation is not full media decoding, virus scanning, duration/aspect-ratio inspection, C2PA validation, copyright clearance, or child-safety moderation.
 - The identity service binding is a contract only; LINGO ID integration must be implemented and verified before enabling uploads.
-- The Durable Object schedules a single content reservation per channel; HLS ingest/transcoding, player delivery, delivery acknowledgements, and 24/7 continuity are not implemented.
-- Ad selection, impression billing, Stripe webhook verification, paid rotation, refunds, and sponsor campaign activation are not implemented.
+- The Durable Object schedules a single content reservation per channel; HLS ingest/transcoding, player delivery, and 24/7 continuity are not implemented. Delivery acknowledgement is an API contract only until a trusted player/delivery service is connected.
+- Sponsored campaign schema is present, but ad selection, impression reservation/delivery, impression billing, Stripe webhook verification, paid rotation, refunds, and sponsor campaign activation are not implemented.
 - Community voting/boosting write routes are not enabled; virtual-credit ledger integration and anti-abuse controls remain required.
-- Flutter UI integration is a separate client task and must not present unavailable services as live.
+- Flutter UI is a preview-only dual-tab shell; authenticated upload/feed wiring and playback are not connected.
 - Never change production routes or activate this package through this PR.
