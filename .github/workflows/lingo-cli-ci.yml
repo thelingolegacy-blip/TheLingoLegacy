@@ -21,8 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: packages/lingo-cli/package-lock.json
       - run: npm install --prefix packages/lingo-cli
       - run: npm test --prefix packages/lingo-cli
       - run: sh -n gh-lingo
