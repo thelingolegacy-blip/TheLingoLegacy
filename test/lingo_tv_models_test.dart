@@ -44,6 +44,16 @@ void main() {
       expect(segment.playbackUrl, isNull);
     });
 
+    test('rejects plaintext HTTP media URLs', () {
+      final segment = TvSegment.fromJson({
+        'id': 'segment-2',
+        'title': 'Episode Two',
+        'channel_id': 'cinema',
+        'playback_url': 'http://media.example.test/stream.m3u8',
+      });
+      expect(segment.playbackUrl, isNull);
+    });
+
     test('parses empty community feed safely', () {
       final feed = HubFeed.fromJson({'submissions': []});
       expect(feed.submissions, isEmpty);
