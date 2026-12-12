@@ -16,6 +16,67 @@ const RELEASE_GATES = Object.freeze({
   G06_DEPLOYMENT: 'BLOCKED', G07_LIVE_VALIDATION: 'BLOCKED', G08_SYNCHRONIZATION: 'BLOCKED',
   G09_ACTIVATION: 'BLOCKED', G10_POST_ACTIVATION: 'BLOCKED', G11_ACCEPTANCE: 'BLOCKED'
 });
+const SAFE_HTTP_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+const MUTATION_ROUTE_PREFIXES = Object.freeze([
+  '/api/beacon-text-alerts',
+  '/api/create-checkout-session',
+  '/api/hub/votes',
+  '/api/hub/submissions',
+  '/api/hub/moderation',
+  '/api/realtime/ticket',
+  '/api/media/upload',
+  '/api/media/ingest',
+  '/api/v1/commerce',
+  '/api/payments',
+  '/api/simulcast',
+]);
+
+function pathMatchesPrefix(pathname, prefix) {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+function isProtectedHoldPath(pathname) {
+  return ['/drop', '/full-entity-simulcast'].some((prefix) =>
+    pathMatchesPrefix(pathname, prefix)
+  );
+}
+
+function isAlwaysLockedPath(pathname) {
+  return ['/api/payments', '/api/simulcast'].some((prefix) =>
+    pathMatchesPrefix(pathname, prefix)
+  );
+}
+
+function isMutationRequest(request, url) {
+  const pathname = url.pathname.replace(/\\/+$/, '') || '/';
+  if (MUTATION_ROUTE_PREFIXES.some((prefix) => pathMatchesPrefix(pathname, prefix))) {
+    return true;
+  }
+  if (request.headers.has('x-http-method-override') ||
+      request.headers.has('x-method-override') ||
+      url.searchParams.has('_method')) {
+    return true;
+  }
+  return !SAFE_HTTP_METHODS.has(request.method.toUpperCase());
+}
+
+function isG05MutationAuthorized(env) {
+  return env.PROTECTED_HOLD === 'false' &&
+    env.HUMAN_AUTHORIZE === 'true' &&
+    env.G02_ACCEPTED === 'true' &&
+    env.G03_ACCEPTED === 'true' &&
+    env.G04_ACCEPTED === 'true' &&
+    env.G05_RELEASE_ACCEPTED === 'true';
+}
+
+function releaseLockedResponse(request, env) {
+  return json({
+    ok: false,
+    code: 'RELEASE_LOCKED',
+    error: 'This operation is unavailable while release authorization is withheld.',
+  }, 423, request, env);
+}
+
 const PLATFORM_MODULES = Object.freeze([
   'flagship','loyalty-lane-world','designs-promotions','loyalty-lane-apparel','laundry-cycle',
   'lingoslots','thats-my-lingo','rewards','missions','xp-engine','universal-legacy-wallet',
@@ -261,7 +322,14 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      if (isProtectedHoldPath(url.pathname) && env.PROTECTED_HOLD !== 'false') {
+        return json({ ok: false, code: 'PROTECTED_HOLD', error: 'This path is unavailable during PROTECTED HOLD.' }, 403, request, env);
+      }
+      if (isAlwaysLockedPath(url.pathname)) return releaseLockedResponse(request, env);
       if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
+      if (isMutationRequest(request, url) && !isG05MutationAuthorized(env)) {
+        return releaseLockedResponse(request, env);
+      }
       if (request.method === 'OPTIONS') return withSecurityHeaders(new Response(null, { status: 204 }), request, env);
       if (url.hostname === `www.${String(env.CANONICAL_DOMAIN || 'thelingolegacy.com').trim().toLowerCase()}`) {
         const canonical = new URL(request.url);
