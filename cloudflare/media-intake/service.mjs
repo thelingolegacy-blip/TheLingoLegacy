@@ -98,6 +98,7 @@ async function uploadContent(request, env, sessionId) {
     return fail('PIPELINE_CHECK_FAILED',503,'Inspection or automated safety triage failed; no asset was accepted.');
   }
   const c2pa=['VERIFIED','INVALID','NOT_PRESENT','UNSUPPORTED','UNVERIFIED'].includes(inspection.c2pa_status)?inspection.c2pa_status:'UNVERIFIED';
+  const assetC2paStatus=c2pa==='UNSUPPORTED'?'UNVERIFIED':c2pa;
   const validInspection=inspection.integrity_status==='PASS'&&inspection.malware_status==='CLEAN'&&
     Number.isFinite(inspection.duration_seconds)&&inspection.duration_seconds>0&&
     Number.isInteger(inspection.width)&&inspection.width>0&&Number.isInteger(inspection.height)&&inspection.height>0&&
@@ -111,7 +112,7 @@ async function uploadContent(request, env, sessionId) {
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO media_assets(asset_id,owner_principal_id,r2_object_key,sha256,media_type,byte_length,moderation_status,c2pa_status,rights_status,duration_seconds,width,height)
         VALUES(?,?,?,?,?,?,'PENDING_REVIEW',?,'UNVERIFIED',?,?,?)`)
-        .bind(assetId,session.owner_principal_id,objectKey,sha,type,bytes.length,c2pa,inspection.duration_seconds,inspection.width,inspection.height),
+        .bind(assetId,session.owner_principal_id,objectKey,sha,type,bytes.length,assetC2paStatus,inspection.duration_seconds,inspection.width,inspection.height),
       env.DB.prepare(`INSERT INTO media_inspection_results(asset_id,detected_media_type,byte_length,sha256,integrity_status,malware_status,duration_seconds,width,height,aspect_ratio,c2pa_status,c2pa_manifest_hash,inspector_version)
         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .bind(assetId,type,bytes.length,sha,inspection.integrity_status,inspection.malware_status,inspection.duration_seconds,inspection.width,inspection.height,inspection.aspect_ratio??(inspection.width/inspection.height),c2pa,inspection.c2pa_manifest_hash??null,String(inspection.inspector_version||'unknown')),
