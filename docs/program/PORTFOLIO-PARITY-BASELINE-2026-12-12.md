@@ -240,3 +240,14 @@ The registry now contains **62 individual named product/service records** across
 | DIV-15-P01 | Demo wallet | Universal Legacy Wallet | L1 | PROTECTED HOLD |
 | DIV-15-P02 | Future ledger architecture | Universal Legacy Wallet | L1 | PROTECTED HOLD |
 | DIV-15-P03 | LINGO Coins | Universal Legacy Wallet | L1 | PROTECTED HOLD |
+
+## 14. Latest parity-branch workflow outcome
+
+The latest observed PR #800 head is `92176287d13fb308d5af24fa7af154599547a2d9`. Four triggered workflows completed with `failure`:
+
+- LINGO Legacy CI Validation: run `48964879552`; three jobs returned, all failed with null step arrays.
+- Crimson Smoke UI static validation: run `48964879538`; one job returned, failed with null step array.
+- Isolated Hosted Runner Probe: run `48964879599`; one job returned, failed with null step array.
+- LINGO Forge Bootstrap Baseline (Non-G02): run `48964879574`; one job returned, failed with null step array.
+
+No successful artifacts or retrievable step records were returned. The workflows were retried once; the persistent failure means CI remains an execution-admission blocker. The active validation workflows inspected on main use GitHub-hosted `ubuntu-latest`/`ubuntu-24.04`; the dedicated G02 smoke workflow is explicitly disabled (`if: false`) and remains quarantined. Do not infer that G02 is required for or should be used to bypass hosted CI.
