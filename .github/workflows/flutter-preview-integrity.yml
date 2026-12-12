@@ -44,11 +44,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
           echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/flutter-sdk/bin/flutter" config --no-analytics
           "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
           "$RUNNER_TEMP/flutter-sdk/bin/dart" --version
+          actual_sdk_sha="$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)"
+          test "$actual_sdk_sha" = "493b58a7f990b9f69491a0116208c713946ece77"
+          echo "Flutter SDK source: 493b58a7f990b9f69491a0116208c713946ece77"
           git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD
       - name: Generate the web platform shell when absent
         shell: bash
