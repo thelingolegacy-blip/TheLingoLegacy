@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'firebase/firebase_configuration.dart';
 import 'auth/firebase_entry.dart';
+import 'screens/lingo_tv_hub_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -73,6 +74,8 @@ const destinations = <Destination>[
       'studio'),
   Destination('Community', 'Spotlights, projects, and future events.', '◎',
       'community'),
+  Destination('LINGO TV + Hub', 'Live television and creator discovery.', '📺',
+      'tv-hub'),
 ];
 
 class UniverseHome extends StatefulWidget {
@@ -286,6 +289,12 @@ class _UniverseHomeState extends State<UniverseHome> {
   }
 
   void _openDestination(Destination d) {
+    if (d.route == 'tv-hub') {
+      Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => const LingoTvHubScreen(),
+      ));
+      return;
+    }
     final known = {
       'Worlds': '/worlds/',
       'Games & Play': '/games/',
