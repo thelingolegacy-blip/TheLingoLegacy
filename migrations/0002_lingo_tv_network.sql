@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS media_assets (
 
 CREATE TABLE IF NOT EXISTS tv_submissions (
   submission_id TEXT PRIMARY KEY,
-  asset_id TEXT NOT NULL REFERENCES media_assets(asset_id),
+  asset_id TEXT NOT NULL UNIQUE REFERENCES media_assets(asset_id),
   channel_id TEXT NOT NULL REFERENCES tv_channels(channel_id),
   creator_principal_id TEXT NOT NULL,
   title TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 120),
