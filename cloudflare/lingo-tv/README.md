@@ -1,0 +1,43 @@
+# LINGO TV + AITV Community Hub — Day-Zero foundation
+
+## Scope and status
+
+This package is an isolated, staging-first implementation candidate. It is not connected to the production Worker entrypoint and has not been deployed. The D1 migration is not applied to any remote database. Four seed channels are deliberately PLANNED and have no fabricated HLS URLs.
+
+## Components
+
+- `migrations/0002_lingo_tv_network.sql`: D1 schema for channels, quarantined assets, submissions, gated rotation, sponsored campaigns, community posts/votes/boost ledger, broadcast claims, delivery events, idempotency, and append-only audit.
+- `cloudflare/lingo-tv/worker.mjs`: API candidate with fail-closed staging lock, identity service binding contract, bounded MP4/WebM uploads to R2 quarantine, ownership checks, pending-review submissions, approved-only feed, and a Durable Object scheduler.
+- `cloudflare/lingo-tv/worker.test.mjs`: pure helper tests.
+
+## Required staging bindings
+
+Configure only in a separate staging Worker after reviewing this contract:
+
+- `DB`: D1 database containing migration 0002.
+- `MEDIA_BUCKET`: private R2 quarantine bucket; do not expose a public bucket URL.
+- `IDENTITY_GATE`: authenticated identity service binding. It must implement POST `/v1/resolve` and return an active principal and scopes. This adapter is not yet connected to LINGO ID.
+- `BROADCAST_COORDINATOR`: Durable Object namespace bound to `BroadcastCoordinator`.
+- Vars: `DEPLOYMENT_ENV=staging`, `TV_NETWORK_ENABLED=false` until staging approvals, and `EMERGENCY_LOCK=true` by default.
+
+Do not bind production D1/R2, production routes, Stripe secrets, or production identity to this candidate. No live payment support is implemented.
+
+## API contract
+
+- `GET /api/tv/channels`: channel inventory.
+- `POST /api/tv/uploads`: authenticated MP4/WebM upload to private quarantine (25 MiB max); verifies basic file signature and SHA-256; never publishes.
+- `POST /api/tv/submissions`: owner-bound submission to PENDING_REVIEW.
+- `GET /api/hub/feed`: approved-only community feed.
+- `GET /api/tv/next-segment?channel=<slug-id>`: serialized reservation of approved content; no public playback URL is returned until a separately reviewed media-delivery adapter exists.
+- `POST /api/hub/boost`: intentionally disabled pending authoritative virtual-credit ledger integration.
+- `POST /api/webhooks/stripe`: intentionally disabled; no live payments or paid airtime.
+
+## Important non-claims / next adapters
+
+- MP4/WebM signature validation is not full media decoding, virus scanning, duration/aspect-ratio inspection, C2PA validation, copyright clearance, or child-safety moderation.
+- The identity service binding is a contract only; LINGO ID integration must be implemented and verified before enabling uploads.
+- The Durable Object schedules a single content reservation per channel; HLS ingest/transcoding, player delivery, delivery acknowledgements, and 24/7 continuity are not implemented.
+- Ad selection, impression billing, Stripe webhook verification, paid rotation, refunds, and sponsor campaign activation are not implemented.
+- Community voting/boosting write routes are not enabled; virtual-credit ledger integration and anti-abuse controls remain required.
+- Flutter UI integration is a separate client task and must not present unavailable services as live.
+- Never change production routes or activate this package through this PR.
