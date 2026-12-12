@@ -62,6 +62,10 @@ All API requests require a verified Firebase ID token. Backend verification must
 7. G02 remains PROTECTED HOLD / FAIL-UNVERIFIED until real remote CI job execution, logs, artifacts and independent acceptance are available.
 8. No production Worker, route, DNS, database, secret, payment or app-store mutation is part of this branch.
 
+## Client UI regression coverage
+
+Flutter widget tests cover the wide dual-panel TV/Community layout, narrow-screen tab navigation, and screen disposal when no staging API origin is configured. These tests are source-only until a real Flutter runner executes them; player replacement and live WebSocket reconnect/disconnect stress coverage remain outstanding.
+
 ## Platform readiness boundaries
 
 | Target | Current repository evidence | Status for this feature |
