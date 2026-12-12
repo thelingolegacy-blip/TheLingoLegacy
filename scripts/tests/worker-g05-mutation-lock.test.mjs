@@ -48,6 +48,9 @@ for (const path of ['/drop', '/drop/private', '/full-entity-simulcast', '/full-e
   assert.equal(response.status, 403, `${path} must be forbidden during PROTECTED HOLD`);
 }
 
+const directHubMutationGet = await request('/api/hub/votes', { method: 'GET' });
+assert.equal(directHubMutationGet.status, 423, 'GET to the Hub vote route must remain a mutation');
+
 const encodedMutationAlias = await request('/api%2Fhub%2Fvotes');
 assert.equal(encodedMutationAlias.status, 423, 'encoded mutation path aliases must fail closed');
 
@@ -104,6 +107,24 @@ const explicitlyAuthorizedMutation = await request('/api/beacon-text-alerts', {
   env: acceptedEnv,
 });
 assert.equal(explicitlyAuthorizedMutation.status, 202, 'mutation requires every explicit release signal');
+
+for (const [flag, value] of [
+  ['PROTECTED_HOLD', 'true'],
+  ['HUMAN_AUTHORIZE', 'false'],
+  ['G02_ACCEPTED', 'false'],
+  ['G03_ACCEPTED', 'false'],
+  ['G04_ACCEPTED', 'false'],
+  ['G05_RELEASE_ACCEPTED', 'false'],
+]) {
+  const incompleteEnv = { ...acceptedEnv, [flag]: value };
+  const blocked = await request('/api/beacon-text-alerts', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ phone: '+15551234567', zone: 'delaware-crown-zone', consent: true }),
+    env: incompleteEnv,
+  });
+  assert.equal(blocked.status, 423, `mutation must remain locked when ${flag} is not accepted`);
+}
 
 
 const validBeaconBody = JSON.stringify({
