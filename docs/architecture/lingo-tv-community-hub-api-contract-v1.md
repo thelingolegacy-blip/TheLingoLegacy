@@ -8,7 +8,7 @@
 ## 1. Trust and ownership boundaries
 
 - Firebase Authentication is the only credential and user-identity provider.
-- The Worker verifies Firebase ID-token signature, issuer, audience, subject, expiry, issued-at, auth-time, project/environment, and revocation/account state as supported by the approved implementation.
+- The Worker verifies Firebase ID-token signature, issuer, audience, subject, expiry, issued-at, auth-time, project/environment, and revocation/account state as supported by the approved implementation. For Supabase Third-Party Auth Data API access, the signed token must also contain the server-assigned `role: 'authenticated'` custom claim; the handler passes the verified Firebase token to the server-side repository adapter so Supabase RLS evaluates the user JWT. No service-role key is sent to the client.
 - SAAAE performs authorization after identity verification. Client-supplied user IDs, tenant IDs, membership labels, role names, vote counts, rotation weights, and moderation status are never authorization evidence.
 - LINGO ID is the product/account/membership namespace. Free, PLUS, LegacyXclub BLACK, and SOVEREIGN entitlements are resolved from trusted server-side records.
 - Supabase PostgreSQL is the authoritative application database. The Flutter client never receives a service-role key. RLS and database constraints remain mandatory.
@@ -37,7 +37,7 @@ The lock is enforced server-side; hiding a button or disabling a client route is
 ## 3. Common request requirements
 
 - HTTPS only for API calls; WSS only for realtime.
-- Firebase ID token in `Authorization: Bearer <token>`; never put the long-lived Firebase token in a URL.
+- Firebase ID token in `Authorization: Bearer <token>`; never put the long-lived Firebase token in a URL. The token's `role: authenticated` claim must be issued by a trusted Firebase Admin/Identity Platform path, never supplied by the client.
 - Enforce CORS origin allow-list, content type, request-body byte limits, pagination bounds, and per-user/IP rate limits. The browser CORS allow-header list must include `Content-Type`, `Authorization`, and `Idempotency-Key`; the allow-method list includes `GET`, `POST`, and `OPTIONS`.
 - Reject redirects on authenticated client requests.
 - Return `application/json` for JSON responses and `Cache-Control: no-store` for authenticated or user-specific data.
