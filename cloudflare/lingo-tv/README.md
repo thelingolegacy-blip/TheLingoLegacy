@@ -4,7 +4,7 @@
 
 This package is an isolated, staging-first implementation candidate. It is not connected to the production Worker entrypoint and has not been deployed. The D1 migration is not applied to any remote database. Four seed channels are deliberately PLANNED and have no fabricated HLS URLs.
 
-## Components
+## Shared LINGO Media Intake & Broadcast Gate v1.0\n\n- `cloudflare/media-intake/service.mjs`: reusable authenticated upload-session, R2 quarantine, inspection, automated safety triage, and scoped human-review API for LINGO TV, AITV, and future creator products.\n- `cloudflare/media-intake/migrations/0003_media_intake_gate.sql`: upload sessions, media inspection evidence, moderation cases/events, immutable approval receipts, and database-enforced broadcast eligibility. Apply only after migration 0002 on an isolated staging D1 database.\n- Upload sessions are single-use, principal-bound, expire after 15 minutes, and return an opaque upload token once. The media inspector must return real integrity, malware, duration, dimensions, aspect ratio, and C2PA evidence. The moderator must return a child-safety result; automated results never grant approval.\n- A human reviewer with `media:moderate` must verify rights and approve. The immutable receipt is created only when every database-enforced gate passes. C2PA `UNSUPPORTED` is recorded as such in inspection evidence and is not represented as verified.\n\n## Components
 
 - `migrations/0002_lingo_tv_network.sql`: D1 schema for channels, quarantined assets, submissions, gated rotation, sponsored campaigns, community posts/votes/boost ledger, broadcast claims, delivery events, idempotency, and append-only audit.
 - `cloudflare/lingo-tv/worker.mjs`: API candidate with fail-closed staging lock, identity service binding contract, bounded MP4/WebM uploads to R2 quarantine, ownership checks, pending-review submissions, approved-only feed, and a Durable Object scheduler.
@@ -17,7 +17,7 @@ Configure only in a separate staging Worker after reviewing this contract:
 
 - `DB`: D1 database containing migration 0002.
 - `MEDIA_BUCKET`: private R2 quarantine bucket; do not expose a public bucket URL.
-- `IDENTITY_GATE`: authenticated identity service binding. It must implement POST `/v1/resolve` and return an active principal and scopes. This adapter is not yet connected to LINGO ID.
+- `IDENTITY_GATE`: authenticated identity service binding.\n- `MEDIA_INSPECTOR`: isolated media inspection service; must return actual media metadata and integrity evidence.\n- `CONTENT_MODERATOR`: child-safety and content triage service; automated triage cannot approve content. It must implement POST `/v1/resolve` and return an active principal and scopes. This adapter is not yet connected to LINGO ID.
 - `BROADCAST_COORDINATOR`: Durable Object namespace bound to `BroadcastCoordinator`.
 - Vars: `DEPLOYMENT_ENV=staging`, `TV_NETWORK_ENABLED=false` until staging approvals, and `EMERGENCY_LOCK=true` by default.
 
@@ -48,7 +48,7 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 
 Copy `wrangler.staging.example.json` to a separately named staging config after provisioning the dedicated staging resources. Replace the D1 ID and identity service name with verified staging resource identifiers. Keep `TV_NETWORK_ENABLED=false` and `EMERGENCY_LOCK=true` until the staging approval record is complete.
 
-Run the configuration guard before any staging deployment:
+Run Node tests with `npm run test:media-intake`. The media-intake routes remain disabled by default (`MEDIA_INTAKE_ENABLED=false`).\n\nRun the configuration guard before any staging deployment:
 
 ```bash
 node cloudflare/lingo-tv/verify-staging-config.mjs cloudflare/lingo-tv/wrangler.staging.json
