@@ -1,4 +1,4 @@
-# Lingo ⭐️ Legacy — Frontend + Backend Architecture
+# THE LINGO LEGACY — Frontend + Backend Architecture
 
 This repository is organized as a studio-grade, multi-surface web platform with a clear path toward Flutter app delivery, Firebase-powered backend services, and Cloudflare edge routing.
 

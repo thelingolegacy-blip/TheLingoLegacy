@@ -43,17 +43,22 @@ jobs:
             cat /etc/os-release || true
           } | tee runner-diagnostics.log
 
-      - name: Checkout
-        id: checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
-      - name: Setup Node.js
-        id: setup-node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
 
       - name: Run Worker rate-limit regression tests
         run: node scripts/tests/worker-rate-limit.test.mjs
@@ -94,20 +99,18 @@ jobs:
           node --check scripts/run-static-gates.mjs
           node scripts/run-static-gates.mjs 2>&1 | tee static-gate-stack.log
 
-      - name: Upload validation evidence
+      - name: Publish evidence manifest without external artifact action
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lingo-legacy-static-ci-evidence
-          path: |
-            runner-diagnostics.log
-            worker-rate-limit-tests.log
-            sanitize.log
-            bindings.log
-            validator.log
-            static-gate-orchestrator-tests.log
-            static-gate-stack.log
-            static-gate-results.json
-            static-gate-*.log
-          if-no-files-found: warn
-          retention-days: 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

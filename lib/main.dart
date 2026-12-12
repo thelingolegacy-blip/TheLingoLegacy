@@ -64,11 +64,11 @@ const destinations = <Destination>[
   Destination('Stories & Books', 'Kotton’s Code and original stories.', '📚',
       'library'),
   Destination(
-      'Loyalty Lane', 'Apparel and collection discovery.', '✦', 'apparel'),
+      'Loyalty Lane', 'Apparel and collection discovery.', '◈', 'apparel'),
   Destination(
       'Music & Media', 'The Rise of Zavione and creator media.', '♫', 'media'),
   Destination(
-      'askLINGO', 'AI discovery; availability depends on runtime.', '✧', 'ai'),
+      'askLINGO', 'AI discovery; availability depends on runtime.', '◎', 'ai'),
   Destination('Creator Studio', 'Creative tools and project discovery.', '🎨',
       'studio'),
   Destination('Community', 'Spotlights, projects, and future events.', '◎',

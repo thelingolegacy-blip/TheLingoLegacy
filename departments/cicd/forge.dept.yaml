@@ -1,0 +1,11 @@
+id: cicd
+name: Forge CI/CD
+scope: GitHub Actions, runner admission, artifact integrity, SBOM and provenance
+toolchain: [github-actions, node-20+, cyclonedx, cosign]
+commands:
+  verify: forge verify --gate G02
+required_evidence: [ci-startup-diagnostic.json, sbom.cdx.json, provenance.intoto.jsonl]
+g02_runner:
+  name: lingo-legacy-g02
+  labels: [self-hosted, linux, x64, lingo-g02]
+hosted_baseline_is_g02_evidence: false

@@ -1,0 +1,9 @@
+id: ai
+name: Forge AI
+scope: askLINGO, agent routing, prompt registry, tool policy and evaluation
+toolchain: [python-3.11+, node-20+]
+commands:
+  evaluate: python departments/ai/evals/run_evals.py --out .forge/artifacts/ai/eval-scorecard.json
+required_evidence: [eval-scorecard.json, agent-trace-audit.json]
+release_gate: G02
+agent_policy: least-privilege; no-self-approval; consequential-actions-require-human-approval

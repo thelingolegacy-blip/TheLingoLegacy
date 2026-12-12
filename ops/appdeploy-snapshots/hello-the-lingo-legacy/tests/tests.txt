@@ -30,7 +30,7 @@ Covers: Tap Stitch event pipeline, canonical events, game/commerce experience in
 Description: Verifies an interaction records through the canonical event pipeline.
 
 Steps:
-1. Open the That’s My Lingo ⭐️ experience or Loyalty Lane surface
+1. Open the That’s My Lingo experience or Loyalty Lane surface
 2. Activate a Tap Stitch interaction
 3. Return to the Studio view
 

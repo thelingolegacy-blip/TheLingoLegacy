@@ -75,11 +75,13 @@ jobs:
             fi
           fi
 
-      - name: Upload correlated G02 evidence
+      - name: Publish evidence manifest
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-runner-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: g02-evidence/runner-evidence.txt
-          if-no-files-found: warn
-          retention-days: 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            find . -maxdepth 3 -type f \( -path './g02-evidence/*' -o -path './g02-staging-evidence/*' -o -name '*evidence*.txt' -o -name '*evidence*.json' \) -print | sort
+            echo "All evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

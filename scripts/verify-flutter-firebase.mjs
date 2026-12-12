@@ -10,7 +10,14 @@ if (projectId !== expectedProjectId) {
 
 const optionsSource = fs.readFileSync('lib/firebase_options.dart', 'utf8');
 const environmentSource = fs.readFileSync('lib/firebase/firebase_configuration.dart', 'utf8');
-const androidGradle = fs.readFileSync('android/app/build.gradle', 'utf8');
+const androidGradlePath = ['android/app/build.gradle.kts', 'android/app/build.gradle']
+  .find((path) => fs.existsSync(path));
+
+if (!androidGradlePath) {
+  throw new Error('Android app Gradle file is missing (expected build.gradle.kts or build.gradle).');
+}
+
+const androidGradle = fs.readFileSync(androidGradlePath, 'utf8');
 const firestoreRules = fs.readFileSync('firestore.rules', 'utf8');
 
 if (!optionsSource.includes(`_projectId = '${expectedProjectId}'`)) {
@@ -28,10 +35,10 @@ if (optionsSource.includes('lingo-legacy-production') || environmentSource.inclu
 if (optionsSource.includes('YOUR_')) {
   throw new Error('Firebase placeholder tokens remain in client options.');
 }
-if (!/minSdk\s+21\b/.test(androidGradle)) {
+if (!/(?:minSdk\s*=\s*21\b|minSdkVersion\s+21\b)/.test(androidGradle)) {
   throw new Error('Android minimum SDK must remain explicitly set to 21.');
 }
-if (!/allow\s+read,\s+write:\s*if\s+false\s*;/.test(firestoreRules)) {
+if (!/allow\s+read,\s*write:\s*if\s+false\s*;/.test(firestoreRules)) {
   throw new Error('Firestore staging rules must remain fail-closed until authorization review.');
 }
 

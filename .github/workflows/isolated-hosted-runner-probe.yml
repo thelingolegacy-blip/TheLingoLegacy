@@ -54,10 +54,18 @@ jobs:
             echo "- Scope: no checkout, secrets, production access, or deployment."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload runner evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: hosted-runner-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: runner-evidence.txt
-          if-no-files-found: error
-          retention-days: 7
+      - name: Publish evidence manifest without external artifact action
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

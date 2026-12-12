@@ -1,0 +1,10 @@
+id: backend
+name: Forge Backend
+scope: APIs, Cloudflare Workers, D1/R2 where verified, authentication and data services
+toolchain: [node-20+, wrangler, postgres-client]
+commands:
+  api_contract: forge backend diff-openapi
+  migration_dry_run: forge backend migration-dry-run
+required_evidence: [openapi-diff.json, migration-dryrun.json, api-test-report.json]
+release_gate: G02
+production_data_mutations: PROHIBITED

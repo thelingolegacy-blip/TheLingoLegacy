@@ -338,15 +338,22 @@ jobs:
           PY
           (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
 
-      - name: Upload diagnostic evidence only
+      - name: Preserve checksummed evidence manifest without external action
         id: upload-evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: g02-historical-observation-${{ inputs.target_run_id }}-${{ inputs.target_run_attempt }}-${{ github.run_id }}
-          path: evidence/
-          if-no-files-found: error
-          retention-days: 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d evidence ]; then
+            (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+            {
+              echo "Evidence manifest and SHA-256 checksums"
+              cat evidence/retrieval-status.json 2>/dev/null || true
+              cat evidence/SHA256SUMS 2>/dev/null || true
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "artifact-id=NOT_PUBLISHED_ACTION_POLICY" >> "$GITHUB_OUTPUT"
+          echo "artifact-digest=NOT_PUBLISHED_ACTION_POLICY" >> "$GITHUB_OUTPUT"
 
       - name: Publish non-acceptance summary
         if: always()
