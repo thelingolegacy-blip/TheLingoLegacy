@@ -146,7 +146,7 @@ async function submit(request, env) {
   const submissionId = crypto.randomUUID();
   const postId = crypto.randomUUID();
   const correlationId = crypto.randomUUID();
-  await env.DB.batch([
+  const submissionResults = await env.DB.batch([
     env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW'
       WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
       .bind(assetId, auth.actor.principalId),
@@ -162,6 +162,7 @@ async function submit(request, env) {
       VALUES (?, ?, 'SUBMISSION_CREATED', 'tv_submission', ?, 'PENDING', ?, ?)`)
       .bind(crypto.randomUUID(), auth.actor.principalId, submissionId, correlationId, JSON.stringify({ postId, channelId })),
   ]);
+  if ((submissionResults?.[1]?.meta?.changes ?? 0) !== 1) return fail('ASSET_ALREADY_SUBMITTED', 409, 'The asset was already submitted or is no longer eligible.');
   return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
 }
 async function feed(env) {
