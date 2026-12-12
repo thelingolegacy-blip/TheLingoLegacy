@@ -8,6 +8,8 @@ The canonical production runtime remains the existing Cloudflare Worker `theling
 
 ## API contract
 
+The isolated server handler candidate lives in `src/tv-community-hub/` and is not wired to the production Worker.
+
 The versioned endpoint, payload, authorization, idempotency, realtime-ticket, error, and G05 contract is maintained in [LINGO TV + AITV Community Hub API Contract v1](lingo-tv-community-hub-api-contract-v1.md). It is a proposal for review, not a deployed Worker or live endpoint.
 
 ## Persistence and identity authority
