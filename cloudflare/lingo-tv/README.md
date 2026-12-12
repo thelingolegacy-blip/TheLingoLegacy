@@ -43,3 +43,15 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 - Community voting/boosting write routes are not enabled; virtual-credit ledger integration and anti-abuse controls remain required.
 - Flutter UI is a preview-only dual-tab shell; authenticated upload/feed wiring and playback are not connected.
 - Never change production routes or activate this package through this PR.
+
+## Staging configuration template
+
+Copy `wrangler.staging.example.json` to a separately named staging config after provisioning the dedicated staging resources. Replace the D1 ID and identity service name with verified staging resource identifiers. Keep `TV_NETWORK_ENABLED=false` and `EMERGENCY_LOCK=true` until the staging approval record is complete.
+
+Run the configuration guard before any staging deployment:
+
+```bash
+node cloudflare/lingo-tv/verify-staging-config.mjs cloudflare/lingo-tv/wrangler.staging.json
+```
+
+The example intentionally contains placeholders and must fail the guard until real staging identifiers are supplied. It has no custom routes and must never be used to target the production Worker.
