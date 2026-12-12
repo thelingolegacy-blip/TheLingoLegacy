@@ -257,3 +257,27 @@ Two regression tests were added for explicit `startup_failure` and ambiguous gen
 These commits have not yet produced associated workflow runs at the time of this observation. The code change and tests are therefore committed but not yet executed or accepted. This correction improves evidence classification; it does not resolve GitHub runner admission.
 
 **Current PR head:** `2ad7e6889e847676e9c5f1ce008d51da13f2122a`. PR #781 remains open/draft/unmerged. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
+
+
+## 12. Governance policy hardening and cross-repository admission snapshot — 2026-12-12 UTC
+
+### Bootstrap evidence identity hardening
+
+Static review of `.forge/governance/policy.rego` found that the three-run predicate required three PASS entries but did not require unique run IDs or bind every run to the exact source commit under review. The policy now requires:
+- exactly three bootstrap run records;
+- three distinct numeric run IDs;
+- first-attempt records with zero retries;
+- PASS status for each record;
+- a valid 40-character commit SHA on each record; and
+- every bootstrap record's commit SHA to equal `input.source.commit_sha`.
+
+Change committed as `df509d23eba6a29d2ef2f7d6c0f262f3fd465886`. This is a static policy correction only. No OPA evaluation or policy test execution is claimed; the current GitHub Actions admission failure prevents CI validation.
+
+### Web and Enterprise PR admission snapshot
+
+- Web PR #70 head `9099a8ea2f49dfba8e9e27681f3d10048f91c19b`: run `48707799544` concluded `startup_failure`, with zero jobs and zero artifacts.
+- Enterprise PR #28 head `a253e3b84be2e70cfac0cbc560e389e79f5c3534`: run `48707906286` concluded `startup_failure`, with zero jobs and zero artifacts.
+
+These are separate repositories and exact commit identities. They reinforce a cross-repository Actions admission symptom, but do not prove a shared provider root cause. Updates were posted to both PR conversations. Neither PR is accepted or authorized for production by these observations.
+
+**Current Core PR #781 branch:** classifier correction, regression tests, runbook evidence reconciliation, and bootstrap policy hardening are committed. The branch remains open/draft/unmerged. New commits must still obtain workflow execution, code-test results, policy evaluation, and independent review. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
