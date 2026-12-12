@@ -3,6 +3,8 @@
  * Fail-closed: no production routes, payment activation, public media URLs,
  * or auto-publication. Requires verified identity/moderation service bindings.
  */
+import { handleMediaIntake } from '../media-intake/service.mjs';
+
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
 const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm']);
 
@@ -140,23 +142,25 @@ async function submit(request, env) {
   if (typeof assetId !== 'string' || typeof channelId !== 'string' || !title) return fail('INVALID_SUBMISSION', 400, 'asset_id, channel_id, and title are required.');
   const asset = await env.DB.prepare('SELECT asset_id, owner_principal_id, moderation_status FROM media_assets WHERE asset_id = ?').bind(assetId).first();
   if (!asset || asset.owner_principal_id !== auth.actor.principalId) return fail('ASSET_NOT_FOUND', 404, 'The asset was not found for this account.');
-  if (asset.moderation_status !== 'QUARANTINED') return fail('ASSET_NOT_ELIGIBLE', 409, 'Only quarantined uploads can enter review.');
+  if (!['QUARANTINED','PENDING_REVIEW','APPROVED'].includes(asset.moderation_status)) return fail('ASSET_NOT_ELIGIBLE', 409, 'Only quarantined or reviewed uploads can enter submission.');
   const channel = await env.DB.prepare('SELECT channel_id FROM tv_channels WHERE channel_id = ? AND lifecycle_status IN (\'PLANNED\',\'READY\')').bind(channelId).first();
   if (!channel) return fail('CHANNEL_UNAVAILABLE', 404, 'The requested channel is not available for submissions.');
   const submissionId = crypto.randomUUID();
   const postId = crypto.randomUUID();
+  const initialStatus = asset.moderation_status === 'APPROVED' ? 'APPROVED' : 'PENDING_REVIEW';
   const correlationId = crypto.randomUUID();
   const submissionResults = await env.DB.batch([
-    env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW'
-      WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
+    env.DB.prepare(`UPDATE media_assets SET moderation_status = CASE WHEN moderation_status = 'QUARANTINED' THEN 'PENDING_REVIEW' ELSE moderation_status END
+      WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status IN ('QUARANTINED','PENDING_REVIEW','APPROVED')`)
       .bind(assetId, auth.actor.principalId),
     env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description)
       SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (
         SELECT 1 FROM media_assets WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'PENDING_REVIEW'
       )`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description, assetId, auth.actor.principalId),
     env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
-      SELECT ?, ?, ?, 'PENDING_REVIEW' WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
-      .bind(postId, submissionId, auth.actor.principalId, submissionId),
+      SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
+      .bind(postId, submissionId, auth.actor.principalId, initialStatus, submissionId),
+    env.DB.prepare(`UPDATE media_moderation_cases SET submission_id = ? WHERE asset_id = ?`).bind(submissionId, assetId),
     env.DB.prepare(`INSERT INTO lingo_tv_audit_events
       (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
       SELECT ?, ?, 'SUBMISSION_CREATED', 'tv_submission', ?, 'PENDING', ?, ? WHERE EXISTS (SELECT 1 FROM tv_submissions WHERE submission_id = ?)`)
@@ -223,6 +227,10 @@ async function acknowledgeDelivery(request, env) {
 }
 
 async function handle(request, env) {
+  if (new URL(request.url).pathname.startsWith('/api/media-intake/')) {
+    const intakeResponse = await handleMediaIntake(request, env);
+    if (intakeResponse) return intakeResponse;
+  }
   if (!isStagingEnabled(env)) return fail('TV_NETWORK_LOCKED', 423, 'LINGO TV staging API is disabled or locked.');
   if (!env.DB) return fail('DATABASE_UNAVAILABLE', 503, 'Staging D1 is not configured.');
   const path = new URL(request.url).pathname;
