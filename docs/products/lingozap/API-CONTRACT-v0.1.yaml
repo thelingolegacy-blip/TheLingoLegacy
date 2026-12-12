@@ -1,0 +1,254 @@
+openapi: 3.1.0
+info:
+  title: LINGOzap API
+  version: 0.1.0-draft
+  description: |
+    Draft contract for a testnet-only, no-real-funds MVP. Not deployed.
+    All routes require server-verified identity and SAAAE authorization.
+    No endpoint in this contract authorizes fiat rails, mainnet, or custody of customer funds.
+servers:
+  - url: https://api.staging.thelingolegacy.com/lingozap/v1
+    description: Proposed staging route only; not provisioned or verified.
+security:
+  - bearerAuth: []
+tags:
+  - name: Wallets
+  - name: Quotes
+  - name: Payments
+  - name: Webhooks
+paths:
+  /wallets:
+    post:
+      tags: [Wallets]
+      summary: Create a testnet wallet
+      description: Testnet only. Network is server-pinned and cannot be selected by the client.
+      operationId: createTestnetWallet
+      responses:
+        '201':
+          description: Testnet wallet created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Wallet'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Wallet already exists or idempotency conflict }
+  /wallets/{walletId}/balance:
+    get:
+      tags: [Wallets]
+      summary: Read testnet wallet balance
+      parameters:
+        - $ref: '#/components/parameters/WalletId'
+      responses:
+        '200':
+          description: Confirmed and pending testnet balances
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Balance'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: Wallet not found }
+  /quotes:
+    post:
+      tags: [Quotes]
+      summary: Request a simulated fiat-to-sats display quote
+      description: |
+        Display-only quote for test/demo. Does not buy, sell, exchange, or move value.
+        Quote source, timestamp, expiry and fee assumptions must be disclosed.
+      operationId: createDisplayQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [fiatCurrency, fiatMinorAmount]
+              properties:
+                fiatCurrency: { type: string, const: USD }
+                fiatMinorAmount: { type: integer, minimum: 1, maximum: 100000000 }
+      responses:
+        '200':
+          description: Simulated display quote
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisplayQuote'
+        '400': { description: Invalid amount or currency }
+  /payments/invoices:
+    post:
+      tags: [Payments]
+      summary: Create a Lightning testnet invoice
+      operationId: createTestnetInvoice
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [walletId, amountSats]
+              properties:
+                walletId: { type: string, format: uuid }
+                amountSats: { type: integer, minimum: 1, maximum: 100000000 }
+                description: { type: string, maxLength: 120 }
+                expiresInSeconds: { type: integer, minimum: 60, maximum: 86400, default: 3600 }
+      responses:
+        '201':
+          description: Invoice created on testnet
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invoice'
+        '400': { description: Invalid invoice request }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Idempotency conflict }
+  /payments:
+    post:
+      tags: [Payments]
+      summary: Create a Lightning testnet payment intent
+      operationId: createTestnetPayment
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [walletId, bolt11]
+              properties:
+                walletId: { type: string, format: uuid }
+                bolt11: { type: string, minLength: 20, maxLength: 20000 }
+                maxFeeSats: { type: integer, minimum: 0, maximum: 100000 }
+      responses:
+        '202':
+          description: Payment intent accepted for testnet processing; not a settlement receipt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '400': { description: Invalid or unsupported invoice/network }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { description: Idempotency conflict or duplicate intent }
+  /payments/{paymentId}:
+    get:
+      tags: [Payments]
+      summary: Read payment lifecycle state
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Payment state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+        '404': { description: Payment not found }
+  /webhooks/lightning:
+    post:
+      tags: [Webhooks]
+      summary: Receive signed testnet provider events
+      description: Provider signature verification, timestamp validation and replay protection are mandatory.
+      security: []
+      responses:
+        '202': { description: Event accepted for idempotent processing }
+        '400': { description: Invalid event }
+        '401': { description: Invalid provider signature }
+        '409': { description: Duplicate event already processed }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    WalletId:
+      name: walletId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+  responses:
+    Unauthorized:
+      description: Missing or invalid authenticated session
+    Forbidden:
+      description: SAAAE authorization denied
+  schemas:
+    Wallet:
+      type: object
+      additionalProperties: false
+      required: [walletId, network, custodyMode, status]
+      properties:
+        walletId: { type: string, format: uuid }
+        network: { type: string, const: bitcoin-testnet }
+        custodyMode: { type: string, enum: [non_custodial_testnet] }
+        status: { type: string, enum: [active, locked, closed] }
+    Balance:
+      type: object
+      additionalProperties: false
+      required: [asset, confirmedSats, pendingSats, monetaryValue]
+      properties:
+        asset: { type: string, const: BTC }
+        confirmedSats: { type: integer, minimum: 0 }
+        pendingSats: { type: integer, minimum: 0 }
+        monetaryValue:
+          type: object
+          description: Simulated display value only; not redeemable USD.
+          required: [currency, minorAmount, simulated]
+          properties:
+            currency: { type: string, const: USD }
+            minorAmount: { type: integer, minimum: 0 }
+            simulated: { type: boolean, const: true }
+    DisplayQuote:
+      type: object
+      additionalProperties: false
+      required: [quoteId, fiatCurrency, fiatMinorAmount, sats, rateSource, quotedAt, expiresAt, simulated]
+      properties:
+        quoteId: { type: string, format: uuid }
+        fiatCurrency: { type: string, const: USD }
+        fiatMinorAmount: { type: integer }
+        sats: { type: integer, minimum: 0 }
+        rateSource: { type: string }
+        quotedAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time }
+        simulated: { type: boolean, const: true }
+    Invoice:
+      type: object
+      additionalProperties: false
+      required: [paymentId, network, bolt11, amountSats, expiresAt, status]
+      properties:
+        paymentId: { type: string, format: uuid }
+        network: { type: string, const: bitcoin-testnet }
+        bolt11: { type: string }
+        amountSats: { type: integer, minimum: 1 }
+        expiresAt: { type: string, format: date-time }
+        status: { type: string, enum: [created, paid, expired, cancelled] }
+    Payment:
+      type: object
+      additionalProperties: false
+      required: [paymentId, network, amountSats, feeSats, status, createdAt]
+      properties:
+        paymentId: { type: string, format: uuid }
+        network: { type: string, const: bitcoin-testnet }
+        amountSats: { type: integer, minimum: 1 }
+        feeSats: { type: integer, minimum: 0 }
+        status:
+          type: string
+          enum: [created, quoted, awaiting_confirmation, authorized, routing, submitted, settled, expired, cancelled, failed, rejected, reversed, unknown_requires_reconciliation]
+        createdAt: { type: string, format: date-time }
+        settledAt: { type: string, format: date-time }
+        settlementReference: { type: string }
