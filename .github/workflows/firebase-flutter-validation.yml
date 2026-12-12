@@ -78,12 +78,9 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --reporter expanded
 
-      - name: Build Android debug APK (offline preview only)
-        run: flutter build apk --debug
-
       - name: Preserve Android minimum SDK compatibility
         shell: bash
-        run: grep -Eq 'minSdk[[:space:]]+21' android/app/build.gradle
+        run: grep -Eq 'minSdk[[:space:]]*=[[:space:]]*21' android/app/build.gradle.kts
 
       - name: Verify staging-only Firebase compile-time contract
         run: node scripts/verify-flutter-firebase.mjs
@@ -94,14 +91,9 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "Preview artifact manifest"
-            if [ -f build/app/outputs/flutter-apk/app-debug.apk ]; then
-              sha256sum build/app/outputs/flutter-apk/app-debug.apk
-              stat -c 'size_bytes=%s' build/app/outputs/flutter-apk/app-debug.apk
-            else
-              echo "Android preview APK was not created."
-            fi
-            echo "No production deployment was performed."
+            echo "Flutter source validation completed without building or uploading a duplicate APK."
+            echo "The reusable mobile workflow owns Android APK/AAB and iOS compile lanes."
+            echo "No production deployment or store submission was performed."
           } >> "$GITHUB_STEP_SUMMARY"
 
   mobile-builds:
