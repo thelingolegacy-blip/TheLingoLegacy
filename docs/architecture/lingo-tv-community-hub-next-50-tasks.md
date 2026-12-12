@@ -39,8 +39,8 @@
 
 16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled. URI-prefix and response-size audits remain open.
 17. **Implemented—unverified** — API send and response-body collection now have 15-second timeouts with user-safe timeout errors.
-18. **Open** — Validate response content types and required JSON fields consistently.
-19. **Partially implemented—unverified** — Added tests for HTTPS-only API transport, redirect refusal, and HTTPS-only media URLs; malformed payload, non-2xx, and timeout test coverage remains open.
+18. **Implemented—unverified** — API responses that require JSON now enforce the JSON content type; required model fields remain strict.
+19. **Partially implemented—unverified** — Added tests for HTTPS-only API transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, and HTTPS-only media URLs; remaining response-size and broader contract cases stay open.
 20. **Open** — Add stable client-generated idempotency keys for vote submissions; server remains authoritative.
 21. **Open** — Prevent duplicate in-flight votes per submission and make UI state recover after network failure.
 22. **Open** — Test disposal, route changes, player replacement, and WebSocket reconnect lifecycle for leaks and stale state.
