@@ -4,6 +4,42 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lingo_legacy/services/lingo_bus_client.dart';
 
 void main() {
+  group('LingoBusClient origin binding', () {
+
+  test('rejects a WebSocket endpoint on a different host from the API origin', () {
+    final api = LingoApiClient(
+      baseUri: Uri.parse('https://api.staging.example.test'),
+      tokenProvider: () async => 'firebase-id-token',
+    );
+
+    expect(
+      () => LingoBusClient(
+        api: api,
+        websocketBaseUri: Uri.parse('wss://attacker.example/bus'),
+      ),
+      throwsA(isA<LingoApiException>()),
+    );
+    api.close();
+  });
+
+  test('requires the exact /bus path on the same HTTPS API origin', () {
+    final api = LingoApiClient(
+      baseUri: Uri.parse('https://api.staging.example.test'),
+      tokenProvider: () async => 'firebase-id-token',
+    );
+
+    expect(
+      () => LingoBusClient(
+        api: api,
+        websocketBaseUri: Uri.parse('wss://api.staging.example.test/other'),
+      ),
+      throwsA(isA<LingoApiException>()),
+    );
+    api.close();
+  });
+
+  });
+
   group('LingoBusEvent', () {
     test('accepts a supported TV rotation event', () {
       final event = LingoBusEvent.decode(jsonEncode({
