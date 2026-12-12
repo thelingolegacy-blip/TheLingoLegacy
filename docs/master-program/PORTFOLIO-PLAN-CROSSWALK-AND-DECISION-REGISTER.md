@@ -98,3 +98,125 @@ Every domain plan must contain product brief/users/value/non-goals; canonical ID
 ## 6. Review disposition
 
 This crosswalk is a planning synthesis from the open issue/PR inventory inspected for #694. It does not certify that every branch or external account was exhaustively enumerated. The next inventory pass must inspect changed files and exact branch heads for every linked open PR before merge, closure, retirement or migration decisions.
+
+
+## 7. Seven-wave transition execution crosswalk — 2026-12-09
+
+**Authority:** #612 remains the execution work order; #704 remains the portfolio-wide completion register; #575 remains the cross-stack blocker register; #597 remains the architecture program; #480 remains the consolidated recovery/acceptance baseline; #601 remains the release-certification scope. This addendum maps the approved seven-wave plan onto those existing authorities. It creates no new issue, product, platform, or release authority.
+
+### 7.1 Execution sequence and issue mapping
+
+| Wave | Scope and exit evidence | Existing control records | Dependency |
+|---|---|---|---|
+| 1. CI and workflow restoration | Diagnose admission failures; prove hosted ubuntu-latest job creation, completed steps, retrievable logs, commit-correlated artifact and checksum; repeat successful runs. Keep G02 quarantined. | #612, #705; PRs #703 and #766–#767 where relevant | First critical path. No root cause may be inferred from startup_failure alone. |
+| 2. Security and governance | Independently accept SAAAE staging enforcement, operator MFA positive/negative cases, CODEOWNERS, branch rules, required checks, least-privilege Actions and environment protections. | #706, #710, #765; #575 | Requires stable CI check identities from Wave 1 before required-check enforcement. Provider-side settings changes require owner/admin execution and read-back. |
+| 3. Architecture consolidation | Establish one identity and authorization contract, canonical API/data/ledger ownership, event/idempotency rules, and responsibility boundaries. Reuse the existing Enterprise FORGE foundation; do not create a competing runner/control plane. | #597–#601, #761; existing Enterprise FORGE records; PR #768 | May proceed in parallel with Wave 4 after Wave 1's evidence lane is stable. |
+| 4. Infrastructure and provider reconciliation | Reconcile source → build → artifact → runtime → provider provenance; validate isolated staging; reconcile Cloudflare routes/Workers/Pages/Access and Firebase/Supabase staging without production mutation. | #738, #761, #664 and relevant provider inventory records | May proceed in parallel with Wave 3. Production route, DNS, Worker, secret and data changes remain held. |
+| 5. Product completion | Accept each product independently against build, backend, auth, APIs/data, complete user journeys, error states, accessibility, support, monitoring, rights/privacy and rollback criteria. | #704 and each existing product-specific issue; PRs #766–#768 as relevant | Starts only after shared architecture and provider contracts from Waves 3–4 are accepted for that product. |
+| 6. Platform delivery | Verify reproducible browser, iOS, Android and LG webOS packages and supported-device journeys; validate signing, accessibility, store requirements and operational support. No blanket platform compatibility claim. | #704, #601 and existing mobile/platform product records | Depends on Wave 5 product acceptance. |
+| 7. Release certification | Assemble immutable evidence, independent review, residual-risk disposition, rollback/restore proof and scoped human authorization. Production promotion is a separate decision, never an automatic workflow side effect. | #601, #612, #704, #575 | Final gate after all required prior wave exits. |
+
+### 7.2 Work-package routing
+
+| Package | Work | Authoritative home / output |
+|---|---|---|
+| 0 — Master control | Keep this crosswalk as the portfolio planning synthesis; #612 is the execution checklist and #704 is the portfolio acceptance index. Resolve conflicts through the decision register. | This document + #612 + #704; no duplicate tracker. |
+| 1 — CI recovery | Read-only diagnosis, workflow inventory, exact action-pin inventory, minimal hosted canary, job/log/artifact/checksum evidence. | #705 and #612. |
+| 2 — Governance | Branch rules, CODEOWNERS, SAAAE policy and operator challenge acceptance, required-check read-back. | #706, #710, #765. |
+| 3 — Cloudflare | Route/script/Pages/DNS/Access inventory, deployment/version/source provenance, isolated staging parity and rollback evidence. | #738, #664, #704. |
+| 4 — Firebase/Supabase | One identity contract, server-side authorization, PostgreSQL/RLS/ledger and backup/restore evidence in staging. | #761 and #597. |
+| 5 — Product acceptance | Reusable product acceptance packet applied to each existing product; no menu-only or documentation-only acceptance. | #704 plus existing product-specific issues. |
+| 6 — FORGE | Test existing Enterprise runner/supervisor isolation, restricted network, credential boundaries, clean-job behavior, artifact integrity, teardown and audit. | Existing Lingo-enterprise FORGE foundation and its current PR/issues; no duplicate FORGE project. |
+| 7 — Evidence templates | Wave-exit manifest, independent reviewer record and separate production authorization record. | #612 / #601 evidence package; no automatic promotion. |
+
+### 7.3 Dated evidence checkpoint — 2026-12-09
+
+The following are direct read-backs from the connected GitHub, Cloudflare and Supabase integrations on this date. They are observations, not wave acceptance.
+
+**GitHub / Core**
+- Core, private Web and Enterprise repositories are accessible; each reports main as its default branch.
+- Core main commit observed by recent-commit lookup: 91d636a4d628ef8ee0bec6f6ffb6911c4752efaa.
+- Hosted zero-dependency canary run 47695553641 instantiated one job (146227583738) but concluded failure; its job-log endpoint returned BlobNotFound, step summary was empty, and no artifact was present. Root cause remains NOT VERIFIED.
+- Lingo Studio Surface Integrity run 47695554815 concluded startup_failure with zero jobs and zero artifacts.
+- PRs #766, #767 and #768 remain open drafts at this checkpoint. Their authored/local/preview evidence is not a substitute for exact-head hosted CI and independent acceptance.
+
+**Cloudflare**
+- Current read-back: active zone; 28 Worker routes, 15 Worker scripts, 8 Pages projects, 35 DNS records and 19 Access applications. The previous dated inventory recorded 17 Access applications; reconcile the difference rather than rewriting historical evidence.
+- Both thelingolegacy.com/* and thelingolegacy.com/ route patterns target thelingolegacyv-5.
+- Latest deployment record allocates 100% to Worker version 137. Version 378 is the latest uploaded version returned by the version inventory and is not the version allocated by that deployment record. Deployment metadata does not supply a source commit SHA.
+- No route, DNS, Worker, Pages or Access configuration was changed during this checkpoint.
+
+**Supabase**
+- Project control-plane metadata reports ACTIVE_HEALTHY, PostgreSQL 17.6, us-west-2.
+- Read-only table/extension inspection fails with PostgreSQL 28P01 authentication errors for the read-only database user; migration inspection fails with the same error for postgres. Security/performance/health checks report unavailable with a hibernation reason.
+- No SQL, DDL, migration, data, credential or project setting was changed.
+
+**Security / SAAAE**
+- Staging Access policy read-back shows an allow policy with two included operator identities, MFA enabled, security key and TOTP accepted, and a one-hour session. This is policy configuration evidence only; interactive success, expiry/re-challenge, unauthorized denial and application-boundary JWT/RBAC/ABAC tests remain outstanding.
+
+### 7.4 Current wave disposition
+
+| Wave | State | Blocking evidence / next action |
+|---|---|---|
+| 1 | BLOCKED / IN PROGRESS | Owner/admin must inspect Actions policy, hosted-runner entitlement/quota/concurrency and retrieve provider-side diagnostics for the failed canary; then run an approved artifact-producing candidate and repeat successfully. |
+| 2 | BLOCKED / IN PROGRESS | Establish stable required check names after Wave 1; owner/admin read-back of effective branch rules; complete interactive SAAAE/MFA negative tests and independent review. |
+| 3 | IN PROGRESS | Reconcile the existing architecture decisions and shared identity/API/data/ledger contracts; no second primary database or duplicate FORGE platform. |
+| 4 | BLOCKED / IN PROGRESS | Cloudflare source-to-runtime provenance remains incomplete; Supabase database credentials/introspection remain blocked; staging-only verification required. |
+| 5 | NOT ACCEPTED | Apply product acceptance packets only after the relevant shared contracts and provider boundaries are verified. |
+| 6 | NOT ACCEPTED | Platform-specific reproducible builds and device acceptance are not yet established. |
+| 7 | BLOCKED | No final certification or production authorization until prior wave evidence is independently accepted. |
+
+### 7.5 Change and authority controls
+
+- Preserve last-known-good production state and all existing rollback references.
+- No automatic transition from OBSERVED to PROVEN, ACCEPTED, AUTHORIZED or RELEASED.
+- No merge, production deploy, DNS/route mutation, secret rotation, data migration, live payment, cashout, real-value reward or G02 activation is authorized by this plan.
+- Owner-level GitHub/Cloudflare/Firebase/Supabase actions must be explicitly identified and supported by provider read-back; credentials must never be pasted into issues, source, logs or chat.
+- Each wave exit must identify exact source revision, environment, workflow/run/job/step, logs, artifact/checksum, reviewer, acceptance record, rollback and timestamp as applicable.
+- Production remains PROTECTED HOLD; G02 remains FAIL / UNVERIFIED.
+
+
+## 7.6 Exact-head draft PR evidence refresh — 2026-12-09
+
+This section supersedes any assumption that earlier preview evidence automatically applies to a newer pull-request head. Every test result below is scoped to its exact commit and environment.
+
+### Current draft heads and workflow classification
+
+| PR | Exact current head | Current pull_request run read-back | Job/artifact evidence | Current disposition |
+|---|---|---|---|---|
+| #766 — brand cleanup | `09db6b1228d172f351753dfd7ac1ebb4f598f738` | 18 runs; all concluded failure | 16 inspected runs each instantiated at least one job; zero artifacts. Seven representative jobs returned empty step arrays and Logs API BlobNotFound. Two run IDs were not inspected at job level in this checkpoint. | Job admission observed; failing stage/root cause NOT VERIFIED. Earlier 217-test preview belongs to prior head `35f8beb0bb2ef58620a82fdb6dc39ca86ca57ed8`, not this head. |
+| #767 — registry/dispatch | `a324d5c45a047490ec866b6c441effeca6e9dc51` | One run, failure | One job instantiated; zero artifacts; empty step array; Logs API BlobNotFound. | Job admission observed; failing stage/root cause NOT VERIFIED. |
+| #768 — LINGOzap foundation | `098afeeb67997cafc033f8a42d2119f01a0ef2af` | Two runs; both startup_failure | Both returned zero jobs and zero artifacts. | Pre-job admission failure; cause NOT VERIFIED. |
+| #769 — transition crosswalk | `ca6db85e195e00af46e0ce9d75f45fc74df69114` | Two runs; both startup_failure | Both returned zero jobs and zero artifacts. | Pre-job admission failure; cause NOT VERIFIED. |
+
+### CI interpretation and action
+
+Do not collapse these results into a single runner diagnosis:
+- **Admission failure:** run conclusion `startup_failure` and Jobs API returns zero jobs.
+- **Admitted-job failure:** run conclusion `failure` and Jobs API returns one or more jobs. If the Steps API is empty and Logs API returns `BlobNotFound`, the failure stage remains unknown.
+- **Accepted CI evidence:** exact tested SHA, job and completed step records, retrievable logs, commit-correlated artifact and checksum, and independent review.
+
+The current-head PR #766 workflows inspected are read-only and use `ubuntu-latest`; the core CI workflow uses inline Git checkout rather than third-party checkout/setup actions. This code-level configuration does not prove that organization/repository Actions policy, hosted runner entitlement/quota, concurrency, or provider admission is healthy. Owner/admin read-back and provider-side log retrieval remain required.
+
+### LINGO FORGE exact preview evidence
+
+Existing Enterprise PR #25 remains the canonical FORGE foundation; no replacement runner platform is created.
+- Exact preview source: `2c2662b1a9147b5baac4363fadfdb4479c422e51`.
+- Cloudflare Pages preview deployment: `8ded3284-7757-433a-b9ac-b5b5d79213f3`; all queued/initialize/clone/build/deploy stages succeeded.
+- Software contract suites: 12 + 16 = 28 passed, 0 failed, 0 skipped.
+- Terraform estimate is $24/month and the configured ceiling is $75/month. This is a code-level guard, not a provider-enforced billing cap. No apply or paid resource provisioning occurred.
+- Mock Docker tests do not establish host/kernel/VM isolation. Hardened image provenance, network and metadata denial, cgroup enforcement, externally supervised cleanup, artifact permissions, real-host tests, teardown/recreate and independent security acceptance remain blockers to untrusted job admission.
+
+### Updated wave state
+
+| Wave | State | Required next evidence |
+|---|---|---|
+| 1 — CI restoration | BLOCKED | Owner/admin effective Actions policy and hosted runner entitlement read-back; provider-side logs for admitted failures; exact-head successful hosted runs with steps/logs/artifacts/checksums. |
+| 2 — governance | BLOCKED | Stable accepted check identities after Wave 1; effective ruleset/branch-protection read-back; interactive SAAAE positive/negative tests and independent review. |
+| 3 — architecture | IN PROGRESS | Finish shared identity/API/data/ledger contract reconciliation; reuse Enterprise FORGE; preserve single canonical ownership. |
+| 4 — infrastructure | BLOCKED / IN PROGRESS | Cloudflare source-to-runtime provenance; reconcile 19 Access apps against prior 17; restore Supabase read-only DB introspection; staging parity only. |
+| 5 — products | NOT ACCEPTED | Each existing product independently meets its full acceptance packet on a verified shared foundation. |
+| 6 — platforms | NOT ACCEPTED | Reproducible browser/iOS/Android/LG webOS builds and supported-device journey evidence. |
+| 7 — release certification | BLOCKED | Independent evidence review, rollback proof and separate scoped human authorization after all required prior exits. |
+
+**Authority boundary remains unchanged:** #612 execution work order; #704 portfolio completion register; #575 blocker register; #597 architecture program; #480 recovery/acceptance baseline; #601 release-certification scope. No issue duplication, PR merge, production promotion, DNS/route mutation, secret change, data migration, live payment, or G02 activation is authorized by this documentation update.
