@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lingo_legacy/services/lingo_api_client.dart';
 import 'package:lingo_legacy/services/lingo_bus_client.dart';
 
 void main() {
   group('LingoBusClient origin binding', () {
-
-  test('rejects a WebSocket endpoint on a different host from the API origin', () {
+    test('rejects a WebSocket endpoint on a different host from the API origin', () {
     final api = LingoApiClient(
       baseUri: Uri.parse('https://api.staging.example.test'),
       tokenProvider: () async => 'firebase-id-token',
@@ -36,8 +36,7 @@ void main() {
       throwsA(isA<LingoApiException>()),
     );
     api.close();
-  });
-
+    });
   });
 
   group('LingoBusEvent', () {
