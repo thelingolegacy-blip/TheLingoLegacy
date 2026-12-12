@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -88,6 +89,68 @@ void main() {
       );
       expect(followRedirects, isFalse);
       expect(maxRedirects, 0);
+      api.close();
+    });
+
+    test('rejects successful responses with a non-JSON content type', () async {
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          return http.Response(
+            '{"submissions":[]}',
+            200,
+            headers: {'content-type': 'text/plain'},
+          );
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
+      api.close();
+    });
+
+    test('preserves non-success HTTP status codes', () async {
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        client: MockClient((request) async {
+          return http.Response(
+            '{"error":"forbidden"}',
+            403,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(
+          isA<LingoApiException>().having(
+            (error) => error.statusCode,
+            'statusCode',
+            403,
+          ),
+        ),
+      );
+      api.close();
+    });
+
+    test('times out a stalled request within the configured bound', () async {
+      final pending = Completer<http.Response>();
+      final api = LingoApiClient(
+        baseUri: Uri.parse('https://staging-api.example.test'),
+        tokenProvider: () async => 'firebase-id-token',
+        requestTimeout: const Duration(milliseconds: 10),
+        client: MockClient((request) => pending.future),
+      );
+
+      await expectLater(
+        api.fetchCommunityFeed(),
+        throwsA(isA<LingoApiException>()),
+      );
       api.close();
     });
 
