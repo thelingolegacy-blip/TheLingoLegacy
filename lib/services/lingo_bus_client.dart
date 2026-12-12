@@ -105,6 +105,7 @@ class LingoBusClient {
     if (apiUri.scheme != 'https' ||
         !apiUri.hasAuthority ||
         apiUri.host.isEmpty ||
+        (apiUri.path.isNotEmpty && apiUri.path != '/') ||
         apiUri.userInfo.isNotEmpty ||
         apiUri.hasQuery ||
         apiUri.hasFragment ||
