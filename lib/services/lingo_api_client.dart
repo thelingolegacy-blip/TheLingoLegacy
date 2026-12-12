@@ -78,6 +78,9 @@ class LingoApiClient {
     Map<String, String>? query,
     Map<String, dynamic>? body,
   }) async {
+    if (!baseUri.hasAuthority || !['https', 'http'].contains(baseUri.scheme)) {
+      throw const LingoApiException('LINGO staging API is not configured for this build.');
+    }
     final token = await tokenProvider();
     if (token == null || token.isEmpty) {
       throw const LingoApiException('Sign in is required to use LINGO TV and the Community Hub.');
