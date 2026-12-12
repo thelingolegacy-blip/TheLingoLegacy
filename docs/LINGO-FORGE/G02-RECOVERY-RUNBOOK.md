@@ -215,3 +215,45 @@ Follow-up inspection:
 - No repository test step is shown as executed. These observations do not establish a source-code defect or identify the provider-side cause.
 
 The prior sections are historical snapshots. This section is the latest exact-head observation for the SHA stated above. PR #781 remains open, draft, and unmerged. G02 remains HOLD / UNVERIFIED; production remains BLOCKED.
+
+
+## 11. Latest exact-head admission and conservative classifier correction — 2026-12-12 UTC
+
+### Exact-head Actions observation
+
+PR #781 head `95cedea448f93e4e22ff9f7fd34c5587f0513c95` produced 12 pull-request workflow runs:
+
+| Workflow | Run ID | Conclusion |
+|---|---:|---|
+| Forge Observability Smoke | 48909371368 | startup_failure |
+| SAAAE Master Acceptance Tests | 48909370135 | startup_failure |
+| LINGO Forge - Bootstrap Baseline (Non-G02) | 48909369059 | startup_failure |
+| Isolated Hosted Runner Probe | 48909367731 | startup_failure |
+| LINGO Slot Engine Contract Tests | 48909366610 | startup_failure |
+| LINGObundle Validation | 48909364242 | startup_failure |
+| LINGO Forge - G02 Gatekeeper (Fail Closed) | 48909365349 | startup_failure |
+| Firebase and Flutter staging validation | 48909361811 | startup_failure |
+| LINGO Command Center Staging CI | 48909363038 | startup_failure |
+| Crimson Smoke UI — static validation | 48909360589 | startup_failure |
+| LINGO Legacy CI Validation | 48909359384 | startup_failure |
+| Hosted Runner Admission Smoke | 48909358222 | failure |
+
+For Hosted Runner Admission Smoke, GitHub returned job `150420439948`, zero step records, log retrieval error `BlobNotFound`, and zero artifacts. The inspected job listings for G02 Gatekeeper, Core CI, and Forge Bootstrap returned zero jobs. No test step is evidenced as having executed.
+
+### Static review correction
+
+Review of `packages/forge-observability/src/sentinel.mjs` identified an over-broad classification: a generic completed run with conclusion `failure` and zero jobs was being labeled `RUNNER_ADMISSION_FAILURE`. That conclusion is not justified without GitHub's explicit `startup_failure` signal.
+
+The PR now changes the classifier so:
+- Explicit `startup_failure` maps to `RUNNER_ADMISSION_FAILURE`.
+- A generic failed run with no job records maps to `INSUFFICIENT_EVIDENCE`.
+- A recorded job with zero steps remains `RUNNER_OR_JOB_INITIALIZATION_FAILURE`.
+- All states remain G02 HOLD.
+
+Two regression tests were added for explicit `startup_failure` and ambiguous generic failure with no jobs. Commits:
+- Classifier correction: `b8a04fa2cc6c0a52fffa4fb23a439336b8f919b2`
+- Regression tests: `2ad7e6889e847676e9c5f1ce008d51da13f2122a`
+
+These commits have not yet produced associated workflow runs at the time of this observation. The code change and tests are therefore committed but not yet executed or accepted. This correction improves evidence classification; it does not resolve GitHub runner admission.
+
+**Current PR head:** `2ad7e6889e847676e9c5f1ce008d51da13f2122a`. PR #781 remains open/draft/unmerged. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
