@@ -33,6 +33,18 @@ test("Sentinel separates runner admission failure from executable test failure",
   assert.equal(classifyExecution({ runConclusion: "success", jobs: [{ steps: [{ name: "unit tests", conclusion: "success" }] }] }).gate, "HOLD");
 });
 
+test("ambiguous failed runs without jobs are not mislabeled as runner admission failures", () => {
+  const result = classifyExecution({ runStatus: "completed", runConclusion: "failure", jobs: [] });
+  assert.equal(result.state, "INSUFFICIENT_EVIDENCE");
+  assert.equal(result.gate, "HOLD");
+});
+
+test("explicit startup_failure is classified as runner admission failure", () => {
+  const result = classifyExecution({ runStatus: "completed", runConclusion: "startup_failure", jobs: [] });
+  assert.equal(result.state, "RUNNER_ADMISSION_FAILURE");
+  assert.equal(result.gate, "HOLD");
+});
+
 test("artifact manifest records byte size and SHA-256", async () => {
   const dir = await mkdtemp(join(tmpdir(), "forge-artifacts-"));
   try {
