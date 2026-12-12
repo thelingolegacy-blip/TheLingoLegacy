@@ -196,8 +196,9 @@ async function acknowledgeDelivery(request, env) {
   if (!claim) return fail('CLAIM_NOT_FOUND', 404, 'Broadcast claim was not found.');
   if (claim.status !== 'LEASED' || claim.expires_at < Math.floor(Date.now() / 1000)) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim is no longer eligible for delivery acknowledgement.');
   const deliveryId = crypto.randomUUID();
+  let batchResults;
   try {
-    await env.DB.batch([
+    batchResults = await env.DB.batch([
       env.DB.prepare("UPDATE broadcast_claims SET status = 'DELIVERED' WHERE claim_id = ? AND status = 'LEASED' AND expires_at >= unixepoch()").bind(claimId),
       env.DB.prepare("UPDATE rotation_queue SET plays_remaining = CASE WHEN plays_remaining > 0 THEN plays_remaining - 1 ELSE 0 END, last_played_at = unixepoch() WHERE submission_id = (SELECT submission_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED')").bind(claimId),
       env.DB.prepare("UPDATE sponsored_ads SET impressions_delivered = impressions_delivered + 1 WHERE ad_id = (SELECT ad_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED') AND impressions_delivered < impressions_purchased").bind(claimId),
@@ -206,8 +207,9 @@ async function acknowledgeDelivery(request, env) {
   } catch {
     return fail('DELIVERY_ALREADY_RECORDED', 409, 'Delivery was already recorded or the claim expired.');
   }
+  if ((batchResults?.[0]?.meta?.changes ?? 0) !== 1) return fail('CLAIM_EXPIRED', 409, 'Broadcast claim expired before delivery could be recorded.');
   const doId = env.BROADCAST_COORDINATOR?.idFromName(claim.channel_id);
-  if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', body: JSON.stringify({ claimId }) }).catch(() => {});
+  if (doId) await env.BROADCAST_COORDINATOR.get(doId).fetch('https://broadcast.internal/release', { method: 'POST', body: JSON.stringify({ claimId, channelId: claim.channel_id }) }).catch(() => {});
   await recordAudit(env, auth.actor.principalId, 'BROADCAST_DELIVERED', 'broadcast_claim', claimId, 'ALLOW', crypto.randomUUID(), { channelId: claim.channel_id, submissionId: claim.submission_id, adId: claim.ad_id });
   return response({ ok: true, delivery_id: deliveryId, claim_id: claimId, status: 'DELIVERED' });
 }
@@ -237,9 +239,12 @@ export class BroadcastCoordinator {
       const body = await readJson(request, 2048);
       if (body.error) return body.error;
       const claimId = body.value.claimId;
+      const channelId = body.value.channelId;
+      if (typeof claimId !== 'string' || typeof channelId !== 'string') return fail('INVALID_RELEASE', 400, 'claimId and channelId are required.');
       return this.state.storage.transaction(async (txn) => {
-        const lease = await txn.get('lease:' + this.env.CHANNEL_ID);
-        if (lease?.claimId === claimId) await txn.delete('lease:' + this.env.CHANNEL_ID);
+        const leaseKey = 'lease:' + channelId;
+        const lease = await txn.get(leaseKey);
+        if (lease?.claimId === claimId) await txn.delete(leaseKey);
         return response({ ok: true });
       });
     }
@@ -255,6 +260,8 @@ export class BroadcastCoordinator {
       const current = await txn.get(leaseKey);
       const now = Date.now();
       if (current && current.expiresAt > now) return fail('CHANNEL_BUSY', 409, 'A segment is already reserved for this channel.');
+      await this.env.DB.prepare("UPDATE broadcast_claims SET status = 'EXPIRED' WHERE channel_id = ? AND status = 'LEASED' AND expires_at < unixepoch()")
+        .bind(channelId).run();
       const candidate = await this.env.DB.prepare(`SELECT q.submission_id, q.channel_id, s.title, a.asset_id, a.media_type
         FROM rotation_queue q
         JOIN tv_submissions s ON s.submission_id = q.submission_id
