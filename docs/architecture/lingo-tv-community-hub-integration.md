@@ -19,7 +19,7 @@ The accepted repository decision in `docs/architecture/ADR-003-FIREBASE-AUTH-SUP
 
 ## Toolchain baseline
 
-The PR validation and native build workflows are pinned to Flutter **3.50.2 stable**, bundled with Dart **3.14.2**. The version pin is verified against the Flutter repository changelog, but no current PR workflow has executed its steps yet.
+The PR validation and native build workflows are pinned to Flutter **3.50.3 stable**, bundled with Dart **3.14.3** (verified source tag commit `493b58a7f990b9f69491a0116208c713946ece77`). The version pin is verified against the Flutter repository changelog, but no current PR workflow has executed its steps yet.
 
 The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. It has no production API default. Do not point it at the production domain until a separately reviewed production integration is authorized.
 
