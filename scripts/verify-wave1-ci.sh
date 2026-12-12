@@ -28,6 +28,14 @@ node --test packages/forge-cli/test/forge.test.mjs
 echo "RUN_FORGE_STATUS_READ_ONLY"
 node packages/forge-cli/bin/forge.mjs status
 
+node --version
+npm --version
+echo "RUN_ROOT_NODE_TEST_SUITE"
+npm test
+echo "RUN_FORGE_CLI_TESTS"
+node --test packages/forge-cli/test/forge.test.mjs
+echo "RUN_FORGE_STATUS_READ_ONLY"
+node packages/forge-cli/bin/forge.mjs status
 echo "WAVE1_CI=PASS"
 echo "G02=HOLD (not executed, admitted, or accepted)"
 echo "PRODUCTION=BLOCKED"

@@ -1,0 +1,251 @@
+name: LINGO Mobile Build Preparation
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-ios-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-unsigned:
+    name: Flutter iOS compile and test (unsigned; macOS)
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact private-repository commit without third-party actions
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify Apple build host
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          xcodebuild -version
+          pod --version
+          git --version
+
+      - name: Install pinned Flutter SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" config --no-analytics
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
+          "$RUNNER_TEMP/flutter-sdk/bin/dart" --version
+          git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD
+
+      - name: Generate an ephemeral iOS Xcode scaffold
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-ios-template"
+          mkdir -p ios
+          cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
+          perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
+          test -s ios/Runner.xcodeproj/project.pbxproj
+          grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;' ios/Runner.xcodeproj/project.pbxproj
+          test -s ios/Runner/Info.plist
+          xcodebuild -list -project ios/Runner.xcodeproj
+
+      - name: Resolve Flutter dependencies
+        id: dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get
+          shasum -a 256 pubspec.lock
+
+      - name: Analyze Flutter source
+        id: analyze
+        shell: bash
+        run: flutter analyze
+
+      - name: Run unit and widget tests
+        id: tests
+        shell: bash
+        run: flutter test
+
+      - name: Compile unsigned iOS release app
+        id: ios_build
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build ios --simulator --debug --no-codesign
+          test -d build/ios/iphonesimulator/Runner.app
+          flutter build ios --release --no-codesign
+          test -d build/ios/iphoneos/Runner.app
+          echo "Unsigned iOS simulator and device-target app bundles compiled successfully."
+
+      - name: Publish build evidence and limitations
+        if: always()
+        shell: bash
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          BUILD_OUTCOME: ${{ steps.ios_build.outcome }}
+        run: |
+          set -euo pipefail
+          if git ls-files --error-unmatch pubspec.lock >/dev/null 2>&1; then
+            lock_state="TRACKED"
+          else
+            lock_state="BLOCKED: pubspec.lock is not committed; generated resolver output is ephemeral"
+          fi
+          {
+            echo "## LINGO iOS build preparation"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Run: ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "- Runner: ${RUNNER_NAME} / ${RUNNER_OS} / ${RUNNER_ARCH}"
+            echo "- Xcode: $(xcodebuild -version 2>/dev/null | tr '\n' ' ' || echo unavailable)"
+            echo "- Flutter: $(flutter --version 2>/dev/null | head -n 1 || echo unavailable)"
+            echo "- Dependencies: ${DEPENDENCIES_OUTCOME:-not-started}"
+            echo "- Analyze: ${ANALYZE_OUTCOME:-not-started}"
+            echo "- Tests: ${TEST_OUTCOME:-not-started}"
+            echo "- iOS compile: ${BUILD_OUTCOME:-not-started}"
+            echo "- Lockfile: ${lock_state}"
+            echo "- Bundle ID contract: com.thelingolegacy.app"
+            echo "- Signing: deliberately disabled; no certificates or provisioning profiles used"
+            echo "- Distribution: no IPA, App Store upload, or TestFlight submission"
+            echo "- Scaffold: generated ephemerally; this workflow does not claim a committed Xcode project"
+            echo "- Artifact: not uploaded; job summary/logs are interim evidence only"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+  android-unsigned:
+    name: Flutter Android compile and test (unsigned; hosted Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact private-repository commit without third-party actions
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify Android build host
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          test -n "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          test -d "${SDK_ROOT}/platforms/android-36"
+          echo "Android SDK API 36 is present."
+
+      - name: Install pinned Flutter SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" config --no-analytics
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
+          "$RUNNER_TEMP/flutter-sdk/bin/dart" --version
+
+      - name: Generate disposable Android Gradle wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter create --platforms=android --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-android-template"
+          cp "$RUNNER_TEMP/lingo-android-template/android/gradlew" android/gradlew
+          cp "$RUNNER_TEMP/lingo-android-template/android/gradlew.bat" android/gradlew.bat
+          cp "$RUNNER_TEMP/lingo-android-template/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/gradle-wrapper.jar
+          chmod +x android/gradlew
+          test -s android/gradlew
+          test -s android/gradle/wrapper/gradle-wrapper.jar
+
+      - name: Verify Android package and signing posture
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fq 'applicationId = "com.thelingolegacy.app"' android/app/build.gradle.kts
+          grep -Fq 'compileSdk = 36' android/app/build.gradle.kts
+          if grep -Eq 'signingConfig|storeFile|keyAlias' android/app/build.gradle.kts; then
+            echo "Unexpected signing configuration found; refusing unsigned-build lane."
+            exit 1
+          fi
+          echo "Bundle ID: com.thelingolegacy.app"
+          echo "Release signing: not configured"
+
+      - name: Resolve Flutter dependencies
+        id: dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get
+          shasum -a 256 pubspec.lock
+
+      - name: Analyze Flutter source
+        id: analyze
+        run: flutter analyze
+
+      - name: Run unit and widget tests
+        id: tests
+        run: flutter test
+
+      - name: Compile Android APK and App Bundle without release signing
+        id: android_build
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter build apk --release
+          test -s build/app/outputs/flutter-apk/app-release.apk
+          flutter build appbundle --release
+          test -s build/app/outputs/bundle/release/app-release.aab
+          echo "APK and AAB compilation completed without release signing."
+
+      - name: Publish Android build evidence and limitations
+        if: always()
+        shell: bash
+        env:
+          DEPENDENCIES_OUTCOME: ${{ steps.dependencies.outcome }}
+          ANALYZE_OUTCOME: ${{ steps.analyze.outcome }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          BUILD_OUTCOME: ${{ steps.android_build.outcome }}
+        run: |
+          set -euo pipefail
+          if git ls-files --error-unmatch pubspec.lock >/dev/null 2>&1; then
+            lock_state="TRACKED"
+          else
+            lock_state="BLOCKED: pubspec.lock is not committed; generated resolver output is ephemeral"
+          fi
+          {
+            echo "## LINGO Android build preparation"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Run: ${GITHUB_RUN_ID} (attempt ${GITHUB_RUN_ATTEMPT})"
+            echo "- Runner: ${RUNNER_NAME} / ${RUNNER_OS} / ${RUNNER_ARCH}"
+            echo "- Java: $(java -version 2>&1 | head -n 1)"
+            echo "- Flutter: $(flutter --version 2>/dev/null | head -n 1 || echo unavailable)"
+            echo "- Dependencies: ${DEPENDENCIES_OUTCOME:-not-started}"
+            echo "- Analyze: ${ANALYZE_OUTCOME:-not-started}"
+            echo "- Tests: ${TEST_OUTCOME:-not-started}"
+            echo "- APK/AAB compile: ${BUILD_OUTCOME:-not-started}"
+            echo "- Lockfile: ${lock_state}"
+            echo "- Application ID: com.thelingolegacy.app"
+            echo "- Signing: no release keystore or Play signing credentials used"
+            echo "- Distribution: no Play Store upload or internal-track publication"
+            echo "- Artifact: not uploaded; job summary/logs are interim evidence only"
+          } >> "${GITHUB_STEP_SUMMARY}"

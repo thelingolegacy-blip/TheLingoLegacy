@@ -17,6 +17,7 @@ on:
       - "firestore.rules"
       - "firestore.indexes.json"
       - ".github/workflows/firebase-flutter-validation.yml"
+      - ".github/workflows/ios-build-preparation.yml"
   push:
     branches:
       - "feat/firebase-staging-foundation-mainline-20261201"
@@ -35,13 +36,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout exact workflow commit without third-party actions
+      - name: Checkout exact private-repository commit without third-party actions
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git init --quiet
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
           git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
@@ -73,28 +78,26 @@ jobs:
       - name: Run Flutter tests
         run: flutter test --reporter expanded
 
-      - name: Build Android debug APK (offline preview only)
-        run: flutter build apk --debug
-
       - name: Preserve Android minimum SDK compatibility
         shell: bash
-        run: grep -Eq 'minSdk[[:space:]]+21' android/app/build.gradle
+        run: grep -Eq 'minSdk[[:space:]]*=[[:space:]]*21' android/app/build.gradle.kts
 
       - name: Verify staging-only Firebase compile-time contract
         run: node scripts/verify-flutter-firebase.mjs
 
-      - name: Publish Android preview checksum and manifest
+      - name: Record Flutter staging validation summary
         if: always()
         shell: bash
         run: |
           set -euo pipefail
           {
-            echo "Preview artifact manifest"
-            if [ -f build/app/outputs/flutter-apk/app-debug.apk ]; then
-              sha256sum build/app/outputs/flutter-apk/app-debug.apk
-              stat -c 'size_bytes=%s' build/app/outputs/flutter-apk/app-debug.apk
-            else
-              echo "Android preview APK was not created."
-            fi
-            echo "No production deployment was performed."
+            echo "Flutter source validation completed without building or uploading a duplicate APK."
+            echo "The reusable mobile workflow owns Android APK/AAB and iOS compile lanes."
+            echo "No production deployment or store submission was performed."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  mobile-builds:
+    name: Parallel iOS and Android compile lanes
+    uses: ./.github/workflows/ios-build-preparation.yml
+    permissions:
+      contents: read

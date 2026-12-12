@@ -14,3 +14,16 @@ node_modules
 coverage
 dist
 build
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.firebase/
+.supabase/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+ios/Pods/
+.DS_Store
