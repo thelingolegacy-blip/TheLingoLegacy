@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math' as math;
 
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -101,7 +100,7 @@ class LingoBusClient {
 
   void _scheduleReconnect() {
     if (_closed || _events.isClosed || _retryTimer?.isActive == true) return;
-    final seconds = math.min(30, 1 << math.min(_retryAttempt, 5));
+    final seconds = _retryAttempt > 5 ? 30 : 1 << _retryAttempt;
     _retryAttempt += 1;
     _retryTimer = Timer(Duration(seconds: seconds), _open);
   }
