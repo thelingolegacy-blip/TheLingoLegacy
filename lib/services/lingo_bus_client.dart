@@ -82,6 +82,7 @@ class LingoBusClient {
   WebSocketChannel? _channel;
   StreamSubscription<dynamic>? _subscription;
   Timer? _retryTimer;
+  Timer? _stableConnectionTimer;
   final _events = StreamController<LingoBusEvent>.broadcast();
   bool _closed = false;
   bool _connecting = false;
@@ -131,7 +132,10 @@ class LingoBusClient {
         return;
       }
       _channel = channel;
-      _retryAttempt = 0;
+      _stableConnectionTimer?.cancel();
+      _stableConnectionTimer = Timer(const Duration(seconds: 60), () {
+        _retryAttempt = 0;
+      });
       _subscription = channel.stream.listen(
         (message) {
           try {
@@ -142,10 +146,14 @@ class LingoBusClient {
         },
         onError: (Object error, StackTrace stackTrace) {
           _events.addError(error, stackTrace);
+          _stableConnectionTimer?.cancel();
+          _stableConnectionTimer = null;
           _channel = null;
           _scheduleReconnect();
         },
         onDone: () {
+          _stableConnectionTimer?.cancel();
+          _stableConnectionTimer = null;
           _channel = null;
           _scheduleReconnect();
         },
@@ -153,6 +161,8 @@ class LingoBusClient {
       );
     } catch (error, stackTrace) {
       _events.addError(error, stackTrace);
+      _stableConnectionTimer?.cancel();
+      _stableConnectionTimer = null;
       _channel = null;
       _scheduleReconnect();
     } finally {
@@ -162,7 +172,7 @@ class LingoBusClient {
 
   void _scheduleReconnect() {
     if (_closed || _events.isClosed || _retryTimer?.isActive == true) return;
-    final seconds = _retryAttempt > 5 ? 30 : 1 << _retryAttempt;
+    final seconds = _retryAttempt >= 5 ? 30 : 1 << _retryAttempt;
     _retryAttempt += 1;
     _retryTimer = Timer(Duration(seconds: seconds), _open);
   }
@@ -171,6 +181,8 @@ class LingoBusClient {
     _closed = true;
     _retryTimer?.cancel();
     _retryTimer = null;
+    _stableConnectionTimer?.cancel();
+    _stableConnectionTimer = null;
     await _subscription?.cancel();
     _subscription = null;
     final channel = _channel;
