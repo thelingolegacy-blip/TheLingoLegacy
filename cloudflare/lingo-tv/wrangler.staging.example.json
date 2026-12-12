@@ -42,6 +42,10 @@
   ],
   "services": [
     {
+      "binding": "GOVERNANCE_GATE",
+      "service": "REPLACE_WITH_AUTHORITATIVE_GOVERNANCE_STAGING_SERVICE"
+    },
+    {
       "binding": "IDENTITY_GATE",
       "service": "REPLACE_WITH_VERIFIED_LINGO_ID_STAGING_SERVICE"
     },
