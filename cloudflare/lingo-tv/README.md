@@ -9,7 +9,7 @@ This package is an isolated, staging-first implementation candidate. It is not c
 - `migrations/0002_lingo_tv_network.sql`: D1 schema for channels, quarantined assets, submissions, gated rotation, sponsored campaigns, community posts/votes/boost ledger, broadcast claims, delivery events, idempotency, and append-only audit.
 - `cloudflare/lingo-tv/worker.mjs`: API candidate with fail-closed staging lock, identity service binding contract, bounded MP4/WebM uploads to R2 quarantine, ownership checks, pending-review submissions, approved-only feed, and a Durable Object scheduler.
 - `cloudflare/lingo-tv/worker.test.mjs`: pure helper and fail-closed tests.
-- `lib/features/lingo_tv/lingo_tv_hub.dart`: Flutter dual-tab preview, linked from the Universe Hub; creator upload and boost controls remain disabled.
+- `lib/features/lingo_tv/lingo_tv_hub.dart`: Flutter dual-screen experience with staging channel/feed reads, retryable states, and approval-gated creator actions.\n- `lib/features/lingo_tv/lingo_tv_models.dart` and `lingo_tv_api_client.dart`: typed read-only API integration for channels and approved feed.\n- `lib/features/lingo_tv/lingo_bus_service.dart`: ticket-gated WebSocket transport client; intentionally not connected until the server-side ticket and `/bus` routes exist.\n- `docs/lingo-tv/FLUTTER-INTEGRATION.md`: app configuration, API contract, and remaining integration gates.
 
 ## Required staging bindings
 
@@ -41,7 +41,7 @@ Do not bind production D1/R2, production routes, Stripe secrets, or production i
 - The Durable Object schedules a single content reservation per channel; HLS ingest/transcoding, player delivery, and 24/7 continuity are not implemented. Delivery acknowledgement is an API contract only until a trusted player/delivery service is connected.
 - Sponsored campaign schema is present, but ad selection, impression reservation/delivery, impression billing, Stripe webhook verification, paid rotation, refunds, and sponsor campaign activation are not implemented.
 - Community voting/boosting write routes are not enabled; virtual-credit ledger integration and anti-abuse controls remain required.
-- Flutter UI is a preview-only dual-tab shell; authenticated upload/feed wiring and playback are not connected.
+- Flutter UI reads channel and approved-feed data from the staging API when `LINGO_TV_API_BASE_URL` is configured. Firebase ID tokens are attached only for verified sessions; server-side LINGO ID scopes remain authoritative. Upload/submission and playback are not connected.\n- LingoBus client transport requires a secure, short-lived, single-use ticket; the Worker ticket endpoint and authenticated `/bus` admission are not implemented. Real-time messaging remains disabled.
 - Never change production routes or activate this package through this PR.
 
 ## Staging configuration template
