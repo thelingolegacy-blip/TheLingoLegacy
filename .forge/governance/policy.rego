@@ -20,14 +20,18 @@ source_identity_valid if {
   time.parse_rfc3339_ns(input.source.created_at)
 }
 
+bootstrap_run_ids := {run.run_id | some run in input.bootstrap_runs}
+
 three_clean_bootstrap_runs if {
   count(input.bootstrap_runs) == 3
+  count(bootstrap_run_ids) == 3
   every run in input.bootstrap_runs {
     run.status == "PASS"
     run.run_attempt == 1
     run.retry_count == 0
     run.run_id > 0
     regex.match("^[0-9a-f]{40}$", run.commit_sha)
+    run.commit_sha == input.source.commit_sha
   }
 }
 
