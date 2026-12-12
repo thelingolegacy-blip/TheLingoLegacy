@@ -6,6 +6,21 @@ Status: **Flutter client foundation committed to an isolated feature branch; bac
 
 The canonical production runtime remains the existing Cloudflare Worker `thelingolegacyv-5` with `worker.js` and `wrangler.jsonc`, plus the existing Next.js/React/TypeScript application architecture documented in the repository README. This Flutter TV/Hub surface is an additive cross-platform client implementation. It does not replace the current production site, Worker, routing, identity provider, or deployment pipeline.
 
+## Persistence and identity authority
+
+The accepted repository decision in `docs/architecture/ADR-003-FIREBASE-AUTH-SUPABASE-POSTGRES.md` governs this integration:
+
+- Firebase Authentication is the sole user identity provider. LINGO ID is the product/account and entitlement namespace, with server-side SAAAE authorization; do not introduce a second credential store.
+- Supabase PostgreSQL is the authoritative relational application database for channels, schedules, creator submissions, votes, moderation, and audit records once its database access, schema, RLS, backups, and restore posture are verified.
+- The existing Supabase project currently has database credential/authentication failures in the repository's latest inspected record. Therefore no Supabase writes, schema changes, or backend activation are accepted by this PR.
+- D1 is not a competing primary database. A D1 cache/projection or operational index requires a separate bounded decision, a documented one-way synchronization direction, and reconciliation/rebuild controls. No dual-primary writes.
+- `src/auth/firebase-id-token.mjs` is an existing candidate verifier and explicitly provides identity verification only. Every Worker endpoint must follow verified identity with SAAAE authorization and entitlement checks.
+- The ADR records that Supabase's Firebase third-party-auth integration requires an approved custom-claim path for `role: 'authenticated'`; ordinary Firebase ID tokens must not be assumed to satisfy Supabase RLS automatically. Verify the selected token exchange/claim design and supported plan before enabling data access. Never expose Supabase service-role credentials to Flutter.
+
+## Toolchain baseline
+
+The PR validation and native build workflows are pinned to Flutter **3.50.2 stable**, bundled with Dart **3.14.2**. The version pin is verified against the Flutter repository changelog, but no current PR workflow has executed its steps yet.
+
 The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. It has no production API default. Do not point it at the production domain until a separately reviewed production integration is authorized.
 
 ## Client files
