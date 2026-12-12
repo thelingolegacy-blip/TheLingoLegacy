@@ -24,6 +24,16 @@ for (const method of ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE']) {
 }
 
 for (const path of [
+  '/%64rop',
+  '/drop%2fprivate',
+  '/drop%252fprivate',
+  '/full-entity-simulcast%2factivate',
+]) {
+  const response = await request(path);
+  assert.equal(response.status, 403, `${path} must not bypass the protected path guard`);
+}
+
+for (const path of [
   '/api/payments/status',
   '/api/payments/checkout',
   '/api/simulcast',
