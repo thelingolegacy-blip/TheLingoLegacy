@@ -4,9 +4,9 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client branch SHA:** `f5c419574c70680b20f24405c220020bd7561562` (PR #816).  
+**Latest client branch SHA:** `fe251ce3600e181ef4461cf3709b97d0584f4f2b` (PR #816).  
 **Latest security branch SHA:** `f72b70120107a583cbc52265528e73a15986e335` (PR #818).  
-**Latest evidence:** PR #816 exact-head runs `49009780871` (bundle validation startup_failure), `49009779562` (hosted runner smoke), `49009779556` (Flutter validation), `49009779586` (SAAAE acceptance), and `49009779549` (Node/Python CI) show no executed steps; several jobs are queued or have empty step records. No current full test/build pass is established. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also have empty step records. No full CI pass is established.
+**Latest evidence:** PR #816 exact-head runs `49009899344` (Flutter validation), `49009899272` (SAAAE acceptance), `49009899264` (toolchain baseline), and `49009899395` (Forge) again have empty step records and failed before steps; no current full test/build pass is established. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also have empty step records. No full CI pass is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
 ## G01 repository protection observation
