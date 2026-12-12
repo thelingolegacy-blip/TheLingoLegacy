@@ -57,21 +57,21 @@
 
 ## Wave E — Staging API and D1 data model (30–36)
 
-30. **Implemented—design only** — Additive staging Worker/API contract is documented in `lingo-tv-community-hub-api-contract-v1.md`; actual Worker service implementation and staging binding remain open.
+30. **Partially implemented—unverified** — Additive API contract plus isolated dependency-injected Worker handler now exist in `src/tv-community-hub/handler.mjs`, with Node tests. The handler is not wired into `worker.js`, has no Supabase adapter or staging binding, and is not deployed.
 31. **Blocked** — Supabase PostgreSQL remains the authoritative relational application database. Read-only Cloudflare inventory found six existing D1 databases, each reporting zero tables; none is accepted as TV/Hub storage. D1 may only be a bounded projection/cache after a separate decision; no competing primary or dual-primary writes.
 32. **Blocked** — No D1 schema/migrations exist in the inspected account inventory; define projection migrations only after approval and Supabase source-of-truth readiness.
-33. **Blocked** — Implement read-only TV schedule and next-segment endpoints only after Supabase inspection is restored and the staging service can read the accepted schema.
-34. **Blocked** — Implement community feed reads from Supabase with approved/published visibility filters, RLS, and pagination after DB access and policy inventory are available.
-35. **Blocked** — Implement vote writes transactionally in Supabase with authenticated identity, RLS, unique per-user/submission constraints, replay protection, and authoritative audit only after approved staging DB access and transaction tests.
+33. **Partially implemented—unverified** — Handler routes and injected read adapter contract for `GET /api/tv/next-segment` exist with identity, active-account, SAAAE permission, and channel validation. Supabase adapter, accepted schema, staging binding, and live read tests remain blocked.
+34. **Partially implemented—unverified** — Handler route and injected read adapter contract for `GET /api/hub/feed` exist with identity and `hub:read` authorization. Supabase query, published/approved filtering, RLS, and pagination remain blocked pending database inspection.
+35. **Partially implemented—unverified** — Handler validates vote payload/idempotency key and delegates only the verified Firebase UID to a required transactional repository adapter. PostgreSQL transaction, uniqueness, idempotency persistence, moderation re-check, audit/outbox, RLS, and staging integration tests remain blocked.
 36. **Partially implemented—unverified** — Draft PR #818 adds the central Worker G05 gate, method-agnostic mutation routes, aliases, method overrides, and encoded-path checks; CI did not execute steps, so acceptance and merge remain blocked.
 
 ## Wave F — LingoBus realtime and moderation (37–41)
 
-37. **Implemented—proposal only** — API contract defines a short-lived, single-use, UID/environment/audience/origin-bound WebSocket ticket; TTL and implementation require security review.
+37. **Partially implemented—unverified** — Handler gates ticket issuance behind G05, rate limits, binds verified UID, staging environment, `lingo-bus` audience, approved browser origin/native-app marker, allowed event scopes, and a maximum 60-second lifetime. Atomic single-use ticket store and security review remain open.
 38. **Blocked** — Cloudflare inventory found only the existing SAAAE staging ControlSession namespace and no LingoBus namespace. Do not repurpose the SAAAE namespace; an isolated LingoBus DO requires a separate staging design and approval.
 39. **Partially implemented—unverified (client only)** — Flutter client enforces WSS, ticket format, 64 KiB text-frame limit, event allow-list, payload shape, and timestamp validation. Server-side origin, authorization, rate limits, replay protection, and publication remain open.
 40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
-41. **Open** — Test disconnect/reconnect storms, replayed tickets, malformed frames, oversized payloads, unauthorized events, and quota exhaustion.
+41. **Partially implemented—unverified** — Isolated handler tests cover G05, identity, account-state, SAAAE denial, vote idempotency delegation, ticket issuance, expiry, origin, rate-limit failure, malformed/oversized payloads, and preflight. Real Durable Object replay, reconnect-storm, authorization, quota, and cross-isolate tests remain open.
 
 ## Wave G — Media, storage, and data synchronization (42–46)
 
