@@ -9,6 +9,13 @@
 **Latest evidence:** PR #816 exact-head runs `49009780871` (bundle validation startup_failure), `49009779562` (hosted runner smoke), `49009779556` (Flutter validation), `49009779586` (SAAAE acceptance), and `49009779549` (Node/Python CI) show no executed steps; several jobs are queued or have empty step records. No current full test/build pass is established. PR #818 runs `49008683658` (Worker Route Security) and `49008683702` (Node/Python CI) also have empty step records. No full CI pass is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
+## G01 repository protection observation
+
+Read-only GitHub inspection on 2026-12-12 found:
+- Core `main` reports `protected: false`; its active repository ruleset `Lingo - protect main` currently enforces deletion protection, non-fast-forward protection, and Copilot code review only. It does not list a pull-request requirement, required status checks, or approval-count rules.
+- Web `main` and Enterprise `main` also report `protected: false`. The connected GitHub API returns HTTP 403 for ruleset enumeration on those private repositories because the account plan does not expose that API; their ruleset state is therefore unverified, not assumed absent.
+- No repository settings were changed. The current connector exposes ruleset reads but no ruleset mutation operation. Owner/admin configuration and exact required-check names must be settled before G01 acceptance.
+
 ## Status semantics
 
 - **Implemented—unverified:** source change exists, but no successful remote validation evidence yet.
