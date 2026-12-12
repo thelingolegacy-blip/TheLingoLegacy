@@ -67,29 +67,43 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   }
 
   Future<void> _connectBus() async {
-    if (!_api.baseUri.hasAuthority || _api.baseUri.scheme != 'https') return;
-    final websocketUri = _api.baseUri.replace(
-      scheme: 'wss',
-      path: '/bus',
-      queryParameters: null,
-      fragment: '',
-      userInfo: '',
-    );
-    final bus = LingoBusClient(api: _api, websocketBaseUri: websocketUri);
-    _bus = bus;
-    _busSubscription = bus.events.listen(
-      (event) {
-        if (event.type == 'tv.rotation.updated') _loadTv();
-        if (event.type == 'hub.feed.updated') _loadHub();
-      },
-      onError: (_) {
-        if (mounted) _notice('Live updates are reconnecting. Manual refresh remains available.');
-      },
-    );
+    final apiOrigin = _api.baseUri;
+    if (apiOrigin.scheme != 'https' ||
+        !apiOrigin.hasAuthority ||
+        apiOrigin.host.isEmpty ||
+        (apiOrigin.path.isNotEmpty && apiOrigin.path != '/') ||
+        apiOrigin.userInfo.isNotEmpty ||
+        apiOrigin.hasQuery ||
+        apiOrigin.hasFragment) {
+      return;
+    }
+
     try {
+      final websocketUri = apiOrigin.replace(
+        scheme: 'wss',
+        path: '/bus',
+        queryParameters: null,
+        fragment: '',
+        userInfo: '',
+      );
+      final bus = LingoBusClient(api: _api, websocketBaseUri: websocketUri);
+      _bus = bus;
+      _busSubscription = bus.events.listen(
+        (event) {
+          if (event.type == 'tv.rotation.updated') _loadTv();
+          if (event.type == 'hub.feed.updated') _loadHub();
+        },
+        onError: (_) {
+          if (mounted) {
+            _notice('Live updates are reconnecting. Manual refresh remains available.');
+          }
+        },
+      );
       await bus.connect();
     } catch (_) {
-      if (mounted) _notice('Live updates are unavailable; reconnect will be retried.');
+      if (mounted) {
+        _notice('Live updates are unavailable; reconnect will be retried.');
+      }
     }
   }
 
