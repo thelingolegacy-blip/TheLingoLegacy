@@ -171,3 +171,72 @@ The failed Core PR #800 workflow jobs were retried using GitHub's failed-job ret
 The jobs API returned null step arrays for all five job records; no artifacts were produced. This does not establish a source-code test failure or a passing test. The CI execution blocker remains OPEN. The Web PR #75 workflow retry was rejected by GitHub with HTTP 403 because that run cannot be retried; no further claim is made for Web CI.
 
 **Disposition:** CI is still BLOCKED / UNVERIFIED. Preserve all run IDs. Continue provider/job-admission diagnosis; do not activate G02 or bypass required checks.
+
+## 13. Individual product-level parity records
+
+The registry now contains **62 individual named product/service records** across all 15 divisions. Each record carries the same L1 maturity, source-mapping caveat, execution/acceptance state and next-action requirement. The JSON registry is the machine-readable source of truth; the following is the readable catalog.
+
+| Product ID | Product | Division | Maturity | Current release state |
+|---|---|---|---|---|
+| DIV-01-P01 | THE LINGO LEGACY flagship website | LINGOlegacy | L1 | PROTECTED HOLD |
+| DIV-01-P02 | Portfolio gateway | LINGOlegacy | L1 | PROTECTED HOLD |
+| DIV-01-P03 | Shared design system | LINGOlegacy | L1 | PROTECTED HOLD |
+| DIV-01-P04 | LINGO ID entry | LINGOlegacy | L1 | PROTECTED HOLD |
+| DIV-02-P01 | Loyalty Lane Apparel | LINGOlane | L1 | PROTECTED HOLD |
+| DIV-02-P02 | Designs & Promotions | LINGOlane | L1 | PROTECTED HOLD |
+| DIV-02-P03 | Laundry-Cycle | LINGOlane | L1 | PROTECTED HOLD |
+| DIV-02-P04 | Loyalty Lane Cycle | LINGOlane | L1 | PROTECTED HOLD |
+| DIV-03-P01 | That’s My Lingo | LINGOslots | L1 | PROTECTED HOLD |
+| DIV-03-P02 | Spades Is My Lingo | LINGOslots | L1 | PROTECTED HOLD |
+| DIV-03-P03 | Uhno Lingo U-No | LINGOslots | L1 | PROTECTED HOLD |
+| DIV-03-P04 | Lingo Lions Eruptions | LINGOslots | L1 | PROTECTED HOLD |
+| DIV-03-P05 | Cashman Lingo Mania | LINGOslots | L1 | PROTECTED HOLD |
+| DIV-04-P01 | Tricias Escape | LINGOarcade | L1 | PROTECTED HOLD |
+| DIV-04-P02 | Doughboys Oasis | LINGOarcade | L1 | PROTECTED HOLD |
+| DIV-04-P03 | Crazy Weasols | LINGOarcade | L1 | PROTECTED HOLD |
+| DIV-04-P04 | Silly in Philly | LINGOarcade | L1 | PROTECTED HOLD |
+| DIV-04-P05 | Jersey Shore: The Undead | LINGOarcade | L1 | PROTECTED HOLD |
+| DIV-05-P01 | KottonsCode | LINGOlibrary | L1 | PROTECTED HOLD |
+| DIV-05-P02 | The Block I Grew Up On | LINGOlibrary | L1 | PROTECTED HOLD |
+| DIV-05-P03 | Say It Again | LINGOlibrary | L1 | PROTECTED HOLD |
+| DIV-05-P04 | Dice Shift Hotel | LINGOlibrary | L1 | PROTECTED HOLD |
+| DIV-05-P05 | Legacy Legends | LINGOlibrary | L1 | PROTECTED HOLD |
+| DIV-06-P01 | Rise of Zavione | LINGOmedia | L1 | PROTECTED HOLD |
+| DIV-06-P02 | Film | LINGOmedia | L1 | PROTECTED HOLD |
+| DIV-06-P03 | Music | LINGOmedia | L1 | PROTECTED HOLD |
+| DIV-06-P04 | Animation | LINGOmedia | L1 | PROTECTED HOLD |
+| DIV-06-P05 | Storytelling | LINGOmedia | L1 | PROTECTED HOLD |
+| DIV-07-P01 | askLINGO | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P02 | LINGOboom | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P03 | Travel | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P04 | Campus | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P05 | Support | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P06 | WiFi | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P07 | Voice | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P08 | Shield | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P09 | Lounge | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-07-P10 | Donations | LINGOworld | L1 | PROTECTED HOLD |
+| DIV-08-P01 | MR. LINGO | LINGO LIFE | L1 | PROTECTED HOLD |
+| DIV-08-P02 | LINGO ID | LINGO LIFE | L1 | PROTECTED HOLD |
+| DIV-08-P03 | Smartwatch | LINGO LIFE | L1 | PROTECTED HOLD |
+| DIV-08-P04 | Connected experiences | LINGO LIFE | L1 | PROTECTED HOLD |
+| DIV-09-P01 | Creative production | LINGO Studios | L1 | PROTECTED HOLD |
+| DIV-09-P02 | Original IP | LINGO Studios | L1 | PROTECTED HOLD |
+| DIV-09-P03 | Studio production pipeline | LINGO Studios | L1 | PROTECTED HOLD |
+| DIV-10-P01 | API registry | LINGO Nexus | L1 | PROTECTED HOLD |
+| DIV-10-P02 | Event contracts | LINGO Nexus | L1 | PROTECTED HOLD |
+| DIV-10-P03 | Service registry | LINGO Nexus | L1 | PROTECTED HOLD |
+| DIV-10-P04 | Identity and entitlement contracts | LINGO Nexus | L1 | PROTECTED HOLD |
+| DIV-11-P01 | Membership | LegacyXclub | L1 | PROTECTED HOLD |
+| DIV-11-P02 | Loyalty | LegacyXclub | L1 | PROTECTED HOLD |
+| DIV-11-P03 | Community | LegacyXclub | L1 | PROTECTED HOLD |
+| DIV-12-P01 | Email | LINGORise | L1 | PROTECTED HOLD |
+| DIV-12-P02 | DNS | LINGORise | L1 | PROTECTED HOLD |
+| DIV-12-P03 | Marketing | LINGORise | L1 | PROTECTED HOLD |
+| DIV-12-P04 | Operations command center | LINGORise | L1 | PROTECTED HOLD |
+| DIV-13-P01 | Future physical/digital property concepts | LINGO Towers | L1 | PROTECTED HOLD |
+| DIV-14-P01 | Community | Bridged Gap | L1 | PROTECTED HOLD |
+| DIV-14-P02 | Support initiatives | Bridged Gap | L1 | PROTECTED HOLD |
+| DIV-15-P01 | Demo wallet | Universal Legacy Wallet | L1 | PROTECTED HOLD |
+| DIV-15-P02 | Future ledger architecture | Universal Legacy Wallet | L1 | PROTECTED HOLD |
+| DIV-15-P03 | LINGO Coins | Universal Legacy Wallet | L1 | PROTECTED HOLD |
