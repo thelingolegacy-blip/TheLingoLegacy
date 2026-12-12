@@ -29,7 +29,7 @@ Vote requests carry a client-generated 128-bit cryptographically secure idempote
 
 API responses are capped at 2 MiB before JSON decoding. The UI only permits voting on submissions marked `APPROVED`, but the backend must independently enforce moderation state, account identity, membership entitlements, and per-user vote uniqueness.
 
-The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. It has no production API default. Do not point it at the production domain until a separately reviewed production integration is authorized.
+The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. It has no production API default. API response streaming is capped at 2 MiB; vote idempotency keys are validated as 128-bit lowercase hexadecimal values; realtime ticket values are bounded before use. The screen suppresses stale TV/feed responses and disposes superseded video controllers. Do not point it at the production domain until a separately reviewed production integration is authorized.
 
 ## Client files
 
@@ -38,6 +38,8 @@ The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. 
 - `lib/services/lingo_api_client.dart` — authenticated JSON API client. Firebase ID token is sent only in the HTTPS Authorization header.
 - `lib/services/lingo_bus_client.dart` — WebSocket client that first requests a short-lived ticket over HTTPS; it never places a Firebase ID token in a WebSocket URL.
 - `test/lingo_tv_models_test.dart` — model contract tests.
+- `test/lingo_api_client_test.dart` — API transport, response bounds, auth header, redirect, and idempotency tests.
+- `test/lingo_bus_client_test.dart` — LingoBus frame and event validation tests.
 
 ## Required staging API
 
