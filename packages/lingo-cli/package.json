@@ -1,0 +1,24 @@
+{
+  "name": "@thelingolegacy/lingo-cli",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Unified LINGO LEGACY command-line engine with standalone and GitHub CLI entry points.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "lingo": "./dist/index.js",
+    "gh-lingo": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "dev": "tsx src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
