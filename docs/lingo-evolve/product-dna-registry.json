@@ -1,0 +1,1463 @@
+{
+  "$schema": "./product-dna.schema.json",
+  "program": "LINGO EVOLVE",
+  "program_title": "The Continuous Intelligence & Creative Growth System",
+  "version": "0.1.0",
+  "status": "PROPOSED_BASELINE",
+  "source": "User-supplied LINGO EVOLVE initiative dated 2026-12-12",
+  "portfolio_count": 44,
+  "scoring_note": "The portfolio's 180-point scores are independent assessment targets. This registry does not assert any score increase or operational acceptance.",
+  "identity_reconciliation": "All display names preserve the supplied initiative wording. Canonical portfolio identity, division, repository, route, owner, audience and IP mapping must be reconciled against existing portfolio authorities before implementation or public naming changes.",
+  "shared_principles": [
+    "Shared intelligence does not imply identical product experiences.",
+    "Each product owns its purpose, audience, learning philosophy, feature set, UX, content, KPIs and acceptance tests.",
+    "Shared services are optional, versioned and bounded; a shared-service outage must not corrupt unrelated products.",
+    "Feedback is used only within approved privacy, consent, retention and data-classification policies.",
+    "Agent capability is not authorization; tools default disabled and privileged actions require exact-scope approval.",
+    "No feature is operational until implementation, execution, independent verification and acceptance evidence exist."
+  ],
+  "products": [
+    {
+      "product_id": "dice-shift-hotel",
+      "display_name": "Dice Shift Hotel",
+      "feature_identity": "The Strategy Academy",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Hotel strategy, probability literacy, resource planning",
+      "primary_learning_philosophy": "Learn by solving",
+      "activities": [
+        "puzzles",
+        "hotel-management simulations",
+        "daily missions",
+        "player-created challenges"
+      ],
+      "product_specific_kpis": [
+        "decision quality",
+        "strategy mastery",
+        "challenge completion"
+      ],
+      "safety_and_governance_constraints": [
+        "Deterministic game rules",
+        "probability disclosures",
+        "no real-money wagering"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-lions-eruptions",
+      "display_name": "Lingo Lions Eruptions",
+      "feature_identity": "The Eruption Lab",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Character creativity and competitive play",
+      "primary_learning_philosophy": "Learn by exploring",
+      "activities": [
+        "character-building",
+        "creative combinations",
+        "reaction activities",
+        "team competitions"
+      ],
+      "product_specific_kpis": [
+        "creative combinations",
+        "repeat play",
+        "team participation"
+      ],
+      "safety_and_governance_constraints": [
+        "Age/content classification",
+        "fair competition",
+        "rights-cleared character assets"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "crazy-weasols",
+      "display_name": "Crazy Weasols",
+      "feature_identity": "The Curiosity Factory",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Curiosity-led playful problem solving",
+      "primary_learning_philosophy": "Learn by experimenting",
+      "activities": [
+        "surprise experiments",
+        "hidden objects",
+        "unconventional puzzles",
+        "invention challenges"
+      ],
+      "product_specific_kpis": [
+        "discovery rate",
+        "solution variety",
+        "curiosity-driven return"
+      ],
+      "safety_and_governance_constraints": [
+        "Age-appropriate humor",
+        "accessible puzzles",
+        "rights-cleared assets"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "cashman-lingo-mania",
+      "display_name": "Cashman Lingo Mania",
+      "feature_identity": "The Mania Challenge Circuit",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Virtual resource management and arithmetic",
+      "primary_learning_philosophy": "Learn by simulating",
+      "activities": [
+        "virtual-credit challenges",
+        "arithmetic",
+        "resource management",
+        "decision simulations"
+      ],
+      "product_specific_kpis": [
+        "math accuracy",
+        "decision quality",
+        "challenge mastery"
+      ],
+      "safety_and_governance_constraints": [
+        "Virtual credits only",
+        "no wagering",
+        "no cashout",
+        "no prize redemption"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "rise-of-zavione",
+      "display_name": "Rise of Zavione",
+      "feature_identity": "The Legacy Journey",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Founder/legacy storytelling and audience participation",
+      "primary_learning_philosophy": "Learn by storytelling",
+      "activities": [
+        "interactive stories",
+        "milestone timelines",
+        "behind-the-scenes",
+        "creative reflection"
+      ],
+      "product_specific_kpis": [
+        "story completion",
+        "meaningful participation",
+        "content quality"
+      ],
+      "safety_and_governance_constraints": [
+        "Consent and rights for submitted stories",
+        "privacy controls"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "tricias-escape",
+      "display_name": "Tricia's Escape",
+      "feature_identity": "The Escape Intelligence System",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Escape-room reasoning and cooperative discovery",
+      "primary_learning_philosophy": "Learn by solving",
+      "activities": [
+        "adaptive escape rooms",
+        "clue discovery",
+        "lateral thinking",
+        "co-op missions",
+        "scenario creator"
+      ],
+      "product_specific_kpis": [
+        "puzzle completion",
+        "hint efficiency",
+        "cooperative success"
+      ],
+      "safety_and_governance_constraints": [
+        "Difficulty accessibility",
+        "no inaccessible timed-only progression"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoarena",
+      "display_name": "LINGOarena",
+      "feature_identity": "The Skill Arena",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Skill-based competition and coaching",
+      "primary_learning_philosophy": "Learn by competing",
+      "activities": [
+        "practice modes",
+        "tournament preparation",
+        "coaching feedback",
+        "team challenges",
+        "analytics"
+      ],
+      "product_specific_kpis": [
+        "skill improvement",
+        "match integrity",
+        "fair-play incidents"
+      ],
+      "safety_and_governance_constraints": [
+        "Server-authoritative results for competitive modes",
+        "anti-cheat"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "obsidian-closet-design",
+      "display_name": "Obsidian Closet & Design",
+      "feature_identity": "The Style Architect",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Fashion, styling and design experimentation",
+      "primary_learning_philosophy": "Learn by creating",
+      "activities": [
+        "outfit creation",
+        "styling simulations",
+        "wardrobe combinations",
+        "fashion challenges",
+        "moodboards"
+      ],
+      "product_specific_kpis": [
+        "design completion",
+        "creative variety",
+        "user satisfaction"
+      ],
+      "safety_and_governance_constraints": [
+        "Body-positive presentation",
+        "privacy",
+        "licensed imagery"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "say-it-again",
+      "display_name": "Say It Again",
+      "feature_identity": "The Language Remix Studio",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Language, wordplay and expressive communication",
+      "primary_learning_philosophy": "Learn by practicing",
+      "activities": [
+        "wordplay",
+        "pronunciation practice",
+        "phrase discovery",
+        "memory games",
+        "vocabulary challenges"
+      ],
+      "product_specific_kpis": [
+        "retention",
+        "pronunciation practice progress",
+        "vocabulary mastery"
+      ],
+      "safety_and_governance_constraints": [
+        "Pronunciation accuracy",
+        "inclusive language",
+        "age-appropriate content"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "soniclingoboom",
+      "display_name": "SonicLINGOboom",
+      "feature_identity": "The Sound Playground",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Sound, rhythm and original audio creation",
+      "primary_learning_philosophy": "Learn by making",
+      "activities": [
+        "sound exploration",
+        "rhythm games",
+        "beat construction",
+        "audio experiments",
+        "original sound challenges"
+      ],
+      "product_specific_kpis": [
+        "creative outputs",
+        "rhythm skill progression",
+        "completion"
+      ],
+      "safety_and_governance_constraints": [
+        "Audio rights",
+        "hearing accessibility",
+        "volume and sensory controls"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingofi",
+      "display_name": "LINGOfi",
+      "feature_identity": "The Connectivity Discovery Lab",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Network literacy and connectivity support",
+      "primary_learning_philosophy": "Learn by troubleshooting",
+      "activities": [
+        "connectivity diagnostics",
+        "network literacy",
+        "coverage discovery",
+        "guided troubleshooting"
+      ],
+      "product_specific_kpis": [
+        "diagnostic accuracy",
+        "resolution rate",
+        "user comprehension"
+      ],
+      "safety_and_governance_constraints": [
+        "No unauthorized network scanning",
+        "consent",
+        "no paid provisioning without approval"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "silly-in-philly",
+      "display_name": "Silly in Philly",
+      "feature_identity": "The Philly Discovery Challenge",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Philadelphia culture and neighborhood discovery",
+      "primary_learning_philosophy": "Learn by exploring",
+      "activities": [
+        "local trivia",
+        "neighborhood stories",
+        "cultural discoveries",
+        "scavenger hunts",
+        "community challenges"
+      ],
+      "product_specific_kpis": [
+        "verified discovery completion",
+        "local content quality",
+        "participation"
+      ],
+      "safety_and_governance_constraints": [
+        "Location privacy",
+        "verified facts",
+        "community moderation"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "the-block-i-grew-up-on",
+      "display_name": "The Block I Grew Up On",
+      "feature_identity": "The Memory Map",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Community memory and neighborhood history",
+      "primary_learning_philosophy": "Learn by reflecting",
+      "activities": [
+        "oral histories",
+        "photo timelines",
+        "neighborhood histories",
+        "heritage mapping"
+      ],
+      "product_specific_kpis": [
+        "story provenance",
+        "community contributions",
+        "archive completeness"
+      ],
+      "safety_and_governance_constraints": [
+        "Consent/releases",
+        "privacy",
+        "historical accuracy",
+        "location redaction options"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoprojtec",
+      "display_name": "LINGOproJtec",
+      "feature_identity": "The Future Lab",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Wearables, accessibility and hardware innovation",
+      "primary_learning_philosophy": "Learn by inventing",
+      "activities": [
+        "wearable experiments",
+        "accessibility challenges",
+        "hardware simulations",
+        "prototypes",
+        "invention"
+      ],
+      "product_specific_kpis": [
+        "prototype test outcomes",
+        "accessibility improvements",
+        "feasibility evidence"
+      ],
+      "safety_and_governance_constraints": [
+        "Hardware safety",
+        "privacy",
+        "holographic projection remains feasibility research"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoarcade",
+      "display_name": "LINGOarcade",
+      "feature_identity": "The Arcade Creator Garage",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Game discovery and game creation",
+      "primary_learning_philosophy": "Learn by building",
+      "activities": [
+        "game discovery",
+        "recommendations",
+        "playable demos",
+        "feedback",
+        "creation workshops"
+      ],
+      "product_specific_kpis": [
+        "demo completion",
+        "creator progression",
+        "game quality"
+      ],
+      "safety_and_governance_constraints": [
+        "Per-title rights, age, moderation and independent acceptance"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "uhno-lingo-u-no",
+      "display_name": "Uhno Lingo U-No",
+      "feature_identity": "The U-No Brain Gym",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Memory, patterns and quick thinking",
+      "primary_learning_philosophy": "Learn by practicing",
+      "activities": [
+        "pattern recognition",
+        "memory",
+        "matching",
+        "quick-thinking",
+        "social puzzles"
+      ],
+      "product_specific_kpis": [
+        "skill progression",
+        "accuracy",
+        "accessible completion"
+      ],
+      "safety_and_governance_constraints": [
+        "Do not make unsupported cognitive-health claims",
+        " age-appropriate design"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "legacyxclub",
+      "display_name": "LegacyXclub",
+      "feature_identity": "The Legacy Exchange",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Member community, mentorship and creative collaboration",
+      "primary_learning_philosophy": "Learn by collaborating",
+      "activities": [
+        "mentorship",
+        "collaboration",
+        "showcases",
+        "recognition",
+        "networking"
+      ],
+      "product_specific_kpis": [
+        "meaningful collaborations",
+        "member outcomes",
+        "trust"
+      ],
+      "safety_and_governance_constraints": [
+        "Member privacy",
+        "moderation",
+        "clear membership entitlements"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoslots",
+      "display_name": "LINGOslots",
+      "feature_identity": "The Play & Pattern Studio",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Virtual-credit casual entertainment and game mechanics",
+      "primary_learning_philosophy": "Learn by exploring",
+      "activities": [
+        "virtual-credit play",
+        "pattern challenges",
+        "probability education",
+        "game-design demonstrations"
+      ],
+      "product_specific_kpis": [
+        "rules comprehension",
+        "session quality",
+        "fairness tests"
+      ],
+      "safety_and_governance_constraints": [
+        "No real-money gambling",
+        "no cashout",
+        "no prize redemption"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingovoice",
+      "display_name": "LINGOvoice",
+      "feature_identity": "The Voice & Expression Studio",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Voice, narration and accessible audio interaction",
+      "primary_learning_philosophy": "Learn by expressing",
+      "activities": [
+        "speech practice",
+        "narration",
+        "voice controls",
+        "storytelling",
+        "audio creation"
+      ],
+      "product_specific_kpis": [
+        "task success",
+        "caption/transcript quality",
+        "accessibility"
+      ],
+      "safety_and_governance_constraints": [
+        "Voice consent",
+        "biometric minimization",
+        "accessible alternatives"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingolibrary",
+      "display_name": "LINGOlibrary",
+      "feature_identity": "The Knowledge Explorer",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Reading, research and knowledge discovery",
+      "primary_learning_philosophy": "Learn by reading",
+      "activities": [
+        "reading paths",
+        "research challenges",
+        "collections",
+        "knowledge journals",
+        "recommendations"
+      ],
+      "product_specific_kpis": [
+        "reading progress",
+        "source quality",
+        "comprehension"
+      ],
+      "safety_and_governance_constraints": [
+        "Copyright",
+        "citation",
+        "age and accessibility controls"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "jersey-shore-the-undead",
+      "display_name": "Jersey Shore: The Undead",
+      "feature_identity": "The Survival Story Engine",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Branching narrative and survival-world exploration",
+      "primary_learning_philosophy": "Learn by storytelling",
+      "activities": [
+        "branching narratives",
+        "survival decisions",
+        "mysteries",
+        "character development",
+        "world-building"
+      ],
+      "product_specific_kpis": [
+        "narrative completion",
+        "choice diversity",
+        "story coherence"
+      ],
+      "safety_and_governance_constraints": [
+        "Content ratings",
+        "violence boundaries",
+        "moderation",
+        "IP rights"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "kottonscode-childrens-book-audio",
+      "display_name": "KottonsCode Children's Book & Audio",
+      "feature_identity": "The Storytime Adventure",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Children's literacy and family story experiences",
+      "primary_learning_philosophy": "Learn by listening and reading",
+      "activities": [
+        "read-alongs",
+        "listening comprehension",
+        "interactive characters",
+        "vocabulary",
+        "storytelling"
+      ],
+      "product_specific_kpis": [
+        "age-appropriate comprehension",
+        "reading engagement",
+        "guardian feedback"
+      ],
+      "safety_and_governance_constraints": [
+        "Child privacy",
+        "guardian controls",
+        "no public child accounts before review"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingomedia",
+      "display_name": "LINGOmedia",
+      "feature_identity": "The Media Creator Exchange",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Content creation and creator development",
+      "primary_learning_philosophy": "Learn by publishing",
+      "activities": [
+        "production tutorials",
+        "editorial challenges",
+        "portfolios",
+        "audience feedback",
+        "analytics"
+      ],
+      "product_specific_kpis": [
+        "production quality",
+        "publishing completion",
+        "creator skill growth"
+      ],
+      "safety_and_governance_constraints": [
+        "Creator rights",
+        "consent",
+        "moderation",
+        "platform policy"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingosupport",
+      "display_name": "LINGOsupport",
+      "feature_identity": "The Resolution Coach",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Customer support and self-service problem solving",
+      "primary_learning_philosophy": "Learn by resolving",
+      "activities": [
+        "guided troubleshooting",
+        "knowledge building",
+        "service feedback",
+        "support journeys"
+      ],
+      "product_specific_kpis": [
+        "first-contact resolution",
+        "correct routing",
+        "customer effort"
+      ],
+      "safety_and_governance_constraints": [
+        "Privacy",
+        "escalation",
+        "never fabricate resolution"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-rise",
+      "display_name": "LINGO Rise",
+      "feature_identity": "The Brand Growth Observatory",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Brand growth and marketing operations",
+      "primary_learning_philosophy": "Learn by experimenting",
+      "activities": [
+        "campaign experiments",
+        "brand exercises",
+        "content planning",
+        "performance comparisons",
+        "simulations"
+      ],
+      "product_specific_kpis": [
+        "campaign learning",
+        "attribution quality",
+        "cost awareness"
+      ],
+      "safety_and_governance_constraints": [
+        "Consent",
+        "ad policy",
+        "budget approval",
+        "no unapproved campaign launch"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-liquidators",
+      "display_name": "LINGO LIQUIDATORS",
+      "feature_identity": "The Agent Training & Simulation Floor",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Role-specific agent capability development",
+      "primary_learning_philosophy": "Learn by simulating",
+      "activities": [
+        "role simulations",
+        "task assessments",
+        "scenario testing",
+        "performance reviews",
+        "permission training"
+      ],
+      "product_specific_kpis": [
+        "task accuracy",
+        "policy adherence",
+        "recovery rate"
+      ],
+      "safety_and_governance_constraints": [
+        "Least privilege",
+        "no self-approval",
+        "no autonomous protected actions"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "spades-is-my-lingo",
+      "display_name": "Spades Is My Lingo",
+      "feature_identity": "The Spades Strategy School",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Rules-correct Spades strategy and partnership play",
+      "primary_learning_philosophy": "Learn by practicing",
+      "activities": [
+        "guided play",
+        "bidding practice",
+        "partner strategy",
+        "hand analysis",
+        "tournaments"
+      ],
+      "product_specific_kpis": [
+        "rules accuracy",
+        "strategy progression",
+        "match integrity"
+      ],
+      "safety_and_governance_constraints": [
+        "Correct rules",
+        "server-authoritative multiplayer",
+        "no wagering"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "azora",
+      "display_name": "AZORA",
+      "feature_identity": "The Imagination & Life Skills Journey",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Ages 8–12 animated musical dramedy and co-viewing",
+      "primary_learning_philosophy": "Learn through musical storytelling",
+      "activities": [
+        "interactive musical stories",
+        "emotional expression",
+        "friendship scenarios",
+        "creativity",
+        "family activities"
+      ],
+      "product_specific_kpis": [
+        "age-appropriate comprehension",
+        "creative participation",
+        "caregiver feedback"
+      ],
+      "safety_and_governance_constraints": [
+        "Child safety",
+        "guardian controls",
+        "age-appropriate content",
+        "privacy"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-studios",
+      "display_name": "LINGO Studios",
+      "feature_identity": "The Production Playground",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Creative production and project-based learning",
+      "primary_learning_philosophy": "Learn by producing",
+      "activities": [
+        "script development",
+        "storyboarding",
+        "production exercises",
+        "editing",
+        "collaboration"
+      ],
+      "product_specific_kpis": [
+        "project completion",
+        "craft quality",
+        "collaboration"
+      ],
+      "safety_and_governance_constraints": [
+        "Asset provenance",
+        "permissions",
+        "version control"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoacademy",
+      "display_name": "LINGOacademy",
+      "feature_identity": "The Personal Learning Pathway",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Structured, adaptive learning and practical skills",
+      "primary_learning_philosophy": "Learn by mastering",
+      "activities": [
+        "adaptive lessons",
+        "projects",
+        "assessments",
+        "practical exercises",
+        "portfolios"
+      ],
+      "product_specific_kpis": [
+        "demonstrated mastery",
+        "retention",
+        "learner progress"
+      ],
+      "safety_and_governance_constraints": [
+        "Credential truth",
+        "accessibility",
+        "age and privacy safeguards"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "doughboys-oasis",
+      "display_name": "Doughboys Oasis",
+      "feature_identity": "The Culinary Creation Lab",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Culinary creativity and food preparation learning",
+      "primary_learning_philosophy": "Learn by cooking and simulating",
+      "activities": [
+        "recipe discovery",
+        "baking simulations",
+        "ingredient experiments",
+        "kitchen math",
+        "bakery management"
+      ],
+      "product_specific_kpis": [
+        "recipe success",
+        "measurement accuracy",
+        "skill progression"
+      ],
+      "safety_and_governance_constraints": [
+        "Food safety",
+        "allergen disclosures",
+        "no unsafe real-world instructions"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "kottonscode",
+      "display_name": "KottonsCode",
+      "feature_identity": "The Code & Create Workshop",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Age-appropriate coding and digital invention",
+      "primary_learning_philosophy": "Learn by building",
+      "activities": [
+        "coding puzzles",
+        "logic",
+        "beginner projects",
+        "interactive stories",
+        "digital invention"
+      ],
+      "product_specific_kpis": [
+        "working projects",
+        "debugging progress",
+        "concept mastery"
+      ],
+      "safety_and_governance_constraints": [
+        "Child privacy where applicable",
+        "safe code sandbox",
+        "age-appropriate content"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-coins-universal-legacy-wallet",
+      "display_name": "Lingo Coins / Universal Legacy Wallet",
+      "feature_identity": "The Value & Rewards Explorer",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Financial literacy and transparent rewards education",
+      "primary_learning_philosophy": "Learn by simulating",
+      "activities": [
+        "reward education",
+        "transaction simulations",
+        "budgeting",
+        "loyalty journeys",
+        "balance explanations"
+      ],
+      "product_specific_kpis": [
+        "ledger comprehension",
+        "budgeting skill",
+        "reconciliation accuracy"
+      ],
+      "safety_and_governance_constraints": [
+        "Separate virtual, promotional and financial ledgers",
+        "no client balance writes"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "loyalty-lane-apparel",
+      "display_name": "Loyalty Lane Apparel",
+      "feature_identity": "The Streetwear Design Lab",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Streetwear design and apparel customization",
+      "primary_learning_philosophy": "Learn by designing",
+      "activities": [
+        "apparel creation",
+        "graphic design",
+        "collection building",
+        "customization",
+        "showcases"
+      ],
+      "product_specific_kpis": [
+        "design completion",
+        "catalog accuracy",
+        "customer satisfaction"
+      ],
+      "safety_and_governance_constraints": [
+        "Product rights",
+        "accurate pricing/stock",
+        "returns and fulfillment truth"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-city-legacy-legends",
+      "display_name": "Lingo City / Legacy Legends",
+      "feature_identity": "The City Builder & Legacy Quest",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "City-building, civic problem solving and heritage",
+      "primary_learning_philosophy": "Learn by building communities",
+      "activities": [
+        "community simulations",
+        "character creation",
+        "civic challenges",
+        "neighborhood projects",
+        "heritage"
+      ],
+      "product_specific_kpis": [
+        "project completion",
+        "systems understanding",
+        "community participation"
+      ],
+      "safety_and_governance_constraints": [
+        "Civic accuracy",
+        "moderation",
+        "no false claims of public-service authority"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-enterprise",
+      "display_name": "LINGO Enterprise",
+      "feature_identity": "The Enterprise Intelligence Observatory",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Enterprise operations and decision support",
+      "primary_learning_philosophy": "Learn by operating and analyzing",
+      "activities": [
+        "business simulations",
+        "operational analytics",
+        "workflow optimization",
+        "governance",
+        "management training"
+      ],
+      "product_specific_kpis": [
+        "decision quality",
+        "process efficiency",
+        "control adherence"
+      ],
+      "safety_and_governance_constraints": [
+        "Read-only first",
+        "SAAAE",
+        "segregation of duties",
+        "approval gates"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-nexus",
+      "display_name": "LINGO Nexus",
+      "feature_identity": "The Connection Intelligence Grid",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Integration, API and system architecture",
+      "primary_learning_philosophy": "Learn by integrating",
+      "activities": [
+        "integration discovery",
+        "API simulations",
+        "dependency maps",
+        "workflow experiments",
+        "health monitoring"
+      ],
+      "product_specific_kpis": [
+        "contract-test coverage",
+        "integration reliability",
+        "dependency accuracy"
+      ],
+      "safety_and_governance_constraints": [
+        "Exact-scope authorization",
+        "versioned contracts",
+        "no secrets in clients"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "loyalty-lane-cycle",
+      "display_name": "Loyalty Lane Cycle",
+      "feature_identity": "The Circular Living Experience",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Laundry care, circular living and member services",
+      "primary_learning_philosophy": "Learn by caring and tracking",
+      "activities": [
+        "garment-care education",
+        "cycle tracking",
+        "service discovery",
+        "sustainability",
+        "rewards"
+      ],
+      "product_specific_kpis": [
+        "service accuracy",
+        "cycle completion",
+        "care knowledge"
+      ],
+      "safety_and_governance_constraints": [
+        "Verified operator/site data",
+        "funded rewards",
+        "no unapproved machine control"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingoworld",
+      "display_name": "LINGOworld",
+      "feature_identity": "The World Discovery Passport",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Cross-world discovery and cultural exploration",
+      "primary_learning_philosophy": "Learn by exploring cultures",
+      "activities": [
+        "destination discovery",
+        "cultural learning",
+        "experiences",
+        "educational journeys",
+        "cross-product quests"
+      ],
+      "product_specific_kpis": [
+        "discovery completion",
+        "cultural learning",
+        "cross-product consent"
+      ],
+      "safety_and_governance_constraints": [
+        "Respectful representation",
+        "location/privacy",
+        "product-specific boundaries"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "asklingo-lingoai",
+      "display_name": "askLINGO / LINGOai",
+      "feature_identity": "The Intelligence Discovery Engine",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Governed AI assistance and bounded agent execution",
+      "primary_learning_philosophy": "Learn by researching and reasoning",
+      "activities": [
+        "multi-step reasoning",
+        "knowledge exploration",
+        "research",
+        "agent collaboration",
+        "self-evaluation"
+      ],
+      "product_specific_kpis": [
+        "grounded accuracy",
+        "citation fidelity",
+        "policy adherence"
+      ],
+      "safety_and_governance_constraints": [
+        "Provider calls and tools disabled until staging/security acceptance",
+        "default deny"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-id",
+      "display_name": "LINGO ID",
+      "feature_identity": "The Identity & Personalization Passport",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Portfolio identity, privacy and user-controlled personalization",
+      "primary_learning_philosophy": "Learn by managing identity and preferences",
+      "activities": [
+        "learning preferences",
+        "accessible profiles",
+        "progress portability",
+        "consent-managed recommendations"
+      ],
+      "product_specific_kpis": [
+        "consent comprehension",
+        "account recovery",
+        "cross-product isolation"
+      ],
+      "safety_and_governance_constraints": [
+        "Identity security",
+        "consent",
+        "data minimization",
+        "no client-trusted roles"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-booking",
+      "display_name": "LINGObooking",
+      "feature_identity": "The Experience Planner",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Event, booking and experience preparation",
+      "primary_learning_philosophy": "Learn by planning",
+      "activities": [
+        "itinerary creation",
+        "event discovery",
+        "comparison",
+        "booking preparation",
+        "scheduling"
+      ],
+      "product_specific_kpis": [
+        "planning accuracy",
+        "booking handoff success",
+        "user satisfaction"
+      ],
+      "safety_and_governance_constraints": [
+        "No booking claims without provider confirmation",
+        "fees and cancellation transparency"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "lingo-travel",
+      "display_name": "LINGOtravel",
+      "feature_identity": "The Cultural Explorer",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Travel literacy, language and cultural preparation",
+      "primary_learning_philosophy": "Learn by traveling and discovering",
+      "activities": [
+        "destination discovery",
+        "travel literacy",
+        "language",
+        "etiquette",
+        "itinerary challenges"
+      ],
+      "product_specific_kpis": [
+        "itinerary quality",
+        "cultural knowledge",
+        "travel readiness"
+      ],
+      "safety_and_governance_constraints": [
+        "Provider/agency boundaries",
+        "current travel facts",
+        "user consent"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    },
+    {
+      "product_id": "thats-my-lingo",
+      "display_name": "THAT'S MY LINGO",
+      "feature_identity": "The LINGO Game Evolution Studio",
+      "identity_status": "PENDING_CANONICAL_RECONCILIATION",
+      "lifecycle_status": "CONCEPT",
+      "purpose": "Flagship interactive gaming and entertainment",
+      "primary_learning_philosophy": "Learn by playing and creating",
+      "activities": [
+        "personalized coaching",
+        "custom challenges",
+        "vocabulary/reaction",
+        "strategy analysis",
+        "game-mode creation"
+      ],
+      "product_specific_kpis": [
+        "skill progression",
+        "fairness",
+        "retention",
+        "challenge quality"
+      ],
+      "safety_and_governance_constraints": [
+        "Virtual-credit demo only",
+        "no wagering/cashout/prize redemption",
+        "server-side authority before persistence"
+      ],
+      "feature_status": "PROPOSED_NOT_IMPLEMENTED",
+      "implementation_evidence": [],
+      "acceptance_evidence": [],
+      "owner_role": "UNASSIGNED",
+      "repository": "UNVERIFIED",
+      "runtime": "UNVERIFIED",
+      "dependencies": []
+    }
+  ]
+}
