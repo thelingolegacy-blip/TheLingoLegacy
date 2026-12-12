@@ -11,7 +11,7 @@ An original LINGO LEGACY word-puzzle / reel-interface prototype for digital devi
 
 ## Run locally
 
-Open `index.html` in a modern browser. The prototype uses native browser modules and has no package installation or network dependency.
+From this directory, start a local static server with `python3 -m http.server 4173`, then open `http://localhost:4173`. Native browser modules may be blocked when the page is opened directly using a `file://` URL. The prototype has no package installation or external network dependency.
 
 Run the engine tests from the repository root:
 
