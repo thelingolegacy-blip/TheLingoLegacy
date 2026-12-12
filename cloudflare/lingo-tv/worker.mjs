@@ -1,0 +1,212 @@
+/**
+ * LINGO TV + AITV Community Hub staging API candidate.
+ * Fail-closed: no production routes, payment activation, public media URLs,
+ * or auto-publication. Requires verified identity/moderation service bindings.
+ */
+const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+const ALLOWED_VIDEO_TYPES = new Set(['video/mp4', 'video/webm']);
+
+function response(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
+  });
+}
+function fail(code, status, message) { return response({ ok: false, code, error: message }, status); }
+function jsonRequest(request) {
+  return request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() === 'application/json';
+}
+async function readJson(request, maxBytes = 16_384) {
+  if (!jsonRequest(request)) return { error: fail('UNSUPPORTED_MEDIA_TYPE', 415, 'Use application/json.') };
+  const length = Number(request.headers.get('content-length') || 0);
+  if (length > maxBytes) return { error: fail('BODY_TOO_LARGE', 413, 'Request body exceeds the allowed size.') };
+  const raw = await request.arrayBuffer();
+  if (raw.byteLength > maxBytes) return { error: fail('BODY_TOO_LARGE', 413, 'Request body exceeds the allowed size.') };
+  try {
+    const value = JSON.parse(new TextDecoder().decode(raw));
+    if (!value || Array.isArray(value) || typeof value !== 'object') throw new Error('object required');
+    return { value };
+  } catch { return { error: fail('INVALID_JSON', 400, 'A JSON object is required.') }; }
+}
+function isMp4(bytes) {
+  return bytes.length >= 12 && String.fromCharCode(...bytes.slice(4, 8)) === 'ftyp';
+}
+function isWebm(bytes) {
+  return bytes.length >= 4 && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
+}
+export function detectVideoType(bytes) {
+  if (!(bytes instanceof Uint8Array)) return null;
+  if (isMp4(bytes)) return 'video/mp4';
+  if (isWebm(bytes)) return 'video/webm';
+  return null;
+}
+export function normalizeTitle(value) {
+  return String(value ?? '').normalize('NFKC').trim().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 120);
+}
+async function resolveActor(request, env, requiredScope) {
+  if (!env.IDENTITY_GATE || typeof env.IDENTITY_GATE.fetch !== 'function') return { error: fail('IDENTITY_UNAVAILABLE', 503, 'Identity verification is not configured.') };
+  const auth = request.headers.get('authorization');
+  if (!auth) return { error: fail('AUTH_REQUIRED', 401, 'Sign-in is required.') };
+  let result;
+  try {
+    result = await env.IDENTITY_GATE.fetch('https://identity.internal/v1/resolve', {
+      method: 'POST',
+      headers: { authorization: auth, 'content-type': 'application/json' },
+      body: JSON.stringify({ audience: 'lingo-tv-staging', requiredScope }),
+    });
+  } catch { return { error: fail('IDENTITY_UNAVAILABLE', 503, 'Identity verification failed closed.') }; }
+  if (!result.ok) return { error: fail('AUTH_DENIED', 401, 'Identity could not be verified.') };
+  let actor;
+  try { actor = await result.json(); } catch { return { error: fail('AUTH_DENIED', 401, 'Identity response was invalid.') }; }
+  if (!actor || typeof actor.principalId !== 'string' || actor.status !== 'active' ||
+      !Array.isArray(actor.scopes) || !actor.scopes.includes(requiredScope)) {
+    return { error: fail('AUTH_DENIED', 403, 'The verified identity lacks the required permission.') };
+  }
+  return { actor };
+}
+async function recordAudit(env, actorId, type, resourceType, resourceId, decision, correlationId, details = {}) {
+  await env.DB.prepare(`INSERT INTO lingo_tv_audit_events
+    (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+    .bind(crypto.randomUUID(), actorId ?? null, type, resourceType, resourceId, decision, correlationId, JSON.stringify(details)).run();
+}
+function requireStaging(env) {
+  return env.DEPLOYMENT_ENV === 'staging' && env.TV_NETWORK_ENABLED === 'true' && env.EMERGENCY_LOCK !== 'true';
+}
+async function upload(request, env) {
+  const auth = await resolveActor(request, env, 'tv:upload');
+  if (auth.error) return auth.error;
+  if (!env.DB || !env.MEDIA_BUCKET) return fail('STORAGE_UNAVAILABLE', 503, 'Staging database and quarantine storage are required.');
+  const declaredType = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (!ALLOWED_VIDEO_TYPES.has(declaredType)) return fail('UNSUPPORTED_MEDIA_TYPE', 415, 'Only MP4 and WebM video uploads are accepted.');
+  const declaredLength = Number(request.headers.get('content-length') || 0);
+  if (declaredLength > MAX_UPLOAD_BYTES) return fail('UPLOAD_TOO_LARGE', 413, 'Maximum upload size is 25 MiB.');
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  if (!bytes.length || bytes.length > MAX_UPLOAD_BYTES) return fail('UPLOAD_TOO_LARGE', 413, 'Upload is empty or exceeds 25 MiB.');
+  const detectedType = detectVideoType(bytes);
+  if (detectedType !== declaredType) return fail('MEDIA_TYPE_MISMATCH', 415, 'File signature does not match the declared video type.');
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const sha256 = [...new Uint8Array(digest)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const assetId = crypto.randomUUID();
+  const objectKey = `quarantine/${auth.actor.principalId}/${assetId}`;
+  await env.MEDIA_BUCKET.put(objectKey, bytes, {
+    httpMetadata: { contentType: detectedType, cacheControl: 'private, no-store' },
+    customMetadata: { assetId, ownerPrincipalId: auth.actor.principalId, sha256, moderationStatus: 'QUARANTINED' },
+  });
+  try {
+    await env.DB.prepare(`INSERT INTO media_assets
+      (asset_id, owner_principal_id, r2_object_key, sha256, media_type, byte_length, moderation_status, c2pa_status, rights_status)
+      VALUES (?, ?, ?, ?, ?, ?, 'QUARANTINED', 'UNVERIFIED', 'UNVERIFIED')`)
+      .bind(assetId, auth.actor.principalId, objectKey, sha256, detectedType, bytes.length).run();
+  } catch (error) {
+    await env.MEDIA_BUCKET.delete(objectKey).catch(() => {});
+    throw error;
+  }
+  const correlationId = crypto.randomUUID();
+  await recordAudit(env, auth.actor.principalId, 'MEDIA_UPLOADED', 'media_asset', assetId, 'PENDING', correlationId, { bytes: bytes.length, mediaType: detectedType, sha256 });
+  return response({ ok: true, asset_id: assetId, status: 'QUARANTINED', c2pa_status: 'UNVERIFIED', next_step: 'MODERATION_AND_RIGHTS_REVIEW_REQUIRED' }, 201);
+}
+async function submit(request, env) {
+  const auth = await resolveActor(request, env, 'tv:submit');
+  if (auth.error) return auth.error;
+  const parsed = await readJson(request);
+  if (parsed.error) return parsed.error;
+  const { asset_id: assetId, channel_id: channelId } = parsed.value;
+  const title = normalizeTitle(parsed.value.title);
+  const description = String(parsed.value.description ?? '').trim().slice(0, 2000);
+  if (typeof assetId !== 'string' || typeof channelId !== 'string' || !title) return fail('INVALID_SUBMISSION', 400, 'asset_id, channel_id, and title are required.');
+  const asset = await env.DB.prepare('SELECT asset_id, owner_principal_id, moderation_status FROM media_assets WHERE asset_id = ?').bind(assetId).first();
+  if (!asset || asset.owner_principal_id !== auth.actor.principalId) return fail('ASSET_NOT_FOUND', 404, 'The asset was not found for this account.');
+  if (asset.moderation_status !== 'QUARANTINED') return fail('ASSET_NOT_ELIGIBLE', 409, 'Only quarantined uploads can enter review.');
+  const channel = await env.DB.prepare('SELECT channel_id FROM tv_channels WHERE channel_id = ? AND lifecycle_status IN (\'PLANNED\',\'READY\')').bind(channelId).first();
+  if (!channel) return fail('CHANNEL_UNAVAILABLE', 404, 'The requested channel is not available for submissions.');
+  const submissionId = crypto.randomUUID();
+  const postId = crypto.randomUUID();
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO tv_submissions (submission_id, asset_id, channel_id, creator_principal_id, title, description)
+      VALUES (?, ?, ?, ?, ?, ?)`).bind(submissionId, assetId, channelId, auth.actor.principalId, title, description),
+    env.DB.prepare(`INSERT INTO community_hub_posts (post_id, submission_id, creator_principal_id, moderation_status)
+      VALUES (?, ?, ?, 'PENDING_REVIEW')`).bind(postId, submissionId, auth.actor.principalId),
+    env.DB.prepare(`UPDATE media_assets SET moderation_status = 'PENDING_REVIEW' WHERE asset_id = ? AND owner_principal_id = ? AND moderation_status = 'QUARANTINED'`)
+      .bind(assetId, auth.actor.principalId),
+  ]);
+  await recordAudit(env, auth.actor.principalId, 'SUBMISSION_CREATED', 'tv_submission', submissionId, 'PENDING', crypto.randomUUID(), { postId, channelId });
+  return response({ ok: true, submission_id: submissionId, post_id: postId, status: 'PENDING_REVIEW' }, 201);
+}
+async function feed(env) {
+  const { results } = await env.DB.prepare(`SELECT h.post_id, h.upvotes, h.featured_rank, s.title, s.channel_id,
+      s.creator_principal_id, a.asset_id, a.media_type
+    FROM community_hub_posts h
+    JOIN tv_submissions s ON s.submission_id = h.submission_id
+    JOIN media_assets a ON a.asset_id = s.asset_id
+    WHERE h.moderation_status = 'APPROVED'
+      AND s.submission_status IN ('APPROVED','ACTIVE')
+      AND a.moderation_status = 'APPROVED'
+      AND a.rights_status = 'APPROVED'
+    ORDER BY h.featured_rank DESC, h.upvotes DESC, h.updated_at DESC
+    LIMIT 25`).all();
+  return response({ ok: true, trending: results ?? [] });
+}
+async function nextSegment(request, env) {
+  const channelId = new URL(request.url).searchParams.get('channel') || 'ch-indie-rotation';
+  if (!/^[a-z0-9-]{3,64}$/.test(channelId)) return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
+  if (!env.BROADCAST_COORDINATOR) return fail('SCHEDULER_UNAVAILABLE', 503, 'Broadcast scheduler is not configured.');
+  const id = env.BROADCAST_COORDINATOR.idFromName(channelId);
+  return env.BROADCAST_COORDINATOR.get(id).fetch('https://broadcast.internal/claim', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ channelId }),
+  });
+}
+async function handle(request, env) {
+  if (!requireStaging(env)) return fail('TV_NETWORK_LOCKED', 423, 'LINGO TV staging API is disabled or locked.');
+  const path = new URL(request.url).pathname;
+  if (request.method === 'GET' && path === '/api/tv/channels') {
+    const { results } = await env.DB.prepare('SELECT channel_id, slug, title, genre, lifecycle_status FROM tv_channels ORDER BY title').all();
+    return response({ ok: true, channels: results ?? [] });
+  }
+  if (request.method === 'GET' && path === '/api/tv/next-segment') return nextSegment(request, env);
+  if (request.method === 'POST' && path === '/api/tv/uploads') return upload(request, env);
+  if (request.method === 'POST' && path === '/api/tv/submissions') return submit(request, env);
+  if (request.method === 'GET' && path === '/api/hub/feed') return feed(env);
+  if (request.method === 'POST' && path === '/api/hub/boost') return fail('BOOST_LEDGER_NOT_CONFIGURED', 503, 'Boosting is disabled until the authoritative LINGO virtual-credit ledger is connected.');
+  if (request.method === 'POST' && path === '/api/webhooks/stripe') return fail('PAYMENTS_DISABLED', 410, 'Paid rotation and sponsored advertising are not enabled.');
+  return fail('NOT_FOUND', 404, 'Route not found.');
+}
+export class BroadcastCoordinator {
+  constructor(state, env) { this.state = state; this.env = env; }
+  async fetch(request) {
+    if (request.method !== 'POST' || new URL(request.url).pathname !== '/claim') return fail('NOT_FOUND', 404, 'Route not found.');
+    if (!requireStaging(this.env)) return fail('TV_NETWORK_LOCKED', 423, 'Broadcast scheduler is locked.');
+    const body = await readJson(request, 2048);
+    if (body.error) return body.error;
+    const channelId = body.value.channelId;
+    if (typeof channelId !== 'string' || !/^[a-z0-9-]{3,64}$/.test(channelId)) return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
+    return this.state.storage.transaction(async (txn) => {
+      const leaseKey = `lease:${channelId}`;
+      const current = await txn.get(leaseKey);
+      const now = Date.now();
+      if (current && current.expiresAt > now) return fail('CHANNEL_BUSY', 409, 'A segment is already reserved for this channel.');
+      const candidate = await this.env.DB.prepare(`SELECT q.submission_id, q.channel_id, s.title, a.asset_id, a.media_type
+        FROM rotation_queue q
+        JOIN tv_submissions s ON s.submission_id = q.submission_id
+        JOIN media_assets a ON a.asset_id = s.asset_id
+        WHERE q.channel_id = ? AND q.status = 'ACTIVE' AND q.plays_remaining > 0
+          AND s.submission_status = 'ACTIVE' AND a.moderation_status = 'APPROVED' AND a.rights_status = 'APPROVED'
+        ORDER BY q.rotation_weight DESC, COALESCE(q.last_played_at, 0) ASC, q.submission_id ASC LIMIT 1`).bind(channelId).first();
+      if (!candidate) return fail('NO_APPROVED_CONTENT', 404, 'No approved broadcast content is currently available.');
+      const claimId = crypto.randomUUID();
+      const expiresAt = now + 90_000;
+      await this.env.DB.prepare(`INSERT INTO broadcast_claims (claim_id, channel_id, submission_id, status, expires_at)
+        VALUES (?, ?, ?, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, Math.floor(expiresAt / 1000)).run();
+      await txn.put(leaseKey, { claimId, expiresAt });
+      return response({ ok: true, claim_id: claimId, channel_id: channelId, asset_id: candidate.asset_id,
+        title: candidate.title, media_type: candidate.media_type, playback_url: null,
+        playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
+    });
+  }
+}
+export default {
+  async fetch(request, env) {
+    try { return await handle(request, env); }
+    catch { return fail('INTERNAL_ERROR', 500, 'The staging API could not complete the request.'); }
+  },
+};
