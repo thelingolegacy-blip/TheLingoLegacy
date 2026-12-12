@@ -2,7 +2,7 @@ name: Worker Route Security
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    paths: ["worker.js", "cloudflare/security/**", "scripts/test-worker-route-security.mjs", ".github/workflows/worker-route-security.yml"]
+    paths: ["worker.js", "cloudflare/security/**", "scripts/test-worker-route-security.mjs", "scripts/tests/worker-g05-mutation-lock.test.mjs", "scripts/tests/worker-rate-limit.test.mjs", ".github/workflows/worker-route-security.yml"]
 permissions:
   contents: read
 jobs:
@@ -32,5 +32,5 @@ jobs:
           set -euo pipefail
           node --experimental-default-type=module --check worker.js
           node --check cloudflare/security/restricted-public-paths.mjs
-      - name: Test restricted route policy and Worker asset boundary
-        run: node --experimental-default-type=module --test scripts/test-worker-route-security.mjs
+      - name: Test Worker route policy, G05 mutation lock, and rate limiting
+        run: node --experimental-default-type=module --test scripts/test-worker-route-security.mjs scripts/tests/worker-g05-mutation-lock.test.mjs scripts/tests/worker-rate-limit.test.mjs
