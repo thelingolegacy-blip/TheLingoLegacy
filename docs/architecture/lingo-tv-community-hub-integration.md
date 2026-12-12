@@ -18,7 +18,7 @@ The accepted repository decision in `docs/architecture/ADR-003-FIREBASE-AUTH-SUP
 - Supabase PostgreSQL is the authoritative relational application database for channels, schedules, creator submissions, votes, moderation, and audit records once its database access, schema, RLS, backups, and restore posture are verified.
 - The current Supabase management API reports ACTIVE_HEALTHY (PostgreSQL 17.6.1, us-west-2), but direct table/migration/extension inspection timed out and the project issue checks reported security, performance, and health checks unavailable with a hibernation notice. Therefore no Supabase writes, schema changes, or backend activation are accepted by this PR.
 - D1 is not a competing primary database. A D1 cache/projection or operational index requires a separate bounded decision, a documented one-way synchronization direction, and reconciliation/rebuild controls. No dual-primary writes.
-- `src/auth/firebase-id-token.mjs` is an existing candidate verifier and explicitly provides identity verification only. Every Worker endpoint must follow verified identity with SAAAE authorization and entitlement checks.
+- `src/auth/firebase-id-token.mjs` is an existing candidate verifier and explicitly provides identity verification only. Nine focused tests now exercise its signature and core claim checks. It is not yet integrated into the TV/Hub Worker; revocation/account-state checks and SAAAE authorization are not implemented by this client PR. Every Worker endpoint must follow verified identity with SAAAE authorization and entitlement checks.
 - The ADR records that Supabase's Firebase third-party-auth integration requires an approved custom-claim path for `role: 'authenticated'`; ordinary Firebase ID tokens must not be assumed to satisfy Supabase RLS automatically. Verify the selected token exchange/claim design and supported plan before enabling data access. Never expose Supabase service-role credentials to Flutter.
 
 ## Toolchain baseline
@@ -40,6 +40,7 @@ The client deliberately requires an explicit `LINGO_API_BASE_URL` build define. 
 - `test/lingo_tv_models_test.dart` — model contract tests.
 - `test/lingo_api_client_test.dart` — API transport, response bounds, auth header, redirect, and idempotency tests.
 - `test/lingo_bus_client_test.dart` — LingoBus frame and event validation tests.
+- `src/auth/firebase-id-token.test.mjs` — nine Node tests for Firebase token signature and claim validation; an isolated local Node run passed 9/9. This does not establish Worker integration, token revocation, or full CI acceptance.
 
 ## Required staging API
 
