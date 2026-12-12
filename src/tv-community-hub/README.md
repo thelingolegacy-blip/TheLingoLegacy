@@ -5,7 +5,7 @@ This module is an isolated, dependency-injected Worker handler. It is **not wire
 server contract testable without provisioning resources or changing the production
 runtime.
 
-## Required adapters
+## Required core adapters
 
 - `verifyIdentity(token, firebaseProjectId)`: verifies Firebase signature, issuer,
   audience, expiry, subject, and environment.
@@ -14,8 +14,11 @@ runtime.
 - `authorize({ uid, permission, resourceId })`: SAAAE/LINGO ID authorization and
   server-side membership entitlements.
 - `isMutationAuthorized()`: reads the authoritative server-side G05/HUMAN_AUTHORIZE
-  gate; never derive it from request headers or client claims.
-- `rateLimit({ uid, ip, action })`: shared rate limiter; fail closed on service error.
+  gate; never derive it from request headers or client claims. Required for mutations.
+
+## Route-specific adapters
+
+- `rateLimit({ uid, ip, action })`: shared rate limiter; required for vote and ticket issuance, and fail closed on service error.
 - `repository.getNextSegment({ channelId, uid })` and
   `repository.getCommunityFeed({ uid })`: read-only Supabase-backed adapters with
   published/approved visibility filters and RLS.
@@ -25,8 +28,7 @@ runtime.
 - `issueRealtimeTicket({ uid, environment, audience, origin, scopes, ttlSeconds })`:
   atomic, opaque, single-use ticket issuance bound to identity and approved origin.
 
-Missing dependencies, failed account-state checks, failed authorization, rate-limit
-errors, and unavailable persistence all fail closed. No client-provided UID, vote
+Missing core identity adapters fail closed for every route. Missing route-specific adapters fail closed only for the route that needs them, so an independently configured read path is not blocked by an unrelated missing mutation adapter. Failed account-state checks, failed authorization, rate-limit errors, and unavailable persistence all fail closed. No client-provided UID, vote
 count, role, entitlement, or moderation state is trusted.
 
 ## Routes
