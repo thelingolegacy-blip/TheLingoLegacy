@@ -48,7 +48,7 @@ function isAlwaysLockedPath(pathname) {
 }
 
 function isMutationRequest(request, url) {
-  const pathname = url.pathname.replace(/\\/+$/, '') || '/';
+  const pathname = url.pathname.replace(/\/+$/, '') || '/';
   if (MUTATION_ROUTE_PREFIXES.some((prefix) => pathMatchesPrefix(pathname, prefix))) {
     return true;
   }
