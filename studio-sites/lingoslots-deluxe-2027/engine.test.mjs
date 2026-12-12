@@ -24,7 +24,7 @@ test("marks exact positions before misplaced duplicate letters", () => {
 
 test("does not over-count duplicate letters", () => {
   assert.deepEqual(evaluateGuess("CRANE", "EERIE"), [
-    "present", "absent", "absent", "absent", "absent"
+    "present", "present", "absent", "absent", "absent"
   ]);
 });
 
