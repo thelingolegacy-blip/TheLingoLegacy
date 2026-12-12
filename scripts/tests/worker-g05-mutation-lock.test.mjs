@@ -56,6 +56,11 @@ const headerOverride = await request('/api/v1/platform/status', {
 });
 assert.equal(headerOverride.status, 423, 'method override headers must be treated as mutations');
 
+const alternateHeaderOverride = await request('/api/v1/platform/status', {
+  headers: { 'x-http-method': 'POST' },
+});
+assert.equal(alternateHeaderOverride.status, 423, 'alternate method override headers must be treated as mutations');
+
 const queryOverride = await request('/api/v1/platform/status?_method=POST');
 assert.equal(queryOverride.status, 423, 'query method overrides must be treated as mutations');
 
