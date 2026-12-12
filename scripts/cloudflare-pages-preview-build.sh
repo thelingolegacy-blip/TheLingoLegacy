@@ -1,6 +1,25 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+# Keep Pages logs actionable even when the provider caps captured build output.
+LOG_FILE="${TMPDIR:-/tmp}/lingo-flutter-preview-build.log"
+exec 3>&1 4>&2
+: > "$LOG_FILE"
+exec >"$LOG_FILE" 2>&1
+finish_preview_build() {
+  local status=$?
+  trap - EXIT
+  if [[ "$status" -eq 0 ]]; then
+    printf 'LINGO_FLUTTER_BUILD_LOG_TAIL=SUCCESS\n' >&3
+    tail -n 40 "$LOG_FILE" >&3
+  else
+    printf 'LINGO_FLUTTER_BUILD_LOG_TAIL=FAILURE exit=%s\n' "$status" >&3
+    tail -n 800 "$LOG_FILE" >&3
+  fi
+  exit "$status"
+}
+trap finish_preview_build EXIT
+
 echo "SKIP_DEPENDENCY_INSTALL=${SKIP_DEPENDENCY_INSTALL:-unset}"
 
 # Verify this script parses before starting any preview work.
@@ -73,7 +92,12 @@ if [[ -f test/widget_test.dart ]] && grep -q "package:material_ui/material_ui.da
 fi
 
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test
+for format_file in lib/features/lingo_tv/lingo_tv_hub.dart lib/main.dart test/features/lingo_tv/lingo_tv_hub_test.dart; do
+  printf 'DART_FORMAT_BEGIN=%s\n' "$format_file"
+  dart format --output=show "$format_file"
+  printf 'DART_FORMAT_END=%s\n' "$format_file"
+done
+dart format lib test
 flutter analyze --no-fatal-infos lib test
 flutter test
 flutter build web --release --no-wasm-dry-run

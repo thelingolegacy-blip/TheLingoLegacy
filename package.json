@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "test": "node --test --test-reporter=tap lingoassister/repair-engine.test.mjs scripts/tests/*.test.mjs src/security/saaae/*.test.mjs src/loyalty/*.test.mjs studio-sites/games/doughboys-oasis-racing/campaign-state.test.js vsm/tests/phase1.test.mjs scripts/test-public-sitemap-guard.mjs scripts/test-flagship-root-portal.mjs scripts/test-launch-verification-status.mjs scripts/test-verify-flutter-firebase.mjs",
+    "test": "node --test --test-reporter=tap lingoassister/repair-engine.test.mjs scripts/tests/*.test.mjs src/security/saaae/*.test.mjs src/loyalty/*.test.mjs studio-sites/games/doughboys-oasis-racing/campaign-state.test.js vsm/tests/phase1.test.mjs scripts/test-public-sitemap-guard.mjs scripts/test-flagship-root-portal.mjs scripts/test-launch-verification-status.mjs scripts/test-verify-flutter-firebase.mjs cloudflare/lingo-tv/*.test.mjs",
     "test:slot": "node --test scripts/tests/server-slot-engine.test.mjs",
     "test:tml-preview": "node --test scripts/tests/tml-preview-engine.test.mjs",
     "test:tml-public-surface": "node --test scripts/tests/tml-public-surface.test.mjs",
@@ -23,7 +23,8 @@
     "lingobundle:doctor:strict": "bash scripts/lingobundle-doctor.sh --strict",
     "lingobundle:init": "bash scripts/lingobundle-init-local.sh",
     "forge:status": "node packages/forge-cli/bin/forge.mjs status",
-    "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02"
+    "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02",
+    "test:tv-network": "node --test cloudflare/lingo-tv/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
