@@ -101,6 +101,10 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
       _loadingTv = true;
       _tvError = null;
     });
+    // Stop the previous channel while a replacement segment is being resolved.
+    // Keep its controller alive until the new segment is ready so a failed fetch
+    // does not destroy the last usable player instance.
+    try { await _player?.pause(); } catch (_) {}
     try {
       final segment = await _api.fetchNextSegment(channelId: _channelId);
       if (segment.playbackUrl != null) {
@@ -373,28 +377,35 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
     );
   }
 
-  Widget _playbackControls() => Row(
-        children: [
-          IconButton(
-            tooltip: _player!.value.isPlaying ? 'Pause' : 'Play',
-            onPressed: () => setState(() {
-              _player!.value.isPlaying ? _player!.pause() : _player!.play();
-            }),
-            icon: Icon(_player!.value.isPlaying ? Icons.pause : Icons.play_arrow,
-                color: _gold),
-          ),
-          IconButton(
-            tooltip: 'Restart',
-            onPressed: () => _player!.seekTo(Duration.zero),
-            icon: const Icon(Icons.replay, color: _muted),
-          ),
-          const Spacer(),
-          Text(
-            _player!.value.isPlaying ? 'PLAYING' : 'PAUSED',
-            style: const TextStyle(
-                color: _gold, fontSize: 11, fontWeight: FontWeight.w900),
-          ),
-        ],
+  Widget _playbackControls() => ValueListenableBuilder<VideoPlayerValue>(
+        valueListenable: _player!,
+        builder: (context, value, _) => Row(
+          children: [
+            IconButton(
+              tooltip: value.isPlaying ? 'Pause' : 'Play',
+              onPressed: () async {
+                if (value.isPlaying) {
+                  await _player!.pause();
+                } else {
+                  await _player!.play();
+                }
+              },
+              icon: Icon(value.isPlaying ? Icons.pause : Icons.play_arrow,
+                  color: _gold),
+            ),
+            IconButton(
+              tooltip: 'Restart',
+              onPressed: () => _player!.seekTo(Duration.zero),
+              icon: const Icon(Icons.replay, color: _muted),
+            ),
+            const Spacer(),
+            Text(
+              value.isPlaying ? 'PLAYING' : 'PAUSED',
+              style: const TextStyle(
+                  color: _gold, fontSize: 11, fontWeight: FontWeight.w900),
+            ),
+          ],
+        ),
       );
 
   Widget _submissionCard(CreatorSubmission item) => Card(
