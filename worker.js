@@ -67,6 +67,8 @@ function isAlwaysLockedPath(pathname) {
 }
 
 function isMutationRequest(request, url) {
+  // OPTIONS is a side-effect-free CORS preflight; the Worker answers it before route dispatch.
+  if (request.method.toUpperCase() === 'OPTIONS') return false;
   const pathname = normalizeSecurityPathname(url.pathname);
   if (pathname === null) return true;
   if (MUTATION_ROUTE_PREFIXES.some((prefix) => pathMatchesPrefix(pathname, prefix))) {
@@ -147,7 +149,7 @@ function corsHeaders(request, env) {
   if (origin && allowedOrigins(env).has(origin.toLowerCase())) {
     headers['access-control-allow-origin'] = origin;
     headers['access-control-allow-methods'] = 'GET,POST,OPTIONS';
-    headers['access-control-allow-headers'] = 'Content-Type, Authorization';
+    headers['access-control-allow-headers'] = 'Content-Type, Authorization, Idempotency-Key';
     headers['access-control-max-age'] = '86400';
     headers['vary'] = 'Origin';
   }
