@@ -12,32 +12,350 @@
     "brand": "THE LINGO LEGACY",
     "tagline": "One Legacy. Many Worlds.",
     "mission": "A place to imagine. A place to let go. A place to remember.",
-    "visual_system": ["Industrial Noir", "Crimson Shadow"],
-    "colors": {"crimson": "#C41E3A", "base": "#09090C", "gold": "#D8B96F"},
+    "visual_system": [
+      "Industrial Noir",
+      "Crimson Shadow"
+    ],
+    "colors": {
+      "crimson": "#C41E3A",
+      "base": "#09090C",
+      "gold": "#D8B96F"
+    },
     "star_glyphs_allowed": false
   },
   "divisions": [
-    {"id":"DIV-01","name":"LINGOlegacy","scope":["master identity","portfolio gateway","shared experience"],"routes":["/","/ecosystem"],"state":"UNVERIFIED"},
-    {"id":"DIV-02","name":"LINGOlane","scope":["Loyalty Lane Apparel","designs","promotions","Laundry-Cycle","Loyalty Lane Cycle"],"routes":["/worlds/loyalty-lane","/stores","/loyalty-cycles"],"state":"UNVERIFIED"},
-    {"id":"DIV-03","name":"LINGOslots","scope":["That's My Lingo","Spades Is My Lingo","Uhno Lingo U-No","Lingo Lions Eruptions","Cashman Lingo Mania"],"routes":["/games","/worlds/thats-my-lingo"],"state":"UNVERIFIED"},
-    {"id":"DIV-04","name":"LINGOarcade","scope":["Tricias Escape","Doughboys Oasis","Crazy Weasols","Silly in Philly","Jersey Shore: The Undead"],"routes":["/games"],"state":"UNVERIFIED"},
-    {"id":"DIV-05","name":"LINGOlibrary","scope":["KottonsCode","The Block I Grew Up On","Say It Again","Dice Shift Hotel","Legacy Legends"],"routes":["/lingoreads"],"state":"UNVERIFIED"},
-    {"id":"DIV-06","name":"LINGOmedia","scope":["Rise of Zavione","film","music","animation","storytelling"],"routes":["/media","/theater"],"state":"UNVERIFIED"},
-    {"id":"DIV-07","name":"LINGOworld","scope":["askLINGO","LINGOboom","travel","campus","support","wifi","voice","shield","lounge","donations"],"routes":["/worlds","/ecosystem"],"state":"UNVERIFIED"},
-    {"id":"DIV-08","name":"LINGO LIFE","scope":["MR. LINGO","LINGO ID","smartwatch","connected experiences"],"routes":["/ecosystem"],"state":"UNVERIFIED"},
-    {"id":"DIV-09","name":"LINGO Studios","scope":["creative production","original IP","studio"],"routes":["/media","/theater"],"state":"UNVERIFIED"},
-    {"id":"DIV-10","name":"LINGO Nexus","scope":["API contracts","event contracts","service registry"],"routes":[],"state":"UNVERIFIED"},
-    {"id":"DIV-11","name":"LegacyXclub","scope":["membership","loyalty","community"],"routes":["/ecosystem"],"state":"UNVERIFIED"},
-    {"id":"DIV-12","name":"LINGORise","scope":["email","DNS","marketing","operations command center"],"routes":[],"state":"UNVERIFIED"},
-    {"id":"DIV-13","name":"LINGO Towers","scope":["future physical/digital property concepts"],"routes":[],"state":"UNVERIFIED"},
-    {"id":"DIV-14","name":"Bridged Gap","scope":["community","support initiatives"],"routes":[],"state":"UNVERIFIED"},
-    {"id":"DIV-15","name":"Universal Legacy Wallet","scope":["demo wallet","future ledger architecture"],"routes":["/wallet"],"state":"UNVERIFIED"}
+    {
+      "id": "DIV-01",
+      "name": "LINGOlegacy",
+      "scope": [
+        "master identity",
+        "portfolio gateway",
+        "shared experience"
+      ],
+      "routes": [
+        "/",
+        "/ecosystem"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-02",
+      "name": "LINGOlane",
+      "scope": [
+        "Loyalty Lane Apparel",
+        "designs",
+        "promotions",
+        "Laundry-Cycle",
+        "Loyalty Lane Cycle"
+      ],
+      "routes": [
+        "/worlds/loyalty-lane",
+        "/stores",
+        "/loyalty-cycles"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-03",
+      "name": "LINGOslots",
+      "scope": [
+        "That's My Lingo",
+        "Spades Is My Lingo",
+        "Uhno Lingo U-No",
+        "Lingo Lions Eruptions",
+        "Cashman Lingo Mania"
+      ],
+      "routes": [
+        "/games",
+        "/worlds/thats-my-lingo"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-04",
+      "name": "LINGOarcade",
+      "scope": [
+        "Tricias Escape",
+        "Doughboys Oasis",
+        "Crazy Weasols",
+        "Silly in Philly",
+        "Jersey Shore: The Undead"
+      ],
+      "routes": [
+        "/games"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-05",
+      "name": "LINGOlibrary",
+      "scope": [
+        "KottonsCode",
+        "The Block I Grew Up On",
+        "Say It Again",
+        "Dice Shift Hotel",
+        "Legacy Legends"
+      ],
+      "routes": [
+        "/lingoreads"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-06",
+      "name": "LINGOmedia",
+      "scope": [
+        "Rise of Zavione",
+        "film",
+        "music",
+        "animation",
+        "storytelling"
+      ],
+      "routes": [
+        "/media",
+        "/theater"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-07",
+      "name": "LINGOworld",
+      "scope": [
+        "askLINGO",
+        "LINGOboom",
+        "travel",
+        "campus",
+        "support",
+        "wifi",
+        "voice",
+        "shield",
+        "lounge",
+        "donations"
+      ],
+      "routes": [
+        "/worlds",
+        "/ecosystem"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-08",
+      "name": "LINGO LIFE",
+      "scope": [
+        "MR. LINGO",
+        "LINGO ID",
+        "smartwatch",
+        "connected experiences"
+      ],
+      "routes": [
+        "/ecosystem"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-09",
+      "name": "LINGO Studios",
+      "scope": [
+        "creative production",
+        "original IP",
+        "studio"
+      ],
+      "routes": [
+        "/media",
+        "/theater"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-10",
+      "name": "LINGO Nexus",
+      "scope": [
+        "API contracts",
+        "event contracts",
+        "service registry"
+      ],
+      "routes": [],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-11",
+      "name": "LegacyXclub",
+      "scope": [
+        "membership",
+        "loyalty",
+        "community"
+      ],
+      "routes": [
+        "/ecosystem"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-12",
+      "name": "LINGORise",
+      "scope": [
+        "email",
+        "DNS",
+        "marketing",
+        "operations command center"
+      ],
+      "routes": [],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-13",
+      "name": "LINGO Towers",
+      "scope": [
+        "future physical/digital property concepts"
+      ],
+      "routes": [],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-14",
+      "name": "Bridged Gap",
+      "scope": [
+        "community",
+        "support initiatives"
+      ],
+      "routes": [],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    },
+    {
+      "id": "DIV-15",
+      "name": "Universal Legacy Wallet",
+      "scope": [
+        "demo wallet",
+        "future ledger architecture"
+      ],
+      "routes": [
+        "/wallet"
+      ],
+      "state": "L1_REGISTERED_AND_GOVERNED",
+      "implementation_state": "UNVERIFIED",
+      "execution_state": "UNVERIFIED",
+      "acceptance_state": "NOT_ACCEPTED",
+      "authorization_state": "NOT_AUTHORIZED",
+      "release_state": "PROTECTED_HOLD"
+    }
   ],
   "execution": {
-    "phases": ["P0 Inventory and preservation","P1 CI/CD and evidence recovery","P2 Governance and security","P3 Architecture and engineering standards","P4 Core platform","P5 Web, mobile and device experiences","P6 Product and creative portfolio","P7 Integrations and operations","P8 Reliability, migration and recovery","P9 Certification and controlled release"],
-    "waves": ["W0 Stabilize and protect","W1 Architecture and design","W2 Core platform","W3 Universal connectivity","W4 Master Control Plane","W5 Portfolio integration","W6 Migration and reconciliation","W7 Security and reliability certification","W8 Launch readiness and release"],
-    "workstreams": ["S01 Engineering and governance","S02 Website and digital experience","S03 CORE and identity","S04 Mobile and device","S05 Games and entertainment","S06 Library, media and creative","S07 Lane and commerce","S08 Automation and operations","S09 Security, privacy and certification"],
-    "sprints": ["SPRINT-00 Discover and preserve","SPRINT-01 Specify and design","SPRINT-02 Build","SPRINT-03 Static verification","SPRINT-04 Runtime verification","SPRINT-05 Product QA","SPRINT-06 Independent acceptance","SPRINT-07 Release preparation","SPRINT-08 Controlled release","SPRINT-09 Operate and improve"]
+    "phases": [
+      "P0 Inventory and preservation",
+      "P1 CI/CD and evidence recovery",
+      "P2 Governance and security",
+      "P3 Architecture and engineering standards",
+      "P4 Core platform",
+      "P5 Web, mobile and device experiences",
+      "P6 Product and creative portfolio",
+      "P7 Integrations and operations",
+      "P8 Reliability, migration and recovery",
+      "P9 Certification and controlled release"
+    ],
+    "waves": [
+      "W0 Stabilize and protect",
+      "W1 Architecture and design",
+      "W2 Core platform",
+      "W3 Universal connectivity",
+      "W4 Master Control Plane",
+      "W5 Portfolio integration",
+      "W6 Migration and reconciliation",
+      "W7 Security and reliability certification",
+      "W8 Launch readiness and release"
+    ],
+    "workstreams": [
+      "S01 Engineering and governance",
+      "S02 Website and digital experience",
+      "S03 CORE and identity",
+      "S04 Mobile and device",
+      "S05 Games and entertainment",
+      "S06 Library, media and creative",
+      "S07 Lane and commerce",
+      "S08 Automation and operations",
+      "S09 Security, privacy and certification"
+    ],
+    "sprints": [
+      "SPRINT-00 Discover and preserve",
+      "SPRINT-01 Specify and design",
+      "SPRINT-02 Build",
+      "SPRINT-03 Static verification",
+      "SPRINT-04 Runtime verification",
+      "SPRINT-05 Product QA",
+      "SPRINT-06 Independent acceptance",
+      "SPRINT-07 Release preparation",
+      "SPRINT-08 Controlled release",
+      "SPRINT-09 Operate and improve"
+    ]
   },
   "current_deliverables": [
     {
@@ -63,6 +381,42 @@
     "thelingolegacy-blip/TheLingoLegacy#690",
     "thelingolegacy-blip/TheLingoLegacy#677"
   ],
-  "required_evidence_fields": ["task_id","repository","branch","commit_sha","environment","workflow","run_id","job_id","step_id","command","exit_code","log_uri","artifact_id","checksum","timestamp","reviewer","acceptance","approval","rollback"],
-  "allowed_states": ["PROPOSED","DESIGNED","IMPLEMENTED","EXECUTED","VERIFIED","ACCEPTED","AUTHORIZED","RELEASED","BLOCKED","UNVERIFIED","FAILED","EXPIRED","SUPERSEDED"]
+  "required_evidence_fields": [
+    "task_id",
+    "repository",
+    "branch",
+    "commit_sha",
+    "environment",
+    "workflow",
+    "run_id",
+    "job_id",
+    "step_id",
+    "command",
+    "exit_code",
+    "log_uri",
+    "artifact_id",
+    "checksum",
+    "timestamp",
+    "reviewer",
+    "acceptance",
+    "approval",
+    "rollback"
+  ],
+  "allowed_states": [
+    "PROPOSED",
+    "DESIGNED",
+    "IMPLEMENTED",
+    "EXECUTED",
+    "VERIFIED",
+    "ACCEPTED",
+    "AUTHORIZED",
+    "RELEASED",
+    "BLOCKED",
+    "UNVERIFIED",
+    "FAILED",
+    "EXPIRED",
+    "SUPERSEDED"
+  ],
+  "portfolio_maturity_level": "L1_REGISTERED_AND_GOVERNED",
+  "portfolio_maturity_note": "Registration and governance parity only. Does not imply design approval, implementation, execution, verification, acceptance, authorization or release."
 }
