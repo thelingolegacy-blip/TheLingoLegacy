@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lingo-tv-aitv-staging",
+  "main": "./worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "workers_dev": true,
+  "vars": {
+    "DEPLOYMENT_ENV": "staging",
+    "TV_NETWORK_ENABLED": "false",
+    "EMERGENCY_LOCK": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lingo-tv-aitv-staging",
+      "database_id": "REPLACE_WITH_STAGING_D1_DATABASE_ID"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA_BUCKET",
+      "bucket_name": "lingo-tv-aitv-quarantine-staging"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BROADCAST_COORDINATOR",
+        "class_name": "BroadcastCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["BroadcastCoordinator"]
+    }
+  ],
+  "services": [
+    {
+      "binding": "IDENTITY_GATE",
+      "service": "REPLACE_WITH_VERIFIED_LINGO_ID_STAGING_SERVICE"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
