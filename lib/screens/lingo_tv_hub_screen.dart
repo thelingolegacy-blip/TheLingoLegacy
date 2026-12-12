@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,8 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
   String? _tvError;
   String? _hubError;
   String _channelId = 'featured';
-  bool _voting = false;
+  final Set<String> _votingSubmissionIds = <String>{};
+  final Map<String, String> _voteIdempotencyKeys = <String, String>{};
 
   @override
   void initState() {
@@ -144,17 +146,38 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
     }
   }
 
+  String _newVoteIdempotencyKey() {
+    final random = Random.secure();
+    return List<int>.generate(16, (_) => random.nextInt(256))
+        .map((byte) => byte.toRadixString(16).padLeft(2, '0'))
+        .join();
+  }
+
   Future<void> _vote(CreatorSubmission submission) async {
-    if (_voting) return;
-    setState(() => _voting = true);
+    if (_votingSubmissionIds.contains(submission.id) ||
+        submission.status != 'APPROVED') {
+      return;
+    }
+    final idempotencyKey = _voteIdempotencyKeys.putIfAbsent(
+      submission.id,
+      _newVoteIdempotencyKey,
+    );
+    setState(() => _votingSubmissionIds.add(submission.id));
     try {
-      await _api.voteForSubmission(submission.id);
+      await _api.voteForSubmission(
+        submission.id,
+        idempotencyKey: idempotencyKey,
+      );
+      _voteIdempotencyKeys.remove(submission.id);
       await _loadHub();
       if (mounted) _notice('Your vote was recorded.');
     } catch (error) {
+      // Retain the key so a retry after an ambiguous network result is safe.
       if (mounted) _notice(error.toString());
     } finally {
-      if (mounted) setState(() => _voting = false);
+      if (mounted) {
+        setState(() => _votingSubmissionIds.remove(submission.id));
+      }
     }
   }
 
@@ -404,7 +427,9 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
                     style: const TextStyle(color: _muted, fontSize: 12)),
                 const Spacer(),
                 OutlinedButton.icon(
-                  onPressed: _voting || item.status != 'APPROVED' ? null : () => _vote(item),
+                  onPressed: _votingSubmissionIds.contains(item.id) || item.status != 'APPROVED'
+                      ? null
+                      : () => _vote(item),
                   icon: const Icon(Icons.thumb_up_alt_outlined, size: 16),
                   label: const Text('Vote'),
                 ),
