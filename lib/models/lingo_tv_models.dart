@@ -103,7 +103,9 @@ String _requiredString(Map<String, dynamic> json, String key) {
 Uri? _optionalUri(dynamic value) {
   if (value is! String || value.isEmpty) return null;
   final uri = Uri.tryParse(value);
-  return uri != null && (uri.scheme == 'https' || uri.scheme == 'http') ? uri : null;
+  return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty && uri.userInfo.isEmpty
+      ? uri
+      : null;
 }
 
 int _integer(dynamic value) => value is int ? value : int.tryParse('$value') ?? 0;
