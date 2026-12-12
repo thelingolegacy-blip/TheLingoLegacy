@@ -12,17 +12,53 @@ class LingoBusEvent {
     this.timestamp,
   });
 
+  static const maxMessageBytes = 64 * 1024;
+  static const supportedTypes = <String>{
+    'tv.rotation.updated',
+    'hub.feed.updated',
+  };
+
   final String type;
   final Map<String, dynamic> payload;
   final DateTime? timestamp;
 
-  factory LingoBusEvent.fromJson(Map<String, dynamic> json) => LingoBusEvent(
-        type: json['type'] as String? ?? 'UNKNOWN',
-        payload: json['payload'] is Map<String, dynamic>
-            ? json['payload'] as Map<String, dynamic>
-            : const {},
-        timestamp: DateTime.tryParse(json['timestamp'] as String? ?? ''),
-      );
+  factory LingoBusEvent.fromJson(Map<String, dynamic> json) {
+    final type = json['type'];
+    final payload = json['payload'];
+    final rawTimestamp = json['timestamp'];
+    if (type is! String || !supportedTypes.contains(type)) {
+      throw const FormatException('Unsupported LingoBus event type.');
+    }
+    if (payload is! Map<String, dynamic>) {
+      throw const FormatException('LingoBus event payload must be an object.');
+    }
+    DateTime? timestamp;
+    if (rawTimestamp != null) {
+      if (rawTimestamp is! String) {
+        throw const FormatException('LingoBus timestamp must be text.');
+      }
+      timestamp = DateTime.tryParse(rawTimestamp);
+      if (timestamp == null) {
+        throw const FormatException('LingoBus timestamp is invalid.');
+      }
+    }
+    return LingoBusEvent(
+      type: type,
+      payload: payload,
+      timestamp: timestamp,
+    );
+  }
+
+  static LingoBusEvent decode(String message) {
+    if (utf8.encode(message).length > maxMessageBytes) {
+      throw const FormatException('LingoBus message exceeds the size limit.');
+    }
+    final decoded = jsonDecode(message);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('LingoBus message must be a JSON object.');
+    }
+    return LingoBusEvent.fromJson(decoded);
+  }
 }
 
 /// Authenticated WebSocket client. It obtains a short-lived ticket over HTTPS;
@@ -41,6 +77,7 @@ class LingoBusClient {
   Timer? _retryTimer;
   final _events = StreamController<LingoBusEvent>.broadcast();
   bool _closed = false;
+  bool _connecting = false;
   int _retryAttempt = 0;
 
   Stream<LingoBusEvent> get events => _events.stream;
@@ -49,21 +86,44 @@ class LingoBusClient {
   Future<void> connect() async {
     _closed = false;
     _retryTimer?.cancel();
+    _retryTimer = null;
     await _open();
   }
 
+  Uri _ticketedUri(String ticket) {
+    if (_websocketBaseUri.scheme != 'wss' ||
+        !_websocketBaseUri.hasAuthority ||
+        _websocketBaseUri.userInfo.isNotEmpty ||
+        _websocketBaseUri.hasQuery ||
+        _websocketBaseUri.hasFragment) {
+      throw const LingoApiException(
+        'A valid secure LingoBus WebSocket origin is required.',
+      );
+    }
+    if (ticket.length < 16 ||
+        ticket.length > 4096 ||
+        ticket.contains(RegExp(r'[\s\x00-\x1f]'))) {
+      throw const LingoApiException('The LingoBus ticket is invalid.');
+    }
+    return _websocketBaseUri.replace(
+      queryParameters: {'ticket': ticket},
+    );
+  }
+
   Future<void> _open() async {
-    if (_closed || _events.isClosed) return;
+    if (_closed || _events.isClosed || _connecting) return;
+    _connecting = true;
     try {
       final ticket = await _api.requestRealtimeTicket();
       if (_closed) return;
-      final uri = _websocketBaseUri.replace(
-        scheme: _websocketBaseUri.scheme == 'https' ? 'wss' : 'ws',
-        queryParameters: {'ticket': ticket},
-      );
+      final uri = _ticketedUri(ticket);
       final channel = WebSocketChannel.connect(uri);
       _channel = channel;
       await channel.ready;
+      if (_closed) {
+        await channel.sink.close();
+        return;
+      }
       _retryAttempt = 0;
       _subscription = channel.stream.listen(
         (message) {
@@ -71,11 +131,7 @@ class LingoBusClient {
             if (message is! String) {
               throw const FormatException('LingoBus message must be text JSON.');
             }
-            final decoded = jsonDecode(message);
-            if (decoded is! Map<String, dynamic>) {
-              throw const FormatException('LingoBus message must be a JSON object.');
-            }
-            _events.add(LingoBusEvent.fromJson(decoded));
+            _events.add(LingoBusEvent.decode(message));
           } catch (error, stackTrace) {
             _events.addError(error, stackTrace);
           }
@@ -95,6 +151,8 @@ class LingoBusClient {
       _events.addError(error, stackTrace);
       _channel = null;
       _scheduleReconnect();
+    } finally {
+      _connecting = false;
     }
   }
 
