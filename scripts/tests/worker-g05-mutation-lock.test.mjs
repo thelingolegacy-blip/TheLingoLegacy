@@ -51,6 +51,23 @@ for (const path of ['/drop', '/drop/private', '/full-entity-simulcast', '/full-e
 const directHubMutationGet = await request('/api/hub/votes', { method: 'GET' });
 assert.equal(directHubMutationGet.status, 423, 'GET to the Hub vote route must remain a mutation');
 
+for (const path of [
+  '/api/beacon-text-alerts',
+  '/api/create-checkout-session',
+  '/api/hub/votes',
+  '/api/hub/submissions',
+  '/api/hub/moderation',
+  '/api/realtime/ticket',
+  '/api/media/upload',
+  '/api/media/ingest',
+  '/api/v1/commerce/orders',
+  '/api/payments/status',
+  '/api/simulcast/activate',
+]) {
+  const response = await request(path, { method: 'GET' });
+  assert.equal(response.status, 423, `GET ${path} must be locked as a mutation route`);
+}
+
 const encodedMutationAlias = await request('/api%2Fhub%2Fvotes');
 assert.equal(encodedMutationAlias.status, 423, 'encoded mutation path aliases must fail closed');
 
