@@ -98,6 +98,7 @@ class LingoTvApiClient {
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw LingoTvApiException(
           _safeMessage(decoded['message']) ??
+              _safeMessage(decoded['error']) ??
               'The LINGO TV service is temporarily unavailable.',
           statusCode: response.statusCode,
           code: decoded['code'] is String ? decoded['code'] as String : null,
