@@ -41,6 +41,16 @@ No work in this register grants production-release authority, external account p
 - State: IMPLEMENTED IN DRAFT BRANCH; BUILD, TEST EXECUTION, BROWSER QA, INDEPENDENT ACCEPTANCE NOT YET VERIFIED.
 - No production DNS, Worker, Pages, route, secret, database, payment, identity or billing change.
 
+## 2A. Portfolio parity baseline
+
+All 15 divisions are normalized to maturity level L1 — Registered & Governed. This is a common governance/documentation floor only; product implementation and runtime maturity remain individually unverified. The portfolio may advance to L2 only when each in-scope product has an approved brief, architecture, UX/design, contracts and test plan.
+
+- [Portfolio parity baseline](docs/program/PORTFOLIO-PARITY-BASELINE-2026-12-12.md)
+- [Machine-readable parity registry](docs/registry/portfolio-parity-registry.v1.json)
+- [Product implementation contract template](docs/templates/PRODUCT-IMPLEMENTATION-CONTRACT.md)
+- [Product acceptance packet template](docs/templates/PRODUCT-ACCEPTANCE-PACKET.md)
+- [Cloudflare read-only inventory](docs/architecture/CLOUDFLARE-READONLY-INVENTORY-2026-12-12.md)
+
 ## 3. Ten master phases
 
 | Phase | Name | Required deliverables | Exit gate |
