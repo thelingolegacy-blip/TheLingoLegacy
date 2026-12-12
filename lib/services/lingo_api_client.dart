@@ -25,10 +25,9 @@ class LingoApiClient {
     AccessTokenProvider? tokenProvider,
     http.Client? client,
   })  : baseUri = baseUri ??
-            Uri.parse(const String.fromEnvironment(
-              'LINGO_API_BASE_URL',
-              defaultValue: 'https://thelingolegacy.com',
-            )),
+            (const String.fromEnvironment('LINGO_API_BASE_URL').isEmpty
+                ? Uri()
+                : Uri.parse(const String.fromEnvironment('LINGO_API_BASE_URL'))),
         tokenProvider = tokenProvider ?? (() async => null),
         _client = client ?? http.Client();
 
