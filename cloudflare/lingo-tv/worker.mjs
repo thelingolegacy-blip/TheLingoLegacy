@@ -241,10 +241,10 @@ export class BroadcastCoordinator {
       const claimId = body.value.claimId;
       const channelId = body.value.channelId;
       if (typeof claimId !== 'string' || typeof channelId !== 'string') return fail('INVALID_RELEASE', 400, 'claimId and channelId are required.');
-      return this.state.storage.transaction(async (txn) => {
+      return this.state.blockConcurrencyWhile(async () => {
         const leaseKey = 'lease:' + channelId;
-        const lease = await txn.get(leaseKey);
-        if (lease?.claimId === claimId) await txn.delete(leaseKey);
+        const lease = await this.state.storage.get(leaseKey);
+        if (lease?.claimId === claimId) await this.state.storage.delete(leaseKey);
         return response({ ok: true });
       });
     }
@@ -255,9 +255,9 @@ export class BroadcastCoordinator {
     if (body.error) return body.error;
     const channelId = body.value.channelId;
     if (typeof channelId !== 'string' || !/^[a-z0-9-]{3,64}$/.test(channelId)) return fail('INVALID_CHANNEL', 400, 'Invalid channel identifier.');
-    return this.state.storage.transaction(async (txn) => {
+    return this.state.blockConcurrencyWhile(async () => {
       const leaseKey = `lease:${channelId}`;
-      const current = await txn.get(leaseKey);
+      const current = await this.state.storage.get(leaseKey);
       const now = Date.now();
       if (current && current.expiresAt > now) return fail('CHANNEL_BUSY', 409, 'A segment is already reserved for this channel.');
       await this.env.DB.prepare("UPDATE broadcast_claims SET status = 'EXPIRED' WHERE channel_id = ? AND status = 'LEASED' AND expires_at < unixepoch()")
@@ -275,7 +275,7 @@ export class BroadcastCoordinator {
       const expiresAt = now + 90_000;
       await this.env.DB.prepare(`INSERT INTO broadcast_claims (claim_id, channel_id, submission_id, ad_id, status, expires_at)
         VALUES (?, ?, ?, NULL, 'LEASED', ?)`).bind(claimId, channelId, candidate.submission_id, Math.floor(expiresAt / 1000)).run();
-      await txn.put(leaseKey, { claimId, expiresAt });
+      await this.state.storage.put(leaseKey, { claimId, expiresAt });
       return response({ ok: true, claim_id: claimId, channel_id: channelId, asset_id: candidate.asset_id,
         title: candidate.title, media_type: candidate.media_type, playback_url: null,
         sponsored_break: null, playback_status: 'MEDIA_DELIVERY_ADAPTER_REQUIRED', expires_at: new Date(expiresAt).toISOString() });
