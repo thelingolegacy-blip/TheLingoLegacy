@@ -12,7 +12,7 @@ function fixture(overrides = {}) {
     firebaseProjectId: 'lingo-legacy-staging',
     verifyIdentity: async (token, projectId) => {
       calls.push(['verifyIdentity', token, projectId]);
-      return token === goodToken ? { ok: true, uid: goodUid } : { ok: false };
+      return token === goodToken ? { ok: true, uid: goodUid, claims: { role: 'authenticated' } } : { ok: false };
     },
     isAccountActive: async (uid) => uid === goodUid,
     authorize: async ({ uid, permission }) => {
@@ -86,6 +86,15 @@ test('requires verified Firebase identity for TV reads', async () => {
   const response = await handler.fetch(req('/api/tv/next-segment?channel_id=featured', { token: 'bad-token' }));
   assert.equal(response.status, 401);
   assert.equal(calls[0][0], 'verifyIdentity');
+});
+
+test('requires the signed Firebase Supabase role claim before data access', async () => {
+  const { handler } = fixture({
+    verifyIdentity: async () => ({ ok: true, uid: goodUid, claims: { role: null } }),
+  });
+  const response = await handler.fetch(req('/api/hub/feed'));
+  assert.equal(response.status, 403);
+  assert.equal((await response.json()).code, 'SUPABASE_ROLE_CLAIM_REQUIRED');
 });
 
 test('requires active account state before authorization', async () => {
@@ -173,6 +182,7 @@ test('sends verified UID and idempotency key to the transactional vote adapter',
   assert.equal(response.status, 201);
   assert.equal(received.uid, goodUid);
   assert.equal(received.idempotencyKey, key);
+  assert.equal(received.accessToken, goodToken);
   assert.equal('vote_count' in received, false);
 });
 
