@@ -77,7 +77,7 @@
 
 42. **Open** — Define media ingest, moderation, transcoding, HLS delivery, signed playback URL, and takedown contracts.
 43. **Open** — Verify R2 object access, upload authorization, content-type validation, malware scanning strategy, lifecycle, and deletion policy.
-44. **Observed—decision recorded; operationally blocked** — ADR-003 establishes Supabase PostgreSQL as the authoritative relational application database. Current DB credential/authentication failures mean schema, RLS, backups, and operational readiness remain unverified.
+44. **Observed—decision recorded; operationally blocked** — ADR-003 establishes Supabase PostgreSQL as authoritative. Current project metadata says ACTIVE_HEALTHY (PostgreSQL 17.6.1, us-west-2), but table/migration/extension inspection timed out and security/performance/health checks reported unavailable with a hibernation notice; schema, RLS, backups, and write readiness remain unverified.
 45. **Open** — If an edge D1 projection is approved, define one-way Supabase-to-D1 sync, conflict handling, retry/dead-letter behavior, rebuild/reconciliation, least-privilege credentials, and RLS; no dual-primary writes.
 46. **Open** — Build a cost and quota circuit breaker for Worker, D1, R2, Durable Objects, Firebase, and optional Supabase workloads.
 
