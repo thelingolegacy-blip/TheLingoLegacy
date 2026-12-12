@@ -207,6 +207,10 @@ async function acknowledgeDelivery(request, env) {
       env.DB.prepare("UPDATE rotation_queue SET plays_remaining = CASE WHEN plays_remaining > 0 THEN plays_remaining - 1 ELSE 0 END, last_played_at = unixepoch() WHERE submission_id = (SELECT submission_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED')").bind(claimId),
       env.DB.prepare("UPDATE sponsored_ads SET impressions_delivered = impressions_delivered + 1 WHERE ad_id = (SELECT ad_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED') AND impressions_delivered < impressions_purchased").bind(claimId),
       env.DB.prepare("INSERT INTO delivery_events (delivery_id, claim_id, channel_id, submission_id, ad_id) SELECT ?, claim_id, channel_id, submission_id, ad_id FROM broadcast_claims WHERE claim_id = ? AND status = 'DELIVERED'").bind(deliveryId, claimId),
+      env.DB.prepare(`INSERT INTO lingo_tv_audit_events
+        (event_id, actor_principal_id, event_type, resource_type, resource_id, decision, correlation_id, details_json)
+        VALUES (?, ?, 'BROADCAST_DELIVERED', 'broadcast_claim', ?, 'ALLOW', ?, ?)`)
+        .bind(crypto.randomUUID(), auth.actor.principalId, claimId, correlationId, JSON.stringify({ channelId: claim.channel_id, submissionId: claim.submission_id, adId: claim.ad_id })),
     ]);
   } catch {
     return fail('DELIVERY_ALREADY_RECORDED', 409, 'Delivery was already recorded or the claim expired.');
