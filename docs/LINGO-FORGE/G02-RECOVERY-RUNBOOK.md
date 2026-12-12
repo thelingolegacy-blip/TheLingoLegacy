@@ -188,3 +188,30 @@ After the runbook reconciliation commit, GitHub registered 12 pull-request workf
 This is a new exact-head confirmation that the admission problem persists on the current PR candidate. It is not a source-code regression diagnosis. Preserve these IDs with the earlier post-merge observations and escalate them to the GitHub repository/organization administrator and GitHub Support. Do not use blind reruns as a substitute for Actions policy, runner-group, billing/usage, and provider-side diagnostics.
 
 **Current exact candidate:** `eb0154fd56c6bcaf98aa7773bcc300698333d643`. PR #781 remains draft/unmerged. G02 remains HOLD / UNVERIFIED; production remains BLOCKED.
+
+
+## 10. Latest exact-head verification — 2026-12-12 UTC
+
+The current PR #781 head at this observation is `d681cf4f4aa2fbf8837f0f5b40b57cd86ee51fc4`. GitHub returned 12 pull-request workflow runs for this exact SHA:
+
+| Workflow | Run ID | Result |
+|---|---:|---|
+| Crimson Smoke UI — static validation | 48909103142 | startup_failure |
+| LINGO Forge - Bootstrap Baseline (Non-G02) | 48909101919 | startup_failure |
+| SAAAE Master Acceptance Tests | 48909100738 | startup_failure |
+| Forge Observability Smoke | 48909099541 | startup_failure |
+| LINGObundle Validation | 48909098379 | startup_failure |
+| Firebase and Flutter staging validation | 48909097192 | startup_failure |
+| Isolated Hosted Runner Probe | 48909096025 | startup_failure |
+| LINGO Slot Engine Contract Tests | 48909093496 | startup_failure |
+| LINGO Forge - G02 Gatekeeper (Fail Closed) | 48909094749 | startup_failure |
+| LINGO Legacy CI Validation | 48909092301 | startup_failure |
+| Hosted Runner Admission Smoke | 48909089821 | failure |
+| LINGO Command Center Staging CI | 48909091151 | startup_failure |
+
+Follow-up inspection:
+- The 11 `startup_failure` runs returned zero jobs in the inspected run-job listings (including Core CI run `48909092301`, G02 Gatekeeper run `48909094749`, and Crimson Smoke UI run `48909103142`).
+- Hosted Runner Admission Smoke run `48909089821` created job `150419531248`, but its step listing is empty and the run has zero artifacts.
+- No repository test step is shown as executed. These observations do not establish a source-code defect or identify the provider-side cause.
+
+The prior sections are historical snapshots. This section is the latest exact-head observation for the SHA stated above. PR #781 remains open, draft, and unmerged. G02 remains HOLD / UNVERIFIED; production remains BLOCKED.
