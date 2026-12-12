@@ -48,6 +48,9 @@ for (const path of ['/drop', '/drop/private', '/full-entity-simulcast', '/full-e
   assert.equal(response.status, 403, `${path} must be forbidden during PROTECTED HOLD`);
 }
 
+const encodedMutationAlias = await request('/api%2Fhub%2Fvotes');
+assert.equal(encodedMutationAlias.status, 423, 'encoded mutation path aliases must fail closed');
+
 const genericPost = await request('/api/not-yet-implemented', { method: 'POST' });
 assert.equal(genericPost.status, 423, 'all non-safe methods must fail closed while gates are closed');
 
