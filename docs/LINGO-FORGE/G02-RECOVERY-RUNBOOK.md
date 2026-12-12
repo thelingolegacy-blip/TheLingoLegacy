@@ -309,3 +309,14 @@ PR #781 head `79eb8376f0eb2623c1a808e058489ff54bb17ec6` has now registered five 
 Hosted Runner Admission Smoke job `150422275443` returned zero step records; job-log retrieval returned `BlobNotFound`; artifacts were zero. The four `startup_failure` runs returned zero jobs and zero artifacts. This is an incomplete first observed batch, not proof that no additional workflow runs will register later.
 
 The new classifier, regression tests, Rego policy hardening, and artifact-name collision guard are included in this candidate, but none has a passing execution result yet. Current PR #781 remains open/draft/unmerged. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
+
+
+## 15. Current branch checkpoint — 2026-12-12 UTC
+
+- Current PR #781 head: `b8dcad031aa2a4d4266a4a61948fcdb62fd86277`.
+- PR state: open, draft, unmerged.
+- The exact-head pull-request workflow query returned no runs at this checkpoint.
+- The prior observed run batch is recorded in section 14 and remains the latest available execution evidence.
+- Latest changes are source/documentation updates only; they are not considered validated until a workflow or approved Forge host executes the exact current SHA and produces inspectable steps, logs, reports, and artifacts.
+
+No stale run from an earlier SHA may be used to accept this candidate. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
