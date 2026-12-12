@@ -4,8 +4,8 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client branch SHA:** `e447989976bccc6e0da17012d60f20af5782a6fc` (PR #816; latest source change remains `44a8c4eaf3c7054d6e2443744bd0b58271812c39`).  
-**Latest security branch SHA:** `1706254b7b8f115464887508c80018bb4f180f76` (PR #818; latest code change precedes the docs-only follow-up).  
+**Latest client implementation SHA:** `44a8c4eaf3c7054d6e2443744bd0b58271812c39` (PR #816); the current branch head at this review is `cfb92e7dc12f2f6cf34e06eac6ad1a65ebc43ffc` after documentation-only follow-ups.  
+**Latest security branch SHA:** `1706254b7b8f115464887508c80018bb4f180f76` (PR #818; the latest follow-up is documentation-only).  
 **Latest evidence:** PR #816 exact-head runs on `44a8c4eaf3c7054d6e2443744bd0b58271812c39` include Hosted Runner Admission Smoke `49010021763`, Flutter staging validation `49010021820`, isolated runner probe `49010021729`, and Flutter Offline Preview `49010021917`; their jobs all report `runner_id: 0`, empty `runner_name`, and zero steps. `LINGObundle Validation` `49010023423` is `startup_failure`. PR #818 latest Worker Route Security run `49009770033` failed before steps. No source test/build pass or source test failure is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
