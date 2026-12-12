@@ -25,6 +25,7 @@ test('normalizes and bounds user-provided titles', () => {
 test('staging activation is fail-closed by default and respects emergency lock', () => {
   assert.equal(isStagingEnabled({}), false);
   assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'production', TV_NETWORK_ENABLED: 'true' }), false);
+  assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'staging', TV_NETWORK_ENABLED: 'true' }), false);
   assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'staging', TV_NETWORK_ENABLED: 'true', EMERGENCY_LOCK: 'true' }), false);
   assert.equal(isStagingEnabled({ DEPLOYMENT_ENV: 'staging', TV_NETWORK_ENABLED: 'true', EMERGENCY_LOCK: 'false' }), true);
 });
