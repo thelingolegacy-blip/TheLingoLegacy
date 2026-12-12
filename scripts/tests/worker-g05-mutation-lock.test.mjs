@@ -73,8 +73,20 @@ assert.equal(safeRead.status, 200, 'read-only status endpoints remain readable')
 const health = await request('/healthz');
 assert.equal(health.status, 200, 'health checks remain available');
 
-const preflight = await request('/api/beacon-text-alerts', { method: 'OPTIONS' });
-assert.equal(preflight.status, 204, 'CORS preflight remains available');
+const preflight = await request('/api/hub/votes', {
+  method: 'OPTIONS',
+  headers: {
+    Origin: 'https://thelingolegacy.com',
+    'Access-Control-Request-Method': 'POST',
+    'Access-Control-Request-Headers': 'authorization,content-type,idempotency-key',
+  },
+});
+assert.equal(preflight.status, 204, 'CORS preflight to a mutation path remains available');
+assert.match(
+  preflight.headers.get('access-control-allow-headers') || '',
+  /Idempotency-Key/i,
+  'the web client vote idempotency header must be allowed by CORS',
+);
 
 const acceptedEnv = {
   ...baseEnv,
@@ -93,6 +105,37 @@ const explicitlyAuthorizedMutation = await request('/api/beacon-text-alerts', {
 });
 assert.equal(explicitlyAuthorizedMutation.status, 202, 'mutation requires every explicit release signal');
 
+
+const validBeaconBody = JSON.stringify({
+  phone: '+15551234567',
+  zone: 'delaware-crown-zone',
+  consent: true,
+});
+const validContentLength = await request('/api/beacon-text-alerts', {
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json',
+    'content-length': String(new TextEncoder().encode(validBeaconBody).length),
+    'cf-connecting-ip': '198.51.100.10',
+  },
+  body: validBeaconBody,
+  env: acceptedEnv,
+});
+assert.equal(validContentLength.status, 202, 'a valid numeric Content-Length must be accepted');
+
+const invalidContentLength = await request('/api/beacon-text-alerts', {
+  method: 'POST',
+  headers: {
+    'content-type': 'application/json',
+    'content-length': 'not-a-number',
+    'cf-connecting-ip': '198.51.100.11',
+  },
+  body: validBeaconBody,
+  env: acceptedEnv,
+});
+assert.equal(invalidContentLength.status, 400, 'a malformed Content-Length must be rejected');
+
+console.log('CONTENT_LENGTH_VALIDATION=PASS');
 console.log('G05_GLOBAL_MUTATION_LOCK=PASS');
 console.log('GET_MUTATION_ALIAS_BLOCK=PASS');
 console.log('METHOD_OVERRIDE_BLOCK=PASS');
