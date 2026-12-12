@@ -363,10 +363,10 @@ export default {
         return json({ ok: false, code: 'PROTECTED_HOLD', error: 'This path is unavailable during PROTECTED HOLD.' }, 403, request, env);
       }
       if (isAlwaysLockedPath(url.pathname)) return releaseLockedResponse(request, env);
-      if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
       if (isMutationRequest(request, url) && !isG05MutationAuthorized(env)) {
         return releaseLockedResponse(request, env);
       }
+      if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
       if (request.method === 'OPTIONS') return withSecurityHeaders(new Response(null, { status: 204 }), request, env);
       if (url.hostname === `www.${String(env.CANONICAL_DOMAIN || 'thelingolegacy.com').trim().toLowerCase()}`) {
         const canonical = new URL(request.url);
