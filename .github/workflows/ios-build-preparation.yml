@@ -1,4 +1,4 @@
-name: LINGO iOS Build Preparation
+name: LINGO Mobile Build Preparation
 
 on:
   workflow_call:
