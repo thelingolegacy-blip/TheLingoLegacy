@@ -1,0 +1,55 @@
+name: wave1-opt-a
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/wave1-opt-a.yml"
+      - "scripts/verify-wave1-ci.sh"
+      - "packages/forge-cli/**"
+      - ".forge/manifest.yaml"
+      - "package.json"
+      - "scripts/**"
+      - "src/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wave1-opt-a-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GATE_G02_HOLD: "true"
+    steps:
+      - name: Checkout exact private-repository commit without third-party actions
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Run Wave 1 verification with G02 held
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/verify-wave1-ci.sh --skip-g02 2>&1 | tee /tmp/wave1-opt-a.log
+          {
+            echo "## Wave 1 Option A"
+            echo
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- G02: HOLD; intentionally not executed"
+            echo "- Production: BLOCKED"
+            echo
+            echo '~~~text'
+            tail -n 120 /tmp/wave1-opt-a.log
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
