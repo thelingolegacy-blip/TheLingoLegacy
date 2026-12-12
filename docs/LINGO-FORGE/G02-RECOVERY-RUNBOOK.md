@@ -292,3 +292,20 @@ Commits:
 - Regression test: `f2fc5ca06031fcfd058f93ed0f2c6521e9a12c23`
 
 The change is committed but not yet executed in CI or an approved Forge host. It does not change G02 state.
+
+
+## 14. Latest candidate workflow registration — 2026-12-12 UTC
+
+PR #781 head `79eb8376f0eb2623c1a808e058489ff54bb17ec6` has now registered five pull-request workflow runs in the first observed batch:
+
+| Workflow | Run ID | Conclusion | Jobs |
+|---|---:|---|---:|
+| LINGObundle Validation | 48909900349 | startup_failure | 0 |
+| Isolated Hosted Runner Probe | 48909897261 | startup_failure | 0 |
+| LINGO Legacy CI Validation | 48909898890 | startup_failure | 0 |
+| SAAAE Master Acceptance Tests | 48909895916 | startup_failure | 0 |
+| Hosted Runner Admission Smoke | 48909894254 | failure | 1 |
+
+Hosted Runner Admission Smoke job `150422275443` returned zero step records; job-log retrieval returned `BlobNotFound`; artifacts were zero. The four `startup_failure` runs returned zero jobs and zero artifacts. This is an incomplete first observed batch, not proof that no additional workflow runs will register later.
+
+The new classifier, regression tests, Rego policy hardening, and artifact-name collision guard are included in this candidate, but none has a passing execution result yet. Current PR #781 remains open/draft/unmerged. G02 remains HOLD / UNVERIFIED; G03–G05 remain locked; production remains BLOCKED.
