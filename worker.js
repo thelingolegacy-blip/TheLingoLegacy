@@ -74,6 +74,8 @@ function isMutationRequest(request, url) {
   }
   if (request.headers.has('x-http-method-override') ||
       request.headers.has('x-method-override') ||
+      request.headers.has('x-http-method') ||
+      request.headers.has('x-method') ||
       url.searchParams.has('_method')) {
     return true;
   }
