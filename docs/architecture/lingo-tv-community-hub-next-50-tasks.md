@@ -37,10 +37,10 @@
 
 ## Wave C — Client contract hardening (16–22)
 
-16. **Partially implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled; response bodies are capped at 2 MiB before JSON decoding. URI-prefix and additional request-contract audits remain open.
-17. **Implemented—unverified** — API send and response-body collection now have 15-second timeouts with user-safe timeout errors.
-18. **Implemented—unverified** — API responses that require JSON now enforce the JSON content type; required model fields remain strict.
-19. **Partially implemented—unverified** — API tests cover HTTPS-only transport, redirect refusal, JSON content type, malformed JSON, non-success HTTP status, bounded timeout, 2 MiB response limit, idempotency header validation, and HTTPS-only media URLs. LingoBus enforces WSS, ticket format, a 64 KiB message cap, typed payloads, timestamps, and an event allow-list with eight parser tests. Live server contract tests remain open.
+16. **Implemented—unverified** — API origin validation requires HTTPS and rejects userinfo/query/fragment; authenticated redirects are disabled; response bodies are streamed with a 2 MiB hard cap before JSON decoding; TV channel IDs and submission IDs are bounded. Dart execution remains blocked.
+17. **Implemented—unverified** — API send and response-body collection have 15-second timeouts with user-safe timeout errors.
+18. **Implemented—unverified** — API responses that require JSON enforce the JSON content type; authenticated redirects are refused; malformed response objects fail closed.
+19. **Implemented—unverified** — API test source covers HTTPS-only transport, no token leakage on invalid origin, missing-token refusal, redirect refusal, JSON content type, malformed JSON, non-success status, bounded timeout, 2 MiB response limit, idempotency header validation, and bearer-header forwarding. LingoBus parser test source covers supported events, invalid types/payloads/timestamps, oversized frames, binary frames, and malformed JSON. Live server contract tests remain open.
 20. **Implemented—unverified (client only)** — Generate a cryptographically secure 128-bit idempotency key per logical vote and send it in `Idempotency-Key`; backend persistence/replay enforcement remains open.
 21. **Implemented—unverified (client only)** — Prevent duplicate in-flight votes per submission and retain the same idempotency key after ambiguous network failure so retries can be safely deduplicated by the future server.
 22. **Partially implemented—unverified** — Added Flutter widget tests for wide dual-panel layout, narrow tab navigation, and screen disposal with no configured API origin. Player replacement and live WebSocket reconnect/disconnect stress tests remain open.
