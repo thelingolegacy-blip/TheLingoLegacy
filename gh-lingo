@@ -1,9 +1,11 @@
 #!/bin/sh
 set -eu
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
-ENTRY="$ROOT/packages/lingo-cli/dist/index.js"
+PKG="$ROOT/packages/lingo-cli"
+ENTRY="$PKG/dist/index.js"
 if [ ! -f "$ENTRY" ]; then
-  echo "LINGO CLI is not built. Run: npm --prefix packages/lingo-cli install && npm --prefix packages/lingo-cli run build" >&2
-  exit 1
+  echo "Building LINGO CLI from source..."
+  npm --prefix "$PKG" install
+  npm --prefix "$PKG" run build
 fi
 exec node "$ENTRY" "$@"
