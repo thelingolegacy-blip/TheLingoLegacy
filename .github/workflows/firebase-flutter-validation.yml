@@ -85,7 +85,7 @@ jobs:
       - name: Verify staging-only Firebase compile-time contract
         run: node scripts/verify-flutter-firebase.mjs
 
-      - name: Publish Android preview checksum and manifest
+      - name: Record Flutter staging validation summary
         if: always()
         shell: bash
         run: |
