@@ -4,9 +4,9 @@
 **Execution branch:** `feature/lingo-tv-community-hub-foundation-20261212`
 **Control state:** PROTECTED HOLD; G02 FAIL/UNVERIFIED; G05 fail-closed; HUMAN_AUTHORIZE withheld.
 
-**Latest client code/test head:** `61bc23b9bbfde374bd2cdd9e350c7eb42643f12b` (same-origin WSS validation tests); latest UI code change `56c7aeafda82bb15f763ccc7008eb41892b1a63b`; latest realtime client change `438042caa7166c7f9f2bd30fd2dbc7957fb5ac71`.  
+**Latest client code/test head:** `9b4feab4b579eac842079f7c577f3b3b275e377f` (realtime ticket scope/origin assertions); latest UI code change `56c7aeafda82bb15f763ccc7008eb41892b1a63b`; latest realtime client change `438042caa7166c7f9f2bd30fd2dbc7957fb5ac71`.  
 **Latest security implementation SHA:** `1706254b7b8f115464887508c80018bb4f180f76`.  
-**Latest exact-head evidence:** PR #816 on SHA `61bc23b9bbfde374bd2cdd9e350c7eb42643f12b`: Hosted Runner Admission Smoke `49010828406`, Flutter validation `49010828377`, isolated runner probe `49010828413`, and Node/Python CI `49010828452`. Raw jobs show zero steps and `runner_id: 0` with empty runner names for completed failures; one iOS lane remains queued without a runner. `LINGObundle Validation` `49010829799` is `startup_failure`. No current Dart/Flutter or Node test result from executed steps is established.
+**Latest exact-head evidence:** PR #816 on SHA `9b4feab4b579eac842079f7c577f3b3b275e377f`: Hosted Runner Admission Smoke `49010910017`, Flutter validation `49010910045`, and isolated runner probe `49010910011`. Raw jobs show zero steps and `runner_id: 0` with empty runner names across the inspected jobs. No current Dart/Flutter or Node test result from executed steps is established.
 **Scope:** Staging and review only. This plan does not authorize production deployment, DNS/routing changes, payment activation, production database mutation, paid provisioning, app-store submission, or PR merge.
 
 ## G01 repository protection observation
@@ -68,7 +68,7 @@ Read-only GitHub inspection on 2026-12-12 found:
 
 ## Wave E — Staging API and D1 data model (30–36)
 
-30. **Partially implemented—unverified** — Additive API contract plus isolated dependency-injected Worker handler now exist in `src/tv-community-hub/handler.mjs`, with 23 Node test cases. The handler is not wired into `worker.js`, has no Supabase adapter or staging binding, and is not deployed. Its 23 Node test cases are included in the repository's main `npm test` script and focused `test:tv-hub` / `test:tv-hub:all` commands; execution remains blocked by runner admission.
+30. **Partially implemented—unverified** — Additive API contract plus isolated dependency-injected Worker handler now exist in `src/tv-community-hub/handler.mjs`, with 24 Node test cases. The handler is not wired into `worker.js`, has no Supabase adapter or staging binding, and is not deployed. Its 23 Node test cases are included in the repository's main `npm test` script and focused `test:tv-hub` / `test:tv-hub:all` commands; execution remains blocked by runner admission.
 31. **Blocked** — Supabase PostgreSQL remains the authoritative relational application database. Read-only Cloudflare inventory found seven D1 databases (`My-binding`, `asklingo-v2-staging-isolated-20261130`, `asklingo-v2-staging-20261122`, `lingo-game-engine-staging-20261107`, `lingo-loyalty-staging`, `world-engine-db`, and `lingo-production`), each reporting `num_tables: 0`; none is accepted as TV/Hub storage. D1 may only be a bounded projection/cache after a separate decision; no competing primary or dual-primary writes.
 32. **Blocked** — No D1 schema/migrations exist in the inspected account inventory; define projection migrations only after approval and Supabase source-of-truth readiness.
 33. **Partially implemented—unverified** — Handler routes and injected read adapter contract for `GET /api/tv/next-segment` exist with identity, active-account, SAAAE permission, and channel validation. Supabase adapter, accepted schema, staging binding, and live read tests remain blocked.
@@ -82,7 +82,7 @@ Read-only GitHub inspection on 2026-12-12 found:
 38. **Blocked** — Cloudflare inventory found only the existing SAAAE staging ControlSession namespace and no LingoBus namespace. Do not repurpose the SAAAE namespace; an isolated LingoBus DO requires a separate staging design and approval.
 39. **Partially implemented—unverified (client only)** — Flutter client enforces WSS, ticket format, 64 KiB text-frame limit, event allow-list, payload shape, and timestamp validation. WSS host, port and exact /bus path are bound to the configured HTTPS API origin; path-prefixed API origins are rejected before ticket issuance, and screen setup catches invalid endpoint configuration. Reconnect backoff is capped at 30 seconds and resets only after a 60-second stable session. Tests cover cross-host, wrong-path, and path-prefixed-origin rejection; Dart execution remains blocked. Server-side origin, authorization, rate limits, replay protection, and publication remain open.
 40. **Open** — Add moderation queues, reporting, creator appeals, operator audit trails, and abuse-response controls.
-41. **Partially implemented—unverified** — Twenty-three isolated handler tests cover G05, identity, signed Supabase role claim, account-state, SAAAE denial, vote idempotency delegation, ticket issuance/expiry, origin, rate-limit failure, malformed/oversized payloads, and preflight. Real Durable Object replay, reconnect-storm, authorization, quota, and cross-isolate tests remain open.
+41. **Partially implemented—unverified** — Twenty-four isolated handler tests cover G05, identity, signed Supabase role claim, account-state, SAAAE denial, vote idempotency delegation, ticket issuance/expiry, origin, rate-limit failure, malformed/oversized payloads, and preflight. Real Durable Object replay, reconnect-storm, authorization, quota, and cross-isolate tests remain open.
 
 ## Wave G — Media, storage, and data synchronization (42–46)
 
