@@ -42,7 +42,7 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-export function validateRenderRequest(request) {
+export function validateRenderRequest(request, { assetManifest, assetManifestSha256 } = {}) {
   const errors = [];
   if (!isRecord(request)) return ["request must be an object"];
 
@@ -69,6 +69,41 @@ export function validateRenderRequest(request) {
     errors.push("asset_manifest_sha256 must be a SHA-256 hex digest");
   }
   if (request.private !== true) errors.push("private must be true for this development workflow");
+  if (!isRecord(assetManifest)) {
+    errors.push("verified asset manifest is missing or unreadable");
+  } else {
+    if (assetManifest.schema_version !== "1.0.0") errors.push("asset manifest schema_version is unsupported");
+    if (assetManifest.manifest_id !== request.asset_manifest_id) errors.push("asset manifest identity does not match the request");
+    if (assetManifest.project_id !== request.project_id) errors.push("asset manifest project does not match the request");
+    if (assetManifest.source_policy?.allow_only_user_uploaded_originals !== true ||
+        assetManifest.source_policy?.allow_model_generated_source_media !== false ||
+        assetManifest.source_policy?.source_bytes_hashed !== true) {
+      errors.push("asset manifest source policy is not approved");
+    }
+    if (!Array.isArray(assetManifest.assets) || assetManifest.assets.length < 1) {
+      errors.push("asset manifest must contain at least one verified source asset");
+    } else {
+      const ids = new Set();
+      for (const asset of assetManifest.assets) {
+        if (!isRecord(asset) || typeof asset.asset_id !== "string" || !ID.test(asset.asset_id)) {
+          errors.push("asset manifest contains an invalid asset identifier");
+          continue;
+        }
+        if (ids.has(asset.asset_id)) errors.push(`asset manifest contains duplicate asset identifier: ${asset.asset_id}`);
+        ids.add(asset.asset_id);
+        if (asset.source_kind !== "user_uploaded_original" || asset.model_generated !== false) {
+          errors.push(`asset ${asset.asset_id} is not an allowed original source asset`);
+        }
+        if (typeof asset.source_file_name !== "string" || !asset.source_file_name.trim()) errors.push(`asset ${asset.asset_id} has no source filename`);
+        if (!SHA256.test(asset.source_bytes_sha256 || "")) errors.push(`asset ${asset.asset_id} has no valid source-byte SHA-256`);
+        if (!Number.isInteger(asset.size_bytes) || asset.size_bytes < 1) errors.push(`asset ${asset.asset_id} has an invalid byte size`);
+        if (typeof asset.mime_type !== "string" || !/^(image\\/(jpeg|png|webp)|video\\/mp4)$/.test(asset.mime_type)) errors.push(`asset ${asset.asset_id} has an unsupported media type`);
+      }
+    }
+    if (assetManifest.verification?.source_bytes_hashed_after_library_materialization !== true) errors.push("asset manifest lacks source-byte hashing evidence");
+    if (assetManifest.verification?.asset_count !== assetManifest.assets?.length) errors.push("asset manifest count does not match its verification record");
+  }
+  if (assetManifestSha256 !== request.asset_manifest_sha256) errors.push("asset manifest file SHA-256 does not match the request");
   return errors;
 }
 
@@ -80,8 +115,8 @@ export function hashRenderRequest(request) {
  * Returns a reviewable preflight record. A preflight is not a provider quote
  * and cannot authorize submission.
  */
-export function prepareRenderPreflight(request, { now = new Date().toISOString() } = {}) {
-  const errors = validateRenderRequest(request);
+export function prepareRenderPreflight(request, { assetManifest, assetManifestSha256, now = new Date().toISOString() } = {}) {
+  const errors = validateRenderRequest(request, { assetManifest, assetManifestSha256 });
   if (errors.length) return { ok: false, status: "blocked", errors };
 
   const requestHash = hashRenderRequest(request);
@@ -97,13 +132,16 @@ export function prepareRenderPreflight(request, { now = new Date().toISOString()
     duration_seconds: request.duration_seconds,
     aspect_ratio: request.aspect_ratio,
     private: true,
+    asset_count: assetManifest.assets.length,
+    asset_manifest_sha256: assetManifestSha256,
+    asset_delivery_status: assetManifest.verification.renderer_delivery || "not_configured",
     approval_required: true,
     provider_quote_status: "not_requested",
     provider_submission_status: "not_submitted",
     production_deployment: "blocked",
     active_hold: "G02",
     created_at: now,
-    next_step: "Obtain a current provider quote, bind approval to this exact request hash and quote, then submit through an authenticated server-side adapter."
+    next_step: assetManifest.verification.renderer_delivery === "not_yet_configured" ? "Transfer each verified original into approved private application storage, verify its byte checksum there, then request a provider quote through the authenticated server-side adapter." : "Obtain a current provider quote, bind approval to this exact request hash and quote, then submit through the authenticated server-side adapter."
   };
 }
 
