@@ -1,0 +1,61 @@
+name: LINGOforge Render Preflight CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "packages/forge-cli/lib/media-render.mjs"
+      - "packages/forge-cli/bin/forge.mjs"
+      - "packages/forge-cli/test/media-render.test.mjs"
+      - ".forge/examples/kottonscode-render-request.json"
+      - ".github/workflows/forge-render-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-render-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight-policy:
+    name: Test provider-free render policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch exact pull-request candidate without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify Node runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+
+      - name: Run render policy and CLI integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test packages/forge-cli/test/media-render.test.mjs
+
+      - name: Run KottonsCode preflight fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          node packages/forge-cli/bin/forge.mjs render:preflight --request .forge/examples/kottonscode-render-request.json
+
+      - name: Preserve hold and non-submission assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'active_hold: G02' .forge/manifest.yaml
+          grep -q 'production_deployments: BLOCKED' .forge/manifest.yaml
+          echo "Preflight validation does not request a provider quote, submit a render, or authorize production."
