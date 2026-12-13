@@ -11,7 +11,7 @@ The LINGOWOOD master documentation is merged. The two implementation foundations
 |---|---|---|
 | Master program PR #832 | MERGED into main | PR metadata: merged=true; head `330f8b07827e2152df248e45bab7fc2a50540ab8`; nine files |
 | MR. LINGO WORLDWALK PR #798 | OPEN / DRAFT / UNMERGED | Head `05a11a27a3209e6e65f07ed372224b4503c304cf`; six files |
-| LINGO ECOSYSTEM PLAYGROUND PR #819 | OPEN / DRAFT / UNMERGED | Head `7ebe38e1832a014f3f1c9bb623a3494786527a13`; nine files |
+| LINGO ECOSYSTEM PLAYGROUND PR #819 | OPEN / DRAFT / UNMERGED | Head `19b63675edb53b024734c190981d921f8e7cab26`; ten files |
 | Execution register #834 | OPEN | Eight-phase / 24-sprint register |
 | G02 | FAIL / UNVERIFIED | Existing governance checkpoint |
 | Production | PROTECTED HOLD | Existing release control |
@@ -114,3 +114,12 @@ Do not fold new tests into a failing monolithic test script until the focused co
 - No enabling quarantined runners, bypassing branch protection, merging protected work or promoting previews as a workaround.
 - TEST evidence never proves LIVE. A simulated UI never proves a connected service.
 - No live askLINGO/MR. LINGO integration claim without verified identity, consent, server authorization, registered adapters and audit evidence.
+
+
+## BELF charter preparation — 2026-12-13
+The BELF work has been expanded on this reconciliation branch:
+- `BELF-FRAMEWORK.md` is now BELF Charter v1.0, with Black African American identity, heritage, culture, language and expression as its cultural foundation, plus African roots, diaspora connections, Philadelphia/regional history and inclusive participation.
+- `BELF-ACCEPTANCE-MATRIX.md` translates the charter into 15 cross-portfolio requirement IDs, platform-specific acceptance mapping, required test scenarios, reviewer roles, evidence packet and adoption checklist.
+- `README.md` identifies BELF as a permanent portfolio-wide foundation and indexes the acceptance matrix.
+
+The charter and README were fetched back from this branch and their contents/blob SHAs verified. The acceptance matrix was created on this branch. These are documentation deliverables only. No product implementation, cultural review sign-off, fluent-speaker review, content audit, application test execution or independent acceptance is claimed. Platform implementation status remains NOT ASSESSED pending product-specific evidence.
