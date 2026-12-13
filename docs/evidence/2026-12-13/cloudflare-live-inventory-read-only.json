@@ -866,11 +866,59 @@
       "8009adaf-b6ad-40d1-85b9-7a6972ee6313",
       "c7ad12dc-feb0-44d3-942b-e773d3819b4a"
     ],
-    "successful_preview": "lingo-web-worker-verification; commit 516932e0c1c37a91b1dd28cc63e85800927b9a01",
+    "successful_preview": {
+      "project": "lingo-web-worker-verification",
+      "deployment_id": "40b40bd4-51e6-45c8-99ef-407a3c811d1e",
+      "url": "https://40b40bd4.lingo-web-worker-verification.pages.dev",
+      "branch": "feat/unified-legacy-front-door-2026-12-12",
+      "commit": "516932e0c1c37a91b1dd28cc63e85800927b9a01",
+      "stages": {
+        "queued": "success",
+        "initialize": "success",
+        "clone_repo": "success",
+        "build": "success",
+        "deploy": "success"
+      },
+      "test_results": {
+        "unit_tests": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0,
+        "type_check": "command completed in successful build",
+        "lint": "command completed in successful build"
+      },
+      "route_smoke": {
+        "passed": 8,
+        "additional_local_smoke_routes": 5,
+        "compatibility_redirect": "/game -> /games/thats-my-lingo (307)",
+        "routes_returning_200": [
+          "/",
+          "/api/health",
+          "/worlds",
+          "/worlds/spades-is-my-lingo",
+          "/worlds/uhoh-university",
+          "/media",
+          "/media/rise-of-zavione",
+          "/games/thats-my-lingo"
+        ]
+      },
+      "build_output": "178 files uploaded; site deployment succeeded",
+      "warning": "Cloudflare Pages logged that wrangler.json was not valid Pages config because pages_build_output_dir was absent; it skipped that config and continued. Resolve or explicitly document this before final acceptance.",
+      "acceptance_limit": "This is a successful preview deployment/build and smoke evidence for this SHA only; not full browser/device/security acceptance or production authorization."
+    },
     "successful_production": "my-flutter-app; deployment commit hash unavailable",
     "failed_production": "lingo-webos-tv-preview; deployment 5f209e9c-3184-4428-b6ae-4bf26793c964; build failed before deploy",
     "tv_failure_root_cause": "Build command assumes package.json at repository root, but Tv-os repository root lacks package.json. Confirmed in build logs; no code change made.",
-    "production_deployments_disabled_on_8_of_9_projects": true
+    "production_deployments_disabled_on_8_of_9_projects": true,
+    "my_flutter_app_source_correlation": {
+      "deployment_id": "8a5b368c-df64-4342-9fcd-2054465f2a25",
+      "environment": "production",
+      "branch": "main",
+      "commit_hash": "",
+      "created_on": "2026-08-30T21:44:09.86966Z",
+      "stage_history_note": "Deployment API reports successful deploy stage, while queued stage remains active and initialize/clone/build are idle; only one log line says site deployed.",
+      "disposition": "STALE_OR_INCOMPLETE_METADATA; exact source SHA and reproducible build evidence unavailable"
+    }
   },
   "limitations": [
     "This is a read-only inventory snapshot, not desired state.",
