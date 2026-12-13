@@ -26,7 +26,8 @@
     "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02",
     "test:firebase-token": "node --test src/auth/*.test.mjs",
     "test:tv-hub": "node --test src/tv-community-hub/*.test.mjs",
-    "test:tv-hub:all": "node --test src/auth/*.test.mjs src/tv-community-hub/*.test.mjs"
+    "test:tv-hub:all": "node --test src/auth/*.test.mjs src/tv-community-hub/*.test.mjs",
+    "test:gaming": "node --test src/gaming/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
