@@ -1,0 +1,13 @@
+{
+  "request_id": "kotton-trailer-2026-001",
+  "project_id": "kottonscode-private",
+  "asset_manifest_id": "kotton-assets-verified-only",
+  "prompt": "KOTTONSCODE — EIGHT LITTLE STORIES. ONE BIG LOVE. Create a 15-second private family-focused introduction to the litter arriving October 26, 2026. Use only verified supplied media and facts. Do not invent puppy names, identities, markings, or individual characteristics. Visual palette: ivory, champagne-gold, and pale-blush. Warm, elegant, family-centered. No public distribution.",
+  "provider": "higgsfield",
+  "model": "auto",
+  "duration_seconds": 15,
+  "aspect_ratio": "16:9",
+  "environment": "development",
+  "private": true,
+  "idempotency_key": "kottonscode-private-trailer-2026-001"
+}
