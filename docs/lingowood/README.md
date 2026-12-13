@@ -11,11 +11,14 @@ LINGOWOOD is a connected global entertainment, education, creation, gaming and t
 
 This directory is the program documentation source of truth. It is an additive planning and architecture package, not proof of a working implementation.
 
-### Current truth
-- Existing foundations: draft PR #798 (MR. LINGO WORLDWALK foundation) and draft PR #819 (LINGO ECOSYSTEM PLAYGROUND shell).
-- Both remain draft/unmerged. Source foundations are not accepted production functionality; tests and live integrations remain incomplete or unverified.
+### Current verified repository state
+- LINGOWOOD master documentation PR #832 is **MERGED** into `main`; nine documents are present in `docs/lingowood/`.
+- PR #798 (MR. LINGO WORLDWALK) remains **OPEN / DRAFT / UNMERGED** at head `05a11a27a3209e6e65f07ed372224b4503c304cf`.
+- PR #819 (LINGO ECOSYSTEM PLAYGROUND) remains **OPEN / DRAFT / UNMERGED** at head `7ebe38e1832a014f3f1c9bb623a3494786527a13`.
+- PRs #798 and #819 modify six overlapping paths. Reconcile the shared WorldWalk foundation and tests before either PR is merged; do not merge both blindly.
+- Exact-head workflow runs sampled for these foundations show failed jobs with empty step arrays and no usable logs/artifacts. This does **not** prove the application tests failed; it means execution evidence is unavailable.
 - G02 remains FAIL / UNVERIFIED. Production remains PROTECTED HOLD.
-- This program advances documentation and non-production planning/prototype work. It does not authorize production deploys, DNS/route changes, secrets, data migrations, paid provisioning, payments, store submissions, supplier commitments or release-gate bypasses.
+- See `FOUNDATION-RECONCILIATION.md` for the evidence-based inventory and next actions.
 
 ### Document map
 - MASTER-PLAN.md — vision, outcomes, principles and operating model.
@@ -26,6 +29,7 @@ This directory is the program documentation source of truth. It is an additive p
 - ASKLINGO-MR-LINGO-CHARTER.md — assistant, avatar, agent and action-authority charter.
 - ROADMAP-SPRINTS.md — phases, waves, sprint sequence, dependencies and activation gates.
 - ACCEPTANCE-RELEASE-CONTROLS.md — definition of done, evidence, security, release and rollback rules.
+- FOUNDATION-RECONCILIATION.md — current source overlap, CI evidence gap and execution order.
 
 ### Program outcomes
 1. One coherent world experience and navigation model.
