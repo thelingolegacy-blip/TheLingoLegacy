@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { classifyEvidence } from '../../src/lingoforge/sentinel-classifier.mjs';
 
 const valid = () => ({
+  correlationId: 'corr-task-001',
+  workflowRunId: 'run-001',
+  jobId: 'job-001',
   commitSha: 'a'.repeat(40),
   expectedCommitSha: 'a'.repeat(40),
   environment: 'STAGING',
@@ -40,6 +43,18 @@ test('classifies missing runner and empty steps as pre-runner failure, not test 
   });
 });
 
+test('requires task, workflow, and job correlation identifiers', () => {
+  const input = valid();
+  delete input.correlationId;
+  assert.equal(classifyEvidence(input).failureDomain, 'CORRELATION_INCOMPLETE');
+});
+
+test('rejects malformed commit SHA', () => {
+  const input = valid();
+  input.commitSha = 'abc';
+  assert.equal(classifyEvidence(input).failureDomain, 'PROVENANCE_INCOMPLETE');
+});
+
 test('rejects mismatched source commit', () => {
   const input = valid();
   input.commitSha = 'b'.repeat(40);
@@ -56,6 +71,12 @@ test('rejects failed execution steps', () => {
   const input = valid();
   input.job.steps[1].conclusion = 'failure';
   assert.equal(classifyEvidence(input).failureDomain, 'EXECUTION_FAILURE');
+});
+
+test('rejects a test report with no passing tests', () => {
+  const input = valid();
+  input.tests.passed = 0;
+  assert.equal(classifyEvidence(input).failureDomain, 'TEST_EVIDENCE_INCOMPLETE');
 });
 
 test('rejects failed tests', () => {
