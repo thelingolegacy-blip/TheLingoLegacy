@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-12-13",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "pull_request": 833,
+  "head_sha": "14422a67e67be50cbdd613f543231abaf07d4807",
+  "classification": "WORKFLOW_REGISTERED_JOB_RECORDS_WITHOUT_EXECUTED_STEPS",
+  "workflows": [
+    {
+      "name": "Crimson Smoke UI — static validation",
+      "run_id": 49133247706,
+      "workflow_id": 393318662,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "job_id": 151141051936,
+          "name": "validate",
+          "steps": [],
+          "runner_identity": "NOT_RETURNED",
+          "logs": "NOT_FOUND_BlobNotFound"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "name": "LINGO Forge - Bootstrap Baseline (Non-G02)",
+      "run_id": 49133247648,
+      "workflow_id": 449325656,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "job_id": 151141051399,
+          "name": "Repository and Toolchain Baseline (Not G02)",
+          "steps": [],
+          "runner_identity": "NOT_RETURNED",
+          "logs": "NOT_FOUND_BlobNotFound"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "name": "LINGO Legacy CI Validation",
+      "run_id": 49133247594,
+      "workflow_id": 435860964,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "job_id": 151141051296,
+          "name": "Node.js engine and SAAAE tests",
+          "steps": [],
+          "runner_identity": "NOT_RETURNED",
+          "logs": "NOT_FOUND_BlobNotFound"
+        },
+        {
+          "job_id": 151141051555,
+          "name": "CI workflow safety checks",
+          "steps": [],
+          "runner_identity": "NOT_RETURNED",
+          "logs": "NOT_FOUND_BlobNotFound"
+        },
+        {
+          "job_id": 151141051875,
+          "name": "Python recovery gate unit tests",
+          "steps": [],
+          "runner_identity": "NOT_RETURNED",
+          "logs": "NOT_FOUND_BlobNotFound"
+        }
+      ],
+      "artifacts": []
+    }
+  ],
+  "workflow_definition_review": [
+    {
+      "path": ".github/workflows/ci-validation.yml",
+      "blob_sha": "f2b4341be700311dadf710470a7e7429f76d2b27",
+      "runner": "ubuntu-latest",
+      "permissions": "contents: read",
+      "jobs": 3,
+      "trigger": "pull_request to main; push ci/**",
+      "third_party_actions": "none in inspected file"
+    },
+    {
+      "path": ".github/workflows/crimson-smoke-ui-validation.yml",
+      "blob_sha": "c67d2da30994186dc3bfb7a56fd8edf905abe92a",
+      "runner": "ubuntu-latest",
+      "permissions": "contents: read",
+      "jobs": 1,
+      "trigger": "pull_request to main; workflow_dispatch",
+      "third_party_actions": "none in inspected file"
+    },
+    {
+      "path": ".github/workflows/forge-bootstrap.yml",
+      "blob_sha": "1a10d8bf94f3dfdedb5cec852fa8f6f0e20eb2ef",
+      "runner": "ubuntu-24.04",
+      "permissions": "contents: read",
+      "jobs": 1,
+      "trigger": "push main/recovery/**/feat/**; pull_request; workflow_dispatch",
+      "third_party_actions": "none in inspected file"
+    }
+  ],
+  "findings": [
+    "All three workflow definitions exist on the default branch at the inspected paths; this rules out a missing file on default branch for these definitions, but not all event/ref or provider configuration issues.",
+    "The workflow files specify hosted ubuntu-latest or ubuntu-24.04 runners; they do not request the quarantined self-hosted G02 runner.",
+    "All five exact-head job records have empty step arrays; all three run artifact listings are empty.",
+    "Job-log retrieval returned BlobNotFound/404; no command output was available.",
+    "No application test, static assertion, or workflow command can be claimed as executed from these records.",
+    "This evidence does not establish the provider-side reason for job initialization failure."
+  ],
+  "admin_escalation_required": [
+    "Inspect repository/organization Actions policy and workflow permissions.",
+    "Inspect runner group availability, hosted runner capacity/admission, and repository access policy.",
+    "Inspect billing/usage restrictions and any organization-level Actions restrictions.",
+    "Escalate the exact run IDs and job IDs to GitHub Support if admin-side settings do not explain the failure."
+  ],
+  "release_controls": {
+    "g02": "FAIL / UNVERIFIED",
+    "production": "PROTECTED HOLD",
+    "g02_runner": "QUARANTINED",
+    "production_changes": "NOT AUTHORIZED"
+  },
+  "evidence_limits": [
+    "No root cause assigned.",
+    "No workflow rerun dispatched.",
+    "No runner settings, branch protection, billing, DNS, Worker, Pages, secrets, payments, or production state changed."
+  ]
+}
