@@ -97,7 +97,7 @@ export function validateRenderRequest(request, { assetManifest, assetManifestSha
         if (typeof asset.source_file_name !== "string" || !asset.source_file_name.trim()) errors.push(`asset ${asset.asset_id} has no source filename`);
         if (!SHA256.test(asset.source_bytes_sha256 || "")) errors.push(`asset ${asset.asset_id} has no valid source-byte SHA-256`);
         if (!Number.isInteger(asset.size_bytes) || asset.size_bytes < 1) errors.push(`asset ${asset.asset_id} has an invalid byte size`);
-        if (typeof asset.mime_type !== "string" || !/^(image\\/(jpeg|png|webp)|video\\/mp4)$/.test(asset.mime_type)) errors.push(`asset ${asset.asset_id} has an unsupported media type`);
+        if (!["image/jpeg", "image/png", "image/webp", "video/mp4"].includes(asset.mime_type)) errors.push(`asset ${asset.asset_id} has an unsupported media type`);
       }
     }
     if (assetManifest.verification?.source_bytes_hashed_after_library_materialization !== true) errors.push("asset manifest lacks source-byte hashing evidence");
