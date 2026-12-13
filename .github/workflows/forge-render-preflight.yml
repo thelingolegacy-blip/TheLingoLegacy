@@ -46,11 +46,16 @@ jobs:
           set -euo pipefail
           node --test packages/forge-cli/test/media-render.test.mjs
 
-      - name: Run KottonsCode preflight fixture
+      - name: Confirm KottonsCode preflight blocks without verified asset media
         shell: bash
         run: |
           set -euo pipefail
-          node packages/forge-cli/bin/forge.mjs render:preflight --request .forge/examples/kottonscode-render-request.json
+          set +e
+          node packages/forge-cli/bin/forge.mjs render:preflight --request .forge/examples/kottonscode-render-request.json > /tmp/kotton-preflight.json
+          result=$?
+          set -e
+          test "$result" -eq 1
+          node -e 'const fs=require("node:fs"); const r=JSON.parse(fs.readFileSync("/tmp/kotton-preflight.json","utf8")); if(r.status!=="blocked" || !r.errors.some(x=>x.includes("asset_manifest_sha256")) || r.provider_submission_status!==undefined) process.exit(1); console.log("Expected fail-closed result confirmed: no verified asset manifest, no provider submission.");'
 
       - name: Preserve hold and non-submission assertions
         shell: bash
