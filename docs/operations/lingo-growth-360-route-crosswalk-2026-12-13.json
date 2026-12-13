@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0.0",
+  "generated_on": "2026-12-13",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "pull_request": 835,
+  "classification": "READ_ONLY_OBSERVED_INVENTORY_NOT_DESIRED_STATE",
+  "release_state": {
+    "g02": "FAIL / UNVERIFIED",
+    "production": "PROTECTED HOLD",
+    "dns_switch": "PREPARED_NOT_EXECUTED"
+  },
+  "provider_snapshot": {
+    "dns_records": 36,
+    "worker_routes": 29,
+    "worker_scripts": 15,
+    "pages_projects": 9
+  },
+  "repository_source": {
+    "path": "wrangler.jsonc",
+    "blob_sha": "4720b8eaae811d8f1e7dc642231a2ad21f9a8153",
+    "worker": "thelingolegacyv-5",
+    "declared_routes": [
+      "thelingolegacy.com/*",
+      "www.thelingolegacy.com/*"
+    ]
+  },
+  "route_matrix_source": {
+    "path": "docs/route-ownership-and-acceptance-matrix.md",
+    "blob_sha": "50774f6d4bf45be6ebf7f2bc0cfed1b7c235f6f9",
+    "historical_exact_route_count": 28
+  },
+  "route_count_reconciliation": {
+    "provider_reported_count": 29,
+    "explicitly_enumerated_count": 28,
+    "unresolved_delta": 1,
+    "delta_disposition": "UNKNOWN_PATTERN_AND_OWNER; obtain fresh provider export before any desired-state decision"
+  },
+  "routes": [
+    {
+      "inventory_id": "route-01",
+      "pattern": "thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "apex catch-all; source/deployment correlation pending"
+    },
+    {
+      "inventory_id": "route-02",
+      "pattern": "thelingolegacy.com/",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "exact root; precedence test pending"
+    },
+    {
+      "inventory_id": "route-03",
+      "pattern": "www.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "www catch-all; canonical redirect test pending"
+    },
+    {
+      "inventory_id": "route-04",
+      "pattern": "theriseofzavione.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "product host; owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-05",
+      "pattern": "thats-my-lingo.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "demo-only product constraint; acceptance pending"
+    },
+    {
+      "inventory_id": "route-06",
+      "pattern": "sparkling-rain.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-07",
+      "pattern": "therealzavione.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-08",
+      "pattern": "lingo.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "brand host; canonical redirect pending"
+    },
+    {
+      "inventory_id": "route-09",
+      "pattern": "cyber.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-10",
+      "pattern": "solar.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-11",
+      "pattern": "drip.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "owner/destination confirmation pending"
+    },
+    {
+      "inventory_id": "route-12",
+      "pattern": "site.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "source/deployment mapping pending"
+    },
+    {
+      "inventory_id": "route-13",
+      "pattern": "luxe.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "source/deployment mapping pending"
+    },
+    {
+      "inventory_id": "route-14",
+      "pattern": "web.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "source/deployment mapping pending"
+    },
+    {
+      "inventory_id": "route-15",
+      "pattern": "hub.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "source/deployment mapping pending"
+    },
+    {
+      "inventory_id": "route-16",
+      "pattern": "v4.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "version support/retirement policy pending"
+    },
+    {
+      "inventory_id": "route-17",
+      "pattern": "v3.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "version support/retirement policy pending"
+    },
+    {
+      "inventory_id": "route-18",
+      "pattern": "ai.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "auth/data boundary/product owner acceptance pending"
+    },
+    {
+      "inventory_id": "route-19",
+      "pattern": "blog.thelingolegacy.com/*",
+      "worker_script": "thelingolegacyv-5",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "content source/canonical URL pending"
+    },
+    {
+      "inventory_id": "route-20",
+      "pattern": "launch.thelingolegacy.com/*",
+      "worker_script": "lingo-static-backup-proxy",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "origin/freshness/failover test pending"
+    },
+    {
+      "inventory_id": "route-21",
+      "pattern": "atlas.thelingolegacy.com/*",
+      "worker_script": "lingo-ecosystem-atlas",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "source/freshness/link acceptance pending"
+    },
+    {
+      "inventory_id": "route-22",
+      "pattern": "saaae-staging.thelingolegacy.com/*",
+      "worker_script": "lingo-saaae-staging",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "staging boundary/MFA/access tests pending"
+    },
+    {
+      "inventory_id": "route-23",
+      "pattern": "thelingolegacy.com/integration-configurations",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "deny/404 body and secret-leak tests pending"
+    },
+    {
+      "inventory_id": "route-24",
+      "pattern": "thelingolegacy.com/integration-configurations/",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "trailing-slash deny test pending"
+    },
+    {
+      "inventory_id": "route-25",
+      "pattern": "thelingolegacy.com/integration-configurations/*",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "wildcard precedence/bypass test pending"
+    },
+    {
+      "inventory_id": "route-26",
+      "pattern": "www.thelingolegacy.com/integration-configurations",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "www exact deny test pending"
+    },
+    {
+      "inventory_id": "route-27",
+      "pattern": "www.thelingolegacy.com/integration-configurations/",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "www trailing-slash deny test pending"
+    },
+    {
+      "inventory_id": "route-28",
+      "pattern": "www.thelingolegacy.com/integration-configurations/*",
+      "worker_script": "lingo-integration-config-404",
+      "classification": "OBSERVED_IN_HISTORICAL_ROUTE_MATRIX",
+      "acceptance": "PENDING",
+      "notes": "www wildcard precedence/bypass test pending"
+    }
+  ],
+  "dns_preservation": {
+    "google_workspace_mx_present": true,
+    "spf_txt_present": true,
+    "dmarc_txt_present": true,
+    "full_record_values": "NOT_REPRODUCED_IN_THIS_ARTIFACT; capture fresh export before any change"
+  },
+  "pages": {
+    "project_count": 9,
+    "project_to_custom_domain_mapping": "NOT_YET_RECONCILED"
+  },
+  "limitations": [
+    "Provider counts are dated observations, not a live monitor.",
+    "28 named route rows are from the existing route matrix; 29 is the later reported provider count.",
+    "No claim is made that all listed routes are intended active products.",
+    "Do not copy live routes into wrangler.jsonc without owner and precedence review.",
+    "No DNS, Worker, Pages, Access, secret, payment, or production mutation is authorized."
+  ],
+  "next_required_evidence": [
+    "fresh 29-row provider route export with route IDs and script names",
+    "all 36 DNS records with type/name/content/TTL/proxy state; redact secrets",
+    "15 Worker script settings and bindings; no secret values",
+    "9 Pages project names, production branch, latest deployment IDs, custom domains",
+    "app/source owner mapping and exact commit SHA",
+    "independent route precedence and negative-path preview tests",
+    "snapshot checksum and rollback rehearsal evidence"
+  ]
+}
