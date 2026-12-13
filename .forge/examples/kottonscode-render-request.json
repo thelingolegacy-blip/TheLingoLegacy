@@ -10,5 +10,5 @@
   "environment": "development",
   "private": true,
   "idempotency_key": "kottonscode-private-trailer-2026-001",
-  "asset_manifest_sha256": "e2b19b53e44b9e9cd1cf6a69add1ed9ca6b31c5747b77e2849e2df0f500cdd81"
+  "asset_manifest_sha256": "77db03536e8586101bd2cf9e376f98ca9f36f12b5393bf65393563caf6744a3f"
 }
