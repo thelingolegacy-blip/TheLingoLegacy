@@ -77,7 +77,16 @@ function renderPreflight(requestPath) {
     return;
   }
   let request;
-  try { request = readJson(absolute); }
+  try {
+    const workspaceRoot = fs.realpathSync(ROOT);
+    const realRequestPath = fs.realpathSync(absolute);
+    if (!realRequestPath.startsWith(workspaceRoot + path.sep)) {
+      console.error("Render request resolves outside the repository workspace.");
+      process.exitCode = 2;
+      return;
+    }
+    request = readJson(realRequestPath);
+  }
   catch (error) {
     console.error(`Unable to read render request: ${String(error)}`);
     process.exitCode = 2;
