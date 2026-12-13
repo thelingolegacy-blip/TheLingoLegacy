@@ -17,7 +17,7 @@
 | 05 | Compare provider route count with matrix count | COMPLETE | 29 reported live versus 28 enumerated; one-row delta unresolved. |
 | 06 | Record DNS/Worker/Pages provider aggregate counts | COMPLETE | 36 DNS, 29 routes, 15 scripts, 9 Pages projects from supplied checkpoint. |
 | 07 | Preserve known Google Workspace mail records | COMPLETE | MX, SPF and DMARC existence recorded; values still require fresh export. |
-| 08 | Create machine-readable route crosswalk | IN_PROGRESS | Draft JSON created in PR #835 branch; requires review and fresh export. |
+| 08 | Create machine-readable route crosswalk | COMPLETE | JSON draft committed; provider route delta and missing record values explicitly marked unresolved. |
 | 09 | Mark unknown route delta explicitly | COMPLETE | No route pattern or Worker owner invented. |
 | 10 | Record wrangler source route scope | COMPLETE | Root config declares apex and www wildcard only. |
 | 11 | Inspect non-G02 Forge bootstrap workflow | COMPLETE | Workflow uses ubuntu-24.04; workflow definition is present on default branch. |
@@ -48,9 +48,9 @@
 | 36 | Inspect all five PR #833 job records | COMPLETE | Five jobs exist; each has no recorded steps. |
 | 37 | Fetch all five step summaries | COMPLETE | All five step arrays are empty. |
 | 38 | Retrieve job logs | BLOCKED | GitHub log retrieval returned BlobNotFound/404. |
-| 39 | Retrieve run artifacts | PENDING | Prior checkpoint reports zero; repeat exact-head artifact API capture. |
-| 40 | Verify workflow file registration/path | COMPLETE | Forge bootstrap workflow exists on default branch; other workflow paths need exact mapping. |
-| 41 | Inspect workflow triggers and runner labels | IN_PROGRESS | Bootstrap workflow inspected; remaining workflows require targeted fetch. |
+| 39 | Retrieve run artifacts | COMPLETE | Artifact API returned empty arrays for all three exact-head runs. |
+| 40 | Verify workflow file registration/path | COMPLETE | Core CI, Crimson Smoke UI, and Forge Bootstrap definitions fetched from default branch with blob SHAs. |
+| 41 | Inspect workflow triggers and runner labels | COMPLETE | CI and Crimson workflows specify ubuntu-latest; Forge Bootstrap specifies ubuntu-24.04; none requests self-hosted G02. |
 | 42 | Inspect Actions policy and runner-group admission | BLOCKED | Requires repository/organization administrator access. |
 | 43 | Inspect GitHub billing/usage and service diagnostics | BLOCKED | Requires administrator/provider-side access. |
 | 44 | Run hosted ubuntu-latest smoke test | BLOCKED | Separate authorized dispatch path required; do not trigger unapproved runs. |
