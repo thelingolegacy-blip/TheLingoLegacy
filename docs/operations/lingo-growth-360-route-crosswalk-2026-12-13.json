@@ -31,9 +31,13 @@
   },
   "route_count_reconciliation": {
     "provider_reported_count": 29,
-    "explicitly_enumerated_count": 28,
-    "unresolved_delta": 1,
-    "delta_disposition": "UNKNOWN_PATTERN_AND_OWNER; obtain fresh provider export before any desired-state decision"
+    "historical_matrix_count": 28,
+    "exact_missing_matrix_route": {
+      "pattern": "resilience.thelingolegacy.com/*",
+      "worker_script": "lingo-resilience-gateway",
+      "route_id": "5d89b626c97b499191ee36b7435f9b64"
+    },
+    "delta_disposition": "IDENTIFIED_IN_LIVE_PROVIDER_EXPORT; append this observed route to the matrix in the review PR; acceptance remains pending"
   },
   "routes": [
     {
