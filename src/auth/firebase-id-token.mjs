@@ -53,7 +53,7 @@ export async function verifyFirebaseIdToken(token, projectId, options = {}) {
     const signedData = new TextEncoder().encode(parts[0] + '.' + parts[1]);
     const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', cryptoKey, signature, signedData);
     return valid
-      ? { ok: true, uid: claims.sub, claims: { aud: claims.aud, iss: claims.iss, exp: claims.exp, auth_time: claims.auth_time } }
+      ? { ok: true, uid: claims.sub, claims: { aud: claims.aud, iss: claims.iss, exp: claims.exp, auth_time: claims.auth_time, role: typeof claims.role === 'string' ? claims.role : null } }
       : { ok: false, code: 'INVALID_TOKEN' };
   } catch {
     return { ok: false, code: 'INVALID_TOKEN' };
@@ -63,7 +63,10 @@ export async function verifyFirebaseIdToken(token, projectId, options = {}) {
 async function getSigningKey(kid, fetchImpl, now, certUrl) {
   const cached = keyCache.get(certUrl);
   if (cached && cached.expiresAt > now && cached.keys.has(kid)) return cached.keys.get(kid);
-  if (cached && cached.expiresAt > now && !cached.keys.has(kid)) return null;
+  // A newly rotated Firebase key may appear before the cached set expires.
+  // Permit one unknown-kid refresh per cache URL per 60 seconds to bound abuse.
+  if (cached && cached.expiresAt > now && !cached.keys.has(kid)
+    && Number.isFinite(cached.fetchedAt) && now - cached.fetchedAt < 60) return null;
 
   let response;
   try {
@@ -82,7 +85,7 @@ async function getSigningKey(kid, fetchImpl, now, certUrl) {
     .map((entry) => [entry.kid, entry]));
   const cacheControl = response.headers.get('cache-control') || '';
   const maxAge = Number(cacheControl.match(/max-age=(\d+)/i)?.[1] || 300);
-  keyCache.set(certUrl, { keys, expiresAt: now + Math.min(Math.max(maxAge, 60), 3600) });
+  keyCache.set(certUrl, { keys, fetchedAt: now, expiresAt: now + Math.min(Math.max(maxAge, 60), 3600) });
   return keys.get(kid) || null;
 }
 
