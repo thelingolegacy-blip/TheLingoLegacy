@@ -14,7 +14,7 @@
 | 02 | Reconfirm PR #835 branch exists | COMPLETE | Branch search returned the named audit branch. |
 | 03 | Fetch canonical wrangler.jsonc | COMPLETE | Read-only fetch; blob SHA recorded. |
 | 04 | Fetch existing route ownership matrix | COMPLETE | Read-only fetch; 28 exact route patterns documented. |
-| 05 | Compare provider route count with matrix count | COMPLETE | 29 reported live versus 28 enumerated; one-row delta unresolved. |
+| 05 | Compare provider route count with matrix count | COMPLETE | Live export identified the exact missing 29th matrix route: resilience.thelingolegacy.com/* → lingo-resilience-gateway; route matrix updated in PR #835. |
 | 06 | Record DNS/Worker/Pages provider aggregate counts | COMPLETE | 36 DNS, 29 routes, 15 scripts, 9 Pages projects from supplied checkpoint. |
 | 07 | Preserve known Google Workspace mail records | COMPLETE | MX, SPF and DMARC existence recorded; values still require fresh export. |
 | 08 | Create machine-readable route crosswalk | COMPLETE | JSON draft committed; provider route delta and missing record values explicitly marked unresolved. |
@@ -47,15 +47,15 @@
 | 35 | Recheck PR #833 exact-head workflow runs | COMPLETE | Three failures confirmed for SHA 14422a67e67be50cbdd613f543231abaf07d4807. |
 | 36 | Inspect all five PR #833 job records | COMPLETE | Five jobs exist; each has no recorded steps. |
 | 37 | Fetch all five step summaries | COMPLETE | All five step arrays are empty. |
-| 38 | Retrieve job logs | BLOCKED | GitHub log retrieval returned BlobNotFound/404. |
+| 38 | Retrieve job logs | BLOCKED | GitHub job-log retrieval for all five PR #833 jobs returned BlobNotFound/404. |
 | 39 | Retrieve run artifacts | COMPLETE | Artifact API returned empty arrays for all three exact-head runs. |
 | 40 | Verify workflow file registration/path | COMPLETE | Core CI, Crimson Smoke UI, and Forge Bootstrap definitions fetched from default branch with blob SHAs. |
 | 41 | Inspect workflow triggers and runner labels | COMPLETE | CI and Crimson workflows specify ubuntu-latest; Forge Bootstrap specifies ubuntu-24.04; none requests self-hosted G02. |
-| 42 | Inspect Actions policy and runner-group admission | BLOCKED | Requires repository/organization administrator access. |
+| 42 | Inspect Actions policy and runner-group admission | BLOCKED | Core active ruleset inspected; legacy branch-protection API and private Web/Enterprise ruleset reads return 403; admin-side Actions/runner admission review still required. |
 | 43 | Inspect GitHub billing/usage and service diagnostics | BLOCKED | Requires administrator/provider-side access. |
 | 44 | Run hosted ubuntu-latest smoke test | BLOCKED | Separate authorized dispatch path required; do not trigger unapproved runs. |
 | 45 | Keep G02 runner quarantined | COMPLETE | No G02 workflow or runner state changed. |
-| 46 | Complete preview exact-SHA browser matrix | PENDING | Requires preview URL/deployment ID correlated to exact commit. |
+| 46 | Complete preview exact-SHA browser matrix | PENDING | One verification preview succeeded at SHA 516932e0c1c37a91b1dd28cc63e85800927b9a01; six Pages records were skipped by branch_config; my-flutter-app production SHA is blank; TV build failed before deploy due missing root package.json. Full exact-SHA route/browser matrix remains open. |
 | 47 | Complete iOS/Android accessibility review | PENDING | Requires exact preview build and device/browser evidence. |
 | 48 | Define analytics event taxonomy and KPI owners | PENDING | Wave 4 draft exists; owner review/baseline remains outstanding. |
 | 49 | Run unpublished content template dry-runs | PENDING | Wave 5 draft exists; manual review and rights/consent checks required. |
