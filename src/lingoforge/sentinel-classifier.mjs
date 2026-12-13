@@ -7,8 +7,11 @@ const hasText = value => typeof value === 'string' && value.trim().length > 0;
 export function classifyEvidence(snapshot = {}) {
   const stop = (state, failureDomain, reason) => ({ state, failureDomain, reason });
 
-  if (!hasText(snapshot.commitSha) || !hasText(snapshot.expectedCommitSha)) {
-    return stop('UNKNOWN', 'PROVENANCE_INCOMPLETE', 'Exact and expected commit SHAs are required.');
+  if (!/^[a-f0-9]{40}$/.test(snapshot.commitSha || '') || !/^[a-f0-9]{40}$/.test(snapshot.expectedCommitSha || '')) {
+    return stop('UNKNOWN', 'PROVENANCE_INCOMPLETE', 'Exact full 40-character commit SHAs are required.');
+  }
+  if (!hasText(snapshot.correlationId) || !hasText(snapshot.workflowRunId) || !hasText(snapshot.jobId)) {
+    return stop('UNKNOWN', 'CORRELATION_INCOMPLETE', 'Task correlation, workflow run, and job identifiers are required.');
   }
   if (snapshot.commitSha !== snapshot.expectedCommitSha) {
     return stop('RED', 'SOURCE_MISMATCH', 'Evidence commit does not match the reviewed commit.');
@@ -32,13 +35,16 @@ export function classifyEvidence(snapshot = {}) {
   if (!runnerAssigned || !Array.isArray(job.steps) || job.steps.length === 0) {
     return stop('AMBER', 'PRE_RUNNER_FAILURE', 'Runner identity or executed step records are missing.');
   }
-  if (job.conclusion !== 'success' || job.steps.some(step => step.conclusion !== 'success')) {
+  if (job.conclusion !== 'success' || job.steps.some(step => !hasText(step.name) || step.conclusion !== 'success')) {
     return stop('RED', 'EXECUTION_FAILURE', 'Workflow job or one or more executed steps failed.');
   }
 
   const tests = snapshot.tests;
   if (!tests || !Number.isInteger(tests.passed) || !Number.isInteger(tests.failed) || !Number.isInteger(tests.skipped)) {
     return stop('UNKNOWN', 'TEST_EVIDENCE_INCOMPLETE', 'Test totals are missing or malformed.');
+  }
+  if (tests.passed < 1 || tests.failed < 0 || tests.skipped < 0) {
+    return stop('UNKNOWN', 'TEST_EVIDENCE_INCOMPLETE', 'At least one passing test and non-negative test totals are required.');
   }
   if (tests.failed > 0) {
     return stop('RED', 'TEST_FAILURE', 'One or more tests failed.');
