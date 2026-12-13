@@ -25,6 +25,7 @@ This directory is the program documentation source of truth. It is an additive p
 - MASTER-TREE.md — target file/folder and product-domain structure.
 - ARCHITECTURE.md — platform layers, engines, services and data boundaries.
 - BELF-FRAMEWORK.md — cultural, language and entertainment framework.
+- BELF-ACCEPTANCE-MATRIX.md — portfolio requirements, platform acceptance mapping, test scenarios, review roles and evidence checklist.
 - LINGO-WAY.md — operating rules, experience principles and governance.
 - ASKLINGO-MR-LINGO-CHARTER.md — assistant, avatar, agent and action-authority charter.
 - ROADMAP-SPRINTS.md — phases, waves, sprint sequence, dependencies and activation gates.
