@@ -40,6 +40,8 @@ export function evaluateThreeTrackOperation({
   if (!TRACKS.has(track) || typeof operation !== "string") {
     return { allowed: false, reason: "INVALID_OR_UNKNOWN_TRACK_OPERATION" };
   }
+  flags = isRecord(flags) ? flags : {};
+  approvals = isRecord(approvals) ? approvals : {};
 
   if (track === "dual_currency_research") {
     if (operation !== "research") {
