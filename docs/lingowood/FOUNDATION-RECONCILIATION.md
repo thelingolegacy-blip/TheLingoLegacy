@@ -18,7 +18,7 @@ The LINGOWOOD master documentation is merged. The two implementation foundations
 
 ## PR overlap — merge coordination required
 
-Six paths occur in both PR #798 and PR #819:
+Six paths occur in both PR #798 and PR #819. Each path was fetched from both heads and has an identical Git blob SHA:
 - `docs/architecture/MR_LINGO_WORLDWALK_V1.md`
 - `packages/mr-lingo-worldwalk/examples/lingolane-experience-manifest.json`
 - `packages/mr-lingo-worldwalk/src/page-navigation.mjs`
@@ -31,7 +31,7 @@ PR #819 additionally introduces:
 - `ecosystem-playground/index.html`
 - `scripts/tests/lingo-ecosystem-playground.test.mjs`
 
-The PR branches are both based on main and each carries changes to the overlapping WorldWalk files. Do not merge both without comparing the final tree and resolving the shared files. Preferred path: select one canonical WorldWalk implementation, transplant only the unique Playground assets/tests, run a single exact-head validation, then request independent review.
+All six shared paths have now been fetched from both PR heads and their Git blob SHAs match exactly. There is no content divergence in those shared files. The overlap is therefore a merge-order/review coordination issue rather than a demonstrated source conflict. Preferred path: preserve the shared implementation once, integrate the unique Playground files, then run one exact-head validation before independent review. Do not merge merely because the shared blobs match; CI and acceptance gates still apply.
 
 ## Functional evidence observed from source
 ### WORLDWALK
