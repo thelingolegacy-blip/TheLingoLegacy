@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   assertApprovalMatches,
   canTransitionRenderState,
@@ -63,4 +66,20 @@ test("enforces guarded lifecycle transitions", () => {
   const queued = transitionRenderJob(initial, "queued", { approval_verified: true });
   assert.equal(queued.status, "queued");
   assert.throws(() => transitionRenderJob({ ...queued, status: "review_pending" }, "accepted"), /reviewer/);
+});
+
+test("Forge CLI runs the checked-in KottonsCode preflight fixture without submitting a job", () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+  const cli = path.join(root, "packages/forge-cli/bin/forge.mjs");
+  const fixture = ".forge/examples/kottonscode-render-request.json";
+  const result = spawnSync(process.execPath, [cli, "render:preflight", "--request", fixture], {
+    cwd: root,
+    encoding: "utf8"
+  });
+  assert.equal(result.status, 0, result.stderr);
+  const output = JSON.parse(result.stdout);
+  assert.equal(output.action, "media.render");
+  assert.equal(output.status, "validated");
+  assert.equal(output.provider_submission_status, "not_submitted");
+  assert.equal(output.active_hold, "G02");
 });
