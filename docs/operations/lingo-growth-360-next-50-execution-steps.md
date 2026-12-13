@@ -55,7 +55,7 @@
 | 43 | Inspect GitHub billing/usage and service diagnostics | BLOCKED | Requires administrator/provider-side access. |
 | 44 | Run hosted ubuntu-latest smoke test | BLOCKED | Separate authorized dispatch path required; do not trigger unapproved runs. |
 | 45 | Keep G02 runner quarantined | COMPLETE | No G02 workflow or runner state changed. |
-| 46 | Complete preview exact-SHA browser matrix | PENDING | One verification preview succeeded at SHA 516932e0c1c37a91b1dd28cc63e85800927b9a01; six Pages records were skipped by branch_config; my-flutter-app production SHA is blank; TV build failed before deploy due missing root package.json. Full exact-SHA route/browser matrix remains open. |
+| 46 | Complete preview exact-SHA browser matrix | IN_PROGRESS | One preview build passed 16/16 tests and route smoke checks at SHA 516932e0c1c37a91b1dd28cc63e85800927b9a01; Wrangler Pages config warning remains; six Pages records were skipped; my-flutter-app source SHA is blank; TV build failed before deploy. Full route/browser/device matrix remains open. |
 | 47 | Complete iOS/Android accessibility review | PENDING | Requires exact preview build and device/browser evidence. |
 | 48 | Define analytics event taxonomy and KPI owners | PENDING | Wave 4 draft exists; owner review/baseline remains outstanding. |
 | 49 | Run unpublished content template dry-runs | PENDING | Wave 5 draft exists; manual review and rights/consent checks required. |
