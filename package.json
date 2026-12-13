@@ -23,7 +23,10 @@
     "lingobundle:doctor:strict": "bash scripts/lingobundle-doctor.sh --strict",
     "lingobundle:init": "bash scripts/lingobundle-init-local.sh",
     "forge:status": "node packages/forge-cli/bin/forge.mjs status",
-    "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02"
+    "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02",
+    "test:worldwalk": "node --test scripts/tests/mr-lingo-worldwalk.test.mjs scripts/tests/mr-lingo-page-navigation.test.mjs",
+    "test:ecosystem-playground": "node --test scripts/tests/lingo-ecosystem-playground.test.mjs",
+    "test:lingowood": "npm run test:worldwalk && npm run test:ecosystem-playground"
   },
   "engines": {
     "node": ">=20"
