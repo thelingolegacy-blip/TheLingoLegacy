@@ -42,8 +42,8 @@ No DNS record, Worker route/script, Pages project setting, Access policy, secret
 - Nine Pages projects and their custom domains were captured.
 - Eight projects explicitly report `production_deployments_enabled=false`; `my-flutter-app` did not return this field, so its setting remains UNKNOWN rather than inferred.
 - Six latest deployment records were skipped with `skip_reason=branch_config`; they are not queued builds or successful tests.
-- `lingo-web-worker-verification` has a successful preview deployment for commit `516932e0c1c37a91b1dd28cc63e85800927b9a01`.
-- `my-flutter-app` reports a successful production deployment, but the latest deployment metadata has an empty commit hash. Source-to-deployment correlation is therefore incomplete.
+- `lingo-web-worker-verification` has a successful preview deployment for commit `516932e0c1c37a91b1dd28cc63e85800927b9a01`. Logs show 16/16 unit tests passed, type-check/lint/build completed, eight route navigation checks passed, five additional local smoke routes passed, and 178 files were uploaded. The deployment also emitted a Wrangler Pages config warning: `wrangler.json` was skipped because `pages_build_output_dir` was absent. Resolve or explicitly disposition that warning before acceptance. This is preview evidence for this SHA only.
+- `my-flutter-app` reports a successful production deployment, but the deployment metadata has an empty commit hash and inconsistent stage history (queued stage active while deploy stage reports success; only one success log line). Treat source-to-deployment correlation and reproducible build evidence as incomplete.
 - `lingo-webos-tv-preview` latest deployment `5f209e9c-3184-4428-b6ae-4bf26793c964` failed in the build stage before deployment. Logs prove the configured command `npm test && npm run validate && npm run package:tv` fails because `/opt/buildhome/repo/package.json` does not exist in the `thelingolegacy-blip/Tv-os` repository root. A remediation issue was opened: [Tv-os issue #2](https://github.com/thelingolegacy-blip/Tv-os/issues/2). Do not change Pages configuration or promote TV until the actual package root and scripts are verified in an isolated preview.
 
 ## GitHub governance and CI
@@ -67,7 +67,7 @@ No DNS record, Worker route/script, Pages project setting, Access policy, secret
 | Pages deployment integrity | PARTIAL | Resolve TV build failure, correlate my-flutter-app production deployment to source SHA, verify skipped branch rules, validate preview URLs. |
 | Asset/IP governance | BLOCKED | Current authoritative asset workbook; per-asset source/hash/owner/rights/consent/publication disposition. |
 | Brand architecture | PENDING OWNER REVIEW | Signed canonical brand/product/destination hierarchy and ownership decisions. |
-| Preview/browser/device | NOT ACCEPTED | Exact-SHA runtime matrix, iOS/Android/browser/accessibility and LG webOS emulator/device evidence. |
+| Preview/browser/device | PARTIAL / NOT ACCEPTED | One exact-SHA preview build passed 16/16 unit tests and smoke checks; resolve Wrangler Pages config warning and complete full browser, iOS/Android, accessibility, security and LG webOS device evidence. |
 | Organic growth (Wave 4) | DRAFT | KPI baseline, event taxonomy, metric owner, claims review and approval. |
 | Content studio (Wave 5) | DRAFT | Rights/consent, moderation, accessibility, correction/takedown/retention dry-runs and owner sign-off. |
 | Independent acceptance | PENDING | Reviewer not authoring the change; signed exact-SHA evidence packet and exception disposition. |
