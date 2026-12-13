@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  assertApprovalMatches,
+  canTransitionRenderState,
+  hashRenderRequest,
+  prepareRenderPreflight,
+  transitionRenderJob,
+  validateRenderRequest
+} from "../lib/media-render.mjs";
+
+const request = {
+  request_id: "render-req-001",
+  project_id: "kottonscode-private",
+  asset_manifest_id: "kotton-assets-v1",
+  prompt: "KOTTONSCODE — EIGHT LITTLE STORIES. ONE BIG LOVE. Private family introduction.",
+  provider: "higgsfield",
+  model: "auto",
+  duration_seconds: 15,
+  aspect_ratio: "16:9",
+  environment: "development",
+  private: true,
+  idempotency_key: "kotton-trailer-2026-01"
+};
+
+test("validates the approved private KottonsCode render fixture", () => {
+  assert.deepEqual(validateRenderRequest(request), []);
+  const result = prepareRenderPreflight(request, { now: "2026-12-13T12:00:00.000Z" });
+  assert.equal(result.ok, true);
+  assert.equal(result.status, "validated");
+  assert.equal(result.approval_required, true);
+  assert.equal(result.provider_quote_status, "not_requested");
+  assert.equal(result.provider_submission_status, "not_submitted");
+  assert.equal(result.active_hold, "G02");
+});
+
+test("rejects production and public rendering", () => {
+  assert.ok(validateRenderRequest({ ...request, environment: "production" }).some(x => x.includes("production")));
+  assert.ok(validateRenderRequest({ ...request, private: false }).some(x => x.includes("private")));
+});
+
+test("binds approval to exact request hash and exact quote", () => {
+  const quote = {
+    quote_id: "quote-001", amount: 0, currency: "credits",
+    provider: "higgsfield", model: "auto",
+    expires_at: "2999-01-01T00:00:00.000Z"
+  };
+  const approval = {
+    request_sha256: hashRenderRequest(request), quote_id: "quote-001",
+    amount: 0, currency: "credits", provider: "higgsfield", model: "auto",
+    approved: true, actor_id: "owner-001", approved_at: "2026-12-13T12:00:00.000Z"
+  };
+  assert.equal(assertApprovalMatches({ approval, quote, request }).ok, true);
+  assert.equal(assertApprovalMatches({ approval: { ...approval, request_sha256: "0".repeat(64) }, quote, request }).ok, false);
+  assert.equal(assertApprovalMatches({ approval: { ...approval, amount: 9 }, quote, request }).ok, false);
+});
+
+test("enforces guarded lifecycle transitions", () => {
+  assert.equal(canTransitionRenderState("draft", "validated"), true);
+  assert.equal(canTransitionRenderState("completed", "accepted"), false);
+  const initial = { render_job_id: "job-001", status: "awaiting_approval", events: [] };
+  assert.throws(() => transitionRenderJob(initial, "queued"), /approval/);
+  const queued = transitionRenderJob(initial, "queued", { approval_verified: true });
+  assert.equal(queued.status, "queued");
+  assert.throws(() => transitionRenderJob({ ...queued, status: "review_pending" }, "accepted"), /reviewer/);
+});
