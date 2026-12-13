@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           node --version
-          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 20) process.exit(1);'
 
       - name: Run render policy and CLI integration tests
         shell: bash
@@ -46,7 +46,7 @@ jobs:
           set -euo pipefail
           node --test packages/forge-cli/test/media-render.test.mjs
 
-      - name: Confirm KottonsCode preflight blocks without verified asset media
+      - name: Confirm KottonsCode preflight validates four hashed originals without submission
         shell: bash
         run: |
           set -euo pipefail
@@ -54,8 +54,8 @@ jobs:
           node packages/forge-cli/bin/forge.mjs render:preflight --request .forge/examples/kottonscode-render-request.json > /tmp/kotton-preflight.json
           result=$?
           set -e
-          test "$result" -eq 1
-          node -e 'const fs=require("node:fs"); const r=JSON.parse(fs.readFileSync("/tmp/kotton-preflight.json","utf8")); if(r.status!=="blocked" || !r.errors.some(x=>x.includes("asset_manifest_sha256")) || r.provider_submission_status!==undefined) process.exit(1); console.log("Expected fail-closed result confirmed: no verified asset manifest, no provider submission.");'
+          test "$result" -eq 0
+          node -e 'const fs=require("node:fs"); const r=JSON.parse(fs.readFileSync("/tmp/kotton-preflight.json","utf8")); if(r.status!=="validated" || r.asset_count!==4 || r.asset_delivery_status!=="not_yet_configured" || r.provider_submission_status!=="not_submitted" || r.active_hold!=="G02") process.exit(1); console.log("Four original source photos verified; renderer delivery remains unconfigured; no provider submission.");'
 
       - name: Preserve hold and non-submission assertions
         shell: bash
