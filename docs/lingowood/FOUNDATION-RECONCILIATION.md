@@ -81,8 +81,15 @@ Sampled runs at head `330f8b07827e2152df248e45bab7fc2a50540ab8`:
 
 The workflow/job state is evidence that the CI system reports failure, but empty steps and unavailable logs do not identify a proven root cause and do not establish that the application tests ran or failed. Do not relabel this as an app-code defect without execution evidence.
 
-## Package test discovery
-The current root `package.json` test script invokes a broad existing Node test suite but does not include the new WorldWalk or Playground tests. Add explicit focused test commands for:
+## Package test discovery and focused commands
+The current root `package.json` test script invokes a broad existing Node test suite but does not include the new WorldWalk or Playground tests. A focused command change has now been added on PR #819 branch head `19b63675edb53b024734c190981d921f8e7cab26`:
+- `npm run test:worldwalk`
+- `npm run test:ecosystem-playground`
+- `npm run test:lingowood` (combined focused suite)
+
+The updated `package.json` was fetched back and the three script declarations were verified. The exact-head push workflow run `49133893830` reported failure with an empty job-step list. No successful execution of these new commands is established. The focused commands are present on the draft PR branch, not merged to main.
+
+The focused commands target:
 - `scripts/tests/mr-lingo-worldwalk.test.mjs`
 - `scripts/tests/mr-lingo-page-navigation.test.mjs`
 - `scripts/tests/lingo-ecosystem-playground.test.mjs`
