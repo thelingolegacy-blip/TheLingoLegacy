@@ -30,18 +30,18 @@
 | 18 | Identify rights/consent status per asset | PENDING | Requires source records and rights-owner confirmation. |
 | 19 | Resolve canonical logo/family identity decisions | PENDING | Requires brand-owner decisions; no public rebrand. |
 | 20 | Resolve product/destination ownership conflicts | PENDING | Owner map not yet approved. |
-| 21 | Reconcile exact route owner per hostname | PENDING | Requires fresh 29-row export and named product owners. |
-| 22 | Reconcile all DNS records against intent | PENDING | Requires full 36-record export and owner intent. |
-| 23 | Reconcile all 15 Worker script settings | PENDING | Requires complete settings/bindings export. |
-| 24 | Reconcile all 9 Pages projects | PENDING | Requires project/deployment/domain export. |
-| 25 | Map app custom domains to Pages projects | PENDING | Exact mapping remains unverified. |
-| 26 | Map app environment variables by environment | PENDING | Names/ownership only; never export secret values. |
-| 27 | Verify staging/production separation | PENDING | Requires per-app config and provider evidence. |
-| 28 | Document route precedence cases | PENDING | Requires effective route matcher verification in preview. |
+| 21 | Capture exact route owner per hostname | COMPLETE | Live API returned all 29 route IDs, patterns, and Worker script assignments; business-owner intent remains unapproved. |
+| 22 | Capture all DNS records | COMPLETE | Live API returned all 36 DNS records; TXT values redacted; compare-to-intent remains open. |
+| 23 | Capture all 15 Worker script settings | COMPLETE | Live API returned all 15 scripts and settings; binding names/types recorded, secret values not accessed. |
+| 24 | Capture all 9 Pages projects | COMPLETE | Live API returned all 9 projects, domains, latest deployment IDs, branch/commit/status metadata. |
+| 25 | Map Pages custom domains to projects | COMPLETE | app.thelingolegacy.com and tv.thelingolegacy.com mapped to their Pages projects; all project domains recorded. |
+| 26 | Capture Pages/Worker binding names by environment | COMPLETE | Pages environment variable names and Worker binding names/types recorded; values withheld. |
+| 27 | Verify staging/production separation | IN_PROGRESS | Seven Pages projects have production deployments disabled; TV has failed production build; my-flutter-app has successful production deployment; owner/policy review remains. |
+| 28 | Document route precedence cases | IN_PROGRESS | Exact and wildcard integration-configurations routes plus apex root/catch-all overlaps captured; isolated preview precedence tests still required. |
 | 29 | Build DNS cutover manifest | PENDING | No execution; depends on approved desired state. |
 | 30 | Build Worker route cutover manifest | PENDING | No execution; depends on approved desired state. |
 | 31 | Build Pages promotion manifest | PENDING | No execution; depends on accepted preview. |
-| 32 | Capture current-state snapshots and checksums | PENDING | Requires fresh complete exports. |
+| 32 | Capture current-state snapshots and checksums | IN_PROGRESS | Live read-only provider inventory committed; independent checksum/rollback rehearsal still required. |
 | 33 | Write rollback decision tree | PENDING | Draft only until provider snapshots are complete. |
 | 34 | Rehearse rollback in isolated preview | PENDING | No production mutation. |
 | 35 | Recheck PR #833 exact-head workflow runs | COMPLETE | Three failures confirmed for SHA 14422a67e67be50cbdd613f543231abaf07d4807. |
