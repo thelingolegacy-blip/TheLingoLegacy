@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { prepareRenderPreflight } from "../lib/media-render.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const DEPARTMENTS = ["core", "web", "mobile", "games", "ai", "backend", "cicd", "governance"];
@@ -61,6 +62,30 @@ function validateSchema(value, schema, location = "$") {
     }
   }
   return errors;
+}
+
+function renderPreflight(requestPath) {
+  if (!requestPath || typeof requestPath !== "string") {
+    console.error("Usage: forge render:preflight --request PATH");
+    process.exitCode = 2;
+    return;
+  }
+  const absolute = path.resolve(ROOT, requestPath);
+  if (!absolute.startsWith(ROOT + path.sep)) {
+    console.error("Render request must be inside the repository workspace.");
+    process.exitCode = 2;
+    return;
+  }
+  let request;
+  try { request = readJson(absolute); }
+  catch (error) {
+    console.error(`Unable to read render request: ${String(error)}`);
+    process.exitCode = 2;
+    return;
+  }
+  const result = prepareRenderPreflight(request);
+  console.log(JSON.stringify(result, null, 2));
+  if (!result.ok) process.exitCode = 1;
 }
 
 function status() {
