@@ -77,6 +77,8 @@ function renderPreflight(requestPath) {
     return;
   }
   let request;
+  let assetManifest = null;
+  let assetManifestSha256 = null;
   try {
     const workspaceRoot = fs.realpathSync(ROOT);
     const realRequestPath = fs.realpathSync(absolute);
@@ -86,13 +88,26 @@ function renderPreflight(requestPath) {
       return;
     }
     request = readJson(realRequestPath);
+    if (typeof request.asset_manifest_id === "string" && /^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$/.test(request.asset_manifest_id)) {
+      const manifestPath = path.resolve(ROOT, ".forge/assets", `${request.asset_manifest_id}.json`);
+      const realManifestPath = fs.realpathSync(manifestPath);
+      if (!realManifestPath.startsWith(path.join(workspaceRoot, ".forge", "assets") + path.sep)) {
+        throw new Error("Asset manifest resolves outside the Forge asset directory");
+      }
+      const manifestBytes = fs.readFileSync(realManifestPath);
+      assetManifestSha256 = crypto.createHash("sha256").update(manifestBytes).digest("hex");
+      assetManifest = JSON.parse(manifestBytes.toString("utf8"));
+    }
+  } catch (error) {
+    if (!request) {
+      console.error(`Unable to read render request: ${String(error)}`);
+      process.exitCode = 2;
+      return;
+    }
+    assetManifest = null;
+    assetManifestSha256 = null;
   }
-  catch (error) {
-    console.error(`Unable to read render request: ${String(error)}`);
-    process.exitCode = 2;
-    return;
-  }
-  const result = prepareRenderPreflight(request);
+  const result = prepareRenderPreflight(request, { assetManifest, assetManifestSha256 });
   console.log(JSON.stringify(result, null, 2));
   if (!result.ok) process.exitCode = 1;
 }
