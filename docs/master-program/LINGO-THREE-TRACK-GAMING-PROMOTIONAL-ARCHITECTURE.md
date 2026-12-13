@@ -216,6 +216,24 @@ Every event carries track, domain, schema version, actor/service identity, times
 13. Every correction preserves the original ledger event and records actor, reason, approval, and correlation ID.
 14. Tests demonstrate independent failure and disable behavior for each track.
 
+## 13. Implemented in the current draft branch
+
+The current draft branch contains:
+- A fail-closed policy evaluator for the four bounded track domains and ledger-domain allowlists.
+- Cross-ledger transfer rejection and explicit Pennsylvania dual-currency denial, including common PA jurisdiction aliases.
+- Domain contract helpers for sandbox-settlement commercial credit grants, non-redeemable credit spends, traditional promotion drafts, campaign approval evaluation, free-entry records, deterministic draw-input manifests, casino partner test-readiness, and a read-only admin status projection.
+- Unit tests for policy boundaries and the service contracts.
+- A focused `npm run test:gaming` command and registration of `src/gaming/*.test.mjs` in the root test suite.
+- A read-only static three-track panel added to the existing `admin-command-center/index.html`.
+
+These are domain-level contracts and a static preview. They do not provide durable database persistence, authenticated APIs, signed webhook verification, production identity integration, provider connections, a real-time admin feed, actual draw execution, live payment processing, or a live casino integration. The static panel explicitly identifies itself as a non-live status preview.
+
+### Evidence at this draft checkpoint
+- Source files were fetched back from the branch after creation/update.
+- Tests are authored and registered but have not been independently executed in a successful CI run.
+- GitHub Actions runs associated with the current draft commits continue to report failure/startup failure in existing workflows; qualifying logs/steps were not available for this checkpoint.
+- No successful exact-head acceptance, independent review, merge, deployment, or production promotion is claimed.
+
 ## 12. Current implementation status
 
 This PR is the first isolated architecture/contract increment. It is not a finished storefront, casino integration, sweepstakes platform, payment integration, legal opinion, certification, or production release. Existing That’s My Lingo remains virtual-credit entertainment only. G02 remains FAIL / UNVERIFIED and production remains PROTECTED HOLD.
