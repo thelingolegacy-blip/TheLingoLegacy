@@ -189,7 +189,8 @@ function verify(artifactsDir, gate) {
 const { command, options } = parseArgs(process.argv.slice(2));
 if (command === "status") status();
 else if (command === "verify") verify(options["artifacts-dir"] || ".forge/artifacts", options.gate || "G02");
+else if (command === "render:preflight") renderPreflight(options.request);
 else {
-  console.error("Usage: forge <status|verify> [--gate G02] [--artifacts-dir PATH]");
+  console.error("Usage: forge <status|verify|render:preflight> [--gate G02] [--artifacts-dir PATH] [--request PATH]");
   process.exitCode = 2;
 }
