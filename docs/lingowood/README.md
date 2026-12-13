@@ -41,6 +41,13 @@ This directory is the program documentation source of truth. It is an additive p
 7. Safe community, content, IP, rewards and marketplace controls.
 8. Evidence-backed release governance.
 
+### Permanent cultural foundation — BELF
+BELF (Black Entertainment, Expression & Language Framework) is the proposed permanent cultural and creative standard across THE LINGO LEGACY portfolio. Its cultural foundation centers Black African American identity, heritage, culture and expression, including African roots, diaspora connections and regional histories, while welcoming participation from every community.
+
+BELF applies across shared intelligence, characters and guides, games, library and learning content, studios, creator tools, moderation, localization and immersive worlds—not only to content explicitly categorized as Black culture. Its non-negotiable standards prohibit stereotypes and caricatures, reject assumptions based on dialect or identity, respect regional and generational differences, protect creator rights and consent, distinguish fact from interpretation, and require appropriate human review for high-impact cultural decisions.
+
+The detailed charter and acceptance model are maintained in `BELF-FRAMEWORK.md`. This is a documented target standard; it does not by itself prove implementation in every product or authorize a production release.
+
 ### Operating sequence
 DISCOVER → SPECIFY → DESIGN → BUILD → TEST → VERIFY → INDEPENDENTLY ACCEPT → AUTHORIZE → RELEASE → OBSERVE → IMPROVE.
 
