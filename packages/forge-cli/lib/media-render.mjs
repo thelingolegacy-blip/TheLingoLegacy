@@ -32,6 +32,11 @@ const ALLOWED_TRANSITIONS = Object.freeze({
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$/;
 const SHA256 = /^[a-f0-9]{64}$/i;
+const REQUEST_FIELDS = new Set([
+  "request_id", "project_id", "asset_manifest_id", "asset_manifest_sha256", "prompt",
+  "provider", "model", "duration_seconds", "aspect_ratio", "environment",
+  "approval_id", "private", "idempotency_key"
+]);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -41,7 +46,8 @@ export function validateRenderRequest(request) {
   const errors = [];
   if (!isRecord(request)) return ["request must be an object"];
 
-  for (const field of ["request_id", "project_id", "asset_manifest_id", "prompt", "provider", "model", "idempotency_key"]) {
+  for (const key of Object.keys(request)) if (!REQUEST_FIELDS.has(key)) errors.push(`${key} is not an allowed render request field`);
+  for (const field of ["request_id", "project_id", "asset_manifest_id", "asset_manifest_sha256", "prompt", "provider", "model", "idempotency_key"]) {
     if (typeof request[field] !== "string" || !request[field].trim()) errors.push(`${field} is required`);
   }
   for (const field of ["request_id", "project_id", "asset_manifest_id", "idempotency_key"]) {
@@ -59,7 +65,7 @@ export function validateRenderRequest(request) {
   if (request.approval_id !== undefined && request.approval_id !== null) {
     if (typeof request.approval_id !== "string" || !ID.test(request.approval_id)) errors.push("approval_id has an invalid identifier format");
   }
-  if (request.asset_manifest_sha256 !== undefined && !SHA256.test(request.asset_manifest_sha256)) {
+  if (typeof request.asset_manifest_sha256 === "string" && !SHA256.test(request.asset_manifest_sha256)) {
     errors.push("asset_manifest_sha256 must be a SHA-256 hex digest");
   }
   if (request.private !== true) errors.push("private must be true for this development workflow");
@@ -101,7 +107,7 @@ export function prepareRenderPreflight(request, { now = new Date().toISOString()
   };
 }
 
-export function assertApprovalMatches({ approval, quote, request }) {
+export function assertApprovalMatches({ approval, quote, request, now = Date.now() }) {
   if (!isRecord(approval) || !isRecord(quote) || !isRecord(request)) return { ok: false, reason: "approval, quote, and request are required" };
   const requestHash = hashRenderRequest(request);
   if (approval.request_sha256 !== requestHash) return { ok: false, reason: "approval does not match the immutable render request" };
@@ -109,9 +115,13 @@ export function assertApprovalMatches({ approval, quote, request }) {
   if (approval.amount !== quote.amount || approval.currency !== quote.currency) return { ok: false, reason: "approved amount does not match the current quote" };
   if (approval.provider !== quote.provider || approval.model !== quote.model) return { ok: false, reason: "approved provider/model does not match the quote" };
   if (approval.approved !== true || typeof approval.actor_id !== "string" || !approval.actor_id.trim()) return { ok: false, reason: "explicit approval and actor identity are required" };
-  if (typeof approval.approved_at !== "string" || Number.isNaN(Date.parse(approval.approved_at))) return { ok: false, reason: "approval timestamp is invalid" };
-  if (typeof quote.expires_at !== "string" || Date.parse(quote.expires_at) <= Date.now()) return { ok: false, reason: "quote is expired" };
+  const approvedAt = typeof approval.approved_at === "string" ? Date.parse(approval.approved_at) : NaN;
+  if (!Number.isFinite(approvedAt) || approvedAt > now) return { ok: false, reason: "approval timestamp is invalid or in the future" };
+  const expiresAt = typeof quote.expires_at === "string" ? Date.parse(quote.expires_at) : NaN;
+  if (!Number.isFinite(expiresAt) || expiresAt <= now) return { ok: false, reason: "quote is expired or has an invalid expiry" };
+  if (typeof quote.quote_id !== "string" || !ID.test(quote.quote_id)) return { ok: false, reason: "quote identifier is invalid" };
   if (typeof quote.amount !== "number" || !Number.isFinite(quote.amount) || quote.amount < 0) return { ok: false, reason: "quote amount is invalid" };
+  if (typeof quote.currency !== "string" || !quote.currency.trim()) return { ok: false, reason: "quote currency is invalid" };
   return { ok: true, request_sha256: requestHash };
 }
 
