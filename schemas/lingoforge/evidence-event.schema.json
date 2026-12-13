@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/lingoforge/evidence-event.schema.json",
+  "title": "LINGOforge Evidence Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "correlation_id", "occurred_at",
+    "task_id", "repository", "commit_sha", "environment",
+    "evidence_class", "event_type", "state", "real_live_evidence",
+    "example_only"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "event_id": { "type": "string", "minLength": 1 },
+    "correlation_id": { "type": "string", "minLength": 1 },
+    "causation_id": { "type": ["string", "null"] },
+    "trace_id": { "type": ["string", "null"] },
+    "span_id": { "type": ["string", "null"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "observed_at": { "type": ["string", "null"], "format": "date-time" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "workstream_id": { "type": ["string", "null"] },
+    "agent_id": { "type": ["string", "null"] },
+    "agent_role": { "type": ["string", "null"], "enum": ["ORCHESTRATOR", "BOT", "WORKER", "HOST", "SUPERVISOR", "ACCEPTOR", "HUMAN_AUTHORIZER", null] },
+    "repository": { "type": "string", "minLength": 1 },
+    "ref": { "type": ["string", "null"] },
+    "commit_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "workflow_id": { "type": ["string", "null"] },
+    "run_id": { "type": ["string", "null"] },
+    "run_attempt": { "type": ["integer", "null"], "minimum": 1 },
+    "job_id": { "type": ["string", "null"] },
+    "runner_id": { "type": ["string", "null"] },
+    "runner_name": { "type": ["string", "null"] },
+    "environment": { "enum": ["TEST", "STAGING", "PRODUCTION"] },
+    "evidence_class": { "enum": ["SIMULATED", "TEST", "STAGING", "LIVE"] },
+    "event_type": { "type": "string", "minLength": 1 },
+    "failure_domain": { "type": ["string", "null"] },
+    "severity": { "enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+    "state": { "enum": ["GREEN", "AMBER", "RED", "UNKNOWN", "PASS_EXAMPLE_ONLY"] },
+    "policy_decision": { "enum": ["ALLOW", "DENY", "NOT_APPLICABLE"] },
+    "real_live_evidence": { "type": "boolean" },
+    "example_only": { "type": "boolean" },
+    "tests": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["passed", "failed", "skipped"],
+      "properties": {
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes", "media_type", "example_only"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "media_type": { "type": "string", "minLength": 1 },
+          "example_only": { "type": "boolean" }
+        }
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["independent", "decision"],
+      "properties": {
+        "independent": { "type": "boolean" },
+        "decision": { "enum": ["ACCEPTED", "REJECTED", "PENDING"] },
+        "reviewer_id": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "release_authorization": { "type": ["string", "null"] },
+    "notes": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "example_only": { "const": true } }, "required": ["example_only"] },
+      "then": {
+        "properties": {
+          "real_live_evidence": { "const": false },
+          "state": { "const": "PASS_EXAMPLE_ONLY" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "evidence_class": { "const": "LIVE" } }, "required": ["evidence_class"] },
+      "then": {
+        "properties": {
+          "environment": { "const": "PRODUCTION" },
+          "real_live_evidence": { "const": true },
+          "example_only": { "const": false }
+        }
+      }
+    }
+  ]
+}
