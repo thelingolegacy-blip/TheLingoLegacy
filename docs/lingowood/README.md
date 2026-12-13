@@ -15,7 +15,7 @@ This directory is the program documentation source of truth. It is an additive p
 - LINGOWOOD master documentation PR #832 is **MERGED** into `main`; nine documents are present in `docs/lingowood/`.
 - PR #798 (MR. LINGO WORLDWALK) remains **OPEN / DRAFT / UNMERGED** at head `05a11a27a3209e6e65f07ed372224b4503c304cf`.
 - PR #819 (LINGO ECOSYSTEM PLAYGROUND) remains **OPEN / DRAFT / UNMERGED** at head `7ebe38e1832a014f3f1c9bb623a3494786527a13`.
-- PRs #798 and #819 modify six overlapping paths. Reconcile the shared WorldWalk foundation and tests before either PR is merged; do not merge both blindly.
+- PRs #798 and #819 modify six overlapping paths; all six Git blob SHAs are identical across the two heads. Preserve one canonical copy and coordinate merge order; CI and acceptance remain blockers.
 - Exact-head workflow runs sampled for these foundations show failed jobs with empty step arrays and no usable logs/artifacts. This does **not** prove the application tests failed; it means execution evidence is unavailable.
 - G02 remains FAIL / UNVERIFIED. Production remains PROTECTED HOLD.
 - See `FOUNDATION-RECONCILIATION.md` for the evidence-based inventory and next actions.
