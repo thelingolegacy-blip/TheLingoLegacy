@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_id": "kotton-assets-oct26-verified-v1",
+  "project_id": "kottonscode-private",
+  "purpose": "Private 15-second family trailer source-media inventory",
+  "source_policy": {
+    "allow_only_user_uploaded_originals": true,
+    "allow_model_generated_source_media": false,
+    "individual_puppy_names_or_identity_labels": false,
+    "source_bytes_hashed": true
+  },
+  "assets": [
+    {
+      "asset_id": "kotton-litter-group-01",
+      "source_file_name": "IMG_6316.jpeg",
+      "source_library_path": "/Personal & Household/Photos - Unsorted/IMG_6316.jpeg",
+      "source_kind": "user_uploaded_original",
+      "model_generated": false,
+      "mime_type": "image/jpeg",
+      "size_bytes": 482697,
+      "width": 1152,
+      "height": 1536,
+      "source_bytes_sha256": "22315688e2d96c2444a10a68883ed319cdccf07dd0c0f094b4c0b20a79c995d5",
+      "library_created_at": "2026-10-26T22:03:09Z",
+      "role": "litter_group_photo"
+    },
+    {
+      "asset_id": "kotton-litter-detail-01",
+      "source_file_name": "IMG_6313.jpeg",
+      "source_library_path": "/Personal & Household/Photos - Unsorted/IMG_6313.jpeg",
+      "source_kind": "user_uploaded_original",
+      "model_generated": false,
+      "mime_type": "image/jpeg",
+      "size_bytes": 475359,
+      "width": 1152,
+      "height": 1536,
+      "source_bytes_sha256": "87c97dc0fab120f26a808825bdb509d9eadb069ed2cf4b9d8c5fca37149b4bae",
+      "library_created_at": "2026-10-27T00:13:53Z",
+      "role": "litter_detail_photo"
+    },
+    {
+      "asset_id": "kotton-litter-detail-02",
+      "source_file_name": "IMG_6314.jpeg",
+      "source_library_path": "/Personal & Household/Photos - Unsorted/IMG_6314.jpeg",
+      "source_kind": "user_uploaded_original",
+      "model_generated": false,
+      "mime_type": "image/jpeg",
+      "size_bytes": 448061,
+      "width": 1152,
+      "height": 1536,
+      "source_bytes_sha256": "7d784579b83c1e8ee017ad848f79a105220db59ff19bda9c33204cd1c4fe077d",
+      "library_created_at": "2026-10-27T00:13:53Z",
+      "role": "litter_detail_photo"
+    },
+    {
+      "asset_id": "kotton-litter-detail-03",
+      "source_file_name": "IMG_6315.jpeg",
+      "source_library_path": "/Personal & Household/Photos - Unsorted/IMG_6315.jpeg",
+      "source_kind": "user_uploaded_original",
+      "model_generated": false,
+      "mime_type": "image/jpeg",
+      "size_bytes": 394586,
+      "width": 1152,
+      "height": 1536,
+      "source_bytes_sha256": "9922b8724f9491d7586d240cd2fb97acfdb214a908e1768f71b73b39bc382620",
+      "library_created_at": "2026-10-27T00:13:53Z",
+      "role": "litter_detail_photo"
+    }
+  ],
+  "excluded_assets": [
+    {
+      "source_file_name": "CameraRecording-070197A4-CED4-4912-9419-BA135A49F61F.mp4",
+      "reason": "Shows the mother dog resting rather than puppy/litter footage; excluded from the first trailer cut."
+    },
+    {
+      "source_file_name": "CameraRecording-46BFEAAD-570B-4221-8AE6-A45414A6BF58.mp4",
+      "reason": "Shows the mother dog resting rather than puppy/litter footage; excluded from the first trailer cut."
+    }
+  ],
+  "verification": {
+    "verified_at": "2026-12-13T17:53:37Z",
+    "source_bytes_hashed_after_library_materialization": true,
+    "asset_count": 4,
+    "source_media_copied_to_application_storage": false,
+    "renderer_delivery": "not_yet_configured"
+  }
+}
