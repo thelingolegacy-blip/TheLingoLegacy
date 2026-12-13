@@ -857,7 +857,6 @@
     }
   ],
   "pages_findings": {
-    "production_deployments_disabled_on_7_of_9_projects": true,
     "skipped_branch_config_count": 6,
     "skipped_deployment_ids": [
       "13ca071f-75ab-4b8b-943b-69590ab30574",
@@ -870,7 +869,8 @@
     "successful_preview": "lingo-web-worker-verification; commit 516932e0c1c37a91b1dd28cc63e85800927b9a01",
     "successful_production": "my-flutter-app; deployment commit hash unavailable",
     "failed_production": "lingo-webos-tv-preview; deployment 5f209e9c-3184-4428-b6ae-4bf26793c964; build failed before deploy",
-    "tv_failure_root_cause": "Build command assumes package.json at repository root, but Tv-os repository root lacks package.json. Confirmed in build logs; no code change made."
+    "tv_failure_root_cause": "Build command assumes package.json at repository root, but Tv-os repository root lacks package.json. Confirmed in build logs; no code change made.",
+    "production_deployments_disabled_on_8_of_9_projects": true
   },
   "limitations": [
     "This is a read-only inventory snapshot, not desired state.",
