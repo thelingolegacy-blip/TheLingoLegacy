@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "evt-example-0001",
+  "correlation_id": "corr-example-lingoforge-001",
+  "causation_id": "evt-example-dispatch-0001",
+  "trace_id": "trace-example-0001",
+  "span_id": "span-example-verify-0001",
+  "occurred_at": "2026-12-13T16:00:00Z",
+  "observed_at": "2026-12-13T16:00:01Z",
+  "task_id": "task-example-docs-validation",
+  "workstream_id": "F0.1-preservation-validation",
+  "agent_id": "example-independent-validator",
+  "agent_role": "SUPERVISOR",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "ref": "refs/heads/example/lingoforge-fixture",
+  "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "workflow_id": "example-workflow-001",
+  "run_id": "example-run-001",
+  "run_attempt": 1,
+  "job_id": "example-job-001",
+  "runner_id": "example-runner-ubuntu-latest",
+  "runner_name": "example-hosted-runner",
+  "environment": "TEST",
+  "evidence_class": "TEST",
+  "event_type": "EVIDENCE_VALIDATION_COMPLETED",
+  "failure_domain": null,
+  "severity": "INFO",
+  "state": "PASS_EXAMPLE_ONLY",
+  "policy_decision": "ALLOW",
+  "real_live_evidence": false,
+  "example_only": true,
+  "tests": {
+    "passed": 42,
+    "failed": 0,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/example/evidence-manifest.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 1024,
+      "media_type": "application/json",
+      "example_only": true
+    }
+  ],
+  "review": {
+    "independent": true,
+    "decision": "ACCEPTED",
+    "reviewer_id": "example-reviewer-not-a-real-identity",
+    "reviewed_at": "2026-12-13T16:00:02Z"
+  },
+  "release_authorization": null,
+  "notes": "ILLUSTRATIVE FIXTURE ONLY. All identifiers, runner data, test counts, artifact metadata and digest are fictional placeholders. This is not a real execution record, not live telemetry, not G02 evidence, and does not authorize release."
+}
