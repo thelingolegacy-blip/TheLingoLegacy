@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -12,11 +14,17 @@ import {
   validateRenderRequest
 } from "../lib/media-render.mjs";
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+const manifestPath = path.join(ROOT, ".forge/assets/kotton-assets-oct26-verified-v1.json");
+const manifestBytes = readFileSync(manifestPath);
+const assetManifest = JSON.parse(manifestBytes.toString("utf8"));
+const assetManifestSha256 = createHash("sha256").update(manifestBytes).digest("hex");
+
 const request = {
   request_id: "render-req-001",
   project_id: "kottonscode-private",
-  asset_manifest_id: "kotton-assets-v1",
-  asset_manifest_sha256: "a".repeat(64),
+  asset_manifest_id: "kotton-assets-oct26-verified-v1",
+  asset_manifest_sha256: assetManifestSha256,
   prompt: "KOTTONSCODE — EIGHT LITTLE STORIES. ONE BIG LOVE. Private family introduction.",
   provider: "higgsfield",
   model: "auto",
@@ -28,24 +36,26 @@ const request = {
 };
 
 test("validates the approved private KottonsCode render fixture", () => {
-  assert.deepEqual(validateRenderRequest(request), []);
-  const result = prepareRenderPreflight(request, { now: "2026-12-13T12:00:00.000Z" });
+  assert.deepEqual(validateRenderRequest(request, { assetManifest, assetManifestSha256 }), []);
+  const result = prepareRenderPreflight(request, { assetManifest, assetManifestSha256, now: "2026-12-13T12:00:00.000Z" });
   assert.equal(result.ok, true);
   assert.equal(result.status, "validated");
   assert.equal(result.approval_required, true);
   assert.equal(result.provider_quote_status, "not_requested");
   assert.equal(result.provider_submission_status, "not_submitted");
   assert.equal(result.active_hold, "G02");
+  assert.equal(result.asset_count, 4);
+  assert.equal(result.asset_delivery_status, "not_yet_configured");
 });
 
 test("requires a verified asset manifest digest and rejects unknown fields", () => {
-  assert.ok(validateRenderRequest({ ...request, asset_manifest_sha256: undefined }).some(x => x.includes("asset_manifest_sha256")));
-  assert.ok(validateRenderRequest({ ...request, surprise: true }).some(x => x.includes("not an allowed")));
+  assert.ok(validateRenderRequest({ ...request, asset_manifest_sha256: undefined }, { assetManifest, assetManifestSha256 }).some(x => x.includes("asset_manifest_sha256")));
+  assert.ok(validateRenderRequest({ ...request, surprise: true }, { assetManifest, assetManifestSha256 }).some(x => x.includes("not an allowed")));
 });
 
 test("rejects production and public rendering", () => {
-  assert.ok(validateRenderRequest({ ...request, environment: "production" }).some(x => x.includes("production")));
-  assert.ok(validateRenderRequest({ ...request, private: false }).some(x => x.includes("private")));
+  assert.ok(validateRenderRequest({ ...request, environment: "production" }, { assetManifest, assetManifestSha256 }).some(x => x.includes("production")));
+  assert.ok(validateRenderRequest({ ...request, private: false }, { assetManifest, assetManifestSha256 }).some(x => x.includes("private")));
 });
 
 test("binds approval to exact request hash and exact quote", () => {
@@ -77,7 +87,7 @@ test("enforces guarded lifecycle transitions", () => {
   assert.throws(() => transitionRenderJob({ ...queued, status: "review_pending" }, "accepted"), /reviewer/);
 });
 
-test("Forge CLI blocks the KottonsCode fixture until verified source media is hashed", () => {
+test("Forge CLI validates the KottonsCode fixture while preserving the no-submit boundary", () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
   const cli = path.join(root, "packages/forge-cli/bin/forge.mjs");
   const fixture = ".forge/examples/kottonscode-render-request.json";
@@ -85,11 +95,12 @@ test("Forge CLI blocks the KottonsCode fixture until verified source media is ha
     cwd: root,
     encoding: "utf8"
   });
-  assert.equal(result.status, 1, result.stderr);
+  assert.equal(result.status, 0, result.stderr);
   const output = JSON.parse(result.stdout);
   assert.equal(output.action, "media.render");
-  assert.equal(output.status, "blocked");
-  assert.ok(output.errors.some(x => x.includes("asset_manifest_sha256")));
+  assert.equal(output.status, "validated");
+  assert.equal(output.asset_count, 4);
+  assert.equal(output.asset_delivery_status, "not_yet_configured");
   assert.equal(output.provider_submission_status, "not_submitted");
   assert.equal(output.active_hold, "G02");
 });
