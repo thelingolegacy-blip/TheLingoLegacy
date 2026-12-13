@@ -13,6 +13,7 @@ const REQUIRED_APPROVALS = Object.freeze({
 });
 
 const isRecord = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const PENNSYLVANIA_CODES = new Set(["PA", "PENNSYLVANIA", "US-PA", "USA-PA"]);
 const hasApprovals = (approvals, required) =>
   isRecord(approvals) && required.every(key => approvals[key] === true);
 
@@ -47,7 +48,7 @@ export function evaluateThreeTrackOperation({
     if (typeof jurisdiction !== "string" || !jurisdiction.trim()) {
       return { allowed: false, reason: "UNKNOWN_JURISDICTION_DENIED" };
     }
-    if (jurisdiction.trim().toUpperCase() === "PA") {
+    if (PENNSYLVANIA_CODES.has(jurisdiction.trim().toUpperCase())) {
       return { allowed: false, reason: "PENNSYLVANIA_DUAL_CURRENCY_DENIED" };
     }
     return { allowed: flags.researchEnabled === true, reason: flags.researchEnabled === true ? "RESEARCH_ONLY" : "RESEARCH_DISABLED" };
