@@ -21,10 +21,12 @@ test("cross-ledger transfers are always denied", () => {
   assert.equal(canTransferBetweenLedgers("casino_partner", "operator_gaming_funds_reference", "commercial", "commercial_virtual_credit"), false);
 });
 
-test("unknown tracks, operations, and jurisdictions fail closed", () => {
+test("unknown tracks, operations, malformed flags, and jurisdictions fail closed", () => {
   assert.equal(evaluateThreeTrackOperation({ track: "unknown", operation: "browse_catalog" }).allowed, false);
   assert.equal(evaluateThreeTrackOperation({ track: "dual_currency_research", operation: "research" }).reason, "UNKNOWN_JURISDICTION_DENIED");
   assert.equal(evaluateThreeTrackOperation({ track: "commercial", operation: "browse_catalog" }).allowed, false);
+  assert.equal(evaluateThreeTrackOperation({ track: "commercial", operation: "browse_catalog", flags: null }).allowed, false);
+  assert.equal(evaluateThreeTrackOperation({ track: "commercial", operation: "paid_checkout", flags: null, approvals: null }).allowed, false);
 });
 
 test("commercial preview is flag-gated and value bridges are prohibited", () => {
