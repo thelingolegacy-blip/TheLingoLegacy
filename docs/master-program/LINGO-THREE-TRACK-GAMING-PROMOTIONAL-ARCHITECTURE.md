@@ -216,7 +216,7 @@ Every event carries track, domain, schema version, actor/service identity, times
 13. Every correction preserves the original ledger event and records actor, reason, approval, and correlation ID.
 14. Tests demonstrate independent failure and disable behavior for each track.
 
-## 13. Implemented in the current draft branch
+## Implementation checkpoint — current draft branch
 
 The current draft branch contains:
 - A fail-closed policy evaluator for the four bounded track domains and ledger-domain allowlists.
