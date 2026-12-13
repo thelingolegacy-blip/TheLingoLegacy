@@ -16,7 +16,7 @@ A configured edge route does not prove that the intended application owns the re
 
 ## Cloudflare edge route inventory
 
-Read-only Cloudflare inventory returned 28 route rules for zone `thelingolegacy.com`. No route, DNS, Worker, Pages, Access, or production setting was changed.
+Read-only Cloudflare inventory returned 29 route rules (live API snapshot 2026-12-13) for zone `thelingolegacy.com`. No route, DNS, Worker, Pages, Access, or production setting was changed.
 
 | # | Pattern | Assigned Worker | Ownership / acceptance disposition |
 |---:|---|---|---|
@@ -48,6 +48,9 @@ Read-only Cloudflare inventory returned 28 route rules for zone `thelingolegacy.
 | 26 | `www.thelingolegacy.com/integration-configurations` | `lingo-integration-config-404` | Explicit deny/404 handler; verify WWW exact behavior. |
 | 27 | `www.thelingolegacy.com/integration-configurations/` | `lingo-integration-config-404` | Explicit deny/404 handler; verify WWW trailing-slash behavior. |
 | 28 | `www.thelingolegacy.com/integration-configurations/*` | `lingo-integration-config-404` | Explicit deny/404 handler; verify WWW wildcard precedence and no bypass. |
+| 29 | `resilience.thelingolegacy.com/*` | `lingo-resilience-gateway` | Dedicated resilience gateway; verify owner, upstream, timeout/failover behavior, health signals, and rollback in isolated preview. |
+
+**Inventory delta resolved:** The 2026-12-13 live provider export identifies the previously unlisted 29th route as `resilience.thelingolegacy.com/*` → `lingo-resilience-gateway` (route ID `5d89b626c97b499191ee36b7435f9b64`). This resolves the count discrepancy only; it does not establish business ownership or behavioral acceptance.
 
 **Important:** This matrix preserves the inventory returned by the provider. It does not assert that every listed host is an intended active product, nor that the route patterns have been behaviorally tested. Confirm exact route order/precedence with Cloudflare's effective matching behavior before any change.
 
