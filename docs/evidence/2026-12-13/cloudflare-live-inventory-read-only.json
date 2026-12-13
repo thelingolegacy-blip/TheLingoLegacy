@@ -1,0 +1,882 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-12-13",
+  "source": "Cloudflare authenticated read-only API inventory",
+  "account": {
+    "name": "THE LINGO LEGACY",
+    "id": "16cb6f247cd1b28fca864760c7269606",
+    "zone": "thelingolegacy.com",
+    "zone_id": "91c3f6315fb3ca132b22744721103f88",
+    "status": "active",
+    "paused": false,
+    "plan": "Free Website"
+  },
+  "totals": {
+    "dns_records": 36,
+    "worker_routes": 29,
+    "worker_scripts": 15,
+    "pages_projects": 9
+  },
+  "dns_records": [
+    {
+      "inventory_id": 1,
+      "type": "A",
+      "name": "thelingolegacy.com",
+      "content": "192.0.2.0",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 2,
+      "type": "AAAA",
+      "name": "ai.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 3,
+      "type": "AAAA",
+      "name": "blog.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 4,
+      "type": "AAAA",
+      "name": "cyber.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 5,
+      "type": "AAAA",
+      "name": "drip.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 6,
+      "type": "AAAA",
+      "name": "hub.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 7,
+      "type": "AAAA",
+      "name": "lingo.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 8,
+      "type": "AAAA",
+      "name": "luxe.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 9,
+      "type": "AAAA",
+      "name": "saaae-staging.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 10,
+      "type": "AAAA",
+      "name": "site.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 11,
+      "type": "AAAA",
+      "name": "solar.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 12,
+      "type": "AAAA",
+      "name": "sparkling-rain.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 13,
+      "type": "AAAA",
+      "name": "thats-my-lingo.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 14,
+      "type": "AAAA",
+      "name": "therealzavione.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 15,
+      "type": "AAAA",
+      "name": "theriseofzavione.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 16,
+      "type": "AAAA",
+      "name": "v3.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 17,
+      "type": "AAAA",
+      "name": "v4.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 18,
+      "type": "AAAA",
+      "name": "web.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 19,
+      "type": "CNAME",
+      "name": "admin.thelingolegacy.com",
+      "content": "admin-thelingolegacy.firebaseapp.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 20,
+      "type": "CNAME",
+      "name": "app.thelingolegacy.com",
+      "content": "my-flutter-app.pages.dev",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 21,
+      "type": "CNAME",
+      "name": "atlas.thelingolegacy.com",
+      "content": "thelingolegacy.com",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 22,
+      "type": "CNAME",
+      "name": "casino.thelingolegacy.com",
+      "content": "proxy-v2.appdeploy.ai",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 23,
+      "type": "CNAME",
+      "name": "launch.thelingolegacy.com",
+      "content": "thelingolegacy-static-backup.pages.dev",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 24,
+      "type": "CNAME",
+      "name": "tv.thelingolegacy.com",
+      "content": "lingo-webos-tv-preview.pages.dev",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 25,
+      "type": "CNAME",
+      "name": "www.thelingolegacy.com",
+      "content": "thelingolegacy.com",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 26,
+      "type": "MX",
+      "name": "thelingolegacy.com",
+      "content": "aspmx.l.google.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 27,
+      "type": "MX",
+      "name": "thelingolegacy.com",
+      "content": "alt1.aspmx.l.google.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 28,
+      "type": "MX",
+      "name": "thelingolegacy.com",
+      "content": "alt2.aspmx.l.google.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 29,
+      "type": "MX",
+      "name": "thelingolegacy.com",
+      "content": "alt3.aspmx.l.google.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 30,
+      "type": "MX",
+      "name": "thelingolegacy.com",
+      "content": "alt4.aspmx.l.google.com",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 31,
+      "type": "TXT",
+      "name": "_dmarc.thelingolegacy.com",
+      "content": "[REDACTED]",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 32,
+      "type": "TXT",
+      "name": "thelingolegacy.com",
+      "content": "[REDACTED]",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 33,
+      "type": "TXT",
+      "name": "_vercel.thelingolegacy.com",
+      "content": "[REDACTED]",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 34,
+      "type": "TXT",
+      "name": "_vercel.thelingolegacy.com",
+      "content": "[REDACTED]",
+      "proxied": false,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 35,
+      "type": "AAAA",
+      "name": "resilience.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    },
+    {
+      "inventory_id": 36,
+      "type": "AAAA",
+      "name": "studio-preview.thelingolegacy.com",
+      "content": "100::",
+      "proxied": true,
+      "ttl": "1 (auto)"
+    }
+  ],
+  "dns_notes": {
+    "mx_records": 5,
+    "txt_records": 4,
+    "txt_values": "REDACTED; values not included in repository artifact",
+    "mail_records_preserve": true,
+    "non_worker_or_non_pages_dns": [
+      "admin.thelingolegacy.com -> admin-thelingolegacy.firebaseapp.com",
+      "casino.thelingolegacy.com -> proxy-v2.appdeploy.ai",
+      "studio-preview.thelingolegacy.com -> Cloudflare AAAA record; no corresponding Worker route or Pages custom domain observed"
+    ],
+    "app_domain": "app.thelingolegacy.com -> my-flutter-app.pages.dev",
+    "tv_domain": "tv.thelingolegacy.com -> lingo-webos-tv-preview.pages.dev"
+  },
+  "worker_routes": [
+    {
+      "inventory_id": 1,
+      "pattern": "launch.thelingolegacy.com/*",
+      "script": "lingo-static-backup-proxy",
+      "route_id": "e478916a164849768adecb4634c4f24d"
+    },
+    {
+      "inventory_id": 2,
+      "pattern": "thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "41e8d027e8cd4cb19d21df7143a2c25e"
+    },
+    {
+      "inventory_id": 3,
+      "pattern": "theriseofzavione.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "64ce4e50bdfa4484beb4f2f820d266f1"
+    },
+    {
+      "inventory_id": 4,
+      "pattern": "thats-my-lingo.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "1f4d8394e69043fba5c3bcb2dc04e2d6"
+    },
+    {
+      "inventory_id": 5,
+      "pattern": "sparkling-rain.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "a3c33421f6694bd0a04e4180e0c9888f"
+    },
+    {
+      "inventory_id": 6,
+      "pattern": "therealzavione.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "414c106665e04dfc89600fedbd34c59b"
+    },
+    {
+      "inventory_id": 7,
+      "pattern": "lingo.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "7c9fe938bbd24aa3bdac93dbccf1162b"
+    },
+    {
+      "inventory_id": 8,
+      "pattern": "cyber.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "0e0c499429d44d78b2b4dba4769c3cca"
+    },
+    {
+      "inventory_id": 9,
+      "pattern": "solar.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "8a39eba626494e4fb2799158c9f071a3"
+    },
+    {
+      "inventory_id": 10,
+      "pattern": "drip.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "6ff510d5bf494906bf2fdaff85e960aa"
+    },
+    {
+      "inventory_id": 11,
+      "pattern": "site.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "ad97c3bfddd94fc1b9aff2416690d1b6"
+    },
+    {
+      "inventory_id": 12,
+      "pattern": "luxe.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "937726206e724ae99a6ef0361d81c79e"
+    },
+    {
+      "inventory_id": 13,
+      "pattern": "web.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "2b89bfd2136e49e096b2982c073ac93d"
+    },
+    {
+      "inventory_id": 14,
+      "pattern": "hub.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "342481f6b45f4c3eaa71de9c0864e88f"
+    },
+    {
+      "inventory_id": 15,
+      "pattern": "www.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "c861b5b2158745f2bcfbfdca9778c325"
+    },
+    {
+      "inventory_id": 16,
+      "pattern": "v4.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "758a6e7cb6df484dba125cb00d07178a"
+    },
+    {
+      "inventory_id": 17,
+      "pattern": "v3.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "6dc5c03089044fbeaa155f962228d8cf"
+    },
+    {
+      "inventory_id": 18,
+      "pattern": "ai.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "1867af4757344eb2b41a24ccffbbbc2a"
+    },
+    {
+      "inventory_id": 19,
+      "pattern": "blog.thelingolegacy.com/*",
+      "script": "thelingolegacyv-5",
+      "route_id": "0369657937f34d16bc5d529407ad2783"
+    },
+    {
+      "inventory_id": 20,
+      "pattern": "atlas.thelingolegacy.com/*",
+      "script": "lingo-ecosystem-atlas",
+      "route_id": "cc917f80e69d470281cc6347ee8c0195"
+    },
+    {
+      "inventory_id": 21,
+      "pattern": "www.thelingolegacy.com/integration-configurations/*",
+      "script": "lingo-integration-config-404",
+      "route_id": "d7879e2eec6846e4b7f38123c1152590"
+    },
+    {
+      "inventory_id": 22,
+      "pattern": "thelingolegacy.com/integration-configurations/",
+      "script": "lingo-integration-config-404",
+      "route_id": "c141ed6ada0547ca9ba26d2549eb65ce"
+    },
+    {
+      "inventory_id": 23,
+      "pattern": "thelingolegacy.com/integration-configurations/*",
+      "script": "lingo-integration-config-404",
+      "route_id": "7c69316b9e614aa78295a35412d5371c"
+    },
+    {
+      "inventory_id": 24,
+      "pattern": "www.thelingolegacy.com/integration-configurations",
+      "script": "lingo-integration-config-404",
+      "route_id": "ad60f113dc6e4665a88f0bfb2ae727a8"
+    },
+    {
+      "inventory_id": 25,
+      "pattern": "thelingolegacy.com/integration-configurations",
+      "script": "lingo-integration-config-404",
+      "route_id": "4c468e2eed7f4b22990600d1ab2e58f9"
+    },
+    {
+      "inventory_id": 26,
+      "pattern": "www.thelingolegacy.com/integration-configurations/",
+      "script": "lingo-integration-config-404",
+      "route_id": "9527e3f65dcc4ba79e6996d2a3adbfa7"
+    },
+    {
+      "inventory_id": 27,
+      "pattern": "thelingolegacy.com/",
+      "script": "thelingolegacyv-5",
+      "route_id": "04e6903aedf14510b58b34b57df699e1"
+    },
+    {
+      "inventory_id": 28,
+      "pattern": "saaae-staging.thelingolegacy.com/*",
+      "script": "lingo-saaae-staging",
+      "route_id": "621e2628f2434d2096031639f90352c4"
+    },
+    {
+      "inventory_id": 29,
+      "pattern": "resilience.thelingolegacy.com/*",
+      "script": "lingo-resilience-gateway",
+      "route_id": "5d89b626c97b499191ee36b7435f9b64"
+    }
+  ],
+  "worker_scripts": [
+    {
+      "name": "asklingo-v2-staging",
+      "compatibility_date": "2026-11-22",
+      "bindings": [
+        {
+          "name": "ASKLINGO_DB",
+          "type": "d1"
+        }
+      ],
+      "routes": []
+    },
+    {
+      "name": "lingo-ecosystem-atlas",
+      "compatibility_date": "2026-11-02",
+      "bindings": [],
+      "routes": [
+        "atlas.thelingolegacy.com/*"
+      ]
+    },
+    {
+      "name": "lingo-execution-staging",
+      "compatibility_date": "2026-12-06",
+      "bindings": [
+        {
+          "name": "SAAAE_DB",
+          "type": "d1"
+        }
+      ],
+      "routes": []
+    },
+    {
+      "name": "lingo-flagship-root",
+      "compatibility_date": "2026-09-01",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "lingo-flagship-site-preview",
+      "compatibility_date": "2026-11-06",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "lingo-integration-config-404",
+      "compatibility_date": "2026-11-14",
+      "bindings": [],
+      "routes": [
+        "www.thelingolegacy.com/integration-configurations/*",
+        "thelingolegacy.com/integration-configurations/",
+        "thelingolegacy.com/integration-configurations/*",
+        "www.thelingolegacy.com/integration-configurations",
+        "thelingolegacy.com/integration-configurations",
+        "www.thelingolegacy.com/integration-configurations/"
+      ]
+    },
+    {
+      "name": "lingo-liquidator-runtime-staging",
+      "compatibility_date": "2026-12-01",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "lingo-resilience-gateway",
+      "compatibility_date": "2026-11-08",
+      "bindings": [],
+      "routes": [
+        "resilience.thelingolegacy.com/*"
+      ]
+    },
+    {
+      "name": "lingo-saaae-staging",
+      "compatibility_date": "2026-11-30",
+      "bindings": [
+        {
+          "name": "AI",
+          "type": "ai"
+        },
+        {
+          "name": "SAAAE_DB",
+          "type": "d1"
+        },
+        {
+          "name": "SAAAE_SESSIONS",
+          "type": "durable_object_namespace"
+        }
+      ],
+      "routes": [
+        "saaae-staging.thelingolegacy.com/*"
+      ]
+    },
+    {
+      "name": "lingo-sentinel-staging",
+      "compatibility_date": "2026-12-06",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "lingo-static-backup-proxy",
+      "compatibility_date": "2026-10-25",
+      "bindings": [],
+      "routes": [
+        "launch.thelingolegacy.com/*"
+      ]
+    },
+    {
+      "name": "lingo-studio-control-center-staging",
+      "compatibility_date": "2026-11-02",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "lingo-unified-control-tower-preview",
+      "compatibility_date": "2026-11-16",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "thelingolegacy-web",
+      "compatibility_date": "2026-11-19",
+      "bindings": [],
+      "routes": []
+    },
+    {
+      "name": "thelingolegacyv-5",
+      "compatibility_date": "2026-09-01",
+      "bindings": [
+        {
+          "name": "ASSETS",
+          "type": "assets"
+        },
+        {
+          "name": "Binding 1",
+          "type": "d1"
+        },
+        {
+          "name": "CANONICAL_DOMAIN",
+          "type": "plain_text"
+        },
+        {
+          "name": "PUBLIC_SITE_URL",
+          "type": "plain_text"
+        }
+      ],
+      "routes": [
+        "thelingolegacy.com/*",
+        "theriseofzavione.thelingolegacy.com/*",
+        "thats-my-lingo.thelingolegacy.com/*",
+        "sparkling-rain.thelingolegacy.com/*",
+        "therealzavione.thelingolegacy.com/*",
+        "lingo.thelingolegacy.com/*",
+        "cyber.thelingolegacy.com/*",
+        "solar.thelingolegacy.com/*",
+        "drip.thelingolegacy.com/*",
+        "site.thelingolegacy.com/*",
+        "luxe.thelingolegacy.com/*",
+        "web.thelingolegacy.com/*",
+        "hub.thelingolegacy.com/*",
+        "www.thelingolegacy.com/*",
+        "v4.thelingolegacy.com/*",
+        "v3.thelingolegacy.com/*",
+        "ai.thelingolegacy.com/*",
+        "blog.thelingolegacy.com/*",
+        "thelingolegacy.com/"
+      ]
+    }
+  ],
+  "pages_projects": [
+    {
+      "name": "lingo-flutter-firebase-preview",
+      "domains": [
+        "lingo-flutter-firebase-preview.pages.dev"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [
+        "SKIP_DEPENDENCY_INSTALL"
+      ],
+      "production_env_names": [],
+      "latest": {
+        "id": "13ca071f-75ab-4b8b-943b-69590ab30574",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "docs/lingowood-foundation-reconciliation-20261213",
+        "commit": "2bed80b9dfa957e035851674e332fca69e0e1191",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "lingo-storyworlds-verification-20261205",
+      "domains": [
+        "lingo-storyworlds-verification-20261205.pages.dev"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [
+        "SKIP_DEPENDENCY_INSTALL"
+      ],
+      "production_env_names": [],
+      "latest": {
+        "id": "888e38a7-8834-4a4f-aa51-2ef74731fff1",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "docs/lingowood-foundation-reconciliation-20261213",
+        "commit": "2bed80b9dfa957e035851674e332fca69e0e1191",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "lingo-legacy-github-integration-test",
+      "domains": [
+        "lingo-legacy-github-integration-test.pages.dev"
+      ],
+      "production_branch": "infra/g02-runner-recovery-clean-2026-10-09",
+      "production_deployments_enabled": false,
+      "preview_env_names": [
+        "SKIP_DEPENDENCY_INSTALL"
+      ],
+      "production_env_names": [],
+      "latest": {
+        "id": "cb690fe3-74d1-49fd-bf0a-3d6e024cc169",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "docs/lingowood-foundation-reconciliation-20261213",
+        "commit": "2bed80b9dfa957e035851674e332fca69e0e1191",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "lingo-execution-center-preview",
+      "domains": [
+        "lingo-execution-center-preview.pages.dev"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [],
+      "production_env_names": [],
+      "latest": {
+        "id": "40d141af-ddd7-4660-874d-5ce9aa302d0f",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "docs/lingowood-foundation-reconciliation-20261213",
+        "commit": "2bed80b9dfa957e035851674e332fca69e0e1191",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "thelingolegacy-static-backup",
+      "domains": [
+        "thelingolegacy-static-backup.pages.dev"
+      ],
+      "production_branch": "recovery/static-backup-2026-10-24",
+      "production_deployments_enabled": false,
+      "preview_env_names": [],
+      "production_env_names": [],
+      "latest": {
+        "id": "8009adaf-b6ad-40d1-85b9-7a6972ee6313",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "docs/lingowood-foundation-reconciliation-20261213",
+        "commit": "2bed80b9dfa957e035851674e332fca69e0e1191",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "lingo-web-worker-verification",
+      "domains": [
+        "lingo-web-worker-verification.pages.dev"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [],
+      "production_env_names": [],
+      "latest": {
+        "id": "40b40bd4-51e6-45c8-99ef-407a3c811d1e",
+        "environment": "preview",
+        "stage": "deploy",
+        "status": "success",
+        "branch": "feat/unified-legacy-front-door-2026-12-12",
+        "commit": "516932e0c1c37a91b1dd28cc63e85800927b9a01",
+        "is_skipped": false
+      }
+    },
+    {
+      "name": "lingo-enterprise-verification",
+      "domains": [
+        "lingo-enterprise-verification.pages.dev"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [
+        "NODE_VERSION",
+        "SKIP_DEPENDENCY_INSTALL"
+      ],
+      "production_env_names": [],
+      "latest": {
+        "id": "c7ad12dc-feb0-44d3-942b-e773d3819b4a",
+        "environment": "preview",
+        "stage": "queued",
+        "status": "idle",
+        "branch": "codex/lingoforge-v2.0.1-hardening",
+        "commit": "8271727e429efc2fadc8a186635d072fc4d61eb2",
+        "is_skipped": true,
+        "skip_reason": "branch_config"
+      }
+    },
+    {
+      "name": "lingo-webos-tv-preview",
+      "domains": [
+        "lingo-webos-tv-preview.pages.dev",
+        "tv.thelingolegacy.com"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": false,
+      "preview_env_names": [
+        "NODE_VERSION"
+      ],
+      "production_env_names": [],
+      "latest": {
+        "id": "5f209e9c-3184-4428-b6ae-4bf26793c964",
+        "environment": "production",
+        "stage": "build",
+        "status": "failure",
+        "branch": "main",
+        "commit": "6d0b1e1a7c727bacdbe10f9e72484b1eb26b6a67",
+        "is_skipped": false,
+        "build_failure": "npm ENOENT: /opt/buildhome/repo/package.json missing; command `npm test && npm run validate && npm run package:tv`; repository `thelingolegacy-blip/Tv-os`; root_dir `/`"
+      }
+    },
+    {
+      "name": "my-flutter-app",
+      "domains": [
+        "my-flutter-app.pages.dev",
+        "app.thelingolegacy.com"
+      ],
+      "production_branch": "main",
+      "production_deployments_enabled": null,
+      "preview_env_names": [],
+      "production_env_names": [],
+      "latest": {
+        "id": "8a5b368c-df64-4342-9fcd-2054465f2a25",
+        "environment": "production",
+        "stage": "deploy",
+        "status": "success",
+        "branch": "main",
+        "commit": "",
+        "is_skipped": false
+      }
+    }
+  ],
+  "pages_findings": {
+    "production_deployments_disabled_on_7_of_9_projects": true,
+    "skipped_branch_config_count": 6,
+    "skipped_deployment_ids": [
+      "13ca071f-75ab-4b8b-943b-69590ab30574",
+      "888e38a7-8834-4a4f-aa51-2ef74731fff1",
+      "cb690fe3-74d1-49fd-bf0a-3d6e024cc169",
+      "40d141af-ddd7-4660-874d-5ce9aa302d0f",
+      "8009adaf-b6ad-40d1-85b9-7a6972ee6313",
+      "c7ad12dc-feb0-44d3-942b-e773d3819b4a"
+    ],
+    "successful_preview": "lingo-web-worker-verification; commit 516932e0c1c37a91b1dd28cc63e85800927b9a01",
+    "successful_production": "my-flutter-app; deployment commit hash unavailable",
+    "failed_production": "lingo-webos-tv-preview; deployment 5f209e9c-3184-4428-b6ae-4bf26793c964; build failed before deploy",
+    "tv_failure_root_cause": "Build command assumes package.json at repository root, but Tv-os repository root lacks package.json. Confirmed in build logs; no code change made."
+  },
+  "limitations": [
+    "This is a read-only inventory snapshot, not desired state.",
+    "TXT record values are intentionally redacted.",
+    "Worker settings include binding names/types only; secret values are never retrieved.",
+    "Provider inventory does not establish business ownership or intended publication status.",
+    "No provider mutations or deployments were made."
+  ]
+}
