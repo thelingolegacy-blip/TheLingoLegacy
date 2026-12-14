@@ -102,6 +102,8 @@ This table is a status snapshot, not a claim that uninspected repositories or sy
 - Cover repeated letters, all-correct, all-absent, mixed feedback, invalid words, maximum attempts, solved/unsolved state and malformed score rows.
 - Record contract version and vector-set digest.
 
+**Current checkpoint (2026-12-13):** The Candidate v2.1 scoring-row contract, Node validation implementation, 17 Node test cases, and language-neutral JSON scoring vectors have been authored on the isolated remediation branch. Status: IMPLEMENTED / NOT EXECUTED. The Dart evaluator and cross-runtime execution remain BLOCKED pending LINGOforge runtime/worker admission.
+
 **Exit:** Node and Dart evaluators pass the same approved vector set in admitted LINGOforge execution. No parity claim before both are actually executed.
 
 ### M3 / Wave 3 — Browser experience and client integration
