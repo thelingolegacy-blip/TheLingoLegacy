@@ -52,9 +52,10 @@
     },
     "rows": "dense array containing 1 through 6 rows",
     "solved": "boolean; must equal whether all five statuses in final row are correct",
-    "malformed_input": "throws TypeError; no coercion and no points",
+    "malformed_input": "Reject with the runtime-native validation exception; Node uses TypeError and Dart uses ArgumentError. No coercion and no points.",
     "scoring": "100 solve bonus + 20 per unused attempt + 5 per correct-position status across all rows",
-    "feedback_provenance": "scoreRound validates structure and final solved-state consistency; only evaluateGuess(answer, guess) can establish feedback correctness against the hidden answer"
+    "feedback_provenance": "scoreRound validates structure and final solved-state consistency; only evaluateGuess(answer, guess) can establish feedback correctness against the hidden answer",
+    "exception_parity": "Cross-runtime parity requires equivalent rejection of the same malformed inputs, not identical language-specific exception classes."
   },
   "compatibility_observations": [
     "Existing app.mjs constructs each row as {word: guess, feedback: evaluateGuess(answer, guess)}.",
@@ -79,7 +80,8 @@
   "blockers": [
     "LINGOforge runtime and worker admission not available in this session",
     "Node and Dart test execution and cross-runtime parity verification pending",
-    "Independent review of Candidate v2.1 contract and implementation pending"
+    "Independent review of Candidate v2.1 contract and implementation pending",
+    "Independent M2 review must confirm exception semantics and malformed-case coverage"
   ],
   "governance": {
     "G02": "FAIL_UNVERIFIED",
