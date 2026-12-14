@@ -1,0 +1,154 @@
+{
+  "contract_id": "lingoslots-deluxe.scoring-row",
+  "contract_version": "2.1.0",
+  "vectors": [
+    {
+      "id": "solved-single-row",
+      "solved": true,
+      "rows": [
+        {
+          "word": "LINGO",
+          "feedback": [
+            "correct",
+            "correct",
+            "correct",
+            "correct",
+            "correct"
+          ]
+        }
+      ],
+      "expected_score": 225
+    },
+    {
+      "id": "solved-two-rows",
+      "solved": true,
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "correct",
+            "present",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "LINGO",
+          "feedback": [
+            "correct",
+            "correct",
+            "correct",
+            "correct",
+            "correct"
+          ]
+        }
+      ],
+      "expected_score": 210
+    },
+    {
+      "id": "unsolved-one-row",
+      "solved": false,
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "present",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "expected_score": 0
+    },
+    {
+      "id": "unsolved-six-rows",
+      "solved": false,
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "PLANT",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "BRICK",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "FLAME",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "GRACE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "DREAM",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "expected_score": 0
+    }
+  ],
+  "invalid_cases": [
+    "rows-null",
+    "rows-empty",
+    "rows-over-six",
+    "sparse-rows",
+    "row-null",
+    "row-array",
+    "row-missing-word",
+    "row-missing-feedback",
+    "row-extra-field",
+    "word-lowercase",
+    "word-wrong-length",
+    "feedback-null",
+    "feedback-wrong-length",
+    "feedback-unknown-status",
+    "feedback-sparse",
+    "feedback-extra-property",
+    "solved-not-boolean",
+    "solved-final-row-mismatch"
+  ]
+}
