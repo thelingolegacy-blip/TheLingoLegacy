@@ -1,0 +1,84 @@
+{
+  "record_type": "lingoslots-deluxe-2027-source-baseline",
+  "schema_version": "1.0.0",
+  "evidence_class": "SOURCE_CONTROL_OBSERVATION_ONLY_NOT_EXECUTION_OR_G02_EVIDENCE",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "baseline_ref": "main",
+  "baseline_commit_sha": "6ea9848f3d6141e6ffd698302d7c9ce6039d73da",
+  "captured_at": "2026-12-13T21:31:00-05:00",
+  "prior_foundation_pr": {
+    "number": 797,
+    "merged": true,
+    "merge_commit_sha": "cf49678572ddcf69d50608926119e9b2212dac62",
+    "scope": "Waves 0-3 governance, product design, deterministic Node evaluator, browser prototype"
+  },
+  "source_files": [
+    {
+      "path": ".forge/manifest.yaml",
+      "blob_sha": "c907cdb418376d4206456e232112e871308a71c4"
+    },
+    {
+      "path": ".forge/governance/gates.yaml",
+      "blob_sha": "e3ace7ea878d526988a1d5a429bb3e2fc1c0566a"
+    },
+    {
+      "path": ".forge/governance/evidence-schema.json",
+      "blob_sha": "33b972bbfe7d56e26d05e451b3550a99dd9c85f3"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/README.md",
+      "blob_sha": "a817a9d0979d879b9fed60a6c2241612863378fe"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/GOVERNANCE.md",
+      "blob_sha": "bc18bf4f098932dc94a9de23b3406df415a2c1ba"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/GAME-DESIGN-v2.md",
+      "blob_sha": "91f36148b35722ce80e8424a514d9e2113b0a5af"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/engine.mjs",
+      "blob_sha": "a41ef1ee6f37e6934c5406eb5f5aaabf90e2cf70"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/engine.test.mjs",
+      "blob_sha": "d253f54d7964f616e38ed9d27951ca39919672b5"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/app.mjs",
+      "blob_sha": "18e6c0c96445a425bfe46c744aa84308fc30e39a"
+    },
+    {
+      "path": "docs/LINGO-FORGE/WORKFLOWS.md",
+      "blob_sha": "bca953f023c21b8d283852bfa48ba404a395a3f1"
+    },
+    {
+      "path": "docs/LINGO-FORGE/OPERATIONS.md",
+      "blob_sha": "993140e62be9769418363b89521c48767bd68eea"
+    }
+  ],
+  "verified_observations": [
+    "The manifest declares ForgeControlPlane apiVersion forge.lingolegacy.io/v1alpha1, mode PROTECTED_BUILD_AND_RECOVERY, active_hold G02.",
+    "The manifest states hosted-runner baseline evidence is not G02 evidence and requires runner lingo-legacy-g02 with labels self-hosted, linux, x64, lingo-g02.",
+    "The gate policy requires three consecutive clean bootstrap runs, exact source/run correlation, runner assignment, numeric job ID and instantiated steps, sentinel, retrievable logs, downloadable artifact with SHA-256, eight department evidence bundles, zero unresolved critical/high findings, independent provenance verification and independent reviewer acceptance.",
+    "The current Node evaluator exports scoreRound(rows, solved) and reads rows.length and row.feedback without validating the row schema before scoring.",
+    "The browser application awards points in finishRound(true); resetRound() selects a new demo answer and resets round state without awarding points."
+  ],
+  "unverified_or_not_run": [
+    "No Node test suite was executed during this checkpoint.",
+    "No 100000-iteration fuzz test was executed during this checkpoint.",
+    "No LINGOforge worker admission or canonical execution runtime was available in this session.",
+    "No Dart evaluator, SQLite ledger, hardware watchdog, Flutter platform build, installer, signing or device test was executed."
+  ],
+  "governance": {
+    "G02": "FAIL_UNVERIFIED",
+    "G03": "LOCKED",
+    "G04": "LOCKED",
+    "G05": "LOCKED",
+    "production": "PROTECTED_HOLD",
+    "signing": "NOT_AUTHORIZED",
+    "physical_kiosk_deployment": "NOT_AUTHORIZED",
+    "legal_acceptance": "PENDING"
+  }
+}
