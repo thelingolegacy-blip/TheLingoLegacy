@@ -1,0 +1,8 @@
+name: lingoslots_deluxe_engine
+description: Pure Dart parity implementation for LINGOSLOTS DELUXE 2027 Candidate v2.1.
+version: 2.1.0
+publish_to: none
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dev_dependencies:
+  test: ^1.25.0
