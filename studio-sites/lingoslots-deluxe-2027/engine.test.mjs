@@ -39,10 +39,85 @@ test("rejects malformed answer or guess input", () => {
   assert.throws(() => evaluateGuess("CRANE", "CAT"), TypeError);
 });
 
-test("awards deterministic skill points only for solved rounds", () => {
-  const rows = [{ feedback: ["correct", "correct", "present", "absent", "absent"] }];
+test("scores a valid solved round using the documented formula", () => {
+  const rows = [
+    { word: "CRANE", feedback: ["correct", "present", "absent", "absent", "absent"] },
+    { word: "LINGO", feedback: ["correct", "correct", "correct", "correct", "correct"] }
+  ];
+  // 100 solve + 80 unused-attempt + 30 exact-position points.
   assert.equal(scoreRound(rows, true), 210);
+});
+
+test("returns zero for a valid unsolved round", () => {
+  const rows = [
+    { word: "CRANE", feedback: ["present", "absent", "absent", "absent", "absent"] }
+  ];
   assert.equal(scoreRound(rows, false), 0);
+});
+
+test("rejects non-boolean solved flags", () => {
+  const rows = [{ word: "LINGO", feedback: ["correct", "correct", "correct", "correct", "correct"] }];
+  assert.throws(() => scoreRound(rows, 1), TypeError);
+  assert.throws(() => scoreRound(rows, "true"), TypeError);
+});
+
+test("rejects missing, null, non-array and out-of-range row containers", () => {
+  assert.throws(() => scoreRound(null, false), TypeError);
+  assert.throws(() => scoreRound({}, false), TypeError);
+  assert.throws(() => scoreRound([], false), TypeError);
+  assert.throws(() => scoreRound(Array(7).fill({ word: "CRANE", feedback: ["absent","absent","absent","absent","absent"] }), false), TypeError);
+});
+
+test("rejects sparse scoring-row arrays", () => {
+  const rows = [];
+  rows.length = 1;
+  assert.throws(() => scoreRound(rows, false), TypeError);
+});
+
+test("rejects null, array and non-record scoring rows", () => {
+  for (const row of [null, [], "CRANE", 7]) {
+    assert.throws(() => scoreRound([row], false), TypeError);
+  }
+});
+
+test("rejects rows with missing or extra fields", () => {
+  const feedback = ["absent", "absent", "absent", "absent", "absent"];
+  assert.throws(() => scoreRound([{ word: "CRANE" }], false), TypeError);
+  assert.throws(() => scoreRound([{ feedback }], false), TypeError);
+  assert.throws(() => scoreRound([{ word: "CRANE", feedback, points: 500 }], false), TypeError);
+});
+
+test("rejects malformed words", () => {
+  const feedback = ["absent", "absent", "absent", "absent", "absent"];
+  for (const word of ["crane", "CRAN", "CRANES", "CR4NE", "", null]) {
+    assert.throws(() => scoreRound([{ word, feedback }], false), TypeError);
+  }
+});
+
+test("rejects malformed, sparse, and extended feedback arrays", () => {
+  const word = "CRANE";
+  for (const feedback of [
+    null,
+    [],
+    ["absent", "absent", "absent", "absent"],
+    ["absent", "absent", "absent", "absent", "unknown"],
+    ["absent", "absent", "absent", "absent", "absent", "correct"]
+  ]) {
+    assert.throws(() => scoreRound([{ word, feedback }], false), TypeError);
+  }
+  const sparse = ["absent", "absent", "absent", "absent", "absent"];
+  delete sparse[2];
+  assert.throws(() => scoreRound([{ word, feedback: sparse }], false), TypeError);
+  const extended = ["absent", "absent", "absent", "absent", "absent"];
+  extended.note = "unexpected";
+  assert.throws(() => scoreRound([{ word, feedback: extended }], false), TypeError);
+});
+
+test("requires solved flag to match the final row feedback", () => {
+  const solvedRow = [{ word: "LINGO", feedback: ["correct", "correct", "correct", "correct", "correct"] }];
+  const unsolvedRow = [{ word: "CRANE", feedback: ["correct", "present", "absent", "absent", "absent"] }];
+  assert.throws(() => scoreRound(solvedRow, false), TypeError);
+  assert.throws(() => scoreRound(unsolvedRow, true), TypeError);
 });
 
 test("selects a demo answer with an injected random source", () => {
