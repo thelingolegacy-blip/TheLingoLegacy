@@ -24,6 +24,21 @@
       "path": "studio-sites/lingoslots-deluxe-2027/contracts/scoring-vectors-v2.1.json",
       "commit": "a064b666d71dcccfb9ad8784ffb0f83ae5854764",
       "change": "shared scoring vectors"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/dart/pubspec.yaml",
+      "change": "isolated pure-Dart package manifest",
+      "status": "authored"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/dart/lib/lingoslots_deluxe_engine.dart",
+      "change": "pure-Dart evaluator matching Candidate v2.1 contract",
+      "status": "authored"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/dart/test/lingoslots_deluxe_engine_test.dart",
+      "change": "shared vector and malformed-input parity tests",
+      "status": "authored"
     }
   ],
   "contract_rules": {
@@ -52,10 +67,18 @@
     "fuzz_100000_executed": false,
     "dart_parity_executed": false,
     "canonical_lingoforge_runtime_available": false,
-    "canonical_evidence": false
+    "canonical_evidence": false,
+    "node_tests_authored": 17,
+    "node_tests_executed": false,
+    "dart_tests_authored": 8,
+    "dart_tests_executed": false,
+    "shared_vectors_authored": true,
+    "cross_runtime_parity_verified": false,
+    "tests_authored_total": 25
   },
   "blockers": [
     "LINGOforge runtime and worker admission not available in this session",
+    "Node and Dart test execution and cross-runtime parity verification pending",
     "Independent review of Candidate v2.1 contract and implementation pending"
   ],
   "governance": {
