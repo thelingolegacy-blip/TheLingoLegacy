@@ -40,7 +40,7 @@
     "must_match": "all five feedback values in final row are correct"
   },
   "behavior": {
-    "malformed_input": "throw TypeError; never coerce or award points",
+    "malformed_input": "Reject with the runtime-native validation exception; never coerce or award points. Node uses TypeError; Dart uses ArgumentError.",
     "valid_unsolved": "return 0",
     "valid_solved": "100 solve bonus + 20 per unused attempt + 5 per correct-position status across all rows",
     "provenance": "Rows must be produced by evaluateGuess(answer, guess); scoreRound validates structure and terminal consistency but cannot independently prove feedback correctness without the answer."
