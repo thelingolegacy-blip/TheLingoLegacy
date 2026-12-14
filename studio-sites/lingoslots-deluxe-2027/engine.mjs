@@ -19,6 +19,7 @@ export const VALID_GUESSES = new Set([
 ]);
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const FEEDBACK_STATUSES = new Set(["correct", "present", "absent"]);
 
 export function normalizeWord(value) {
   return String(value ?? "").trim().toUpperCase();
@@ -64,8 +65,78 @@ export function evaluateGuess(answerValue, guessValue) {
   return result;
 }
 
+/**
+ * Validates the canonical persisted/in-memory scoring row contract.
+ * Rows must be plain records with exactly { word, feedback }; feedback
+ * must be a dense five-element array of allowed status strings.
+ *
+ * This function validates structure and terminal solved-state consistency.
+ * It cannot independently prove feedback correctness without the answer;
+ * callers must supply rows produced by evaluateGuess().
+ */
+function validateScoringRows(rows, solved) {
+  if (typeof solved !== "boolean") {
+    throw new TypeError("The solved flag must be a boolean.");
+  }
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > MAX_ATTEMPTS) {
+    throw new TypeError(`Scoring rows must contain between 1 and ${MAX_ATTEMPTS} entries.`);
+  }
+
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+    if (!Object.hasOwn(rows, rowIndex)) {
+      throw new TypeError("Scoring rows must be a dense array.");
+    }
+
+    const row = rows[rowIndex];
+    if (
+      row === null ||
+      typeof row !== "object" ||
+      Array.isArray(row) ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(row))
+    ) {
+      throw new TypeError(`Scoring row ${rowIndex} must be a plain object.`);
+    }
+
+    const rowKeys = Reflect.ownKeys(row);
+    if (
+      rowKeys.length !== 2 ||
+      !rowKeys.includes("word") ||
+      !rowKeys.includes("feedback")
+    ) {
+      throw new TypeError(`Scoring row ${rowIndex} must contain exactly word and feedback.`);
+    }
+
+    if (typeof row.word !== "string" || !/^[A-Z]{5}$/.test(row.word)) {
+      throw new TypeError(`Scoring row ${rowIndex} word must be five uppercase letters.`);
+    }
+
+    const feedback = row.feedback;
+    if (!Array.isArray(feedback) || feedback.length !== WORD_LENGTH) {
+      throw new TypeError(`Scoring row ${rowIndex} feedback must contain exactly five statuses.`);
+    }
+    if (Reflect.ownKeys(feedback).length !== WORD_LENGTH + 1) {
+      throw new TypeError(`Scoring row ${rowIndex} feedback must be a dense array without extra properties.`);
+    }
+
+    for (let position = 0; position < WORD_LENGTH; position += 1) {
+      if (!Object.hasOwn(feedback, position) || !FEEDBACK_STATUSES.has(feedback[position])) {
+        throw new TypeError(`Scoring row ${rowIndex} contains an invalid feedback status.`);
+      }
+    }
+  }
+
+  const finalRowSolved = rows[rows.length - 1].feedback.every(
+    (status) => status === "correct"
+  );
+  if (finalRowSolved !== solved) {
+    throw new TypeError("The solved flag must match the final scoring row.");
+  }
+}
+
 export function scoreRound(rows, solved) {
+  validateScoringRows(rows, solved);
   if (!solved) return 0;
+
   const used = rows.length;
   const exact = rows.reduce(
     (sum, row) => sum + row.feedback.filter((status) => status === "correct").length,
