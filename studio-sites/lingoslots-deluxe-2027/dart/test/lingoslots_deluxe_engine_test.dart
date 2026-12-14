@@ -30,17 +30,69 @@ void main() {
     }
   });
 
-  test('rejects malformed score rows and solved-state mismatch', () {
-    expect(() => scoreRound(null, false), throwsArgumentError);
-    expect(() => scoreRound([], false), throwsArgumentError);
-    expect(() => scoreRound([
-      {'word': 'crane', 'feedback': ['absent', 'absent', 'absent', 'absent', 'absent']}
-    ], false), throwsArgumentError);
-    expect(() => scoreRound([
-      {'word': 'CRANE', 'feedback': ['absent', 'absent', 'absent', 'absent', 'unknown']}
-    ], false), throwsArgumentError);
-    expect(() => scoreRound([
-      {'word': 'LINGO', 'feedback': ['correct', 'correct', 'correct', 'correct', 'correct']}
-    ], false), throwsArgumentError);
+  group('malformed score-row parity cases', () {
+    final absent = ['absent', 'absent', 'absent', 'absent', 'absent'];
+
+    test('rejects null, empty, and over-limit row containers', () {
+      expect(() => scoreRound(null, false), throwsArgumentError);
+      expect(() => scoreRound([], false), throwsArgumentError);
+      expect(
+        () => scoreRound(List.generate(7, (_) => {'word': 'CRANE', 'feedback': absent}), false),
+        throwsArgumentError,
+      );
+    });
+
+    test('rejects non-map rows and missing or extra row fields', () {
+      expect(() => scoreRound([null], false), throwsArgumentError);
+      expect(() => scoreRound([['CRANE', absent]], false), throwsArgumentError);
+      expect(() => scoreRound([{'word': 'CRANE'}], false), throwsArgumentError);
+      expect(() => scoreRound([{'feedback': absent}], false), throwsArgumentError);
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': absent, 'extra': true}], false),
+        throwsArgumentError,
+      );
+    });
+
+    test('rejects malformed word values', () {
+      for (final word in ['crane', 'CRAN', 'CRANES', 'CR4NE', '', null, 42]) {
+        expect(
+          () => scoreRound([{'word': word, 'feedback': absent}], false),
+          throwsArgumentError,
+        );
+      }
+    });
+
+    test('rejects null, wrong-length, and invalid feedback', () {
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': null}], false),
+        throwsArgumentError,
+      );
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': ['absent', 'absent']}], false),
+        throwsArgumentError,
+      );
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': ['absent', 'absent', 'absent', 'absent', 'unknown']}], false),
+        throwsArgumentError,
+      );
+    });
+
+    test('rejects non-boolean solved flags and final-row mismatch', () {
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': absent}], 0),
+        throwsArgumentError,
+      );
+      expect(
+        () => scoreRound([{'word': 'LINGO', 'feedback': ['correct', 'correct', 'correct', 'correct', 'correct']}], false),
+        throwsArgumentError,
+      );
+      expect(
+        () => scoreRound([{'word': 'CRANE', 'feedback': absent}], true),
+        throwsArgumentError,
+      );
+    });
   });
+
+  // Dart Lists cannot represent JavaScript sparse-array holes or custom
+  // non-index properties. Those structural cases are covered by Node tests.
 }
