@@ -1,0 +1,53 @@
+{
+  "contract_id": "lingoslots-deluxe.scoring-row",
+  "version": "2.1.0",
+  "status": "candidate-review",
+  "row_schema": {
+    "type": "object",
+    "required": [
+      "word",
+      "feedback"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "word": {
+        "type": "string",
+        "pattern": "^[A-Z]{5}$"
+      },
+      "feedback": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 5,
+        "items": {
+          "enum": [
+            "correct",
+            "present",
+            "absent"
+          ]
+        }
+      }
+    }
+  },
+  "rows": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 6,
+    "items": "scoring-row",
+    "dense": true
+  },
+  "solved": {
+    "type": "boolean",
+    "must_match": "all five feedback values in final row are correct"
+  },
+  "behavior": {
+    "malformed_input": "throw TypeError; never coerce or award points",
+    "valid_unsolved": "return 0",
+    "valid_solved": "100 solve bonus + 20 per unused attempt + 5 per correct-position status across all rows",
+    "provenance": "Rows must be produced by evaluateGuess(answer, guess); scoreRound validates structure and terminal consistency but cannot independently prove feedback correctness without the answer."
+  },
+  "compatibility": {
+    "row_producer": "app.mjs pushes { word: guess, feedback: evaluateGuess(answer, guess) }",
+    "browser_award_path": "finishRound(true)",
+    "reset_path": "resetRound() does not call scoreRound"
+  }
+}
