@@ -37,8 +37,9 @@
     },
     {
       "path": "studio-sites/lingoslots-deluxe-2027/dart/test/lingoslots_deluxe_engine_test.dart",
-      "change": "shared vector and malformed-input parity tests",
-      "status": "authored"
+      "change": "expanded shared-vector and malformed-input parity tests",
+      "status": "authored",
+      "commit": "83b3aadc3e8efc12c6323ee61a7d15031a74309e"
     }
   ],
   "contract_rules": {
@@ -60,7 +61,8 @@
   "compatibility_observations": [
     "Existing app.mjs constructs each row as {word: guess, feedback: evaluateGuess(answer, guess)}.",
     "Existing browser award path calls scoreRound(rows, true) from finishRound(true).",
-    "resetRound() does not award points."
+    "resetRound() does not award points.",
+    "Dart negative tests cover malformed cases representable by Dart Lists and Maps; JavaScript sparse-array holes and custom array properties are covered by Node tests because Dart Lists cannot represent those shapes."
   ],
   "verification": {
     "tests_authored": 17,
@@ -71,11 +73,11 @@
     "canonical_evidence": false,
     "node_tests_authored": 17,
     "node_tests_executed": false,
-    "dart_tests_authored": 8,
+    "dart_tests_authored": 12,
     "dart_tests_executed": false,
     "shared_vectors_authored": true,
     "cross_runtime_parity_verified": false,
-    "tests_authored_total": 25
+    "tests_authored_total": 29
   },
   "blockers": [
     "LINGOforge runtime and worker admission not available in this session",
