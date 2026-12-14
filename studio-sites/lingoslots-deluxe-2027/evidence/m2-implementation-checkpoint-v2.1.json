@@ -1,0 +1,71 @@
+{
+  "record_type": "candidate-v2.1-m2-implementation-checkpoint",
+  "work_order": "LLD-2027-MASTER-WO-001",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "branch": "work/lingoslots-deluxe-2027-candidate-v2-1-remediation",
+  "status": "IMPLEMENTED_NOT_EXECUTED",
+  "source_changes": [
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/engine.mjs",
+      "commit": "1cdc41c70cbfc5b24f3b98ba9c6158821ef4c367",
+      "change": "strict scoring-row and solved-state validation"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/engine.test.mjs",
+      "commit": "0c7dec8d59e9184816d0bd31e89e529cad0bc576",
+      "change": "17 test cases including malformed and boundary inputs"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/contracts/scoring-row-v2.1.json",
+      "commit": "75edcff605357340af0db26259b3ae0cf12aa5d2",
+      "change": "versioned scoring-row contract"
+    },
+    {
+      "path": "studio-sites/lingoslots-deluxe-2027/contracts/scoring-vectors-v2.1.json",
+      "commit": "a064b666d71dcccfb9ad8784ffb0f83ae5854764",
+      "change": "shared scoring vectors"
+    }
+  ],
+  "contract_rules": {
+    "row": {
+      "exact_keys": [
+        "word",
+        "feedback"
+      ],
+      "word": "exactly five uppercase A-Z letters",
+      "feedback": "dense array of exactly five values from correct|present|absent"
+    },
+    "rows": "dense array containing 1 through 6 rows",
+    "solved": "boolean; must equal whether all five statuses in final row are correct",
+    "malformed_input": "throws TypeError; no coercion and no points",
+    "scoring": "100 solve bonus + 20 per unused attempt + 5 per correct-position status across all rows",
+    "feedback_provenance": "scoreRound validates structure and final solved-state consistency; only evaluateGuess(answer, guess) can establish feedback correctness against the hidden answer"
+  },
+  "compatibility_observations": [
+    "Existing app.mjs constructs each row as {word: guess, feedback: evaluateGuess(answer, guess)}.",
+    "Existing browser award path calls scoreRound(rows, true) from finishRound(true).",
+    "resetRound() does not award points."
+  ],
+  "verification": {
+    "tests_authored": 17,
+    "tests_executed": false,
+    "fuzz_100000_executed": false,
+    "dart_parity_executed": false,
+    "canonical_lingoforge_runtime_available": false,
+    "canonical_evidence": false
+  },
+  "blockers": [
+    "LINGOforge runtime and worker admission not available in this session",
+    "Independent review of Candidate v2.1 contract and implementation pending"
+  ],
+  "governance": {
+    "G02": "FAIL_UNVERIFIED",
+    "G03": "LOCKED",
+    "G04": "LOCKED",
+    "G05": "LOCKED",
+    "production": "PROTECTED_HOLD",
+    "signing": "NOT_AUTHORIZED",
+    "physical_kiosk": "NOT_AUTHORIZED",
+    "legal_acceptance": "PENDING"
+  }
+}
