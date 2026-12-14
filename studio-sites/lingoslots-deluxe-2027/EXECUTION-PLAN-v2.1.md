@@ -102,7 +102,7 @@ This table is a status snapshot, not a claim that uninspected repositories or sy
 - Cover repeated letters, all-correct, all-absent, mixed feedback, invalid words, maximum attempts, solved/unsolved state and malformed score rows.
 - Record contract version and vector-set digest.
 
-**Current checkpoint (2026-12-13):** The Candidate v2.1 scoring-row contract, Node validation implementation, 17 Node test cases, and language-neutral JSON scoring vectors have been authored on the isolated remediation branch. Status: IMPLEMENTED / NOT EXECUTED. The pure-Dart evaluator, isolated Dart package manifest and shared-vector Dart tests have now also been authored. Node and Dart test suites remain NOT RUN; actual cross-runtime parity is NOT VERIFIED pending LINGOforge runtime/worker admission.
+**Current checkpoint (2026-12-13):** The Candidate v2.1 scoring-row contract, Node validation implementation, 17 Node test cases, and language-neutral JSON scoring vectors have been authored on the isolated remediation branch. Status: IMPLEMENTED / NOT EXECUTED. The pure-Dart evaluator, isolated Dart package manifest and 12 authored Dart tests have now also been added, including malformed-row, invalid-field, feedback-shape, solved-flag and boundary rejection cases. Node and Dart test suites remain NOT RUN; actual cross-runtime parity is NOT VERIFIED pending LINGOforge runtime/worker admission.
 
 **Exit:** Node and Dart evaluators pass the same approved vector set in admitted LINGOforge execution. No parity claim before both are actually executed.
 
