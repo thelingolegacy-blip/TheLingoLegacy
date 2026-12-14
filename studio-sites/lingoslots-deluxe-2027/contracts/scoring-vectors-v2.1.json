@@ -150,5 +150,43 @@
     "feedback-extra-property",
     "solved-not-boolean",
     "solved-final-row-mismatch"
+  ],
+  "guess_vectors": [
+    {
+      "id": "duplicate-exact-before-present",
+      "answer": "APPLE",
+      "guess": "ALLEY",
+      "expected_feedback": [
+        "correct",
+        "present",
+        "absent",
+        "present",
+        "absent"
+      ]
+    },
+    {
+      "id": "duplicate-frequency-not-overcounted",
+      "answer": "CRANE",
+      "guess": "EERIE",
+      "expected_feedback": [
+        "absent",
+        "absent",
+        "present",
+        "absent",
+        "correct"
+      ]
+    },
+    {
+      "id": "all-positions-correct",
+      "answer": "LINGO",
+      "guess": "LINGO",
+      "expected_feedback": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct"
+      ]
+    }
   ]
 }
