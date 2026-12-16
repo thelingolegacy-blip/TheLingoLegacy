@@ -112,3 +112,10 @@ Committed `docs/LINGO-FORGE/WORKER-SECURITY-CONTRACT-v1.md` as commit `516300b46
 Repository inspection found no canonical `backend/` package, proposed Worker entrypoint, Wrangler configuration, D1 migrations, or the proposed route/table identifiers in the PR branch. The existing `cloudflare/flagship-root/worker.js` is a separate public-site Worker and must not be repurposed as the LINGOforge backend. No Cloudflare resource identity or binding may be inferred from sample names. Accordingly, backend code implementation is BLOCKED pending the canonical backend package/resource registry being established; the security contract is defined but not executed or accepted.
 
 Status remains: Worker implementation NOT PRESENT; Vitest/Miniflare suite NOT IMPLEMENTED / NOT RUN; LINGOforge admitted-worker execution NOT PERFORMED; independent security acceptance NOT PERFORMED; G01 BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; production NOT AUTHORIZED. No runtime resources or payment controls changed.
+
+
+## Client Spine v2.1 finalization register — 2026-12-16
+
+Added `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-FINALIZATION-REGISTER.md` in commit `138ddf4241202ccc45d99ced88d40ecf21ec4319`. The register reconciles all 15 departments and cross-cutting evidence, schema/provenance, CI, Worker security, release, emergency-lock, rollback, D1 recovery, conditional creative, and finance/procurement sections. Each is assigned a truthful disposition and explicit closure evidence.
+
+This closes the documentation reconciliation pass only. It does not close implementation, verification, independent acceptance, or release. The register records the 21 CLI tests as authored/not executed and the 34 failure-injection scenarios as requirements/not executed. Backend implementation remains blocked pending canonical package custody and approved non-production resource identities. G01 remains BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; payments LOCKED; production NOT AUTHORIZED. No runtime or provider mutation was performed.
