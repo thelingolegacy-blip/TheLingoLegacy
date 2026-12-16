@@ -22,7 +22,7 @@ command -v jq >/dev/null || fail "jq missing."
 ACTUAL_MIGRATION_SHA256="$(sha256sum "$PHASE1_MIGRATION_FILE" | awk '{print $1}')"
 [[ "$ACTUAL_MIGRATION_SHA256" == "$PHASE1_EXPECTED_MIGRATION_SHA256" ]] || fail "Migration file checksum does not match owner-approved checksum."
 jq -e '
- type=="array" and length>0 and
+ type=="array" and length==1 and
  all(.[]; (.name|type=="string" and length>0) and (.id|type=="string" and length>0) and (.environment=="staging" or .environment=="non-production") and (.name!="lingo-production")) and
  ([.[].name]|unique|length)==length and ([.[].id]|unique|length)==length
 ' "$PHASE1_D1_TARGETS_JSON" >/dev/null || fail "Targets must contain unique approved name/id pairs."

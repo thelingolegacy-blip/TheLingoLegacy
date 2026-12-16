@@ -9,7 +9,7 @@
 
 Four guarded verifiers cover R2, D1, trusted worker admission and three clean Forge execution receipts. They do not provision resources, enable paid services, create buckets/databases, apply migrations, deploy Workers, dispatch jobs, change bindings or authorize production.
 
-The inspected PR #859 head contains .forge/manifest.yaml declaring G02 hold and production blocked. The inspected branch has no root wrangler.toml; code search did not establish a canonical Forge backend or D1 migration package. No admitted worker identity or approved staging resource IDs were identified. Supply these from owner-approved infrastructure records; never guess them.
+The inspected mainline .forge/manifest.yaml declares G02 hold and production blocked. The repository has no root wrangler.toml; the only checked-in SAAAE staging config binds SAAAE_DB and SAAAE_SESSIONS. The current mainline migrations directory contains 0001_saaae_staging.sql, not 0001_g05_governance.sql. Five inspected staging D1 databases already contain application tables and do not expose a d1_migrations table. No approved Liquidator Worker config, exact target binding tuple, admitted worker identity or approved staging resource register was identified. Supply these from owner-approved infrastructure records; never guess them.
 
 ## Status vocabulary
 
@@ -37,10 +37,16 @@ Supply a reviewed non-production Wrangler config and exact target register JSON,
 export WRANGLER_CONFIG='<reviewed-nonproduction-config>'
 export PHASE1_D1_TARGETS_JSON='<approved-d1-targets.json>'
 export PHASE1_EXPECTED_MIGRATION_ID='0001_g05_governance.sql'
+export PHASE1_MIGRATION_FILE='<reviewed-migration.sql>'
+export PHASE1_EXPECTED_MIGRATION_SHA256='<approved-64-character-sha256>'
+export PHASE1_EXPECTED_WORKER_NAME='lingo-liquidator-runtime-staging'
+export PHASE1_EXPECTED_D1_BINDING='<exact-binding-name>'
+export PHASE1_EXPECTED_D1_NAME='<exact-staging-database-name>'
+export PHASE1_EXPECTED_D1_ID='<exact-staging-database-id>'
 bash scripts/phase1/verify-d1-migrations.sh
 ```
 
-The verifier first calls `wrangler d1 list --json` and requires each approved name/ID pair to match the live inventory; target names and IDs must be unique. It scopes the expected migration-name check to each target's own migration-list output (not a cumulative log), then runs a read-only JSON table-count query and requires a positive non-system table count. If the installed Wrangler version returns a different JSON inventory shape, the check fails closed and must be adapted against captured CLI output rather than weakening the identity check. It does not apply migrations or claim write/rollback acceptance. Inspect migration contents/custody, target IDs, owner approval, backup/restore, compatibility and recovery rehearsal before a separately authorized migration run. Do not apply a G05 migration merely because a filename is referenced.
+The verifier first checks the reviewed SQL file against an independently approved SHA-256, parses the TOML config with Python 3.11+ `tomllib`, and requires the exact Worker name plus exact D1 binding/name/ID tuple. It then calls `wrangler d1 list --json` and requires the approved name/ID pair to match live inventory; the target register must contain exactly one staging/non-production database, never production. It scopes the expected migration-name check to each target's own migration-list output (not a cumulative log), then runs a read-only JSON table-count query and requires a positive non-system table count. If the installed Wrangler version returns a different JSON inventory shape, the check fails closed and must be adapted against captured CLI output rather than weakening the identity check. It does not apply migrations or claim write/rollback acceptance. Inspect migration contents/custody, target IDs, owner approval, backup/restore, compatibility and recovery rehearsal before a separately authorized migration run. Do not apply a G05 migration merely because a filename is referenced.
 
 ## Trusted worker admission
 
@@ -50,6 +56,12 @@ Requires an already provisioned staging worker identity, exact commit SHA, revie
 export LINGOFORGE_WORKER_ID='<admitted-worker-id>'
 export LINGOFORGE_COMMIT_SHA='<40-character-source-sha>'
 export LINGOFORGE_ENV=staging
+export LINGOFORGE_WORKER_CONFIG='<reviewed-worker-wrangler.toml>'
+export LINGOFORGE_EXPECTED_D1_BINDING='<exact-d1-binding>'
+export LINGOFORGE_EXPECTED_D1_NAME='<exact-staging-d1-name>'
+export LINGOFORGE_EXPECTED_D1_ID='<exact-staging-d1-id>'
+export LINGOFORGE_EXPECTED_DO_BINDING='LINGO_BUS'
+export LINGOFORGE_EXPECTED_DO_CLASS='<reviewed-lingobus-do-class>'
 export FORGE_OPA_POLICY_DIR='<reviewed-policy-directory>'
 export FORGE_OPA_ALLOW_INPUT='<positive-fixture.json>'
 export FORGE_OPA_DENY_INPUT='<negative-fixture.json>'
@@ -57,7 +69,7 @@ export FORGE_OPA_QUERY='data.forge.admission.allow'
 bash scripts/phase1/verify-forge-worker-admission.sh
 ```
 
-It checks manifest hold state, rejects caller-set HUMAN_AUTHORIZE/PROTECTED_HOLD overrides and requires explicit OPA allow/deny results. Local OPA tests do not prove remote enforcement. Worker identity, host isolation, binding parity, policy parity and endpoint negative tests require independent evidence.
+It checks manifest hold state, rejects caller-set HUMAN_AUTHORIZE/PROTECTED_HOLD/override/bypass variables and input fields, parses the reviewed TOML config, and requires the exact staging Worker, D1 name/ID binding and LINGO_BUS Durable Object binding/class. It then requires explicit OPA allow/deny results. Local OPA tests do not prove remote enforcement. Worker identity, host isolation, binding parity, policy parity and endpoint negative tests require independent evidence.
 
 ## Three clean executions
 
