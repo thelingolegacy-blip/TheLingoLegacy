@@ -541,7 +541,8 @@
       "packages/forge-cli/CLIENT-SPINE-EVIDENCE.md",
       "packages/forge-cli/lib/client-spine-pipeline.mjs",
       "packages/forge-cli/test/client-spine-pipeline.test.mjs",
-      "packages/forge-cli/bin/forge.mjs pipeline-verify"
+      "packages/forge-cli/bin/forge.mjs pipeline-verify",
+      "packages/forge-cli/schemas/client-spine-pipeline-report.schema.json"
     ],
     "tests_authored": 13,
     "tests_executed_in_admitted_lingoforge_worker": false,
