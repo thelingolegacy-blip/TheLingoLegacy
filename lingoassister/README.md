@@ -74,3 +74,15 @@ Integrations must provide authenticated adapters, authorization enforcement, dur
 5. **G05 — Command Center:** Build a phone-first view over persisted incidents and evidence, not a separate source of truth.
 
 Do not duplicate or bypass existing G02 recovery, deployment authorization, observability, or production-gate work. Integrate with those existing contracts after review.
+
+
+## LINGO WARP skill registry and training system
+
+The canonical capability registry is maintained under `lingoassister/skills/` and the deterministic training/admission logic under `lingoassister/training/`.
+
+- `skills/registry.json` defines 118 atomic skill records across orchestration, discovery, resilience, engineering, security, research, QA, operations, creative production and skill-system meta-capabilities.
+- `skills/proficiency-levels.json` defines L0–L7 separately from skill IDs. Levels are assigned per learner-skill pair.
+- `training/engine.mjs` evaluates registry structure, skill gaps, admission evidence, independent certification, level advancement, TEST/LIVE handshakes and subtraction/strengthening risk.
+- `training/engine.test.mjs` contains deterministic tests. These tests are authored but are NOT RUN until an admitted LINGOforge worker executes them with retrievable logs and artifacts.
+
+The registry is source specification, not proof of training or runtime activation. Every skill remains NOT_ASSESSED until its exact version passes the admission contract. No skill grants production access or release authority.
