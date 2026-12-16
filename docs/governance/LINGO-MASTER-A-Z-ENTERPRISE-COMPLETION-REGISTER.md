@@ -157,3 +157,19 @@ A–Z is not complete merely because every row is populated. Each row requires e
 8. Obtain independent acceptance and scope-specific human release authorization.
 
 **Final disposition:** This master register is a draft source artifact for review. It is not a claim that LINGO is fully operational or production-ready.
+
+## Live production observation correction — 2026-12-16
+
+The following read-only provider observations supersede or refine the earlier dated checkpoint in Section 7; they do not change any release gate.
+
+- **D1 inventory correction:** the Cloudflare D1 inventory response reported `num_tables=0` for all seven databases, but direct read-only SQL against `sqlite_master` found application tables in six databases. The metadata field was therefore not a reliable schema count. `My-binding`, the database currently bound to production Worker version 379, contains only `_cf_KV`; the separate `lingo-production` database contains 17 application tables plus internal metadata but is not the current production Worker binding. Do not infer that all databases are empty, and do not repoint the Worker without migration, ownership, backup and rollback review.
+- **Public production surface:** the current apex root and wildcard routes are assigned to `thelingolegacyv-5`, version 379 at 100%. The apex redirects to `/studio-hub/`, whose public page labels itself a staging preview and says shared identity/account/wallet services are not connected. The current route inventory also retains the That’s My Lingo subdomain route despite the recorded deployment-canceled decision; preserve it pending route-intent reconciliation.
+- **R2:** bucket access remains blocked by Cloudflare error 10042 because R2 is not enabled. No billing or subscription change was made.
+- **Staging execution:** `lingo-execution-staging` is a default-deny staging Worker with no production route; `lingo-liquidator-runtime-staging` is annotated read-only/default-deny with no resource bindings; `asklingo-v2-staging` remains disabled/no-inference; the SAAAE staging Worker explicitly has no command execution or production access.
+- **Supabase:** project metadata reports ACTIVE_HEALTHY, while migration/table requests timed out and issue checks were unavailable due a hibernation response. Treat the provider state as unresolved, not accepted.
+- **Execution evidence:** inspected GitHub Actions jobs failed; logs were not retrievable through the connected log endpoint and job-step summaries were empty. GitHub-hosted execution is not accepted for G02/G03 in any case.
+- **Capability system:** a source-only LINGO WARP skill registry and training engine are being added under the existing `lingoassister` module on an isolated review branch. The registry is not a runtime activation or certification record.
+
+Full observation and resource-level detail: `docs/governance/LINGO-LIVE-PRODUCTION-OBSERVATION-2026-12-16.md`.
+
+**Disposition remains:** G01 BASELINE REVIEW REQUIRED; G02 HOLD / FAIL-UNVERIFIED; G03/G04/G05 LOCKED; production acceptance NOT ESTABLISHED. No provider/runtime mutation, production route change, database mutation, R2 enablement, secret change or payment activation occurred.
