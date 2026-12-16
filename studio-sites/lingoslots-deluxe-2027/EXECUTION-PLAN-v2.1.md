@@ -386,3 +386,8 @@ No runtime command, test, fuzz run, SQLite recovery, browser acceptance, backend
 - Updated Node and Dart tests to consume the same corpus and require rejection for each case.
 - Kept JavaScript-only property-descriptor, symbol, prototype and sparse-array cases in Node-specific tests.
 - The corpus and test wiring are IMPLEMENTED in source; execution and cross-runtime parity remain NOT VERIFIED until admitted LINGOforge runs produce correlated evidence.
+
+
+### Additional Node structural hardening
+
+Node scoring-row and feedback arrays now require the ordinary current-realm `Array.prototype`; regression coverage rejects replaced prototypes. This is IMPLEMENTED in source and NOT EXECUTED. Inputs are expected to be JSON-decoded data; arbitrary Proxy objects are outside the supported scoring contract.
