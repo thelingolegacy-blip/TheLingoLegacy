@@ -1,0 +1,14 @@
+# LINGO Blocker Register
+
+| ID | Blocker | Evidence | Impact | Required resolution | Status |
+|---|---|---|---|---|---|
+| ACC-001 | R2 entitlement unavailable | GET bucket list: HTTP 403, Cloudflare 10042 | Storage/asset readiness and Forge evidence storage blocked | Account owner enables R2 through approved Dashboard path; re-run bucket inventory | BLOCKED |
+| ACC-002 | GitHub Actions pre-job failure | Six latest runs inspected; all returned zero jobs | No trusted CI execution or test artifacts | Account owner/provider resolves startup/admission issue; verify real jobs, steps, logs and artifacts | BLOCKED |
+| ACC-003 | No admitted LINGOforge host | No host identity, admission record, pinned image or execution receipts demonstrated | Lanes 1–5 cannot claim Forge execution | Provision/identify isolated Linux/Docker host; complete admission and isolation tests | BLOCKED |
+| ACC-004 | Supabase read path unavailable | Project read reports ACTIVE_HEALTHY; migrations/tables timed out; issue checks reported unavailable/hibernated | Identity/schema readiness unverified | Confirm actual project availability and authorized connection; repeat read-only checks | BLOCKED |
+| ACC-005 | Stripe TEST-mode access unverified | No safe credential validation performed | Ledger/payment lane cannot start integration tests | Confirm TEST-only key scope in approved secret store; validate without exposing secret | BLOCKED |
+| ACC-006 | D1 migration ledger not reconciled | Seven DBs listed; direct object inventory differs from list metadata; no migration history acceptance | G04 not passed | Map DB IDs to environments and owners; inspect migration manifest/history; preserve before any change | OPEN |
+| ACC-007 | Branch protection not demonstrated | Core main branch API read returned protected=false | Change-control control gap | Account owner reviews branch/ruleset configuration; do not change it in this task | OPEN |
+| ACC-008 | Lane dispatch cannot be proven | No Forge worker identity/task/run receipt | Parallel plan is not yet active execution | Dispatch only after worker admission; record task IDs and receipts | BLOCKED |
+
+No blocker may be closed by an agent assertion. Attach new evidence and reviewer decision.

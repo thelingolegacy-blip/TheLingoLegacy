@@ -1,0 +1,26 @@
+# LINGO Evidence Register
+
+**Evidence class:** read-only inventory unless stated otherwise.  
+**No secrets, customer rows, or production payloads were collected.**
+
+| Evidence ID | Source / object | Observation | Disposition |
+|---|---|---|---|
+| EVD-001 | Core repository main | `thelingolegacy-blip/TheLingoLegacy`, main SHA `544e495e497f1007c3eb0188616e90e4b147a954` | Baseline captured |
+| EVD-002 | Core PR #859 | Merged; Master A–Z Enterprise Completion Register; merge commit equals baseline SHA | Source artifact merged; not execution certification |
+| EVD-003 | Core PR #75 | Open/draft Web front-door PR; head `f0b54d280a64d09d689c25c5746dd45d466856b1` | Not accepted/released |
+| EVD-004 | Enterprise PR #31 | Open/draft isolated game platform runtime PR; head `c26fd0bc0635a955c072587aca6de5141e2255c8` | Not accepted/released |
+| EVD-005 | Core Actions runs | 49825515727, 49825513083, 49825513004, 49825512974, 49825512957, 49825512817 | All job-list calls returned zero jobs; no execution steps proven |
+| EVD-006 | Cloudflare identity | Authenticated account name THE LINGO LEGACY | Identity read only |
+| EVD-007 | Cloudflare R2 | HTTP 403, error 10042; Dashboard enablement required | R2 blocked |
+| EVD-008 | Cloudflare subscription read | HTTP 403, error 10000; connection lacks billing:read/billing:write | Billing state unavailable; no billing action taken |
+| EVD-009 | Cloudflare D1 inventory | Seven DB IDs/names listed; direct sqlite_master reads found application objects in six; My-binding exposed only _cf_KV | Schema objects inventoried; migrations/restore not accepted |
+| EVD-010 | Supabase project | Project zoksxavxmgnkrthselek reports ACTIVE_HEALTHY | Status read only |
+| EVD-011 | Supabase schema/migrations | Table and migration calls timed out; issues endpoint returned unavailable/hibernated checks | Schema/security status UNVERIFIED |
+| EVD-012 | Operations branch | `ops/execution-acceleration-2026-12-16` created from baseline SHA | Isolated documentation branch |
+
+## Evidence limitations
+- GitHub run metadata and empty job lists do not identify the provider-side root cause.
+- D1 object presence does not prove required migrations, data integrity, access control, backups, or restore.
+- Supabase project status conflicts with unavailable/hibernated check responses; reconcile before relying on it.
+- No Stripe secret was read, printed, or validated.
+- No LINGOforge worker admission or task execution is evidenced.
