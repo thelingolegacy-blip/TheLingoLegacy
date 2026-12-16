@@ -16,7 +16,7 @@ The public domain and several Cloudflare services exist and respond, but the evi
 
 - Cloudflare zone `thelingolegacy.com` is `active`.
 - Live Workers Routes readback shows `thelingolegacy.com/` and `thelingolegacy.com/*` routed to `thelingolegacyv-5`; the wildcard also serves the configured public subdomains. The root route is not assigned to the separate `lingo-flagship-root` Worker.
-- The current `thelingolegacyv-5` deployment is version **379** at **100%**. Its version metadata records a D1 binding named `Binding 1` to database `My-binding`.
+- The current `thelingolegacyv-5` deployment is version **379** at **100%**. The version was uploaded from the Cloudflare dashboard (`source=dash`) and has no repository commit SHA in its version metadata, so source-to-deployment provenance is not established. Its version metadata records a D1 binding named `Binding 1` to database `My-binding`.
 - The public apex redirects to `/studio-hub/`. The returned Studio Hub page explicitly identifies itself as a staging preview and states shared identity, account and wallet services are not connected; it also states payments and other gated services are not enabled.
 - The production route inventory still includes `thats-my-lingo.thelingolegacy.com/*`. This conflicts with the remembered deployment-canceled decision. No route was removed; reconcile the route's intended status and rollback plan before changing it.
 - The live route inventory also includes a dedicated `lingo-integration-config-404` Worker on integration-configuration paths. Confirm whether this is intentional and aligned with the public navigation contract.
@@ -49,7 +49,7 @@ The D1 inventory endpoint's `num_tables` metadata returned zero for all seven da
 | `world-engine-db` | 11 application tables plus `_cf_KV`. | World engine database; binding ownership requires reconciliation. |
 | `lingo-production` | 17 application tables plus `_cf_KV` and SQLite sequence metadata. | Separate production-named database; not the current production Worker binding. |
 
-This is schema-name evidence only. It does not validate row integrity, RLS/authorization, migrations, backups, restore, data ownership or application compatibility. Preserve every database. Do not repoint the production Worker or run migrations until the canonical binding, schema source, migration ledger, backup and rollback plan are reconciled.
+This is schema-name evidence only. It does not validate row integrity, RLS/authorization, backups, restore, data ownership or application compatibility. The main-branch repository contains only one SQL migration file, `migrations/0001_saaae_staging.sql`, and that file explicitly creates a staging-only SAAAE schema. A read-only catalog check found no `d1_migrations` tracking table in any of the seven databases. This does not prove that no manual migrations ever occurred; it means an authoritative migration ledger was not found. Preserve every database. Do not repoint the production Worker or run migrations until the canonical binding, schema source, migration ledger, backup and rollback plan are reconciled.
 
 ## 5. Storage, database and identity providers
 
@@ -57,6 +57,7 @@ This is schema-name evidence only. It does not validate row integrity, RLS/autho
 - Supabase project readback reports `ACTIVE_HEALTHY` and PostgreSQL 17.6.1. Migration listing and table listing timed out. Supabase issue checks reported security, performance and health checks as unavailable because the project was reported hibernated by the check service. This is contradictory provider evidence, not a clean audit.
 - No Firebase-specific connector or direct LINGOforge execution-host connector was exposed in the current tool session. This does not prove those resources do not exist; it means they could not be independently inspected or operated here.
 - No secret values were requested or exposed.
+- External probes of the staging Worker `workers.dev` endpoints and the SAAAE staging health endpoints could not be retrieved by the web inspection service. These endpoints remain UNKNOWN / UNVERIFIED, not confirmed down.
 
 ## 6. GitHub source and CI evidence
 
