@@ -25,7 +25,11 @@ export function canonicalizeJson(value) {
     const items = [];
     for (let index = 0; index < value.length; index += 1) {
       if (!Object.hasOwn(value, index)) throw new TypeError("SPARSE_ARRAY_UNSUPPORTED");
-      items.push(canonicalizeJson(value[index]));
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor?.enumerable || !Object.hasOwn(descriptor, "value")) {
+        throw new TypeError("ACCESSOR_OR_NON_ENUMERABLE_PROPERTY_UNSUPPORTED");
+      }
+      items.push(canonicalizeJson(descriptor.value));
     }
     return "[" + items.join(",") + "]";
   }
