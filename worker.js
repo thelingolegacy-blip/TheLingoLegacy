@@ -231,8 +231,21 @@ function platformStatus(request, env) {
     status: 'SERVING / RELEASE-LOCKED',
     platform_modules: PLATFORM_MODULES,
     control_planes: ['security','devops','data','safety','ai','commerce','games','rewards','studio','applications'],
-    deployment_authority: 'github-cloudflare',
-    retired_providers: ['vercel'],
+    execution_authority: 'LINGOforge admitted workers only',
+    source_control: 'GitHub',
+    // The public Worker is serving traffic, but the LINGOforge release worker is not admitted.
+    deployment_authority: 'NOT_ADMITTED',
+    provider_roles: {
+      cloudflare: 'OBSERVED_PUBLIC_EDGE_RUNTIME',
+      vercel: 'EXISTING_PROJECT_NOT_VERIFIED_FOR_PUBLIC_TRAFFIC',
+    },
+    route_inventory_status: 'DRIFT_UNVERIFIED',
+    // An integration is verified only after exact binding readback and a successful health check.
+    integration_claims: {
+      verified: [],
+      unverified: ['R2', 'KV', 'Firebase', 'AI', 'payments'],
+      verification_rule: 'exact deployed binding plus successful health-check evidence required',
+    },
     domain_authority: 'cloudflare',
     release_policy: 'fail-closed',
     production_mutation: 'FROZEN',
