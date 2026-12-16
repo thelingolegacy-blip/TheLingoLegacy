@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "site_boundary_mode": "TWO_SITE_LOCK",
+  "status": "PROPOSED_NOT_ACTIVE",
+  "decision": "Separate Kotton's Code onto its own hostname and static asset deployment without changing the existing production Worker.",
+  "active_surfaces": [
+    {
+      "id": "lingo-core",
+      "name": "THE LINGO LEGACY",
+      "domain": "thelingolegacy.com",
+      "current_worker_config": "wrangler.jsonc",
+      "current_worker_entrypoint": "worker.js",
+      "current_asset_directory": ".",
+      "deployment_status": "EXISTING_CONFIGURATION_REQUIRES_RECONCILIATION",
+      "data_bindings": {
+        "d1": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG",
+        "r2": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG",
+        "durable_objects": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG"
+      },
+      "currently_configured_hostnames": [
+        "thelingolegacy.com",
+        "www.thelingolegacy.com"
+      ],
+      "proposed_additional_hostnames": [
+        "api.thelingolegacy.com"
+      ]
+    },
+    {
+      "id": "kottons-code",
+      "name": "Kotton's Code World",
+      "domain": "kottonscode.thelingolegacy.com",
+      "source_directories": [
+        "kottons-code/",
+        "static-site/kottons-code/"
+      ],
+      "proposed_build_output": "dist/kottons-code",
+      "proposed_worker_config": "kottons-code/wrangler.toml",
+      "deployment_status": "NOT_CONFIGURED",
+      "data_bindings": {
+        "d1": [],
+        "durable_objects": [],
+        "shared_write_bindings": []
+      },
+      "world_isolation": {
+        "animal_world_and_human_world": "SEPARATE_STORY_DOMAINS",
+        "cross_world_interaction": "INDIRECT_LINKS_ONLY"
+      }
+    }
+  ],
+  "route_invariants": {
+    "child_surface_may_bind_apex_wildcard": false,
+    "child_surface_allowed_hostname": "kottonscode.thelingolegacy.com",
+    "worker_first_paths": [
+      "/api/*",
+      "/drop/*",
+      "/full-entity-simulcast/*",
+      "/lingofi/*",
+      "/lingo-tv/*",
+      "/slots/*"
+    ],
+    "note": "These worker-first patterns are proposed acceptance requirements. The current primary config is wrangler.jsonc and must be reconciled before any route or asset migration."
+  },
+  "governance": {
+    "canonical_manifest": ".forge/manifest.yaml",
+    "canonical_gate_policy": ".forge/governance/gates.yaml",
+    "canonical_evidence_schema": ".forge/governance/evidence-schema.json",
+    "canonical_g02_policy": ".forge/governance/policy.rego",
+    "g02_status": "HOLD",
+    "g03_status": "LOCKED",
+    "g04_status": "LOCKED",
+    "g05_status": "LOCKED",
+    "production_deployments": "BLOCKED"
+  }
+}
