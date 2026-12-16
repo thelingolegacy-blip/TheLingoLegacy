@@ -188,3 +188,16 @@ Never infer PASS from absent tests, missing resources, skipped jobs, empty logs,
 - Canceled work: `REMAINS CANCELED`
 
 **Final disposition:** documentation reconciliation for this pass is complete. The Client Spine itself is not complete, verified, accepted, or releasable. The next implementation step is to establish the canonical backend package and approved non-production resource registry, then implement and test through admitted LINGOforge workers. No runtime, secret, payment, DNS, Worker, D1, R2, billing, or production mutation was performed.
+
+
+## 21. Staging resource reconciliation addendum — 2026-12-16
+
+A read-only Cloudflare architecture inspection identified an existing staging candidate that was not represented in the earlier Client Spine branch review. The repository also contains general Cloudflare Worker inventory files. The earlier statement that no resource registry exists should therefore be read more precisely: **general Worker inventory exists, but no resource is approved and registered as the LINGOforge Client Spine backend.**
+
+The observed `asklingo-v2-staging` Worker is an ASK LINGO staging scaffold, not a LINGOforge execution backend. Its deployed architecture exposes one `ASKLINGO_DB` binding to D1 `asklingo-v2-staging-20261122` (ID `e041e690-2a45-4c82-8b46-6e012d739972`); its workers.dev endpoint is disabled, and Worker logs/traces are disabled. Existing repository documentation classifies it as disabled/no-inference, with health reporting inference=false, persistence=false, and authorization=not-configured. Its D1 schema is an existing SAAAE-related staging asset and must not be treated as an empty or disposable Client Spine database.
+
+The observation is recorded in `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-STAGING-RESOURCE-OBSERVATION.json` (commit `6d17fcb39f4d610c7bf9275faf536a5fe318ce49`). It is read-only evidence of deployed binding relationships, not runtime health, source correspondence, authorization proof, or approval to reuse. The separate `lingo-saaae-staging` Worker and its isolated SAAAE database likewise remain a distinct governance service, not a substitute Client Spine backend.
+
+**Updated backend disposition:** `BLOCKED_RESOURCE_ROLE_AND_OWNERSHIP_APPROVAL`. A candidate resource is known, but its role is already assigned and it is not approved for Client Spine backend reuse. Required decision remains the owner-approved canonical backend package/repository and dedicated non-production service/resource mapping, including D1 ownership/migrations, R2 bucket and policy, identity issuer/audience/claims, logging/tracing, and admitted LINGOforge worker. No existing service or database is repurposed by inference.
+
+No resource was created, changed, enabled, migrated, or written. All gate and production states remain unchanged.
