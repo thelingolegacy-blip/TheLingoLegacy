@@ -6,7 +6,7 @@
 **Repository base:** `main` at `544e495e497f1007c3eb0188616e90e4b147a954`  
 **Execution authority:** LINGOforge admitted workers only  
 **Source-control authority:** GitHub  
-**Mutation performed by this audit:** None
+**Provider/runtime mutation:** None. Source changes are isolated to the review branch.
 
 ## 1. Executive finding
 
