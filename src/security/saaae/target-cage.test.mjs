@@ -115,6 +115,8 @@ test("Live Target Cage executes only a server-issued, version-bound proposal wit
   let storedProposal;
   let evidenceSequence = 0;
   let executions = 0;
+  let claimCount = 0;
+  let storedOutcome;
   const deps = {
     now: new Date("2026-11-30T12:00:00.000Z"),
     createRequestId: () => "request_1234567890",
@@ -150,8 +152,11 @@ test("Live Target Cage executes only a server-issued, version-bound proposal wit
       async get() { return storedProposal; }
     },
     idempotencyStore: {
-      async claimAtomically() { return { status: "claimed", claimId: "claim_1234567890" }; },
-      async completeAtomically() { return true; }
+      async claimAtomically() {
+        if (claimCount++ > 0) return { status: "replay", outcome: storedOutcome };
+        return { status: "claimed", claimId: "claim_1234567890" };
+      },
+      async completeAtomically(input) { storedOutcome = input.outcome; return true; }
     },
     approvalResolver: {},
     reconciliationQueue: { async enqueue() {} }
@@ -171,6 +176,13 @@ test("Live Target Cage executes only a server-issued, version-bound proposal wit
   assert.equal(result.status, "verified");
   assert.equal(executions, 1);
   assert.ok(result.evidenceId);
+
+  const replay = await executeTargetOperation({
+    request: {}, proposalId: proposal.proposalId, idempotencyKey: "0123456789abcdef"
+  }, deps);
+  assert.equal(replay.status, "replayed");
+  assert.deepEqual(replay.outcome, result);
+  assert.equal(executions, 1, "completed replay must not execute the protected operation again");
 });
 
 test("Live Target Cage refuses an altered immutable proposal before target execution", async () => {
