@@ -155,6 +155,7 @@
         "baseline",
         "acceptance_criteria",
         "dependencies",
+        "owner_role",
         "security_privacy",
         "test_plan",
         "status",
