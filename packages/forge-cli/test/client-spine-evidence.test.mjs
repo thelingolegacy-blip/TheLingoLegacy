@@ -189,3 +189,24 @@ test("rejects evidence manifest self-reference", () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("rejects unknown manifest and artifact fields", () => {
+  const root = fixture();
+  try {
+    generateEvidenceBundle({
+      root, files: ["dist/app.bin"], candidateId: "candidate-v2.1",
+      repository: "thelingolegacy-blip/TheLingoLegacy", commitSha: COMMIT
+    });
+    const manifestPath = path.join(root, ".forge/evidence/candidates/evidence-bundle.json");
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    manifest.unreviewed_flag = true;
+    manifest.artifacts[0].extra = "not allowed";
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    const report = verifyEvidenceBundle({ root, manifestPath: ".forge/evidence/candidates/evidence-bundle.json" });
+    assert.equal(report.status, "FAIL");
+    assert.ok(report.errors.some(error => error.includes("Unexpected manifest property")));
+    assert.ok(report.errors.some(error => error.includes("Unexpected artifact property")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
