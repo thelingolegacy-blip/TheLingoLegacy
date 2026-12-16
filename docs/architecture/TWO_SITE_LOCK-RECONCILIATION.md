@@ -9,7 +9,7 @@
 
 | Surface | Hostname | Current repository evidence | Proposed state |
 |---|---|---|---|
-| THE LINGO LEGACY | `thelingolegacy.com`, `www.thelingolegacy.com`, API on approved host | Existing `worker.js` and `wrangler.jsonc`; apex and www routes are present | Preserve current Worker; reconcile route/API ownership before any migration |
+| THE LINGO LEGACY | `thelingolegacy.com`, `www.thelingolegacy.com`; API hostname proposed separately | Existing `worker.js` and `wrangler.jsonc`; apex and www routes are present; no `api.thelingolegacy.com` route was found in that config | Preserve current Worker; approve and verify API hostname ownership before adding a route |
 | Kotton's Code World | `kottonscode.thelingolegacy.com` | Existing source appears in both `kottons-code/` and `static-site/kottons-code/`; no independent hostname/config was found | Build isolated static output and a dedicated route/config only after asset and route inventory |
 
 The repository's current production Worker is `thelingolegacyv-5`, entrypoint `worker.js`, config `wrangler.jsonc`. The handoff's `src/worker.ts`, `wrangler.toml`, `lingo_legacy_prod_d1`, and `the-lingo-legacy-assets` are not established as current production resources by this inspection. They must not be substituted for the observed runtime.
