@@ -192,3 +192,8 @@ This document does not authorize merge to main, gate transition, signing, store 
 ## 3.4 Shared malformed JSON corpus
 
 Candidate v2.2 adds `contracts/scoring-malformed-vectors-v2.2.json` as a language-neutral rejection corpus. It contains concrete JSON-representable malformed values (including invalid row containers, malformed row records, invalid words and feedback, and solved-state mismatches). Both Node and Dart test suites consume the same corpus and must reject every case. JavaScript-only object-shape attacks—symbols, accessors, sparse arrays, descriptors and prototypes—remain additional Node-specific tests because JSON and ordinary Dart collections cannot represent those distinctions.
+
+
+### 3.1.1 Array prototype boundary
+
+Node validation also requires scoring-row and feedback arrays to retain the current realm's ordinary `Array.prototype`. Replaced prototypes are rejected before indexed data is consumed. This supplements dense-index, descriptor and own-key validation. JavaScript Proxy traps remain outside the JSON-data contract; callers must deserialize untrusted JSON into ordinary data before scoring.
