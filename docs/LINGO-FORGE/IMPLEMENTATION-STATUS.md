@@ -103,3 +103,12 @@ Disposition:
 - No proposed workflow, test, Wrangler command, deployment, rollback, secret update, D1 operation or payment-control mutation was executed.
 
 Required next work remains application security and tenant isolation, corrected negative/concurrency test contracts, request-only release/recovery plans, and LINGOforge-controlled executor interfaces. G01 remains BASELINE REVIEW REQUIRED; G02 remains HOLD; G03/G04/G05 remain LOCKED; production remains BLOCKED. Canceled work remains canceled.
+
+
+## Worker security contract v1.0 — 2026-12-16
+
+Committed `docs/LINGO-FORGE/WORKER-SECURITY-CONTRACT-v1.md` as commit `516300b46a3f6c0399bc3b6ac59a49d9e9d72fc1`. This establishes the mandatory security and acceptance contract for the future LINGOforge Edge Worker: verified identity, server-derived tenant scope, operator RBAC, strict request validation, CORS/path controls, atomic runner admission, canonical submission hashing, append-only audit, default-deny G05, governed R2 access, truthful readiness, and 20 acceptance test groups including concurrency and failure injection.
+
+Repository inspection found no canonical `backend/` package, proposed Worker entrypoint, Wrangler configuration, D1 migrations, or the proposed route/table identifiers in the PR branch. The existing `cloudflare/flagship-root/worker.js` is a separate public-site Worker and must not be repurposed as the LINGOforge backend. No Cloudflare resource identity or binding may be inferred from sample names. Accordingly, backend code implementation is BLOCKED pending the canonical backend package/resource registry being established; the security contract is defined but not executed or accepted.
+
+Status remains: Worker implementation NOT PRESENT; Vitest/Miniflare suite NOT IMPLEMENTED / NOT RUN; LINGOforge admitted-worker execution NOT PERFORMED; independent security acceptance NOT PERFORMED; G01 BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; production NOT AUTHORIZED. No runtime resources or payment controls changed.
