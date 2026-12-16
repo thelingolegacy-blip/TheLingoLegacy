@@ -445,7 +445,7 @@ export async function executeTargetOperation(input, deps) {
     now,
     cryptoImpl: deps.cryptoImpl || globalThis.crypto
   });
-  if (!claimed.ok && claimed.status === "replay") return { status: "replayed", outcome: claimed.outcome };
+  if (claimed.ok && claimed.status === "replay") return { status: "replayed", outcome: claimed.outcome };
   if (!claimed.ok) return deny(claimed.reason || "IDEMPOTENCY_NOT_CLAIMED");
 
   if (approvalRequired) {
