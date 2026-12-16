@@ -51,7 +51,19 @@ The D1 inventory endpoint's `num_tables` metadata returned zero for all seven da
 
 This is schema-name evidence only. It does not validate row integrity, RLS/authorization, backups, restore, data ownership or application compatibility. The main-branch repository contains only one SQL migration file, `migrations/0001_saaae_staging.sql`, and that file explicitly creates a staging-only SAAAE schema. A read-only catalog check found no `d1_migrations` tracking table in any of the seven databases. This does not prove that no manual migrations ever occurred; it means an authoritative migration ledger was not found. Preserve every database. Do not repoint the production Worker or run migrations until the canonical binding, schema source, migration ledger, backup and rollback plan are reconciled.
 
-## 5. Storage, database and identity providers
+
+## 5. Cloudflare Pages and device-surface observations
+
+- Nine Pages projects were returned by the account inventory.
+- `lingo-webos-tv-preview` has an active custom-domain record for `tv.thelingolegacy.com`. Its most recent preview deployment for `feat/webos-tv-foundation-2026-12-16` completed successfully, while its latest production-environment deployment is queued/idle and has not started. The public URL could not be retrieved by the external web inspection service, so live device-surface health remains UNVERIFIED.
+- `my-flutter-app` has an active custom-domain record for `app.thelingolegacy.com` and a historical production deployment marked successful from 2026-08-30. Its deployment metadata has no commit SHA; the public URL could not be retrieved. Treat it as an existing deployment with unverified provenance and current health, not as an accepted current mobile release.
+- `lingo-web-worker-verification` has a successful preview deployment from 2026-12-15; it has no custom domain and is not a production release.
+- The skill-system review branch triggered automatic Pages preview records in several connected projects. Those records are queued/idle with no deployment stage started. They are preview records only and do not satisfy LINGOforge G02/G03.
+- Other inspected projects, including the Flutter/Firebase preview, storyworlds verification, execution-center preview, static backup and enterprise verification, had queued/idle preview deployments or no verified live domain. No Pages production deployment was started by this work.
+
+These Pages records are separate from the Cloudflare Workers apex deployment. A configured active custom-domain record does not prove the destination is currently serving a healthy application.
+
+## 6. Storage, database and identity providers
 
 - Cloudflare R2 bucket listing returned HTTP 403 / error 10042: R2 must be enabled through the Cloudflare Dashboard. No bucket could be verified. No subscription or paid plan was activated.
 - Supabase project readback reports `ACTIVE_HEALTHY` and PostgreSQL 17.6.1. Migration listing and table listing timed out. Supabase issue checks reported security, performance and health checks as unavailable because the project was reported hibernated by the check service. This is contradictory provider evidence, not a clean audit.
@@ -59,14 +71,14 @@ This is schema-name evidence only. It does not validate row integrity, RLS/autho
 - No secret values were requested or exposed.
 - External probes of the staging Worker `workers.dev` endpoints and the SAAAE staging health endpoints could not be retrieved by the web inspection service. These endpoints remain UNKNOWN / UNVERIFIED, not confirmed down.
 
-## 6. GitHub source and CI evidence
+## 7. GitHub source and CI evidence
 
 - The Core repository `main` head at the start of this audit was `544e495e497f1007c3eb0188616e90e4b147a954` (merged PR #859).
 - The latest inspected Actions runs on `ops/execution-acceleration-2026-12-16` completed with failed checks/jobs. Job logs returned 404 from the log retrieval endpoint and the job-step endpoint returned no steps. This is failed/insufficient execution evidence, not proof that tests ran successfully.
 - PR #820 (Liquidators sharding) remains open and draft.
 - The Core repository tree contains the deterministic `lingoassister/repair-engine.mjs` and its test file, but no canonical skill registry or training engine. The new skill system is being added inside this existing module boundary rather than creating a new top-level architecture.
 
-## 7. Gate disposition
+## 8. Gate disposition
 
 | Gate | Disposition | Evidence still required |
 |---|---|---|
@@ -76,7 +88,7 @@ This is schema-name evidence only. It does not validate row integrity, RLS/autho
 | G04 | LOCKED | R2 enablement and bucket policy; D1/Supabase schema and migration reconciliation; backup/restore and access-control evidence. |
 | G05 | LOCKED | Human authorization record bound to the exact candidate, environment, operation, timing and accepted risk. This conversation records broad authorization to proceed, but does not supply missing release evidence or a signed, exact-scope gate record. |
 
-## 8. Immediate execution order
+## 9. Immediate execution order
 
 1. Preserve current production routes and databases; reconcile the root route, wildcard route and public staging-preview behavior.
 2. Establish the canonical LINGOforge host and worker admission lifecycle. A Cloudflare Worker stub is not a Linux/Docker build host.
@@ -87,6 +99,6 @@ This is schema-name evidence only. It does not validate row integrity, RLS/autho
 7. Admit, train and evaluate agents, liquidators and workers using the new skill registry and independent tests; keep TEST and LIVE handshakes separate.
 8. Complete independent security, QA and release acceptance before any production promotion.
 
-## 9. Scope and limitations
+## 10. Scope and limitations
 
 This record is a read-only observation and a source-level skill-system implementation plan. It is not a deployment, release, activation, training completion, certification or production acceptance. No DNS, Worker route, Worker version, D1 row/schema, R2 subscription, Supabase schema, Firebase resource, payment setting, secret, runner host or customer record was changed.
