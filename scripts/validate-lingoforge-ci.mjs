@@ -80,9 +80,11 @@ export function validateManifest(root = ROOT) {
 
 export function validateEvidenceBundle(root = ROOT, now = Date.now()) {
   const bundle = readJson(root, BUNDLE_PATH);
-  if (bundle.gate !== "G02" || bundle.status !== "PASS") fail("Evidence bundle must identify gate G02 and report PASS before integrity checks.");
+  if (bundle.gate !== "G02") fail("Evidence bundle must identify gate G02.");
   if (bundle.site_boundary_mode !== "TWO_SITE_LOCK") fail("Evidence bundle site_boundary_mode must be TWO_SITE_LOCK.");
   if (!["local-verified", "ci-runner", "lingoforge-runner"].includes(bundle.runner_mode)) fail("Unsupported or missing runner_mode.");
+  if (bundle.runner_mode === "local-verified" && bundle.status !== "LOCAL_DIAGNOSTIC_PASS") fail("local-verified evidence must use LOCAL_DIAGNOSTIC_PASS; it must never label G02 as PASS.");
+  if (bundle.runner_mode !== "local-verified" && bundle.status !== "PASS") fail("Non-local G02 evidence must report PASS before provenance review.");
   if (!Array.isArray(bundle.artifacts) || bundle.artifacts.length === 0) fail("Evidence bundle has no artifacts.");
   const generatedAt = Date.parse(bundle.generated_at || "");
   const ageMs = now - generatedAt;
