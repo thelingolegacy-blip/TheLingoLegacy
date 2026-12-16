@@ -45,7 +45,7 @@ A trainer must:
 
 A trainer-of-trainers must additionally be certified in `SKL-1003` and demonstrate calibration across multiple trainers.
 
-For initial bootstrap of `SKL-1002` and `SKL-1003`, a human-authorized bootstrap record is mandatory. No agent may self-appoint as the bootstrap certifier.
+For initial bootstrap of `SKL-1002`, `SKL-1003` and the first `SKL-1005` certifier, a human-authorized record must identify the approver, the exact skill IDs in scope and a retrievable authorization reference. The approver must be distinct from the bootstrap trainer/certifier. No agent may self-appoint.
 
 ## Levels
 
