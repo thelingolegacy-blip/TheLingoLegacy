@@ -34,7 +34,7 @@ The proposed site boundary register is additive. It is not the canonical Forge m
 
 ## 4. Local evidence semantics
 
-A `local-verified` bundle can be checked for freshness, path safety, byte count, and SHA-256 consistency. This proves only that the inspected bytes match the bundle's declared digests. It does not prove runner identity, source-to-run correlation, signature authenticity, trusted execution, or independent review.
+A `local-verified` bundle must use `LOCAL_DIAGNOSTIC_PASS`, never `PASS`, and can be checked for freshness, path safety, byte count, and SHA-256 consistency. This proves only that the inspected bytes match the bundle's declared digests. It does not prove runner identity, source-to-run correlation, signature authenticity, trusted execution, or independent review.
 
 The validator therefore labels local evidence `NOT_ACCEPTED_LOCAL_DIAGNOSTIC_ONLY` and always returns `g02_cleared: false`. It does not write evidence, create a signature, or alter governance state.
 
