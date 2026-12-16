@@ -18,6 +18,7 @@ lingoassister/
     README.md
     registry.json
     registry.schema.json
+    skill-record.schema.json
     proficiency-levels.json
     current/                 # accepted current skill definitions and releases
     history/                 # immutable superseded versions and change records
