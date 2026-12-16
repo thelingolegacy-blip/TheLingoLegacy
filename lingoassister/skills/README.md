@@ -63,6 +63,10 @@ lingoassister/
 
 Use the lifecycle in `../training/README.md`. Each skill requires its own admission test, evidence and independent review. A learner can hold different proficiency levels in different skills. A test handshake is never a live handshake. Certification does not grant production authority.
 
+## Delegated admission authority
+
+The Founder/CEO delegates skill definition, training, assessment and skill-level admission decisions to LINGO WARP, subject to the registry's measurable tests, evidence requirements and independent review. LINGO WARP may reject weak skills, require remediation, evolve definitions and admit qualified capabilities. This delegation does not grant production release authority, permit self-review, or override G01–G05.
+
 ## Governance
 
 - Preserve the accepted stack and current repository architecture.
