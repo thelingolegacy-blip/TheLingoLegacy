@@ -87,3 +87,16 @@ Every control needs a failure test and acceptance evidence. Redundancy without t
 ## Execution boundary
 
 The training engine is deterministic source code. It does not itself create durable records, execute commands, connect to a worker host, grant credentials, activate an agent, or certify a production worker. Runtime integration and tests must be performed by admitted LINGOforge workers. GitHub Actions and local execution are not substitutes for G02/G03 evidence.
+
+
+## Engine interface and verification command
+
+The pure engine exposes `validateSkillRegistry`, `findSkillGaps`, `evaluateAdmission`, `certifyAdmission`, `evaluateLevelAdvancement`, `evaluateHandshake`, `analyzeSubtractionRisk` and `recommendStrengthening`.
+
+The test suite command is:
+
+```sh
+node --test lingoassister/training/engine.test.mjs
+```
+
+Run it only inside an admitted, isolated LINGOforge worker. A local shell or GitHub-hosted runner may be used for explicitly labeled diagnostics only and cannot satisfy G02/G03 acceptance. Until an admitted worker produces correlated logs and artifacts, the suite status remains NOT RUN / UNVERIFIED.
