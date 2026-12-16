@@ -198,3 +198,8 @@ This runbook does not authorize merge to main, gate transition, signing, app-sto
 ## 4.1 Shared malformed-input corpus
 
 `contracts/scoring-malformed-vectors-v2.2.json` is consumed by both Node and Dart test suites. It holds concrete JSON-representable invalid inputs and requires equivalent rejection in both runtimes. Node-only hostile-object tests remain separate for JavaScript features that cannot be represented in JSON or ordinary Dart collections. The corpus is source-authored; it has not yet been executed by LINGOforge.
+
+
+### Node input boundary note
+
+The Node validator requires ordinary current-realm arrays for the rows container and each feedback vector, in addition to dense indices and exact own-key checks. It rejects replaced array prototypes. The scoring API contract is JSON data; arbitrary Proxy objects are not a supported input representation. This change is source-authored and has not been runtime-verified.
