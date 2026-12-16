@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { evaluateGuess } from "../engine.mjs";
 
 const CASES = 100_000;
-const seedArg = process.argv[2] ?? "0x4c494e474f";
+const seedArg = process.argv[2] ?? "0x4c494e47";
 const seed = Number(seedArg);
 if (!Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) {
   throw new TypeError("Seed must be an unsigned 32-bit integer.");
