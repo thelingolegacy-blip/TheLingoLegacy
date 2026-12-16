@@ -37,42 +37,67 @@
       ]
     },
     "staging_worker": {
-      "value": null,
-      "status": "NOT_ADMITTED",
+      "value": "lingo-execution-staging",
+      "status": "OBSERVED_NOT_ADMITTED_FOR_CLIENT_SPINE",
+      "observed_at": "2026-12-16T07:29:46.859Z",
+      "deployed": true,
+      "workers_dev_enabled": true,
+      "logs": "enabled",
+      "traces": "disabled",
+      "previews": "disabled",
+      "deployment_id": "375d648b-21af-48f8-aa47-33ee6b1bd9fb",
+      "active_version_id": "c0603908-29da-47c6-9f8d-638f76b22ff0",
+      "bindings": [
+        {
+          "name": "SAAAE_DB",
+          "resource_type": "d1",
+          "resource_name": "asklingo-v2-staging-isolated-20261130",
+          "resource_id": "4c71de27-8d07-442b-9e44-530455b9b46a"
+        }
+      ],
+      "disposition": "EXCLUDED_FROM_CLIENT_SPINE_ADMISSION_PENDING_OWNER_APPROVED_DEDICATED_DATABASE_AND_TRACE_ENABLEMENT",
+      "reason": "Worker is bound to an existing ASK LINGO/SAAAE-related D1 resource. Its existence and workers.dev exposure do not prove Client Spine authorization or isolation.",
       "required": [
-        "cloudflare_account_reference",
-        "worker_name",
-        "environment",
-        "service_owner",
-        "source_commit",
-        "route_scope",
-        "approval_record"
+        "owner approval for Client Spine role",
+        "dedicated D1 database and migration ownership",
+        "trace enablement and readback",
+        "worker identity/admission policy",
+        "source-to-deployment correspondence",
+        "independent resource and isolation review"
       ]
     },
     "staging_d1": {
       "value": null,
       "status": "NOT_ADMITTED",
+      "observed_candidates": [
+        {
+          "name": "asklingo-v2-staging-isolated-20261130",
+          "id": "4c71de27-8d07-442b-9e44-530455b9b46a",
+          "role": "ASK LINGO/SAAAE-related staging; bound to lingo-execution-staging; excluded"
+        },
+        {
+          "name": "asklingo-v2-staging-20261122",
+          "id": "e041e690-2a45-4c82-8b46-6e012d739972",
+          "role": "ASK LINGO staging; excluded"
+        }
+      ],
       "required": [
-        "cloudflare_account_reference",
-        "database_name",
-        "database_id",
-        "environment",
-        "migration_owner",
-        "backup_policy",
-        "approval_record"
+        "dedicated database identity",
+        "owner-approved migration custody",
+        "backup and restore policy",
+        "isolated non-production binding",
+        "independent readback"
       ]
     },
     "staging_r2": {
       "value": null,
-      "status": "NOT_ADMITTED",
+      "status": "NOT_AVAILABLE_R2_NOT_ENABLED",
+      "observed_error": "Cloudflare GET /accounts/{account_id}/r2/buckets returned HTTP 403, code 10042: Please enable R2 through the Cloudflare Dashboard.",
       "required": [
-        "cloudflare_account_reference",
-        "bucket_name",
-        "bucket_id",
-        "environment",
-        "access_policy",
-        "retention_policy",
-        "approval_record"
+        "explicit account-level R2 enablement approval",
+        "approved bucket name and policy",
+        "retention and immutability controls",
+        "independent readback"
       ]
     },
     "durable_objects": {
@@ -154,11 +179,17 @@
       "name": "lingo-saaae-staging",
       "role": "SAAAE governance service",
       "status": "EXCLUDED"
+    },
+    {
+      "name": "lingo-execution-staging",
+      "role": "Existing staging Worker with SAAAE_DB binding to ASK LINGO isolated D1",
+      "status": "EXCLUDED_FROM_CLIENT_SPINE_ADMISSION_UNLESS_OWNER_APPROVES_NEW_ISOLATED_CONFIGURATION"
     }
   ],
   "admission_sequence": [
     "APPROVE_SOURCE_CUSTODY",
     "APPROVE_DEDICATED_NONPRODUCTION_ACCOUNT_AND_ENVIRONMENT",
+    "REJECT_EXISTING_WORKERS_WITH_CROSS-PRODUCT_OR_SAAAE_BINDINGS_UNLESS_EXPLICITLY_APPROVED_AND_ISOLATED",
     "REGISTER_WORKER_D1_R2_AND_OPTIONAL_DO_NAMESPACES",
     "APPROVE_IDENTITY_ISSUER_AUDIENCE_AND_CLAIMS",
     "ADMIT_ISOLATED_LINGOFORGE_EXECUTION_WORKER",
