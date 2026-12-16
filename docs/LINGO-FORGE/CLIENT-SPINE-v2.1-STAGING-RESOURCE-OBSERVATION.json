@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "read_only_resource_observation",
+  "observed_at": "2026-12-16T06:36:55.845583Z",
+  "source": "Cloudflare authenticated read-only Worker architecture inspection",
+  "cloudflare_account_id": "16cb6f247cd1b28fca864760c7269606",
+  "candidate": "LINGOforge Client Spine v2.1",
+  "observed_resource": {
+    "worker_name": "asklingo-v2-staging",
+    "worker_role": "ASK LINGO staging scaffold",
+    "deployment_id": "30cfb93e-e8a4-4b4e-a739-8dcc1584f95b",
+    "deployment_created_at": "2026-11-22T01:02:37.846583Z",
+    "serving_version_id": "33d8f27e-5272-4b63-b673-fd2a06eccf81",
+    "serving_percentage": 100,
+    "logs": "disabled",
+    "traces": "disabled",
+    "workers_dev": {
+      "hostname": "asklingo-v2-staging.thelingolegacy.workers.dev",
+      "enabled": false
+    },
+    "bindings": [
+      {
+        "type": "d1",
+        "binding": "ASKLINGO_DB",
+        "database_name": "asklingo-v2-staging-20261122",
+        "database_id": "e041e690-2a45-4c82-8b46-6e012d739972"
+      }
+    ],
+    "custom_domain_or_route": "not_observed_in_this_worker_diagram"
+  },
+  "classification": {
+    "is_lingoforge_backend": false,
+    "approved_for_client_spine_reuse": false,
+    "permitted_use": "read-only inventory reference",
+    "mutation_authorized": false,
+    "reason": [
+      "Existing documentation identifies this Worker as a disabled/no-inference ASK LINGO staging scaffold, not a LINGOforge execution backend.",
+      "Its health endpoint was documented as returning 503 with inference=false, persistence=false, and authorization=not-configured.",
+      "The D1 database is a pre-existing SAAAE-related staging schema with ownership and migration custody that must be preserved and reconciled before any write.",
+      "Worker logs and traces are disabled; no admitted LINGOforge worker, runtime image, or execution evidence is established.",
+      "No R2 binding or approved R2 asset bucket was established by this observation."
+    ]
+  },
+  "governance": {
+    "G01": "BASELINE_REVIEW_REQUIRED",
+    "G02": "HOLD",
+    "G03": "LOCKED",
+    "G04": "LOCKED",
+    "G05": "LOCKED",
+    "payments": "LOCKED",
+    "production": "NOT_AUTHORIZED"
+  },
+  "limitations": [
+    "This observation confirms deployed configuration relationships only; it does not prove runtime health, source-to-deployment correspondence, request traffic, authorization correctness, or database contents.",
+    "No Worker, D1, R2, DNS, route, secret, identity, payment, or production mutation was performed.",
+    "This record does not approve reuse of the observed Worker or database."
+  ]
+}
