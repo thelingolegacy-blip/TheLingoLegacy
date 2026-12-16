@@ -203,3 +203,16 @@ This runbook does not authorize merge to main, gate transition, signing, app-sto
 ### Node input boundary note
 
 The Node validator requires ordinary current-realm arrays for the rows container and each feedback vector, in addition to dense indices and exact own-key checks. It rejects replaced array prototypes. The scoring API contract is JSON data; arbitrary Proxy objects are not a supported input representation. This change is source-authored and has not been runtime-verified.
+
+
+### 4B. Scoring-row JSON fuzz qualification
+
+A deterministic single-runtime scoring-row harness is provided at `fuzz/qualify-scoring-rows.mjs`. It generates 100,000 JSON-round-tripped valid and malformed scoring requests, checks valid scores against an independent formula oracle, and requires malformed requests to be rejected. It records the seed, generator version, input digest, output digest, case counts and Node version.
+
+Specified command from the product root:
+
+```sh
+node fuzz/qualify-scoring-rows.mjs 1280069703
+```
+
+This harness is source-authored and has not been executed in this candidate. It qualifies only the Node JSON scoring-row boundary. It does not establish Node/Dart parity, feedback correctness against an answer, SQLite recovery, LINGOforge execution, G02, independent acceptance or release authorization.
