@@ -68,6 +68,30 @@ A 10,004-case harness may be retained as an intermediate smoke test only. It doe
 
 Scoring row structure validation does not prove feedback correctness against a hidden answer. Only feedback produced by the trusted evaluator with the actual answer can establish that relationship.
 
+
+## 4A. Current source-level M2 implementation commands
+
+The following commands are **SPECIFIED**, not executed or verified. Run them only inside an admitted LINGOforge worker after toolchain admission and source-SHA capture.
+
+From the product root:
+
+```sh
+node --test engine.test.mjs
+node fuzz/qualify-guess-evaluator.mjs 1280069703
+```
+
+From the Dart package root:
+
+```sh
+dart pub get --enforce-lockfile
+dart analyze --fatal-infos
+dart test
+```
+
+The Dart package currently has no committed `pubspec.lock`; dependency resolution must therefore be reconciled and a lockfile generated/reviewed in the admitted build environment before claiming a reproducible locked build. Do not run `dart pub get --enforce-lockfile` until that prerequisite is satisfied. The correct first-time dependency resolution flow is to resolve dependencies in a controlled worker, inspect and commit the resulting lockfile, then use `--enforce-lockfile` in subsequent builds.
+
+The Node fuzz command is a 100,000-case deterministic single-runtime reference-oracle qualification for `evaluateGuess`. It is not cross-runtime parity proof, scoring-row fuzz proof, SQLite qualification, or G02 evidence. Cross-runtime parity still requires both runtimes to execute the same shared vectors and malformed JSON-representable cases, with output digests and exact runtime versions recorded.
+
 ## 5. SQLite ledger and recovery qualification
 
 SQLite qualification is a separate product evidence stream. Before accepting the ledger:
