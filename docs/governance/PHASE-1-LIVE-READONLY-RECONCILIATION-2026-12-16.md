@@ -75,3 +75,37 @@ No gate changes result from this inventory. G02 remains HOLD; G03/G04/G05 remain
 ## GitHub CI observation
 
 The PR #860 head commit `bb402e45377c0b96163e828b634864d79e1c827c` had one associated GitHub Actions run, `49754649613` (workflow: "LINGO Forge - Bootstrap Baseline (Non-G02)"). It completed with failure. The returned job record had no step details, and the job-log download returned 404 / BlobNotFound. This is a failed source-control CI observation, not an admitted LINGOforge execution and not G02 evidence. No retry was initiated because GitHub-hosted runners are explicitly outside the trusted execution path.
+
+
+## Live provider refresh — 2026-12-16 14:25 UTC
+
+A second authenticated, read-only Cloudflare API pass was completed after this document was prepared. No provider configuration or data was changed.
+
+### R2 and account permissions
+- R2 bucket listing again returned HTTP 403 / Cloudflare error 10042: R2 must be enabled through the Cloudflare Dashboard.
+- Account subscription listing returned HTTP 403 / error 10000 because the connected integration lacks `billing:read` / `billing:write`. Subscription state and billing details therefore remain UNVERIFIED from this connection. No subscription, billing or paid-plan change was attempted.
+
+### D1 direct schema counts
+The account still lists seven D1 databases and reports `num_tables: 0` for each in the database-list response. Direct read-only `sqlite_master` count queries returned:
+
+| Database | Non-system table count |
+|---|---:|
+| My-binding | 1 |
+| asklingo-v2-staging-isolated-20261130 | 8 |
+| asklingo-v2-staging-20261122 | 7 |
+| lingo-game-engine-staging-20261107 | 7 |
+| lingo-loyalty-staging | 5 |
+| world-engine-db | 12 |
+| lingo-production | 18 |
+
+The `My-binding` count is the internal `_cf_KV` table only. The other six databases contain application tables. The list endpoint's table-count metadata is stale/incomplete and must not be used to infer that these databases are empty. All seven queries reported zero rows written and `changed_db: false`. These counts do not establish migration provenance, schema correctness, application connectivity, backup/restore or acceptance.
+
+### Deployed Worker architecture refresh
+The Cloudflare architecture read confirms:
+- `lingo-execution-staging` has an active 100% deployment and one `SAAAE_DB` binding to the isolated SAAAE staging database. Logs are enabled; traces are disabled. This is a SAAAE staging Worker, not proof of an admitted LINGOforge Linux/Docker executor.
+- `lingo-liquidator-runtime-staging` has an active 100% deployment but no D1, R2, KV or Durable Object resource binding. Logs and traces are disabled. It is a deployed Worker stub without the required demonstrated persistence or observability substrate.
+
+The general Worker-list response left `deployment_id` blank for these entries, while the dedicated architecture read returned deployment IDs and 100% version allocation. Prefer the dedicated architecture read for deployment/binding topology; preserve the metadata discrepancy rather than silently reconciling it.
+
+### Updated gate effect
+R2 remains BLOCKED; D1 inventory is OBSERVED but migrations and acceptance remain UNVERIFIED; LINGOforge executor admission remains NOT DEMONSTRATED. G02 remains FAIL / UNVERIFIED; G03/G04/G05 remain LOCKED; production remains PROTECTED HOLD.
