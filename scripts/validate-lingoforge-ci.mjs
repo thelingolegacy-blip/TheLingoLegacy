@@ -36,7 +36,8 @@ export function validateManifest(root = ROOT) {
   if (kotton?.id !== "kottons-code" || kotton.domain !== "kottonscode.thelingolegacy.com") fail("Surface B must be kottons-code at kottonscode.thelingolegacy.com.");
   if (core.current_worker_config !== "wrangler.jsonc") fail("Surface A must reference the repository's current wrangler.jsonc pending reviewed migration.");
   if (kotton.proposed_worker_config !== "kottons-code/wrangler.toml") fail("Surface B proposed config path is inconsistent.");
-  if (kotton.deployment_status !== "NOT_CONFIGURED" && manifest.status === "PROPOSED_NOT_ACTIVE") fail("A proposed, inactive boundary cannot claim Kotton's Code deployment is configured.");
+  if (manifest.status === "PROPOSED_NOT_ACTIVE" && kotton.deployment_status !== "NOT_CONFIGURED") fail("A proposed, inactive boundary cannot claim the child deployment is configured.");
+  if (manifest.status === "ACTIVE" && kotton.deployment_status !== "VERIFIED_ACTIVE") fail("An ACTIVE boundary requires VERIFIED_ACTIVE child deployment evidence.");
   if (!Array.isArray(kotton.data_bindings?.d1) || !Array.isArray(kotton.data_bindings?.durable_objects) || !Array.isArray(kotton.data_bindings?.shared_write_bindings)) fail("Kotton's Code must declare empty D1, Durable Object, and shared-write binding arrays.");
   if (kotton.data_bindings.d1.length || kotton.data_bindings.durable_objects.length || kotton.data_bindings.shared_write_bindings.length) fail("Kotton's Code must not have shared D1, Durable Object, or shared-write bindings.");
   if (manifest.route_invariants?.child_surface_may_bind_apex_wildcard !== false) fail("Child surface apex wildcard binding must be explicitly forbidden.");
@@ -61,8 +62,12 @@ export function validateManifest(root = ROOT) {
   const kottonConfigPath = path.resolve(root, kotton.proposed_worker_config);
   if (fs.existsSync(kottonConfigPath)) {
     const childText = fs.readFileSync(kottonConfigPath, "utf8");
-    if (/pattern\\s*=\\s*["']thelingolegacy\\.com\\/\\*["']/.test(childText)) fail("Kotton's Code Wrangler config contains a forbidden apex wildcard.");
-    if (!childText.includes(kotton.domain)) fail("Kotton's Code Wrangler config does not bind its assigned hostname.");
+    const patterns = [...childText.matchAll(/pattern\s*=\s*["']([^"']+)["']/g)].map(match => match[1]);
+    if (patterns.some(pattern => pattern === "thelingolegacy.com/*" || pattern === "*.thelingolegacy.com/*")) fail("Kotton child config contains a forbidden apex or parent-domain wildcard.");
+    if (!patterns.includes(kotton.domain + "/*")) fail("Kotton child config must bind its assigned hostname.");
+    if (patterns.some(pattern => pattern !== kotton.domain + "/*")) fail("Kotton child config contains an unapproved route.");
+  } else if (manifest.status === "ACTIVE") {
+    fail("An ACTIVE boundary requires the child Wrangler config to exist.");
   }
   return {
     status: manifest.status,
@@ -90,7 +95,12 @@ export function validateEvidenceBundle(root = ROOT, now = Date.now()) {
     if (!artifact || typeof artifact.path !== "string" || !/^[0-9a-f]{64}$/.test(artifact.sha256 || "")) fail("Artifact entry is malformed.");
     const relative = artifact.path;
     if (path.isAbsolute(relative) || relative.split(/[\\/]/).includes("..")) fail(`Unsafe artifact path: ${relative}`);
-    const bytes = fs.readFileSync(path.resolve(root, relative));
+    const artifactPath = path.resolve(root, relative);
+    if (!artifactPath.startsWith(path.resolve(root) + path.sep)) fail("Artifact path escapes repository root: " + relative);
+    const rootReal = fs.realpathSync(root);
+    const artifactReal = fs.realpathSync(artifactPath);
+    if (!artifactReal.startsWith(rootReal + path.sep)) fail("Artifact symlink escapes repository root: " + relative);
+    const bytes = fs.readFileSync(artifactReal);
     if (sha256(bytes) !== artifact.sha256) fail(`SHA-256 mismatch for artifact: ${relative}`);
     if (artifact.bytes !== undefined && artifact.bytes !== bytes.length) fail(`Byte-count mismatch for artifact: ${relative}`);
   }
