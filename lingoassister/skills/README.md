@@ -48,7 +48,7 @@ lingoassister/
 - **A — Intelligence, orchestration and continuous work:** 10 skills
 - **B — Discovery, gap detection and evolution:** 10 skills
 - **C — Failure analysis and resilience:** 10 skills
-- **D — Engineering and product development:** 12 skills
+- **D — Engineering and product development:** 27 skills
 - **E — Security, identity and governance:** 10 skills
 - **F — Research and knowledge:** 10 skills
 - **G — Quality engineering and verification:** 10 skills
