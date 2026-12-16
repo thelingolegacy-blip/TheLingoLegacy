@@ -7,7 +7,9 @@
     "forge": "./bin/forge.mjs"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "evidence:generate": "node ./bin/forge.mjs evidence-generate",
+    "evidence:verify": "node ./bin/forge.mjs evidence-verify"
   },
   "engines": {
     "node": ">=20"
