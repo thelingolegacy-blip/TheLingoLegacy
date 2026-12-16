@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const BOUNDARY_PATH = ".forge/site-boundaries.json";
+const CANONICAL_MANIFEST = ".forge/manifest.yaml";
+const GATE_POLICY = ".forge/governance/gates.yaml";
+const EVIDENCE_SCHEMA = ".forge/governance/evidence-schema.json";
+const G02_POLICY = ".forge/governance/policy.rego";
+const BUNDLE_PATH = ".forge/artifacts/evidence-bundle.json";
+
+function fail(message) { throw new Error(message); }
+function readText(root, relativePath) {
+  const fullPath = path.resolve(root, relativePath);
+  if (!fullPath.startsWith(root + path.sep)) fail(`Path escapes repository root: ${relativePath}`);
+  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) fail(`Required file missing: ${relativePath}`);
+  return fs.readFileSync(fullPath, "utf8");
+}
+function readJson(root, relativePath) {
+  try { return JSON.parse(readText(root, relativePath)); }
+  catch (error) { fail(`Invalid JSON in ${relativePath}: ${error.message}`); }
+}
+function sha256(bytes) { return crypto.createHash("sha256").update(bytes).digest("hex"); }
+
+export function validateManifest(root = ROOT) {
+  const manifest = readJson(root, BOUNDARY_PATH);
+  if (manifest.schema_version !== "1.0.0") fail("Unsupported site-boundary schema_version.");
+  if (manifest.site_boundary_mode !== "TWO_SITE_LOCK") fail("site_boundary_mode must be TWO_SITE_LOCK.");
+  if (manifest.status !== "PROPOSED_NOT_ACTIVE" && manifest.status !== "ACTIVE") fail("Boundary status must be PROPOSED_NOT_ACTIVE or ACTIVE.");
+  if (!Array.isArray(manifest.active_surfaces) || manifest.active_surfaces.length !== 2) fail("Exactly two active_surfaces entries are required.");
+  const [core, kotton] = manifest.active_surfaces;
+  if (core?.id !== "lingo-core" || core.domain !== "thelingolegacy.com") fail("Surface A must be lingo-core at thelingolegacy.com.");
+  if (kotton?.id !== "kottons-code" || kotton.domain !== "kottonscode.thelingolegacy.com") fail("Surface B must be kottons-code at kottonscode.thelingolegacy.com.");
+  if (core.current_worker_config !== "wrangler.jsonc") fail("Surface A must reference the repository's current wrangler.jsonc pending reviewed migration.");
+  if (kotton.proposed_worker_config !== "kottons-code/wrangler.toml") fail("Surface B proposed config path is inconsistent.");
+  if (kotton.deployment_status !== "NOT_CONFIGURED" && manifest.status === "PROPOSED_NOT_ACTIVE") fail("A proposed, inactive boundary cannot claim Kotton's Code deployment is configured.");
+  if (!Array.isArray(kotton.data_bindings?.d1) || !Array.isArray(kotton.data_bindings?.durable_objects) || !Array.isArray(kotton.data_bindings?.shared_write_bindings)) fail("Kotton's Code must declare empty D1, Durable Object, and shared-write binding arrays.");
+  if (kotton.data_bindings.d1.length || kotton.data_bindings.durable_objects.length || kotton.data_bindings.shared_write_bindings.length) fail("Kotton's Code must not have shared D1, Durable Object, or shared-write bindings.");
+  if (manifest.route_invariants?.child_surface_may_bind_apex_wildcard !== false) fail("Child surface apex wildcard binding must be explicitly forbidden.");
+  if (manifest.route_invariants?.child_surface_allowed_hostname !== kotton.domain) fail("Child route hostname must match the Kotton's Code domain.");
+  const requiredPaths = [CANONICAL_MANIFEST, GATE_POLICY, EVIDENCE_SCHEMA, G02_POLICY, core.current_worker_config];
+  for (const item of requiredPaths) readText(root, item);
+  const canonical = readText(root, CANONICAL_MANIFEST);
+  if (!/active_hold:\\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
+  const gatePolicy = readText(root, GATE_POLICY);
+  if (!/id:\\s*G02[\\s\\S]*?status:\\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
+  const evidenceSchema = readJson(root, EVIDENCE_SCHEMA);
+  if (evidenceSchema.properties?.commit_sha?.pattern !== "^[0-9a-f]{40}$") fail("Canonical evidence schema must require a full lowercase commit SHA.");
+  const g02Policy = readText(root, G02_POLICY);
+  for (const marker of ["canonical_runner_valid", "provenance_valid", "independent_acceptance", "G02_CLEARANCE_ONLY"]) {
+    if (!g02Policy.includes(marker)) fail(`Canonical G02 policy missing invariant: ${marker}`);
+  }
+  const primaryConfig = readJson(root, core.current_worker_config);
+  const primaryRoutes = Array.isArray(primaryConfig.routes) ? primaryConfig.routes : [];
+  if (!primaryRoutes.some(route => route.pattern === "thelingolegacy.com/*" && route.zone_name === "thelingolegacy.com")) {
+    fail("Current primary Wrangler config no longer declares the expected apex route; reconcile the boundary register.");
+  }
+  const kottonConfigPath = path.resolve(root, kotton.proposed_worker_config);
+  if (fs.existsSync(kottonConfigPath)) {
+    const childText = fs.readFileSync(kottonConfigPath, "utf8");
+    if (/pattern\\s*=\\s*["']thelingolegacy\\.com\\/\\*["']/.test(childText)) fail("Kotton's Code Wrangler config contains a forbidden apex wildcard.");
+    if (!childText.includes(kotton.domain)) fail("Kotton's Code Wrangler config does not bind its assigned hostname.");
+  }
+  return {
+    status: manifest.status,
+    site_boundary_mode: manifest.site_boundary_mode,
+    surfaces: manifest.active_surfaces.map(surface => ({ id: surface.id, domain: surface.domain, deployment_status: surface.deployment_status })),
+    canonical_gates_preserved: true,
+    production_authorized: false
+  };
+}
+
+export function validateEvidenceBundle(root = ROOT, now = Date.now()) {
+  const bundle = readJson(root, BUNDLE_PATH);
+  if (bundle.gate !== "G02" || bundle.status !== "PASS") fail("Evidence bundle must identify gate G02 and report PASS before integrity checks.");
+  if (bundle.site_boundary_mode !== "TWO_SITE_LOCK") fail("Evidence bundle site_boundary_mode must be TWO_SITE_LOCK.");
+  if (!["local-verified", "ci-runner", "lingoforge-runner"].includes(bundle.runner_mode)) fail("Unsupported or missing runner_mode.");
+  if (!Array.isArray(bundle.artifacts) || bundle.artifacts.length === 0) fail("Evidence bundle has no artifacts.");
+  const generatedAt = Date.parse(bundle.generated_at || "");
+  const ageMs = now - generatedAt;
+  const maxAgeHours = Number(process.env.G02_MAX_BUNDLE_AGE_HOURS || 72);
+  if (!Number.isFinite(maxAgeHours) || maxAgeHours <= 0) fail("G02_MAX_BUNDLE_AGE_HOURS must be a positive number.");
+  if (!Number.isFinite(generatedAt) || ageMs < 0 || ageMs > maxAgeHours * 3600000) fail("Evidence bundle timestamp is invalid, future-dated, or stale.");
+  const expectedDigest = sha256(Buffer.from(JSON.stringify(bundle.artifacts), "utf8"));
+  if (bundle.bundle_sha256 !== expectedDigest) fail("bundle_sha256 integrity check failed.");
+  for (const artifact of bundle.artifacts) {
+    if (!artifact || typeof artifact.path !== "string" || !/^[0-9a-f]{64}$/.test(artifact.sha256 || "")) fail("Artifact entry is malformed.");
+    const relative = artifact.path;
+    if (path.isAbsolute(relative) || relative.split(/[\\/]/).includes("..")) fail(`Unsafe artifact path: ${relative}`);
+    const bytes = fs.readFileSync(path.resolve(root, relative));
+    if (sha256(bytes) !== artifact.sha256) fail(`SHA-256 mismatch for artifact: ${relative}`);
+    if (artifact.bytes !== undefined && artifact.bytes !== bytes.length) fail(`Byte-count mismatch for artifact: ${relative}`);
+  }
+  const localOnly = bundle.runner_mode === "local-verified";
+  return {
+    integrity: "PASS",
+    runner_mode: bundle.runner_mode,
+    artifact_count: bundle.artifacts.length,
+    bundle_sha256: bundle.bundle_sha256,
+    gate_admission: localOnly ? "NOT_ACCEPTED_LOCAL_DIAGNOSTIC_ONLY" : "NOT_ACCEPTED_REQUIRES_INDEPENDENT_PROVENANCE_REVIEW",
+    g02_cleared: false
+  };
+}
+
+function usage() {
+  console.error("Usage: node scripts/validate-lingoforge-ci.mjs --manifest-only | --strict-artifacts");
+  process.exitCode = 2;
+}
+try {
+  const mode = process.argv[2];
+  if (mode === "--manifest-only") {
+    const result = validateManifest();
+    console.log("[BOUNDARY][PASS] " + JSON.stringify(result));
+  } else if (mode === "--strict-artifacts") {
+    const result = validateManifest();
+    const evidence = validateEvidenceBundle();
+    console.log("[ARTIFACTS][INTEGRITY-PASS] " + JSON.stringify({ boundary: result, evidence }));
+    console.log("[G02][HOLD] Integrity verification is not runner admission, signature verification, or independent acceptance.");
+  } else {
+    usage();
+  }
+} catch (error) {
+  console.error("[VALIDATION][FAIL] " + error.message);
+  process.exitCode = 1;
+}
