@@ -22,7 +22,7 @@ function relativeFile(rootReal, relative) {
 }
 
 export function verifyClientSpinePipeline({ root, manifestPath = ".forge/manifest.yaml", evidenceManifestPath, now = new Date().toISOString() }) {
-  const startedAt = now;
+  const startedAt = new Date(now).toISOString();
   const rootReal = fs.realpathSync(root);
   const stages = [];
   const add = (stage_id, status, detail, evidence_refs = []) => stages.push({ stage_id, status, detail, evidence_refs });
@@ -54,7 +54,7 @@ export function verifyClientSpinePipeline({ root, manifestPath = ".forge/manifes
   add("release_authorization", "BLOCKED", "This verifier cannot issue authorization; production remains governed by the canonical control plane.");
 
   const failed = stages.some(stage => ["FAIL", "BLOCKED", "UNKNOWN"].includes(stage.status));
-  const finishedAt = new Date(now).toISOString();
+  const finishedAt = new Date().toISOString();
   return {
     schema_version: "1.0.0",
     run_id: crypto.randomUUID(),
