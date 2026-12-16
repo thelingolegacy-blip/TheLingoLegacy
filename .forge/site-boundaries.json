@@ -8,22 +8,31 @@
       "id": "lingo-core",
       "name": "THE LINGO LEGACY",
       "domain": "thelingolegacy.com",
-      "additional_hostnames": ["www.thelingolegacy.com", "api.thelingolegacy.com"],
       "current_worker_config": "wrangler.jsonc",
       "current_worker_entrypoint": "worker.js",
       "current_asset_directory": ".",
       "deployment_status": "EXISTING_CONFIGURATION_REQUIRES_RECONCILIATION",
       "data_bindings": {
-        "d1": "NOT_YET_BOUND_BY_THIS_PROPOSAL",
-        "r2": "NOT_YET_BOUND_BY_THIS_PROPOSAL",
-        "durable_objects": "NOT_YET_BOUND_BY_THIS_PROPOSAL"
-      }
+        "d1": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG",
+        "r2": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG",
+        "durable_objects": "NOT_PRESENT_IN_CURRENT_WRANGLER_CONFIG"
+      },
+      "currently_configured_hostnames": [
+        "thelingolegacy.com",
+        "www.thelingolegacy.com"
+      ],
+      "proposed_additional_hostnames": [
+        "api.thelingolegacy.com"
+      ]
     },
     {
       "id": "kottons-code",
       "name": "Kotton's Code World",
       "domain": "kottonscode.thelingolegacy.com",
-      "source_directories": ["kottons-code/", "static-site/kottons-code/"],
+      "source_directories": [
+        "kottons-code/",
+        "static-site/kottons-code/"
+      ],
       "proposed_build_output": "dist/kottons-code",
       "proposed_worker_config": "kottons-code/wrangler.toml",
       "deployment_status": "NOT_CONFIGURED",
