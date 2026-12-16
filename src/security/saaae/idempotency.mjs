@@ -9,20 +9,20 @@ function required(value) {
 /**
  * Reserve one exact operation in a durable store.
  *
- * claimAtomically must enforce a unique key over principal + tenant + operation
- * + resource, compare the payload digest, and return one of:
- * {status:"claimed", claimId}, {status:"replay", outcome},
- * {status:"in_progress"}, or {status:"conflict"}.
+ * The uniqueness scope includes principal, tenant, product domain, environment,
+ * operation, and resource. All scope values must be resolved by trusted
+ * server-side code; caller-supplied claims are not authoritative.
+ *
  * A local cache is not a compliant adapter.
  */
 export async function claimIdempotentOperation({
-  store, principalId, tenantId, operation, resourceId, idempotencyKey, payload,
+  store, principalId, tenantId, productDomain, environment, operation, resourceId, idempotencyKey, payload,
   now = new Date(), cryptoImpl = globalThis.crypto
 } = {}) {
   if (!store || typeof store.claimAtomically !== "function") {
     return { ok: false, reason: "IDEMPOTENCY_STORE_UNAVAILABLE" };
   }
-  if (![principalId, tenantId, operation, resourceId].every(required)
+  if (![principalId, tenantId, productDomain, environment, operation, resourceId].every(required)
     || typeof idempotencyKey !== "string" || !SAFE_KEY.test(idempotencyKey)) {
     return { ok: false, reason: "IDEMPOTENCY_SCOPE_INVALID" };
   }
@@ -33,7 +33,7 @@ export async function claimIdempotentOperation({
   let result;
   try {
     result = await store.claimAtomically({
-      scope: { principalId, tenantId, operation, resourceId },
+      scope: { principalId, tenantId, productDomain, environment, operation, resourceId },
       idempotencyKey,
       payloadDigest,
       requestedAt: (now instanceof Date ? now : new Date(now)).toISOString()
