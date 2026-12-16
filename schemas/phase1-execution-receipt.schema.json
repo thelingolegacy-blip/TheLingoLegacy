@@ -1,13 +1,26 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "title":"LINGOforge Phase 1 Execution Receipt","type":"object","additionalProperties":false,
- "required":["execution_id","status","commit_sha","worker_identity","environment","started_at","completed_at","artifact_uri","artifact_sha256","d1_transition_id","manual_interventions","skipped_steps","independent_log_uri"],
- "properties":{
-  "execution_id":{"type":"string","minLength":1},"status":{"const":"success"},
-  "commit_sha":{"type":"string","pattern":"^[a-f0-9]{40}$"},"worker_identity":{"type":"string","minLength":1},
-  "environment":{"enum":["staging","non-production"]},"started_at":{"type":"string","format":"date-time"},
-  "completed_at":{"type":"string","format":"date-time"},"artifact_uri":{"type":"string","pattern":"^r2://"},
-  "artifact_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"d1_transition_id":{"type":"string","minLength":1},
-  "manual_interventions":{"const":0},"skipped_steps":{"const":0},"independent_log_uri":{"type":"string","minLength":1}
- }
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LINGOforge Phase 1 Execution Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "execution_id", "status", "commit_sha", "worker_identity", "environment",
+    "started_at", "completed_at", "artifact_uri", "artifact_sha256",
+    "d1_transition_id", "manual_interventions", "skipped_steps", "independent_log_uri"
+  ],
+  "properties": {
+    "execution_id": {"type": "string", "minLength": 1},
+    "status": {"const": "success"},
+    "commit_sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "worker_identity": {"type": "string", "minLength": 1},
+    "environment": {"enum": ["staging", "non-production"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "artifact_uri": {"type": "string", "pattern": "^r2://[^/]+/.+"},
+    "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "d1_transition_id": {"type": "string", "minLength": 1},
+    "manual_interventions": {"const": 0},
+    "skipped_steps": {"const": 0},
+    "independent_log_uri": {"type": "string", "minLength": 1}
+  }
 }
