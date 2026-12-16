@@ -36,3 +36,23 @@ test("canonical JSON rejects accessor properties", () => {
   Object.defineProperty(value, "amount", { enumerable: true, get() { return 10; } });
   assert.throws(() => canonicalizeJson(value), /ACCESSOR_OR_NON_ENUMERABLE_PROPERTY_UNSUPPORTED/);
 });
+
+test("canonical JSON rejects array accessor elements without invoking them", () => {
+  const value = [];
+  let invoked = false;
+  Object.defineProperty(value, "0", {
+    enumerable: true,
+    configurable: true,
+    get() { invoked = true; return "unsafe"; }
+  });
+  value.length = 1;
+  assert.throws(() => canonicalizeJson(value), /ACCESSOR_OR_NON_ENUMERABLE_PROPERTY_UNSUPPORTED/);
+  assert.equal(invoked, false);
+});
+
+test("canonical JSON rejects non-enumerable array elements", () => {
+  const value = [];
+  Object.defineProperty(value, "0", { enumerable: false, configurable: true, value: "hidden" });
+  value.length = 1;
+  assert.throws(() => canonicalizeJson(value), /ACCESSOR_OR_NON_ENUMERABLE_PROPERTY_UNSUPPORTED/);
+});
