@@ -41,3 +41,9 @@ No production resource, route, DNS, Worker, database, secret, payment setting, b
 - Source-level controls observed: server-side trusted context, authenticated identity binding, deny/indeterminate outcomes, mandatory durable audit for allow, Firebase RS256/audience/issuer/expiry checks. Tests are present but not run; no runtime acceptance claim.
 - Lane 3: Stripe account inventory returned a single live-mode account only. No test-mode account was available; no Stripe API calls were made.
 - G02 self-hosted diagnostic workflow is intentionally disabled by `if: false`; do not enable it to manufacture a run.
+
+## Source-control handoff
+- Draft review PR: #864 — https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/864
+- PR head: `111645f51316231a7cd1e3d1cc4895a7a4750a16`; base main `544e495e497f1007c3eb0188616e90e4b147a954`.
+- PR is OPEN / DRAFT, six documentation files changed, no merge or auto-merge.
+- Active main ruleset `Lingo - protect main` ID `27403956` verified; required status checks and human approval are not shown in its returned rules, so owner review remains open.
