@@ -43,6 +43,28 @@ function resolveRegularFile(rootReal, relativePath) {
   return { absolute: real, size: stat.size };
 }
 
+function ensureSafeOutputParent(rootReal, outputPath) {
+  const parentSegments = outputPath.split("/").slice(0, -1);
+  let current = rootReal;
+  for (const segment of parentSegments) {
+    current = path.join(current, segment);
+    try {
+      const stat = fs.lstatSync(current);
+      if (stat.isSymbolicLink()) fail("Symlinked output directory is not permitted: " + segment);
+      if (!stat.isDirectory()) fail("Output parent is not a directory: " + segment);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+      fs.mkdirSync(current);
+      const created = fs.lstatSync(current);
+      if (created.isSymbolicLink() || !created.isDirectory()) fail("Unsafe output directory creation");
+    }
+    const real = fs.realpathSync(current);
+    const relative = path.relative(rootReal, real);
+    if (relative.startsWith("..") || path.isAbsolute(relative)) fail("Output directory escapes repository root");
+  }
+  return current;
+}
+
 function digestFile(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
@@ -100,12 +122,8 @@ export function generateEvidenceBundle({
     artifacts
   };
 
-  const absoluteOutput = path.join(rootReal, outputPath);
-  const outputParent = path.dirname(absoluteOutput);
-  fs.mkdirSync(outputParent, { recursive: true });
-  const parentReal = fs.realpathSync(outputParent);
-  const parentRel = path.relative(rootReal, parentReal);
-  if (parentRel.startsWith("..") || path.isAbsolute(parentRel)) fail("Output directory escapes repository root");
+  const outputParent = ensureSafeOutputParent(rootReal, outputPath);
+  const absoluteOutput = path.join(outputParent, path.basename(outputPath));
   const payload = JSON.stringify(manifest, null, 2) + "\n";
   fs.writeFileSync(absoluteOutput, payload, { encoding: "utf8", flag: "wx", mode: 0o600 });
   return manifest;
