@@ -1,130 +1,129 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://thelingolegacy.com/schemas/lingo-skill-record-v1.schema.json",
-  "title": "LINGO Skill Record",
+  "$id": "https://thelingolegacy.com/schemas/lingo-skill-registry-v1.schema.json",
+  "title": "LINGO Skill Registry",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "id",
-    "slug",
-    "name",
-    "family",
+    "schema_version",
+    "document_id",
+    "system",
+    "repository",
+    "canonical_module",
     "purpose",
-    "prerequisites",
-    "version",
-    "status",
-    "admission_status",
-    "owner_role",
-    "admission_tests"
+    "authority",
+    "governing_sequence",
+    "separation_rule",
+    "families",
+    "skills",
+    "lifecycle_statuses",
+    "admission_statuses",
+    "invariants"
   ],
   "properties": {
-    "id": {
-      "type": "string",
-      "pattern": "^SKL-[0-9]{4}$"
+    "schema_version": {
+      "type": "string"
     },
-    "slug": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    "document_id": {
+      "const": "LLG-SKILLS-MASTER-001"
     },
-    "name": {
-      "type": "string",
-      "minLength": 3
+    "system": {
+      "type": "string"
     },
-    "family": {
-      "type": "string",
-      "minLength": 1
+    "repository": {
+      "type": "string"
+    },
+    "canonical_module": {
+      "type": "string"
     },
     "purpose": {
-      "type": "string",
-      "minLength": 20
+      "type": "string"
     },
-    "prerequisites": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "pattern": "^SKL-[0-9]{4}$"
-      },
-      "uniqueItems": true
-    },
-    "version": {
-      "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
-    },
-    "status": {
-      "enum": [
-        "PROPOSED",
-        "DEFINED",
-        "IN_DEVELOPMENT",
-        "TRAINING",
-        "TESTING",
-        "QUALIFIED",
-        "CERTIFIED",
-        "ACTIVE",
-        "NEEDS_REVIEW",
-        "BLOCKED",
-        "SUSPENDED",
-        "RETIRED"
-      ]
-    },
-    "admission_status": {
-      "enum": [
-        "NOT_ASSESSED",
-        "IN_TRAINING",
-        "ASSESSMENT_PENDING",
-        "QUALIFIED",
-        "FAILED",
-        "REMEDIATION_REQUIRED",
-        "CERTIFIED",
-        "EXPIRED"
-      ]
-    },
-    "owner_role": {
-      "type": "string",
-      "minLength": 2
-    },
-    "admission_tests": {
+    "authority": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
-        "required_test_id",
-        "scenario",
-        "pass_criteria",
-        "minimum_score",
-        "evidence_required",
-        "critical_failure_conditions"
+        "orchestration",
+        "execution",
+        "evidence",
+        "identity",
+        "security",
+        "human_authority",
+        "source_control",
+        "production_release"
       ],
-      "properties": {
-        "required_test_id": {
-          "type": "string",
-          "minLength": 5
-        },
-        "scenario": {
-          "type": "string",
-          "minLength": 10
-        },
-        "pass_criteria": {
-          "type": "string",
-          "minLength": 10
-        },
-        "minimum_score": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100
-        },
-        "evidence_required": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "governing_sequence": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "separation_rule": {
+      "type": "string"
+    },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "owner_role",
+          "skill_ids"
+        ],
+        "properties": {
+          "id": {
             "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner_role": {
+            "type": "string"
+          },
+          "skill_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^SKL-[0-9]{4}$"
+            },
+            "uniqueItems": true
           }
         },
-        "critical_failure_conditions": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        }
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "skill-record.schema.json"
+      }
+    },
+    "lifecycle_statuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "admission_statuses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
       }
     }
   }
