@@ -8,6 +8,7 @@ fail(){ echo "BLOCKED: $*" | tee -a "$LOG" >&2; exit 2; }
 [[ -f "$MANIFEST" ]] || fail "Forge manifest missing."
 command -v opa >/dev/null || fail "OPA CLI missing."
 command -v jq >/dev/null || fail "jq missing."
+command -v sha256sum >/dev/null || fail "sha256sum missing."
 : "${LINGOFORGE_WORKER_ID:?Set admitted worker identity}"
 : "${LINGOFORGE_COMMIT_SHA:?Set full source SHA}"
 : "${LINGOFORGE_ENV:?Set environment}"
