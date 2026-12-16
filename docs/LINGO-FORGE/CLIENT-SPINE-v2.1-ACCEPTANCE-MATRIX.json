@@ -543,7 +543,7 @@
       "packages/forge-cli/test/client-spine-pipeline.test.mjs",
       "packages/forge-cli/bin/forge.mjs pipeline-verify"
     ],
-    "tests_authored": 9,
+    "tests_authored": 12,
     "tests_executed_in_admitted_lingoforge_worker": false,
     "trusted_execution_provenance": false,
     "independent_acceptance": false,
