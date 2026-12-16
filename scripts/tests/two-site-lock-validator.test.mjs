@@ -67,7 +67,7 @@ test("verifies a local-verified bundle's hashes but never grants G02 clearance",
     f.write(".forge/artifacts/report.json", artifact);
     const artifacts = [{ name: "report.json", path: ".forge/artifacts/report.json", sha256: crypto.createHash("sha256").update(artifact).digest("hex"), bytes: artifact.length }];
     const bundle = {
-      gate: "G02", status: "PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
+      gate: "G02", status: "LOCAL_DIAGNOSTIC_PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
       generated_at: new Date().toISOString(), artifacts,
       bundle_sha256: crypto.createHash("sha256").update(JSON.stringify(artifacts)).digest("hex")
     };
