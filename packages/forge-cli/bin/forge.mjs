@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { generateEvidenceBundle, verifyEvidenceBundle } from "../lib/client-spine-evidence.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const DEPARTMENTS = ["core", "web", "mobile", "games", "ai", "backend", "cicd", "governance"];
@@ -161,10 +162,44 @@ function verify(artifactsDir, gate) {
   }
 }
 
+function evidenceGenerate(options) {
+  try {
+    const files = String(options.files || "").split(",").map(value => value.trim()).filter(Boolean);
+    const manifest = generateEvidenceBundle({
+      root: ROOT,
+      files,
+      candidateId: options["candidate-id"],
+      repository: options.repository,
+      commitSha: options["commit-sha"],
+      output: options.output || `.forge/evidence/candidates/${options["candidate-id"]}/evidence-bundle.json`
+    });
+    console.log(JSON.stringify({ status: "GENERATED_UNSIGNED", manifest }, null, 2));
+  } catch (error) {
+    console.error(JSON.stringify({ status: "FAILED", error: error.message }));
+    process.exitCode = 1;
+  }
+}
+
+function evidenceVerify(options) {
+  try {
+    const report = verifyEvidenceBundle({
+      root: ROOT,
+      manifestPath: options.manifest || ""
+    });
+    console.log(JSON.stringify(report, null, 2));
+    if (report.status !== "PASS_INTEGRITY_ONLY") process.exitCode = 1;
+  } catch (error) {
+    console.error(JSON.stringify({ status: "FAILED", error: error.message }));
+    process.exitCode = 1;
+  }
+}
+
 const { command, options } = parseArgs(process.argv.slice(2));
 if (command === "status") status();
 else if (command === "verify") verify(options["artifacts-dir"] || ".forge/artifacts", options.gate || "G02");
+else if (command === "evidence-generate") evidenceGenerate(options);
+else if (command === "evidence-verify") evidenceVerify(options);
 else {
-  console.error("Usage: forge <status|verify> [--gate G02] [--artifacts-dir PATH]");
+  console.error("Usage: forge <status|verify|evidence-generate|evidence-verify> [options]");
   process.exitCode = 2;
 }
