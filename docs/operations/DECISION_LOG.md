@@ -32,3 +32,9 @@
 - Decision: do not call Stripe account-specific APIs or use the exposed live-mode account for this task.
 - Evidence: connected account inventory exposed only a live-mode account; no test-mode account was listed.
 - Status: Lane 3 blocked pending authorized test-mode account access.
+
+
+## DEC-2026-12-16-007 — Reconcile branch protection and repository ruleset signals
+- Decision: record both the branch API `protected=false` response and the active main ruleset rather than infer a binary protection state.
+- Evidence: active ruleset `Lingo - protect main` (ID `27403956`) enforces deletion, non-fast-forward and Copilot code review on push; required status checks and human PR approval were not present in the fetched rule set.
+- Status: partial control verified; account-owner review remains open.

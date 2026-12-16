@@ -28,3 +28,5 @@
 | EVD-013 | Core identity source review | LINGO ID schema, SAAAE policy/authorization implementation and tests, Firebase ID-token verifier and tests inspected | Source contracts observed; tests not run; no runtime acceptance |
 | EVD-014 | G02 diagnostic workflow | `.github/workflows/runner-dispatch-diagnostic.yml` uses self-hosted labels and `if: false` | Intentional disabled control; must not be re-enabled as workaround |
 | EVD-015 | Stripe connected account inventory | One connected account returned with `livemode=true`; no TEST-mode account exposed | Lane 3 blocked; no Stripe API call made |
+
+| EVD-016 | Core main ruleset | Active ruleset `Lingo - protect main`, ID `27403956`; rules returned: deletion protection, non-fast-forward protection, Copilot code review on push | Partial branch-control evidence; required status checks and human approval not shown in returned rules |
