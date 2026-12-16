@@ -65,3 +65,19 @@ The workflow also uses `runs-on: ubuntu-latest`. Under the LINGOforge execution 
 ## 6. Safety boundary
 
 This audit changes documentation only. It does not alter application code, tests, GitHub Actions settings, runner registration, Firebase projects, IAM, secrets, Cloudflare, DNS, payments, production deployments, or any canceled work. No merge, release, or production authorization is implied.
+
+
+## 7. Follow-up candidate test additions — separate draft PRs
+
+After the base inventory was reconciled, two independent draft remediation branches added regression declarations:
+
+| Draft PR | Suite/file | Added declarations | Scope |
+|---|---|---:|---|
+| [#849](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/849) | `canonical.test.mjs` | 2 | Reject array accessors without invoking getters; reject non-enumerable array indices |
+| [#850](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/850) | `idempotency.test.mjs` | 2 | Require product/environment scope and verify scope propagation |
+| [#850](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/850) | `firestore-adapters.test.mjs` | 1 | Verify product/environment isolation in durable Firestore claims |
+| [#850](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/850) | `target-cage.test.mjs` | 1 | Ensure completed idempotency replay does not re-execute the protected operation |
+
+If both draft PRs are merged without further test changes, the seven-file SAAAE inventory would rise from 72 to **77 declared cases**. The additional Target Cage regression resides in an eighth file, bringing the combined listed security test inventory to **78 declarations across eight files**.
+
+These are source-level declarations only. Neither PR has a verified workflow run, and none of the added tests has been executed. The 72-case base count remains the historical baseline for the inspected main commit; 77/78 are conditional candidate counts, not passing-test totals.
