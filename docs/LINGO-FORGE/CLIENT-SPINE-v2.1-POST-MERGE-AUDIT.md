@@ -87,3 +87,21 @@ The dedicated backend remains blocked until the resource admission register is c
 7. Separate release authorization and remote control readback before any production action.
 
 **This audit is read-only evidence and reconciliation documentation. It performs no provider mutation and grants no authorization.**
+
+
+## 9. Additional read-only Cloudflare inventory — 2026-12-16
+
+A direct read-only Cloudflare API inventory found an existing Worker named `lingo-execution-staging`. Its deployed architecture was inspected at `2026-12-16T07:29:46.859Z`.
+
+Observed configuration:
+- Worker deployment exists; workers.dev is enabled.
+- Worker logs are enabled; traces are disabled; previews are disabled.
+- The Worker has a `SAAAE_DB` binding to D1 `asklingo-v2-staging-isolated-20261130` (ID `4c71de27-8d07-442b-9e44-530455b9b46a`).
+- The bound database is an ASK LINGO/SAAAE-related staging resource, not an approved Client Spine database.
+- The presence of a Worker with “execution” in its name does not establish LINGOforge admission, trusted execution, source/deployment correspondence, or authorization to reuse it.
+
+**Disposition:** `lingo-execution-staging` is a candidate for separate owner review but is NOT admitted for Client Spine execution. Do not change its binding or repurpose the SAAAE database. A dedicated approved D1 and owner-approved isolation/identity decision are required first.
+
+The same inventory found seven D1 databases and one Durable Object namespace in the connected account. The R2 bucket listing returned HTTP 403, Cloudflare error code 10042, with the message that R2 must be enabled through the Cloudflare Dashboard. No bucket inventory could be established; no R2 enablement or bucket creation was performed.
+
+This observation updates the backend blocker: a staging Worker with an execution-oriented name exists, but its current database binding and missing trace capability prevent treating it as the Client Spine backend. All resource admission and production authorization states remain blocked.
