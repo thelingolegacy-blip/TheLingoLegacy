@@ -105,3 +105,15 @@ Observed configuration:
 The same inventory found seven D1 databases and one Durable Object namespace in the connected account. The R2 bucket listing returned HTTP 403, Cloudflare error code 10042, with the message that R2 must be enabled through the Cloudflare Dashboard. No bucket inventory could be established; no R2 enablement or bucket creation was performed.
 
 This observation updates the backend blocker: a staging Worker with an execution-oriented name exists, but its current database binding and missing trace capability prevent treating it as the Client Spine backend. All resource admission and production authorization states remain blocked.
+
+
+## 10. Follow-on remediation PR CI snapshot — 2026-12-16
+
+PR #854 head `b6f59624ddfc9624935765f4ff5c13500b8a6b44` triggered three GitHub Actions workflow runs, all reported failed:
+- Crimson Smoke UI — static validation, run `49744518336`, job `validate` (`153240816287`).
+- LINGO Legacy CI Validation, run `49744518349`, jobs `153240816775`, `153240817077`, and `153240817129`.
+- LINGO Forge — Bootstrap Baseline (Non-G02), run `49744518328`, job `153240816950`.
+
+All five inspected job records returned empty step lists. Therefore this snapshot establishes that the jobs did not report executed steps; it does not establish that repository tests or validation commands ran. These failures are not treated as test assertion failures, trusted LINGOforge execution, or gate evidence. The documentation-only branch remains open as a draft, and no automatic retry or runner-policy change was made.
+
+Refresh the checks and obtain job logs/runner allocation evidence before attributing the startup cause. The remediation PR itself is not accepted by virtue of this audit.
