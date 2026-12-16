@@ -110,3 +110,22 @@ test("LIVE handshake requires production identity and independent evidence",()=>
   assert.equal(verified.status,"LIVE_VERIFIED");
   assert.equal(verified.countsAsLive,true);
 });
+
+test("trainer meta-skill bootstrap requires scoped independent human authorization",()=>{
+  const bootstrapSkill={...skill,id:"SKL-1002"};
+  const a=goodAssessment();
+  a.skillId=bootstrapSkill.id;
+  a.trainer={id:"bootstrap-trainer",bootstrapAuthorization:{approved:true,reference:"AUTH-BOOT-1",approverId:"human-approver",authorizedSkillIds:["SKL-1002"]}};
+  const result=evaluateAdmission(bootstrapSkill,a);
+  assert.equal(result.status,"QUALIFIED");
+  const unsafe={...a,trainer:{id:"bootstrap-trainer",bootstrapAuthorization:{approved:true,reference:"AUTH-BOOT-1",approverId:"bootstrap-trainer",authorizedSkillIds:["SKL-1002"]}}};
+  assert.ok(evaluateAdmission(bootstrapSkill,unsafe).missing.includes("trainer_not_certified_in_skill"));
+});
+
+test("initial certifier bootstrap is scoped and cannot self-authorize",()=>{
+  const q=evaluateAdmission(skill,goodAssessment());
+  const bootstrap={id:"bootstrap-certifier",bootstrapAuthorization:{approved:true,reference:"AUTH-BOOT-2",approverId:"human-approver",authorizedSkillIds:[skill.id]}};
+  assert.equal(certifyAdmission(q,bootstrap).status,"CERTIFIED");
+  const selfApproved={...bootstrap,bootstrapAuthorization:{...bootstrap.bootstrapAuthorization,approverId:"bootstrap-certifier"}};
+  assert.equal(certifyAdmission(q,selfApproved).status,"BLOCKED");
+});
