@@ -64,3 +64,5 @@ node packages/forge-cli/bin/forge.mjs pipeline-verify \
 ```
 
 It emits JSON to stdout only and does not write a report or contact providers. The current implementation intentionally returns `BLOCKED` because it does not yet integrate authenticated LINGOforge worker provenance, protected signing, independent acceptance, or release authorization. It records canonical manifest presence and digest only; it does not claim semantic YAML validation. This command is a diagnostic precheck, not a gate evaluator.
+
+The structured report contract is defined in `packages/forge-cli/schemas/client-spine-pipeline-report.schema.json`. The precheck emits that shape, but semantic schema validation of the emitted report remains a separate test/validation task; do not infer that merely storing the schema means it has been enforced.
