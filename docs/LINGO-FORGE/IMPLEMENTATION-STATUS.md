@@ -119,3 +119,13 @@ Status remains: Worker implementation NOT PRESENT; Vitest/Miniflare suite NOT IM
 Added `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-FINALIZATION-REGISTER.md` in commit `138ddf4241202ccc45d99ced88d40ecf21ec4319`. The register reconciles all 15 departments and cross-cutting evidence, schema/provenance, CI, Worker security, release, emergency-lock, rollback, D1 recovery, conditional creative, and finance/procurement sections. Each is assigned a truthful disposition and explicit closure evidence.
 
 This closes the documentation reconciliation pass only. It does not close implementation, verification, independent acceptance, or release. The register records the 21 CLI tests as authored/not executed and the 34 failure-injection scenarios as requirements/not executed. Backend implementation remains blocked pending canonical package custody and approved non-production resource identities. G01 remains BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; payments LOCKED; production NOT AUTHORIZED. No runtime or provider mutation was performed.
+
+## Staging resource reconciliation — 2026-12-16
+
+Correction and refinement to the earlier backend blocker: the Core repository does contain general Cloudflare Worker inventory (infrastructure/registry/workers.json and infrastructure/registry/worker-bindings.json), and a read-only Cloudflare inspection confirmed the existing asklingo-v2-staging Worker and its ASKLINGO_DB binding to D1 asklingo-v2-staging-20261122 (e041e690-2a45-4c82-8b46-6e012d739972). This is an existing ASK LINGO disabled/no-inference staging scaffold, not a LINGOforge execution backend. Its workers.dev endpoint is disabled and logs/traces are disabled. Existing documentation describes its health endpoint as 503 with inference, persistence, and authorization unconfigured.
+
+Observation record: docs/LINGO-FORGE/CLIENT-SPINE-v2.1-STAGING-RESOURCE-OBSERVATION.json. It is configuration-only evidence and does not establish health, source correspondence, authorization, or permission to reuse. The D1 database is an existing SAAAE-related staging asset and must be preserved. The separate lingo-saaae-staging service is also not a Client Spine backend.
+
+Updated disposition: BLOCKED_RESOURCE_ROLE_AND_OWNERSHIP_APPROVAL. General inventory exists, but no service/resource is owner-approved for the Client Spine backend role. No Worker, D1, R2, route, DNS, secret, or policy mutation occurred. R2 access remains unverified. The canonical backend source/package and admitted LINGOforge worker execution are still absent from the reviewed candidate.
+
+The finalization register was extended with this correction. Gate states remain G01 BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; payments LOCKED; production NOT AUTHORIZED.
