@@ -112,3 +112,20 @@ test("rejects malformed candidate and commit identity", () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("rejects symlinked output parents before creating directories outside root", () => {
+  const root = fixture();
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), "lingo-client-spine-outside-"));
+  try {
+    fs.symlinkSync(outside, path.join(root, ".forge"), "dir");
+    assert.throws(() => generateEvidenceBundle({
+      root, files: ["dist/app.bin"], candidateId: "candidate-v2.1",
+      repository: "thelingolegacy-blip/TheLingoLegacy", commitSha: COMMIT,
+      output: ".forge/evidence/escape.json"
+    }), /Symlinked output directory/);
+    assert.deepEqual(fs.readdirSync(outside), []);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+    fs.rmSync(outside, { recursive: true, force: true });
+  }
+});
