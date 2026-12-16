@@ -436,6 +436,8 @@ export async function executeTargetOperation(input, deps) {
     store: deps.idempotencyStore,
     principalId: trustedContext.principal.id,
     tenantId: proposal.tenant_id,
+    productDomain: proposal.product_domain,
+    environment: proposal.environment,
     operation: proposal.operation,
     resourceId: target.target_id,
     idempotencyKey: input.idempotencyKey,
