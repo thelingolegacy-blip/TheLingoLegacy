@@ -238,15 +238,17 @@
   "scripts": [
     {
       "id": "evidence:generate",
-      "file": "scripts/generate-evidence-bundle.mjs",
+      "file": "packages/forge-cli/bin/forge.mjs evidence-generate",
       "mutates": "new immutable unsigned manifest only",
-      "trusted": false
+      "trusted": false,
+      "implementation_status": "SOURCE_IMPLEMENTED_TESTS_NOT_EXECUTED"
     },
     {
       "id": "evidence:verify",
-      "file": "scripts/verify-evidence-bundle.mjs",
+      "file": "packages/forge-cli/bin/forge.mjs evidence-verify",
       "mutates": "separate verification report only",
-      "trusted": false
+      "trusted": false,
+      "implementation_status": "SOURCE_IMPLEMENTED_TESTS_NOT_EXECUTED"
     },
     {
       "id": "governance:validate",
@@ -258,7 +260,8 @@
       "id": "verify:pipeline",
       "file": "scripts/verify-forge-pipeline.sh",
       "mutates": "none",
-      "trusted": false
+      "trusted": false,
+      "implementation_status": "PLANNED"
     },
     {
       "id": "build:spine",
@@ -526,5 +529,33 @@
     "gate_state_self_promotion",
     "restore_canceled_work"
   ],
-  "acceptance_rule": "All applicable deliverables and negative tests must be executed by admitted LINGOforge workers, independently reviewed, and bound to the exact candidate. This matrix does not itself grant gate acceptance or release authorization."
+  "acceptance_rule": "All applicable deliverables and negative tests must be executed by admitted LINGOforge workers, independently reviewed, and bound to the exact candidate. This matrix does not itself grant gate acceptance or release authorization.",
+  "implementation_progress": {
+    "status": "PARTIAL_SOURCE_IMPLEMENTATION",
+    "implemented": [
+      "packages/forge-cli/lib/client-spine-evidence.mjs",
+      "packages/forge-cli/schemas/client-spine-evidence.schema.json",
+      "packages/forge-cli/test/client-spine-evidence.test.mjs",
+      "packages/forge-cli/bin/forge.mjs evidence-generate",
+      "packages/forge-cli/bin/forge.mjs evidence-verify",
+      "packages/forge-cli/CLIENT-SPINE-EVIDENCE.md"
+    ],
+    "tests_authored": 6,
+    "tests_executed_in_admitted_lingoforge_worker": false,
+    "trusted_execution_provenance": false,
+    "independent_acceptance": false,
+    "gate_clearance": false,
+    "remaining": [
+      "canonical manifest semantic validation",
+      "structured non-mutating pipeline",
+      "LINGOforge worker admission and build executor",
+      "release request and authorized deployment executor",
+      "remote emergency lock and readback",
+      "Worker rollback executor",
+      "separate D1 recovery executor",
+      "Worker/Flutter application remediation",
+      "full 15-department evidence population",
+      "independent security and QA review"
+    ]
+  }
 }
