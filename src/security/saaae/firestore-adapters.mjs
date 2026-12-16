@@ -120,7 +120,7 @@ export function createFirestoreSaaaeAdapters({ db, FieldValue, namespace = "saaa
 
   const idempotencyStore = Object.freeze({
     async claimAtomically({ scope, idempotencyKey, payloadDigest, requestedAt }) {
-      if (!scope || !["principalId", "tenantId", "operation", "resourceId"].every(k => typeof scope[k] === "string" && scope[k])
+      if (!scope || !["principalId", "tenantId", "productDomain", "environment", "operation", "resourceId"].every(k => typeof scope[k] === "string" && scope[k])
         || typeof idempotencyKey !== "string" || !/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)
         || !/^[a-f0-9]{64}$/.test(payloadDigest || "")) {
         throw new TypeError("SAAAE_IDEMPOTENCY_CLAIM_INVALID");
