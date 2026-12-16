@@ -4,6 +4,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { generateEvidenceBundle, verifyEvidenceBundle } from "../lib/client-spine-evidence.mjs";
+import { verifyClientSpinePipeline } from "../lib/client-spine-pipeline.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const DEPARTMENTS = ["core", "web", "mobile", "games", "ai", "backend", "cicd", "governance"];
@@ -162,6 +163,21 @@ function verify(artifactsDir, gate) {
   }
 }
 
+function pipelineVerify(options) {
+  try {
+    const report = verifyClientSpinePipeline({
+      root: ROOT,
+      manifestPath: options["manifest-path"] || ".forge/manifest.yaml",
+      evidenceManifestPath: options["evidence-manifest"]
+    });
+    console.log(JSON.stringify(report, null, 2));
+    if (report.exit_code !== 0) process.exitCode = report.exit_code;
+  } catch (error) {
+    console.error(JSON.stringify({ overall_status: "FAILED", exit_code: 1, error: error.message, mutations: [], provider_operations: [] }));
+    process.exitCode = 1;
+  }
+}
+
 function evidenceGenerate(options) {
   try {
     const files = String(options.files || "").split(",").map(value => value.trim()).filter(Boolean);
@@ -199,7 +215,8 @@ if (command === "status") status();
 else if (command === "verify") verify(options["artifacts-dir"] || ".forge/artifacts", options.gate || "G02");
 else if (command === "evidence-generate") evidenceGenerate(options);
 else if (command === "evidence-verify") evidenceVerify(options);
+else if (command === "pipeline-verify") pipelineVerify(options);
 else {
-  console.error("Usage: forge <status|verify|evidence-generate|evidence-verify> [options]");
+  console.error("Usage: forge <status|verify|evidence-generate|evidence-verify|pipeline-verify> [options]");
   process.exitCode = 2;
 }
