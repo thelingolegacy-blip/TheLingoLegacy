@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { generateEvidenceBundle, verifyEvidenceBundle } from "../lib/client-spine-evidence.mjs";
+import { verifyClientSpinePipeline } from "../lib/client-spine-pipeline.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const DEPARTMENTS = ["core", "web", "mobile", "games", "ai", "backend", "cicd", "governance"];
@@ -34,9 +36,30 @@ function sha256(file) {
   return crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 }
 
-function writeJson(file, value) {
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", { flag: "w" });
+function resolveInsideRoot(relative, expectedType) {
+  if (typeof relative !== "string" || !relative || path.isAbsolute(relative) ||
+      relative.includes("\0") || relative.split(/[\\\\/]/).some(part => !part || part === "." || part === "..")) {
+    throw new Error("A safe repository-relative path is required");
+  }
+  const absolute = path.resolve(ROOT, relative);
+  const rel = path.relative(ROOT, absolute);
+  if (!rel || rel.startsWith("..") || path.isAbsolute(rel)) {
+    throw new Error("Path escapes the canonical repository root");
+  }
+  let current = ROOT;
+  for (const segment of rel.split(path.sep)) {
+    current = path.join(current, segment);
+    const stat = fs.lstatSync(current);
+    if (stat.isSymbolicLink()) throw new Error("Symlinked verification paths are not permitted");
+  }
+  const stat = fs.statSync(absolute);
+  if (expectedType === "file" && !stat.isFile()) throw new Error("Verification input must be a regular file");
+  if (expectedType === "directory" && !stat.isDirectory()) throw new Error("Artifact root must be a directory");
+  return absolute;
+}
+
+function writeJsonExclusive(file, value) {
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", { flag: "wx", mode: 0o600 });
 }
 
 function validateSchema(value, schema, location = "$") {
@@ -70,7 +93,21 @@ function status() {
 }
 
 function verify(artifactsDir, gate) {
-  const absolute = path.resolve(ROOT, artifactsDir);
+  let absolute;
+  try {
+    absolute = resolveInsideRoot(artifactsDir, "directory");
+  } catch (error) {
+    console.error(JSON.stringify({
+      schema_version: "1.0.0",
+      mode: "PROTECTED_BUILD_AND_RECOVERY",
+      decision: "BLOCKED",
+      reason: error.message,
+      production_deployments: "BLOCKED",
+      mutations: []
+    }, null, 2));
+    process.exitCode = 1;
+    return;
+  }
   const checks = [];
   const missing = [];
   const invalid = [];
@@ -88,10 +125,21 @@ function verify(artifactsDir, gate) {
   for (const dept of DEPARTMENTS) {
     const deptDir = path.join(absolute, dept);
     for (const filename of REQUIRED[dept]) {
-      const full = path.join(deptDir, filename);
-      const exists = fs.existsSync(full) && fs.statSync(full).isFile() && fs.statSync(full).size > 0;
-      if (!exists) missing.push(`${dept}/${filename}`);
-      add(`evidence:${dept}/${filename}`, exists, exists ? `sha256=${sha256(full)}` : "required file missing or empty");
+      const relative = path.relative(ROOT, path.join(deptDir, filename));
+      let full = null;
+      let exists = false;
+      try {
+        full = resolveInsideRoot(relative, "file");
+        exists = fs.statSync(full).size > 0;
+      } catch (error) {
+        if (error.code === "ENOENT") {
+          missing.push(`${dept}/${filename}`);
+        } else {
+          invalid.push(`${dept}/${filename}: unsafe or invalid path (${error.message})`);
+        }
+      }
+      if (full && !exists) missing.push(`${dept}/${filename}`);
+      add(`evidence:${dept}/${filename}`, exists, exists ? `sha256=${sha256(full)}` : "required file missing, empty, or unsafe");
       if (exists && filename.endsWith(".json")) {
         try {
           const data = readJson(full);
@@ -107,11 +155,14 @@ function verify(artifactsDir, gate) {
                 invalid.push(`${dept}/${filename}: artifact name must be a plain filename: ${artifact.name}`);
                 continue;
               }
-              const artifactPath = path.join(deptDir, artifact.name);
-              if (!fs.existsSync(artifactPath) || !fs.statSync(artifactPath).isFile()) {
-                invalid.push(`${dept}/${filename}: referenced artifact missing: ${artifact.name}`);
-              } else if (sha256(artifactPath) !== artifact.sha256) {
-                invalid.push(`${dept}/${filename}: checksum mismatch: ${artifact.name}`);
+              const artifactRelative = path.relative(ROOT, path.join(deptDir, artifact.name));
+              try {
+                const artifactPath = resolveInsideRoot(artifactRelative, "file");
+                if (sha256(artifactPath) !== artifact.sha256) {
+                  invalid.push(`${dept}/${filename}: checksum mismatch: ${artifact.name}`);
+                }
+              } catch (error) {
+                invalid.push(`${dept}/${filename}: referenced artifact missing or unsafe (${artifact.name}): ${error.message}`);
               }
             }
           }
@@ -149,8 +200,9 @@ function verify(artifactsDir, gate) {
     note: "PRECHECK_PASS_G02_HOLD means local evidence structure checks passed only. It does not establish signed provenance, runner eligibility, artifact-source authenticity, independent acceptance, G02 clearance, or release authority."
   };
 
-  const output = path.join(absolute, "forge-verification-report.json");
-  writeJson(output, report);
+  const runStamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const output = path.join(absolute, `forge-verification-report-${runStamp}-${crypto.randomUUID()}.json`);
+  writeJsonExclusive(output, report);
   console.log(`Forge verification report: ${path.relative(ROOT, output)}`);
   console.log(`Decision: ${decision} | ${blockedChecks} blocked check(s) | ${missing.length} missing artifact(s) | ${invalid.length} invalid evidence item(s)`);
   if (decision === "BLOCKED") {
@@ -161,10 +213,60 @@ function verify(artifactsDir, gate) {
   }
 }
 
+function pipelineVerify(options) {
+  try {
+    const report = verifyClientSpinePipeline({
+      root: ROOT,
+      manifestPath: options["manifest-path"] || ".forge/manifest.yaml",
+      evidenceManifestPath: options["evidence-manifest"]
+    });
+    console.log(JSON.stringify(report, null, 2));
+    if (report.exit_code !== 0) process.exitCode = report.exit_code;
+  } catch (error) {
+    console.error(JSON.stringify({ overall_status: "FAILED", exit_code: 1, error: error.message, mutations: [], provider_operations: [] }));
+    process.exitCode = 1;
+  }
+}
+
+function evidenceGenerate(options) {
+  try {
+    const files = String(options.files || "").split(",").map(value => value.trim()).filter(Boolean);
+    const manifest = generateEvidenceBundle({
+      root: ROOT,
+      files,
+      candidateId: options["candidate-id"],
+      repository: options.repository,
+      commitSha: options["commit-sha"],
+      output: options.output || `.forge/evidence/candidates/${options["candidate-id"]}/evidence-bundle.json`
+    });
+    console.log(JSON.stringify({ status: "GENERATED_UNSIGNED", manifest }, null, 2));
+  } catch (error) {
+    console.error(JSON.stringify({ status: "FAILED", error: error.message }));
+    process.exitCode = 1;
+  }
+}
+
+function evidenceVerify(options) {
+  try {
+    const report = verifyEvidenceBundle({
+      root: ROOT,
+      manifestPath: options.manifest || ""
+    });
+    console.log(JSON.stringify(report, null, 2));
+    if (report.status !== "PASS_INTEGRITY_ONLY") process.exitCode = 1;
+  } catch (error) {
+    console.error(JSON.stringify({ status: "FAILED", error: error.message }));
+    process.exitCode = 1;
+  }
+}
+
 const { command, options } = parseArgs(process.argv.slice(2));
 if (command === "status") status();
 else if (command === "verify") verify(options["artifacts-dir"] || ".forge/artifacts", options.gate || "G02");
+else if (command === "evidence-generate") evidenceGenerate(options);
+else if (command === "evidence-verify") evidenceVerify(options);
+else if (command === "pipeline-verify") pipelineVerify(options);
 else {
-  console.error("Usage: forge <status|verify> [--gate G02] [--artifacts-dir PATH]");
+  console.error("Usage: forge <status|verify|evidence-generate|evidence-verify|pipeline-verify> [options]");
   process.exitCode = 2;
 }
