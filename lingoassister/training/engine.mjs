@@ -19,6 +19,7 @@ export function validateSkillRegistry(registry) {
   const errors = [];
   if (!registry || !Array.isArray(registry.skills)) return { valid:false, errors:["skills array is required"], skillCount:0 };
   const ids = new Set();
+  const familyIds = new Set((registry.families ?? []).map(item => item.id));
   for (const skill of registry.skills) {
     if (!/^SKL-\d{4}$/.test(skill.id ?? "")) errors.push(`invalid skill id: ${skill.id}`);
     if (ids.has(skill.id)) errors.push(`duplicate skill id: ${skill.id}`);
@@ -26,6 +27,9 @@ export function validateSkillRegistry(registry) {
     for (const field of ["slug","name","family","purpose","version","status","admission_status","owner_role"]) {
       if (typeof skill[field] !== "string" || !skill[field].trim()) errors.push(`${skill.id}: missing ${field}`);
     }
+    if (familyIds.size && !familyIds.has(skill.family)) errors.push(`${skill.id}: unknown family ${skill.family}`);
+    if (registry.lifecycle_statuses && !registry.lifecycle_statuses.includes(skill.status)) errors.push(`${skill.id}: invalid lifecycle status`);
+    if (registry.admission_statuses && !registry.admission_statuses.includes(skill.admission_status)) errors.push(`${skill.id}: invalid admission status`);
     if (!Array.isArray(skill.prerequisites)) errors.push(`${skill.id}: prerequisites must be an array`);
     if (!skill.admission_tests?.required_test_id || !skill.admission_tests?.scenario || !skill.admission_tests?.pass_criteria) {
       errors.push(`${skill.id}: admission test contract is incomplete`);
@@ -59,6 +63,7 @@ function validEvidence(item) {
 export function evaluateAdmission(skill, assessment) {
   const missing = [];
   if (!skill || !assessment) return { status:"BLOCKED", missing:["skill_and_assessment_required"], score:0 };
+  if (["BLOCKED","SUSPENDED","RETIRED"].includes(skill.status)) missing.push("skill_not_admissible");
   if (assessment.skillId !== skill.id) missing.push("skill_id_mismatch");
   if (assessment.skillVersion !== skill.version) missing.push("skill_version_mismatch");
   if (!assessment.learner?.id) missing.push("learner_identity");
@@ -88,7 +93,7 @@ export function evaluateAdmission(skill, assessment) {
   else if (test.evidence.some(item => !validEvidence(item))) missing.push("evidence_not_independently_verified_or_incomplete");
   if (assessment.prerequisitesMet === false) missing.push("prerequisites_not_met");
   if (missing.length) return { status:"REMEDIATION_REQUIRED", missing:[...new Set(missing)], score, qualified:false };
-  return { status:"QUALIFIED", missing:[], score, qualified:true, skillId:skill.id, skillVersion:skill.version, learnerId:assessment.learner.id, reviewerId:assessment.reviewer.id };
+  return { status:"QUALIFIED", missing:[], score, qualified:true, skillId:skill.id, skillVersion:skill.version, learnerId:assessment.learner.id, trainerId:assessment.trainer.id, reviewerId:assessment.reviewer.id };
 }
 
 export function certifyAdmission(qualification, certifier) {
@@ -96,8 +101,9 @@ export function certifyAdmission(qualification, certifier) {
   if (qualification?.status !== "QUALIFIED") missing.push("qualified_assessment_required");
   if (!certifier?.id) missing.push("certifier_identity");
   if (!(certifier?.certifiedSkillIds ?? []).includes("SKL-1005")) missing.push("certifier_skill_required");
+  if (qualification?.skillId && !(certifier?.certifiedSkillIds ?? []).includes(qualification.skillId)) missing.push("certifier_not_certified_in_skill");
   if (rank(certifier?.proficiencyLevel) < rank("L6")) missing.push("certifier_must_be_L6_or_higher");
-  for (const key of ["learnerId","reviewerId"]) if (certifier?.id && qualification?.[key] === certifier.id) missing.push("certifier_must_be_independent");
+  for (const key of ["learnerId","trainerId","reviewerId"]) if (certifier?.id && qualification?.[key] === certifier.id) missing.push("certifier_must_be_independent");
   if (certifier?.id && qualification?.trainerId === certifier.id) missing.push("certifier_cannot_be_trainer");
   if (missing.length) return { status:"BLOCKED", missing:[...new Set(missing)], certified:false };
   return { status:"CERTIFIED", missing:[], certified:true, skillId:qualification.skillId, skillVersion:qualification.skillVersion, learnerId:qualification.learnerId, certifierId:certifier.id, certifiedAt:certifier.certifiedAt ?? null };
@@ -119,6 +125,22 @@ export function evaluateLevelAdvancement({ currentLevel, targetLevel, evidence =
   };
   for (const key of requirements[targetLevel] ?? []) if (evidence[key] !== true) missing.push(key);
   return { status:missing.length ? "BLOCKED" : "LEVEL_ADVANCEMENT_ELIGIBLE", from:currentLevel, to:targetLevel, missing, reviewerId:independentReviewer?.id ?? null };
+}
+
+
+export function evaluateHandshake({ mode, environment, identityVerified, requestResponseCorrelated, independentlyVerified, observedAt, evidenceReference }) {
+  if (mode === "TEST") return { status:"TEST_ONLY", countsAsLive:false, missing:[] };
+  if (mode !== "LIVE") return { status:"BLOCKED", countsAsLive:false, missing:["handshake_mode_must_be_TEST_or_LIVE"] };
+  const missing=[];
+  if (environment !== "production") missing.push("live_handshake_requires_production_environment");
+  if (identityVerified !== true) missing.push("live_identity_not_verified");
+  if (requestResponseCorrelated !== true) missing.push("live_request_response_not_correlated");
+  if (independentlyVerified !== true) missing.push("live_handshake_not_independently_verified");
+  if (!observedAt) missing.push("live_observation_timestamp_missing");
+  if (!evidenceReference) missing.push("live_evidence_reference_missing");
+  return missing.length
+    ? { status:"BLOCKED", countsAsLive:false, missing }
+    : { status:"LIVE_VERIFIED", countsAsLive:true, missing:[] };
 }
 
 export function createTrainingRecord({ id, learnerId, skillId, skillVersion, trainerId, planId, createdAt }) {
