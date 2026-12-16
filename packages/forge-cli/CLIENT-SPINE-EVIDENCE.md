@@ -15,7 +15,7 @@ node packages/forge-cli/bin/forge.mjs evidence-generate \
   --output .forge/evidence/candidates/client-spine-v2.1-candidate-001/evidence-bundle.json
 ```
 
-The output is created with exclusive file creation. It will not overwrite an existing manifest. Paths must be repository-relative, regular files, unique, and free of symlink components or traversal segments.
+The output is created with exclusive file creation. It will not overwrite an existing manifest. Paths must be repository-relative, regular files, unique, free of NUL bytes, symlink components, and traversal segments. Repository identity must be an exact owner/name pair.
 
 ## Evidence verification
 
@@ -38,13 +38,13 @@ The verifier is read-only. A failed verification exits nonzero and reports the m
 
 ## Tests
 
-The package test command includes positive and negative evidence tests:
+The package test command includes 18 authored positive and negative evidence/pipeline tests across the evidence-integrity, evidence-hardening and pipeline suites. These tests are authored, not yet recorded as passed:
 
 ```sh
 npm --prefix packages/forge-cli test
 ```
 
-Run this only in the admitted LINGOforge environment when collecting trusted execution evidence. A local run is diagnostic only and cannot satisfy G02/G03.
+Run this only in the admitted LINGOforge environment when collecting trusted execution evidence. The latest six GitHub Actions jobs failed before runner allocation (runner_id=0, no runner name, no job steps); they did not execute the test suite. A local run is diagnostic only and cannot satisfy G02/G03.
 
 ## Security and scope
 
