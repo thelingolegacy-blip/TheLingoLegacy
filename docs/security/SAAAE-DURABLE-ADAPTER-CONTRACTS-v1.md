@@ -101,6 +101,8 @@ interface IdempotencyStore {
     scope: {
       principalId: string;
       tenantId: string;
+      productDomain: string;
+      environment: string;
       operation: string;
       resourceId: string;
     };
@@ -125,7 +127,7 @@ interface IdempotencyStore {
 
 Adapter requirements:
 
-- Enforce a durable uniqueness constraint across principal, tenant, operation, resource, and idempotency key.
+- Enforce a durable uniqueness constraint across principal, tenant, product domain, environment, operation, resource, and idempotency key. Product domain and environment must be resolved from trusted server-side context, never accepted as authoritative client claims.
 - Exact replay returns the stored outcome and never repeats the side effect.
 - Same key with a different payload digest is a conflict.
 - Concurrent requests cannot both receive a new claim.
