@@ -179,7 +179,7 @@ Rollback must be tested in the admitted LINGOforge environment before G05. No ro
 | Control | Current disposition |
 |---|---|
 | Candidate v2.1 / PR #847 | Open draft; preserve |
-| Candidate v2.2 | Remediation specification and runbook authored; implementation pending |
+| Candidate v2.2 | Partial Node validator hardening, regression tests, and deterministic fuzz harness authored; Dart lockfile, cross-runtime fuzz, SQLite and broader implementation pending |
 | Node/Dart tests | Authored; execution not established |
 | Cross-runtime parity | NOT VERIFIED |
 | Full 100,000-case fuzz | NOT VERIFIED |
