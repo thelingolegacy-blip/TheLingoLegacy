@@ -94,7 +94,22 @@
         "SKL-0409",
         "SKL-0410",
         "SKL-0411",
-        "SKL-0412"
+        "SKL-0412",
+        "SKL-0413",
+        "SKL-0414",
+        "SKL-0415",
+        "SKL-0416",
+        "SKL-0417",
+        "SKL-0418",
+        "SKL-0419",
+        "SKL-0420",
+        "SKL-0421",
+        "SKL-0422",
+        "SKL-0423",
+        "SKL-0424",
+        "SKL-0425",
+        "SKL-0426",
+        "SKL-0427"
       ]
     },
     {
@@ -3179,6 +3194,441 @@
         "required_test_id": "ADM-SKL-1010-01",
         "scenario": "Reconcile duplicate IDs, stale versions and orphan prerequisites.",
         "pass_criteria": "Registry passes schema and referential-integrity checks.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0413",
+      "slug": "0413-apple-ios-release-engineering",
+      "name": "Apple iOS and App Store release engineering",
+      "family": "D",
+      "purpose": "Prepare Flutter/iOS builds, signing boundaries, TestFlight validation and App Store submission metadata.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0413-01",
+        "scenario": "Build a release candidate with protected signing, privacy declarations and device evidence.",
+        "pass_criteria": "The exact build is reproducible; signing secrets remain protected; privacy and store metadata match the product.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0414",
+      "slug": "0414-android-google-play-release-engineering",
+      "name": "Android and Google Play release engineering",
+      "family": "D",
+      "purpose": "Prepare Android builds, signing boundaries, internal testing tracks and Play Console release metadata.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0414-01",
+        "scenario": "Prepare an Android bundle and internal testing packet with permission and data-safety review.",
+        "pass_criteria": "The exact artifact, signing lineage, target SDK and store declarations are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0415",
+      "slug": "0415-lg-webos-application-engineering",
+      "name": "LG webOS application engineering",
+      "family": "D",
+      "purpose": "Build, package and validate LINGO applications for supported LG webOS televisions.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0415-01",
+        "scenario": "Package a webOS candidate and test navigation, media, remote-control and lifecycle behavior.",
+        "pass_criteria": "Package and device/OS matrix pass; TV-specific input and accessibility are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0416",
+      "slug": "0416-lg-thinq-device-integration",
+      "name": "LG ThinQ and connected-device integration",
+      "family": "D",
+      "purpose": "Design bounded LG ThinQ integrations with device identity, consent, capability and privacy controls.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0416-01",
+        "scenario": "Validate a ThinQ integration contract without issuing unsafe device commands.",
+        "pass_criteria": "Device scopes, consent, authorization and fail-safe behavior are proven.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0417",
+      "slug": "0417-firebase-authentication-integration",
+      "name": "Firebase Authentication integration",
+      "family": "D",
+      "purpose": "Integrate Firebase Authentication as the approved identity provider without silently changing data architecture.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0417-01",
+        "scenario": "Test sign-in, token verification, session renewal and revocation across web and mobile.",
+        "pass_criteria": "Server-side token verification passes; no unapproved Firestore writes or identity-provider substitution.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0418",
+      "slug": "0418-supabase-postgresql-supavisor-engineering",
+      "name": "Supabase PostgreSQL and Supavisor engineering",
+      "family": "D",
+      "purpose": "Operate approved Supabase PostgreSQL connections, migrations, pooling and schema governance.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0418-01",
+        "scenario": "Run a staging migration and verify pooled connection behavior and schema state.",
+        "pass_criteria": "Migration ledger, connection limits, access policies and restore evidence are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0419",
+      "slug": "0419-cloudflare-workers-d1-r2-durable-objects",
+      "name": "Cloudflare Workers, D1, R2 and Durable Objects engineering",
+      "family": "D",
+      "purpose": "Operate Cloudflare edge services with explicit route, binding, database, storage and state boundaries.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0419-01",
+        "scenario": "Deploy an isolated staging Worker and verify every binding and route against the registry.",
+        "pass_criteria": "No unreviewed production route or data mutation; resource identities and runtime behavior are proven.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0420",
+      "slug": "0420-lingoforge-worker-runtime-engineering",
+      "name": "LINGOforge worker runtime engineering",
+      "family": "D",
+      "purpose": "Build and operate isolated Linux/Docker workers with pinned images, lifecycle admission and provenance.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0420-01",
+        "scenario": "Admit a clean worker and execute three isolated runs against the same pinned toolchain.",
+        "pass_criteria": "Three clean runs, worker identity, isolation, logs, artifacts and provenance are independently verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0421",
+      "slug": "0421-lingotrace-observability-engineering",
+      "name": "LINGOtrace observability engineering",
+      "family": "D",
+      "purpose": "Implement correlated traces, logs, metrics, redaction, alerts and incident evidence.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0421-01",
+        "scenario": "Trace a request across services and test redaction and alert delivery.",
+        "pass_criteria": "Correlation is complete, secrets are redacted and alerts are independently retrievable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0422",
+      "slug": "0422-liquidator-sharding-and-queue-engineering",
+      "name": "Liquidator sharding and queue engineering",
+      "family": "D",
+      "purpose": "Design safe workload sharding, dispatch, concurrency, retries and idempotent execution for Liquidators.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0422-01",
+        "scenario": "Run a staging shard/replay test with injected worker loss and duplicate delivery.",
+        "pass_criteria": "No duplicate side effects; shard ownership, retry, cancellation and audit are proven.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0423",
+      "slug": "0423-lingo-id-sso-integration",
+      "name": "LINGO ID single sign-on integration",
+      "family": "D",
+      "purpose": "Integrate shared LINGO ID identity and session contracts across approved public and internal products.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0423-01",
+        "scenario": "Exercise sign-in, token exchange, role changes and logout across two products.",
+        "pass_criteria": "Identity claims and tenant scope are verified server-side with consistent revocation.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0424",
+      "slug": "0424-github-source-control-and-review-governance",
+      "name": "GitHub source-control and review governance",
+      "family": "D",
+      "purpose": "Use GitHub for source custody, branch protection, review and PR evidence without treating it as the execution plane.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0424-01",
+        "scenario": "Prepare a branch and PR with exact base/head SHA and required reviews.",
+        "pass_criteria": "No routine direct-main write; GitHub-hosted runs are never represented as trusted LINGOforge execution.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0425",
+      "slug": "0425-stripe-sandbox-and-ledger-integration",
+      "name": "Stripe sandbox and ledger integration",
+      "family": "D",
+      "purpose": "Integrate payment-provider sandbox events with the LINGO-owned ledger and reconciliation controls.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0425-01",
+        "scenario": "Replay duplicate, failed and reversed sandbox events against ledger invariants.",
+        "pass_criteria": "Sandbox-only; ledger balances reconcile and live payment remains separately gated.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0426",
+      "slug": "0426-production-route-and-deployment-engineering",
+      "name": "Production route and deployment engineering",
+      "family": "D",
+      "purpose": "Reconcile production routes, immutable Worker versions, promotion, rollback and post-release probes.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0426-01",
+        "scenario": "Prepare a route change with source parity, rollback target and independent smoke tests.",
+        "pass_criteria": "No route mutation without exact-scope authorization, rollback rehearsal and live acceptance.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0427",
+      "slug": "0427-firebase-and-supabase-data-boundary-engineering",
+      "name": "Firebase and Supabase data-boundary engineering",
+      "family": "D",
+      "purpose": "Enforce the approved split between Firebase Authentication and Supabase PostgreSQL application data.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0427-01",
+        "scenario": "Trace user identity and application data across the boundary and test unauthorized access.",
+        "pass_criteria": "Firebase Authentication remains identity authority; application persistence follows approved Supabase contracts and RLS.",
         "minimum_score": 85,
         "evidence_required": [
           "execution_record",
