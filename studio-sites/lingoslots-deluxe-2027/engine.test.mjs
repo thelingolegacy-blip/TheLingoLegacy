@@ -130,3 +130,42 @@ test("spins exactly five letters and supports deterministic testing", () => {
   assert.equal(spinLetters(() => 0), "AAAAA");
   assert.equal(spinLetters(() => 0.999999), "ZZZZZ");
 });
+
+
+test("rejects accessor properties without invoking getters", () => {
+  let invoked = false;
+  const row = { feedback: ["absent", "absent", "absent", "absent", "absent"] };
+  Object.defineProperty(row, "word", { enumerable: true, get() { invoked = true; return "CRANE"; } });
+  assert.throws(() => scoreRound([row], false), TypeError);
+  assert.equal(invoked, false);
+});
+
+test("rejects symbol and non-enumerable row properties", () => {
+  const rowWithSymbol = { word: "CRANE", feedback: ["absent", "absent", "absent", "absent", "absent"] };
+  rowWithSymbol[Symbol("hidden")] = "unexpected";
+  assert.throws(() => scoreRound([rowWithSymbol], false), TypeError);
+
+  const rowWithHidden = { word: "CRANE", feedback: ["absent", "absent", "absent", "absent", "absent"] };
+  Object.defineProperty(rowWithHidden, "hidden", { value: true, enumerable: false });
+  assert.throws(() => scoreRound([rowWithHidden], false), TypeError);
+});
+
+test("rejects unusual row prototypes and feedback accessors", () => {
+  const feedback = ["absent", "absent", "absent", "absent", "absent"];
+  const unusual = Object.create({ inherited: true });
+  unusual.word = "CRANE";
+  unusual.feedback = feedback;
+  assert.throws(() => scoreRound([unusual], false), TypeError);
+
+  let invoked = false;
+  const accessorFeedback = ["absent", "absent", "absent", "absent"];
+  Object.defineProperty(accessorFeedback, "4", { enumerable: true, get() { invoked = true; return "absent"; } });
+  assert.throws(() => scoreRound([{ word: "CRANE", feedback: accessorFeedback }], false), TypeError);
+  assert.equal(invoked, false);
+});
+
+test("rejects extra properties on the rows container", () => {
+  const rows = [{ word: "CRANE", feedback: ["absent", "absent", "absent", "absent", "absent"] }];
+  rows.metadata = "unexpected";
+  assert.throws(() => scoreRound(rows, false), TypeError);
+});
