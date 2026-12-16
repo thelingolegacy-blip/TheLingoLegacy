@@ -8,6 +8,21 @@ void main() {
   final vectorsFile = File('../contracts/scoring-vectors-v2.1.json');
   final vectors = jsonDecode(vectorsFile.readAsStringSync()) as Map<String, dynamic>;
 
+  final malformedVectorsFile = File('../contracts/scoring-malformed-vectors-v2.2.json');
+  final malformedVectors = jsonDecode(malformedVectorsFile.readAsStringSync()) as Map<String, dynamic>;
+
+  group('shared JSON-representable malformed scoring corpus', () {
+    expect(malformedVectors['contract_version'], equals('2.2.0'));
+    for (final vector in malformedVectors['cases'] as List<dynamic>) {
+      test(vector['id'] as String, () {
+        expect(
+          () => scoreRound(vector['rows'], vector['solved']),
+          throwsArgumentError,
+        );
+      });
+    }
+  });
+
   group('shared guess vectors', () {
     for (final vector in vectors['guess_vectors'] as List<dynamic>) {
       test(vector['id'] as String, () {
