@@ -1,6 +1,6 @@
 # LINGO Forge Repository Scaffold — Implementation Status
 
-## Scope delivered in this branch
+## Scope delivered in the existing scaffold
 
 - Declarative Forge manifest with eight execution departments and the 15-department organizational registry reference.
 - G01–G05 gate policy and explicit production block.
@@ -16,10 +16,51 @@
 
 - The hosted bootstrap workflow is a general repository/toolchain diagnostic only. It cannot clear G02.
 - The CLI computes hashes of present files but does not claim to validate signatures, trust roots, artifact download provenance, or reviewer independence.
-- G02 remains HOLD until the canonical self-hosted runner meets every predicate in `docs/G02-ACCEPTANCE-CONTRACT.md`.
+- G02 remains HOLD until the canonical LINGOforge execution worker meets every predicate in `docs/G02-ACCEPTANCE-CONTRACT.md`.
 - Department contracts describe required evidence; they do not fabricate outputs or claim every stack is installed.
 - No production deployment, DNS/Worker route, Firebase production, Supabase, payment, secret, billing or data mutation is performed by this scaffold.
 
+## Client Spine v2.1 specification status — 2026-12-15
+
+A reviewable design baseline has been added:
+- `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-CONTROLLED-PIPELINE-RELEASE-RECOVERY.md`
+- `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-ACCEPTANCE-MATRIX.json`
+
+The reference architecture and Forge README now identify LINGOforge as the trusted execution/build/release authority. GitHub remains source control and may provide workflow/PR metadata; GitHub-hosted runners are not trusted G02/G03 execution evidence. AppDeploy remains excluded.
+
+This is a documentation/specification change only. It does not implement the Client Spine scripts, create a separate Client Spine repository, provision a worker, execute a build, verify a provider resource, or change canonical gate state.
+
+## Implementation work still required
+
+1. Establish source custody and repository ownership for the supplied standalone Client Spine scaffolder; it was not found at the supplied root script paths in the canonical Core repository.
+2. Implement immutable unsigned evidence generation and separate read-only independent verification.
+3. Extend governance validation to validate canonical manifest/schema/department/environment policy without rewriting it or inferring gate clearance.
+4. Implement structured, stage-by-stage non-mutating pipeline results.
+5. Implement LINGOforge worker admission, pinned runtime, build/test execution, artifact storage and provenance.
+6. Implement build-only Worker and Flutter targets without deployment side effects.
+7. Implement a release-request contract and LINGOforge-controlled executor with exact artifact/environment/approval binding.
+8. Implement remote emergency-lock engagement and independent readback; do not use local Wrangler or manifest edits as proof.
+9. Implement scoped Worker rollback separately from D1 recovery.
+10. Implement D1 recovery with separate approval, target validation, backup assessment, rehearsal and post-restore integrity checks.
+11. Remediate Worker authentication, tenant isolation, CORS, PII exposure, input validation, idempotency and audit continuity.
+12. Remediate Flutter compile defects, client-side secret assumptions, operator authorization, API configuration and accessibility.
+13. Add failure-injection tests and verify absence of forbidden side effects.
+14. Obtain independent security and QA acceptance for the exact candidate.
+
 ## Validation planned
 
-Run `node --check packages/forge-cli/bin/forge.mjs` and `node --test packages/forge-cli/test/forge.test.mjs` in CI. YAML/OPA semantic validation and full multi-stack department pipelines remain follow-up implementation tasks.
+Run `node --check packages/forge-cli/bin/forge.mjs` and `node --test packages/forge-cli/test/forge.test.mjs` only in an admitted LINGOforge execution environment. YAML/OPA semantic validation and full multi-stack department pipelines remain follow-up implementation tasks. Do not substitute local or GitHub-hosted execution for G02/G03 evidence.
+
+## Gate and release disposition
+
+- G01: BASELINE REVIEW REQUIRED.
+- G02: HOLD.
+- G03: LOCKED.
+- G04: LOCKED.
+- G05: LOCKED.
+- Production deployments: BLOCKED.
+- Payment/settlement unlock: NOT AUTHORIZED.
+- Worker rollback and D1 restoration: NOT AUTHORIZED by this documentation change.
+- Canceled work: remains canceled.
+
+No gate is cleared by this status document.
