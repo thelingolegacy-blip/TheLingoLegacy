@@ -327,3 +327,54 @@ The eight Forge execution departments must each produce their own evidence bundl
 5. Continue dependent milestones in parallel only after their interfaces and prerequisites are approved.
 
 **Status rule:** source inspection is OBSERVED; code change is IMPLEMENTED; a command that actually ran is EXECUTED; evidence correlation is VERIFIED; independent review is ACCEPTED; human decision is AUTHORIZED. These states are not interchangeable.
+
+
+## Candidate v2.2 continuation — 2026-12-16
+
+**Continuation branch:** `work/lingoslots-deluxe-2027-candidate-v2-2-remediation`  
+**Review PR:** #853 (draft; stacked on the v2.1 remediation branch)
+
+### Repository-aligned work added
+
+- Added `CANDIDATE-v2.2-REMEDIATION-SPEC.md` to formalize the implementation, fuzz, SQLite, evidence and legal-review requirements.
+- Added `README-RELEASE.md` with LINGOforge execution boundaries, source-aligned commands, evidence labels and G02/G03/G04/G05 separation.
+- Hardened Node scoring-row validation to reject accessors without invoking them, symbol/non-enumerable properties, unusual prototypes, sparse arrays and unexpected properties.
+- Added Node regression tests for hostile object descriptors and container properties.
+- Added a deterministic 100,000-case Node guess-evaluator reference-oracle harness at `fuzz/qualify-guess-evaluator.mjs`.
+
+### Current v2.2 status — source changes are not runtime acceptance
+
+| Track | Status |
+|---|---|
+| Node scoring-row validation | IMPLEMENTED / NOT EXECUTED |
+| Node hostile-object regression tests | AUTHORED / NOT EXECUTED |
+| Dart scoring-row validation | Existing v2.1 implementation; further runtime parity review pending |
+| Shared Node/Dart vectors | Present; NOT EXECUTED |
+| 100,000-case deterministic Node guess fuzz | Harness added; NOT EXECUTED |
+| 100,000-case cross-runtime parity | NOT IMPLEMENTED / NOT VERIFIED |
+| Scoring-row malformed-input fuzz | NOT IMPLEMENTED / NOT VERIFIED |
+| Dart dependency lockfile | Missing; controlled resolution and review required |
+| M3 browser integration/accessibility | Acceptance criteria documented; changes and execution pending M2 review |
+| M4 trusted backend/session authority | NOT ESTABLISHED in this product directory |
+| M5 identity/anti-abuse | NOT ESTABLISHED |
+| M6 durable ledger/offline sync | NOT ESTABLISHED |
+| M7 kiosk/hardware/watchdog | NOT ESTABLISHED |
+| M8 security/privacy/operations | NOT ACCEPTED |
+| M9–M12 release/distribution | NOT ACCEPTED |
+| SQLite linked-library qualification | BLOCKED pending identification of the actual application/library integration |
+| LINGOforge worker execution | BLOCKED / NOT ESTABLISHED in this session |
+| G02 | FAIL / UNVERIFIED |
+| G03/G04/G05 | LOCKED |
+| Production | PROTECTED HOLD / NOT AUTHORIZED |
+
+### Required next work
+
+1. Review the new Node validator and tests in the actual LINGOforge worker.
+2. Resolve and commit the Dart dependency lockfile under controlled toolchain admission.
+3. Execute Node and Dart suites and compare all shared vectors.
+4. Extend fuzzing to score-row JSON inputs and cross-runtime comparisons; preserve deterministic seeds and digests.
+5. Identify the actual SQLite library and application integration before implementing durability tests. Do not introduce a standalone mock database and label it application recovery.
+6. Complete M3 browser fixes only after M2 contract acceptance; then continue M4–M12 against the existing execution plan and actual repositories.
+7. Preserve canonical G02 policy and require independent reviewer and explicit human gate authorization.
+
+No runtime command, test, fuzz run, SQLite recovery, browser acceptance, backend integration, legal review, gate transition or release is claimed by this update.
