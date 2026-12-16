@@ -38,7 +38,7 @@ function sha256(file) {
 
 function resolveInsideRoot(relative, expectedType) {
   if (typeof relative !== "string" || !relative || path.isAbsolute(relative) ||
-      relative.includes("\\0") || relative.split(/[\\\\/]/).some(part => !part || part === "." || part === "..")) {
+      relative.includes("\0") || relative.split(/[\\\\/]/).some(part => !part || part === "." || part === "..")) {
     throw new Error("A safe repository-relative path is required");
   }
   const absolute = path.resolve(ROOT, relative);
@@ -59,7 +59,7 @@ function resolveInsideRoot(relative, expectedType) {
 }
 
 function writeJsonExclusive(file, value) {
-  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\\n", { flag: "wx", mode: 0o600 });
+  fs.writeFileSync(file, JSON.stringify(value, null, 2) + "\n", { flag: "wx", mode: 0o600 });
 }
 
 function validateSchema(value, schema, location = "$") {
