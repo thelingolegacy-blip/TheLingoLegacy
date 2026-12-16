@@ -58,3 +58,8 @@ No task is COMPLETE without compile/build evidence where applicable, passing tes
 
 ## Branch-control clarification
 - The branch API returned `protected=false` for `main`, but the repository exposes an active ruleset named `Lingo - protect main` (ID `27403956`). Its returned rules include deletion protection, non-fast-forward protection, and Copilot code review on push. The fetched ruleset did not show required status checks or required human PR approvals. Treat this as partial control evidence; do not characterize main as unprotected or as fully protected without further review.
+
+## Agent identity and Responsible AI governance
+- Mandatory standard: `docs/operations/LINGO_Agent_Identity_and_Responsible_AI_Governance.md`.
+- Defines unique LINGO Agent IDs distinct from human IDs; verified ownership and explicit approval; signed lane/environment/path/API scope; blast-radius enforcement; seven-day default maximum lifetime; immediate revocation; quarterly kill-switch test; prompt/model/action provenance; acceptable-use policy; provider/model risk; human creative review; content safety filters; FTC/COPPA/state privacy/PCI-DSS mapping; and human sign-off.
+- **Implementation status: NOT VERIFIED.** This is a required design standard, not proof that issuance, enforcement, provider contracts, filters, kill switch, or compliance controls exist. Until independently tested, agents are READ-ONLY by default and production mutation is DENIED.

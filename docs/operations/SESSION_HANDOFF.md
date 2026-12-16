@@ -47,3 +47,9 @@ No production resource, route, DNS, Worker, database, secret, payment setting, b
 - PR head: `111645f51316231a7cd1e3d1cc4895a7a4750a16`; base main `544e495e497f1007c3eb0188616e90e4b147a954`.
 - PR is OPEN / DRAFT, six documentation files changed, no merge or auto-merge.
 - Active main ruleset `Lingo - protect main` ID `27403956` verified; required status checks and human approval are not shown in its returned rules, so owner review remains open.
+
+## Agent governance amendment
+- Added `docs/operations/LINGO_Agent_Identity_and_Responsible_AI_Governance.md` to this operations branch.
+- Covers LAID issuance, owner confirmation/transfer, scope and blast radius, seven-day expiry, irreversible revocation, quarterly kill-switch exercise, action/model provenance, acceptable-use, provider risk, creative-content review, compliance mapping, and human accountability.
+- No runtime LAID system or enforcement was implemented or tested in this documentation update. Agents remain READ-ONLY by default; production mutation remains DENIED.
+- Next: assign a human implementation owner; integrate LINGO ID/SAAAE; implement edge enforcement; test expiry/revocation/kill switch; inventory provider contracts; implement compliance matrix; collect independent evidence.

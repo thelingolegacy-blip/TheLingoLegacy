@@ -38,3 +38,9 @@
 - Decision: record both the branch API `protected=false` response and the active main ruleset rather than infer a binary protection state.
 - Evidence: active ruleset `Lingo - protect main` (ID `27403956`) enforces deletion, non-fast-forward and Copilot code review on push; required status checks and human PR approval were not present in the fetched rule set.
 - Status: partial control verified; account-owner review remains open.
+
+## DEC-2026-12-16-008 — Adopt agent identity and Responsible AI governance as mandatory controls
+- Decision: add `LINGO_Agent_Identity_and_Responsible_AI_Governance.md` to the execution-control package.
+- Scope: specification only; no runtime identity, policy, provider, content-filter, or compliance implementation claimed.
+- Control: agent privileged operations remain READ-ONLY/DENIED until LAID, owner confirmation, scope, lifecycle, audit, revocation, and emergency-stop controls are independently implemented and tested.
+- Human accountability: implementation owner and production approver must be explicitly assigned and recorded; this decision grants no write authorization.

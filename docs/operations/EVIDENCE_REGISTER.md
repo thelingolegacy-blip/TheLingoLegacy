@@ -32,3 +32,5 @@
 | EVD-016 | Core main ruleset | Active ruleset `Lingo - protect main`, ID `27403956`; rules returned: deletion protection, non-fast-forward protection, Copilot code review on push | Partial branch-control evidence; required status checks and human approval not shown in returned rules |
 
 | EVD-017 | Draft operations PR #864 | OPEN / DRAFT; head `111645f51316231a7cd1e3d1cc4895a7a4750a16`, base `544e495e497f1007c3eb0188616e90e4b147a954`, six documentation files | Human review required; no merge/auto-merge |
+
+| EVD-018 | Agent Identity and Responsible AI governance standard | `docs/operations/LINGO_Agent_Identity_and_Responsible_AI_Governance.md` added to draft operations PR | Design requirement only; implementation and runtime enforcement NOT VERIFIED; READ-ONLY default remains |

@@ -15,3 +15,5 @@ No blocker may be closed by an agent assertion. Attach new evidence and reviewer
 
 | ACC-009 | No Stripe TEST-mode account exposed | Stripe connected-account inventory lists only a live-mode account | Lane 3 cannot validate test-mode wiring | User/account owner connects or selects the intended TEST-mode Stripe account; never substitute live mode | BLOCKED |
 | ACC-010 | Lane 2 test execution unavailable | Source/tests inspected, but no admitted LINGOforge worker; Supabase reads timed out | Identity/auth implementation not runtime-accepted | Admit worker and restore read-only Supabase validation; execute tests on exact commit | BLOCKED |
+
+| ACC-011 | Agent identity and Responsible AI controls not implemented/verified | New standard defines LAID, owner approval, scope/blast radius, expiry/revocation, kill switch, provenance, provider risk, content safety, compliance and human sign-off; no runtime evidence exists | Prevents privileged agent execution and production mutation | Assign accountable human owner; implement LINGO ID/SAAAE enforcement and audit; test lifecycle/scope/kill switch; verify provider contracts, filters and compliance matrix | BLOCKED |
