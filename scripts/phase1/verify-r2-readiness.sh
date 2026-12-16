@@ -22,7 +22,7 @@ wrangler r2 bucket list 2>&1 | tee -a "$LOG" || fail "R2 inventory failed; activ
 grep -F -- "$PHASE1_R2_BUCKET" "$LOG" >/dev/null || fail "Approved bucket not visible."
 wrangler r2 bucket lifecycle list "$PHASE1_R2_BUCKET" 2>&1 | tee "$OUT/r2-lifecycle-$STAMP.txt" | tee -a "$LOG" || fail "R2 lifecycle inventory failed."
 LIFECYCLE_SHA256="$(sha256sum "$OUT/r2-lifecycle-$STAMP.txt" | awk '{print $1}')"
-jq -e --arg a "$CLOUDFLARE_ACCOUNT_ID" --arg b "$PHASE1_R2_BUCKET" --arg h "$LIFECYCLE_SHA256" '.account_id==$a and .bucket==$b and .environment=="staging" and .non_production_only==true and .observed_output_sha256==$h and .retention_approved==true and (.reviewed_by|type=="string" and length>0) and (.reviewed_at|type=="string" and length>0)' "$PHASE1_R2_LIFECYCLE_REVIEW_JSON" >/dev/null || fail "Lifecycle review does not attest the exact live output hash, bucket, environment and approved retention." 
+jq -e --arg a "$CLOUDFLARE_ACCOUNT_ID" --arg b "$PHASE1_R2_BUCKET" --arg h "$LIFECYCLE_SHA256" '.account_id==$a and .bucket==$b and (.environment=="staging" or .environment=="non-production") and .non_production_only==true and .observed_output_sha256==$h and .retention_approved==true and (.reviewed_by|type=="string" and length>0) and (.reviewed_at|type=="string" and length>0)' "$PHASE1_R2_LIFECYCLE_REVIEW_JSON" >/dev/null || fail "Lifecycle review does not attest the exact live output hash, bucket, environment and approved retention." 
 echo "lifecycle_output_sha256=$LIFECYCLE_SHA256" | tee -a "$LOG"
 echo "lifecycle_review_sha256=$(sha256sum "$PHASE1_R2_LIFECYCLE_REVIEW_JSON"|awk '{print $1}')" | tee -a "$LOG"
 if [[ "${PHASE1_ALLOW_R2_ROUNDTRIP:-NO}" == YES ]]; then

@@ -17,6 +17,7 @@ command -v sha256sum >/dev/null || fail "sha256sum missing."
 : "${FORGE_OPA_DENY_INPUT:?Set negative fixture}"
 : "${FORGE_OPA_QUERY:?Set reviewed decision query}"
 : "${LINGOFORGE_WORKER_CONFIG:?Set exact non-production Wrangler TOML config}"
+: "${LINGOFORGE_EXPECTED_WORKER_NAME:?Set exact deployed Worker script name}"
 : "${LINGOFORGE_EXPECTED_D1_BINDING:?Set expected D1 binding name}"
 : "${LINGOFORGE_EXPECTED_D1_NAME:?Set expected D1 database name}"
 : "${LINGOFORGE_EXPECTED_D1_ID:?Set expected D1 database ID}"
@@ -29,7 +30,7 @@ command -v sha256sum >/dev/null || fail "sha256sum missing."
 [[ -z "${PROTECTED_HOLD:-}" ]] || fail "Caller-set PROTECTED_HOLD override prohibited."
 grep -Eq 'active_hold:[[:space:]]*G02' "$MANIFEST" || fail "G02 hold not present."
 grep -Eq 'production_deployments:[[:space:]]*BLOCKED' "$MANIFEST" || fail "Production block not present."
-python3 - "$LINGOFORGE_WORKER_CONFIG" "$LINGOFORGE_WORKER_ID" "$LINGOFORGE_EXPECTED_D1_BINDING" "$LINGOFORGE_EXPECTED_D1_NAME" "$LINGOFORGE_EXPECTED_D1_ID" "$LINGOFORGE_EXPECTED_DO_BINDING" "$LINGOFORGE_EXPECTED_DO_CLASS" <<'PY' || fail "Worker config does not prove the exact staging Worker, D1 and LingoBus DO bindings."
+python3 - "$LINGOFORGE_WORKER_CONFIG" "$LINGOFORGE_EXPECTED_WORKER_NAME" "$LINGOFORGE_EXPECTED_D1_BINDING" "$LINGOFORGE_EXPECTED_D1_NAME" "$LINGOFORGE_EXPECTED_D1_ID" "$LINGOFORGE_EXPECTED_DO_BINDING" "$LINGOFORGE_EXPECTED_DO_CLASS" <<'PY' || fail "Worker config does not prove the exact staging Worker, D1 and LingoBus DO bindings."
 import sys, tomllib
 path, worker, d1_binding, d1_name, d1_id, do_binding, do_class = sys.argv[1:]
 with open(path, "rb") as f:

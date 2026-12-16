@@ -19,6 +19,7 @@ command -v jq >/dev/null || fail "jq missing."
 : "${PHASE1_EXPECTED_D1_ID:?Set exact D1 database ID}"
 [[ -f "$WRANGLER_CONFIG" && -f "$PHASE1_D1_TARGETS_JSON" && -f "$PHASE1_MIGRATION_FILE" ]] || fail "Config, targets, or reviewed migration file missing."
 [[ "$PHASE1_EXPECTED_MIGRATION_SHA256" =~ ^[a-f0-9]{64}$ ]] || fail "Expected migration SHA-256 must be lowercase hex."
+[[ "$(basename "$PHASE1_MIGRATION_FILE")" == "$PHASE1_EXPECTED_MIGRATION_ID" ]] || fail "Migration file basename must match the expected migration ID."
 ACTUAL_MIGRATION_SHA256="$(sha256sum "$PHASE1_MIGRATION_FILE" | awk '{print $1}')"
 [[ "$ACTUAL_MIGRATION_SHA256" == "$PHASE1_EXPECTED_MIGRATION_SHA256" ]] || fail "Migration file checksum does not match owner-approved checksum."
 jq -e '

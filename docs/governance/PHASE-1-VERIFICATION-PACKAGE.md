@@ -32,7 +32,7 @@ Read-only by default. Only after owner approval set PHASE1_ALLOW_R2_ROUNDTRIP=YE
 
 ## D1
 
-Supply a reviewed non-production Wrangler config and exact target register JSON, e.g. [{"name":"approved-staging-db","id":"immutable-d1-id"}]. Config must declare lingo-liquidator-runtime-staging.
+Supply a reviewed non-production Wrangler config and exact target register JSON, e.g. [{"name":"approved-staging-db","id":"immutable-d1-id","environment":"staging"}]. Config must declare lingo-liquidator-runtime-staging.
 
 ```bash
 export WRANGLER_CONFIG='<reviewed-nonproduction-config>'
@@ -55,6 +55,7 @@ Requires an already provisioned staging worker identity, exact commit SHA, revie
 
 ```bash
 export LINGOFORGE_WORKER_ID='<admitted-worker-id>'
+export LINGOFORGE_EXPECTED_WORKER_NAME='lingo-liquidator-runtime-staging'
 export LINGOFORGE_COMMIT_SHA='<40-character-source-sha>'
 export LINGOFORGE_ENV=staging
 export LINGOFORGE_WORKER_CONFIG='<reviewed-worker-wrangler.toml>'
