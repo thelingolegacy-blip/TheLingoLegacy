@@ -74,75 +74,62 @@ export function evaluateGuess(answerValue, guessValue) {
  * It cannot independently prove feedback correctness without the answer;
  * callers must supply rows produced by evaluateGuess().
  */
-function validateScoringRows(rows, solved) {
-  if (typeof solved !== "boolean") {
-    throw new TypeError("The solved flag must be a boolean.");
+function assertPlainDataRecord(row, rowIndex) {
+  if (row === null || typeof row !== "object" || Array.isArray(row)) throw new TypeError("Scoring row " + rowIndex + " must be a plain object.");
+  const prototype = Object.getPrototypeOf(row);
+  if (prototype !== Object.prototype && prototype !== null) throw new TypeError("Scoring row " + rowIndex + " must have a plain-record prototype.");
+  const keys = Reflect.ownKeys(row);
+  if (keys.length !== 2 || !keys.includes("word") || !keys.includes("feedback")) throw new TypeError("Scoring row " + rowIndex + " must contain exactly word and feedback.");
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(row, key);
+    if (!descriptor || !("value" in descriptor) || descriptor.enumerable !== true) throw new TypeError("Scoring row " + rowIndex + " must contain enumerable data properties only.");
   }
-  if (!Array.isArray(rows) || rows.length < 1 || rows.length > MAX_ATTEMPTS) {
-    throw new TypeError(`Scoring rows must contain between 1 and ${MAX_ATTEMPTS} entries.`);
-  }
-
-  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
-    if (!Object.hasOwn(rows, rowIndex)) {
-      throw new TypeError("Scoring rows must be a dense array.");
-    }
-
-    const row = rows[rowIndex];
-    if (
-      row === null ||
-      typeof row !== "object" ||
-      Array.isArray(row) ||
-      ![Object.prototype, null].includes(Object.getPrototypeOf(row))
-    ) {
-      throw new TypeError(`Scoring row ${rowIndex} must be a plain object.`);
-    }
-
-    const rowKeys = Reflect.ownKeys(row);
-    if (
-      rowKeys.length !== 2 ||
-      !rowKeys.includes("word") ||
-      !rowKeys.includes("feedback")
-    ) {
-      throw new TypeError(`Scoring row ${rowIndex} must contain exactly word and feedback.`);
-    }
-
-    if (typeof row.word !== "string" || !/^[A-Z]{5}$/.test(row.word)) {
-      throw new TypeError(`Scoring row ${rowIndex} word must be five uppercase letters.`);
-    }
-
-    const feedback = row.feedback;
-    if (!Array.isArray(feedback) || feedback.length !== WORD_LENGTH) {
-      throw new TypeError(`Scoring row ${rowIndex} feedback must contain exactly five statuses.`);
-    }
-    if (Reflect.ownKeys(feedback).length !== WORD_LENGTH + 1) {
-      throw new TypeError(`Scoring row ${rowIndex} feedback must be a dense array without extra properties.`);
-    }
-
-    for (let position = 0; position < WORD_LENGTH; position += 1) {
-      if (!Object.hasOwn(feedback, position) || !FEEDBACK_STATUSES.has(feedback[position])) {
-        throw new TypeError(`Scoring row ${rowIndex} contains an invalid feedback status.`);
-      }
-    }
-  }
-
-  const finalRowSolved = rows[rows.length - 1].feedback.every(
-    (status) => status === "correct"
-  );
-  if (finalRowSolved !== solved) {
-    throw new TypeError("The solved flag must match the final scoring row.");
-  }
+  return { word: Object.getOwnPropertyDescriptor(row, "word").value, feedback: Object.getOwnPropertyDescriptor(row, "feedback").value };
 }
 
+function validateFeedbackArray(feedback, rowIndex) {
+  if (!Array.isArray(feedback) || feedback.length !== WORD_LENGTH) throw new TypeError("Scoring row " + rowIndex + " feedback must contain exactly five statuses.");
+  const keys = Reflect.ownKeys(feedback);
+  if (keys.length !== WORD_LENGTH + 1 || !keys.includes("length")) throw new TypeError("Scoring row " + rowIndex + " feedback must be a dense array without extra properties.");
+  const values = [];
+  for (let position = 0; position < WORD_LENGTH; position += 1) {
+    const descriptor = Object.getOwnPropertyDescriptor(feedback, String(position));
+    if (!descriptor || !("value" in descriptor) || descriptor.enumerable !== true) throw new TypeError("Scoring row " + rowIndex + " feedback must contain data elements only.");
+    if (!FEEDBACK_STATUSES.has(descriptor.value)) throw new TypeError("Scoring row " + rowIndex + " contains an invalid feedback status.");
+    values.push(descriptor.value);
+  }
+  return values;
+}
+
+function validateScoringRows(rows, solved) {
+  if (typeof solved !== "boolean") throw new TypeError("The solved flag must be a boolean.");
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > MAX_ATTEMPTS) throw new TypeError("Scoring rows must contain between 1 and " + MAX_ATTEMPTS + " entries.");
+  const validated = [];
+  for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+    const rowDescriptor = Object.getOwnPropertyDescriptor(rows, String(rowIndex));
+    if (!rowDescriptor || !("value" in rowDescriptor) || rowDescriptor.enumerable !== true) throw new TypeError("Scoring rows must be a dense data array.");
+    const row = assertPlainDataRecord(rowDescriptor.value, rowIndex);
+    if (typeof row.word !== "string" || !/^[A-Z]{5}$/.test(row.word)) throw new TypeError("Scoring row " + rowIndex + " word must be five uppercase letters.");
+    validated.push({ word: row.word, feedback: validateFeedbackArray(row.feedback, rowIndex) });
+  }
+  const rowKeys = Reflect.ownKeys(rows);
+  if (rowKeys.length !== rows.length + 1 || !rowKeys.includes("length")) throw new TypeError("Scoring rows must not contain extra properties.");
+  const finalRowSolved = validated[validated.length - 1].feedback.every((status) => status === "correct");
+  if (finalRowSolved !== solved) throw new TypeError("The solved flag must match the final scoring row.");
+  return validated;
+}
 export function scoreRound(rows, solved) {
-  validateScoringRows(rows, solved);
+  const validatedRows = validateScoringRows(rows, solved);
   if (!solved) return 0;
 
-  const used = rows.length;
-  const exact = rows.reduce(
+  const used = validatedRows.length;
+  const exact = validatedRows.reduce(
     (sum, row) => sum + row.feedback.filter((status) => status === "correct").length,
     0
   );
-  return 100 + Math.max(0, MAX_ATTEMPTS - used) * 20 + exact * 5;
+  const score = 100 + Math.max(0, MAX_ATTEMPTS - used) * 20 + exact * 5;
+  if (!Number.isSafeInteger(score) || score < 0) throw new RangeError("Calculated score is outside the safe integer range.");
+  return score;
 }
 
 export function chooseDemoWord(random = Math.random, words = DEMO_WORDS) {
