@@ -17,7 +17,7 @@ PASS: exact check ran and passed. FAIL: check ran and failed. BLOCKED: required 
 
 ## R2
 
-Provide a separately reviewed JSON attestation with account_id, bucket, environment, wildcard:false, permissions, reviewed_by and reviewed_at. This attestation is not token introspection; successful Wrangler login does not prove token resource scope. Never include secrets.
+Provide a separately reviewed JSON attestation with account_id, bucket, resource_scope (exact bucket name), bucket_scoped:true, non_production_only:true, environment, wildcard:false, permissions, reviewed_by and reviewed_at. This is a human-reviewed scope record, not token introspection; successful Wrangler login does not prove token resource scope. Never include secrets.
 
 ```bash
 export PHASE1_ENV=staging
