@@ -91,7 +91,7 @@ export function generateEvidenceBundle({
 }) {
   const rootReal = validateRoot(root);
   validateCandidate(candidateId, commitSha);
-  if (typeof repository !== "string" || repository.trim().length < 3) fail("repository identity is required");
+  if (typeof repository !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository)) fail("repository must be an exact owner/name identifier");
   if (!Array.isArray(files) || files.length === 0) fail("At least one artifact path is required");
   if (Number.isNaN(Date.parse(now))) fail("now must be a valid timestamp");
 
@@ -136,6 +136,9 @@ export function verifyEvidenceBundle({ root, manifestPath }) {
   const errors = [];
 
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) fail("Evidence manifest must be a JSON object");
+  const allowedManifestKeys = new Set(["schema_version", "evidence_id", "candidate_id", "repository", "commit_sha", "generated_at", "status", "signature", "artifacts"]);
+  for (const key of Object.keys(manifest)) if (!allowedManifestKeys.has(key)) errors.push("Unexpected manifest property: " + key);
+  for (const key of allowedManifestKeys) if (!(key in manifest)) errors.push("Missing manifest property: " + key);
   if (manifest.schema_version !== "1.0.0") errors.push("Unsupported schema_version");
   if (typeof manifest.evidence_id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(manifest.evidence_id)) errors.push("Invalid evidence_id");
   if (typeof manifest.generated_at !== "string" || Number.isNaN(Date.parse(manifest.generated_at))) errors.push("Invalid generated_at");
@@ -151,6 +154,10 @@ export function verifyEvidenceBundle({ root, manifestPath }) {
   const results = [];
   for (const artifact of Array.isArray(manifest.artifacts) ? manifest.artifacts : []) {
     try {
+      if (!artifact || typeof artifact !== "object" || Array.isArray(artifact)) fail("Artifact record must be an object");
+      const allowedArtifactKeys = new Set(["path", "size_bytes", "sha256"]);
+      for (const key of Object.keys(artifact)) if (!allowedArtifactKeys.has(key)) errors.push("Unexpected artifact property: " + key);
+      for (const key of allowedArtifactKeys) if (!(key in artifact)) errors.push("Missing artifact property: " + key);
       const relative = safeRelativePath(artifact?.path);
       if (relative === manifestRelative) {
         errors.push("Evidence manifest cannot reference itself");
