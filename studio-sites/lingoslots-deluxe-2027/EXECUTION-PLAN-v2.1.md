@@ -378,3 +378,11 @@ The eight Forge execution departments must each produce their own evidence bundl
 7. Preserve canonical G02 policy and require independent reviewer and explicit human gate authorization.
 
 No runtime command, test, fuzz run, SQLite recovery, browser acceptance, backend integration, legal review, gate transition or release is claimed by this update.
+
+
+### Shared malformed-input vectors added
+
+- Added `contracts/scoring-malformed-vectors-v2.2.json` with concrete JSON-representable invalid inputs.
+- Updated Node and Dart tests to consume the same corpus and require rejection for each case.
+- Kept JavaScript-only property-descriptor, symbol, prototype and sparse-array cases in Node-specific tests.
+- The corpus and test wiring are IMPLEMENTED in source; execution and cross-runtime parity remain NOT VERIFIED until admitted LINGOforge runs produce correlated evidence.
