@@ -89,3 +89,17 @@ Run `npm --prefix packages/forge-cli test` and syntax checks for the CLI and bot
 - Canceled work: remains canceled.
 
 No gate is cleared by this status document.
+
+
+## Worker test, CI and release/recovery proposal review — 2026-12-16
+
+A source-level review was committed at `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-WORKER-CI-RELEASE-RECOVERY-REVIEW.md`. It covers the proposed Vitest/Miniflare suite, GitHub Actions workflow, promotion script and rollback script.
+
+Disposition:
+- Vitest + Miniflare remains a candidate harness, not an accepted or executed test suite. The current test draft expects anonymous operator queue access and trusts caller-supplied X-Tenant-ID; both are security defects. Health, concurrency, submission, payment-lock and R2 tests need negative and failure-injection coverage.
+- GitHub Actions is not the trusted execution foundation. Any future GitHub-hosted workflow may provide explicitly untrusted source diagnostics only; it cannot satisfy G02/G03.
+- The supplied promotion script is blocked. HUMAN_AUTHORIZE=true is not authenticated human approval; the script can attempt G05 unlock, directly deploy traffic, and unconditionally claim all five gates verified.
+- The supplied rollback script is blocked. It suppresses lock-setting errors, can roll back to code that weakens the lock, combines Worker rollback with D1 restoration, and interpolates untrusted values into SQL and JSON.
+- No proposed workflow, test, Wrangler command, deployment, rollback, secret update, D1 operation or payment-control mutation was executed.
+
+Required next work remains application security and tenant isolation, corrected negative/concurrency test contracts, request-only release/recovery plans, and LINGOforge-controlled executor interfaces. G01 remains BASELINE REVIEW REQUIRED; G02 remains HOLD; G03/G04/G05 remain LOCKED; production remains BLOCKED. Canceled work remains canceled.
