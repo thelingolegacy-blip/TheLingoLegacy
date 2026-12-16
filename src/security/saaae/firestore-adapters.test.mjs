@@ -40,7 +40,7 @@ function fakeFirestore(seed = {}) {
 }
 
 const FieldValue = { serverTimestamp: () => "SERVER_TIMESTAMP" };
-const scope = { principalId: "user-1", tenantId: "tenant-1", operation: "oasis.purchase", resourceId: "item-1" };
+const scope = { principalId: "user-1", tenantId: "tenant-1", productDomain: "lingoarcade", environment: "staging", operation: "oasis.purchase", resourceId: "item-1" };
 
 test("Firestore audit adapter atomically advances one hash-chain head", async () => {
   const { db, records } = fakeFirestore();
@@ -124,4 +124,31 @@ test("Firestore idempotency adapter rejects changed payload and replays complete
   const replay = await idempotencyStore.claimAtomically(claim);
   assert.equal(replay.status, "replay");
   assert.deepEqual(replay.outcome, { ok: true, balance: 80 });
+});
+
+test("Firestore idempotency adapter requires product and environment isolation fields", async () => {
+  const { db } = fakeFirestore();
+  const { idempotencyStore } = createFirestoreSaaaeAdapters({ db, FieldValue });
+  const baseClaim = {
+    scope, idempotencyKey: "scope-isolation-key-01", payloadDigest: "f".repeat(64),
+    requestedAt: "2026-11-21T00:00:00.000Z"
+  };
+  const first = await idempotencyStore.claimAtomically(baseClaim);
+  assert.equal(first.status, "claimed");
+  await assert.rejects(() => idempotencyStore.claimAtomically({
+    ...baseClaim,
+    scope: { ...scope, productDomain: undefined }
+  }), /SAAAE_IDEMPOTENCY_CLAIM_INVALID/);
+  const otherDomain = await idempotencyStore.claimAtomically({
+    ...baseClaim,
+    scope: { ...scope, productDomain: "lingoslots" }
+  });
+  assert.equal(otherDomain.status, "claimed");
+  assert.notEqual(otherDomain.claimId, first.claimId);
+  const otherEnvironment = await idempotencyStore.claimAtomically({
+    ...baseClaim,
+    scope: { ...scope, environment: "production" }
+  });
+  assert.equal(otherEnvironment.status, "claimed");
+  assert.notEqual(otherEnvironment.claimId, first.claimId);
 });
