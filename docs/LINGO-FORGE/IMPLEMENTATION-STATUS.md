@@ -28,28 +28,46 @@ A reviewable design baseline has been added:
 
 The reference architecture and Forge README now identify LINGOforge as the trusted execution/build/release authority. GitHub remains source control and may provide workflow/PR metadata; GitHub-hosted runners are not trusted G02/G03 execution evidence. AppDeploy remains excluded.
 
-This is a documentation/specification change only. It does not implement the Client Spine scripts, create a separate Client Spine repository, provision a worker, execute a build, verify a provider resource, or change canonical gate state.
+The specification is the design authority for this candidate. A limited source implementation has since been added to the existing Forge CLI package, as recorded below. It does not create a separate Client Spine repository, provision a worker, execute a trusted build, verify a provider resource, or change canonical gate state.
 
-## v2.1 source implementation progress — 2026-12-15\n\nThe first implementation slice has been added to the existing canonical Forge CLI package (not a new repository or control plane):\n\n- `packages/forge-cli/lib/client-spine-evidence.mjs`: unsigned manifest generation and separate read-only verification.\n- `packages/forge-cli/lib/client-spine-pipeline.mjs`: structured, read-only precheck with explicit blocked stages and no provider calls or report-file mutation.\n- `packages/forge-cli/schemas/client-spine-evidence.schema.json`: explicit v1.0.0 manifest schema.\n- `packages/forge-cli/test/client-spine-evidence.test.mjs`: positive and negative tests for byte integrity, tampering, traversal, absolute paths, duplicates, symlinked inputs/outputs, overwrite prevention and malformed identity.\n- `packages/forge-cli/test/client-spine-pipeline.test.mjs`: read-only behavior and fail-closed structured pipeline tests.\n- `packages/forge-cli/bin/forge.mjs`: `evidence-generate`, `evidence-verify`, and `pipeline-verify` commands.\n- `packages/forge-cli/package.json`: package-local command entry points added without replacing existing metadata.\n- `packages/forge-cli/CLIENT-SPINE-EVIDENCE.md`: operator instructions and trust limitations.\n\n**Execution status:** source files are committed on the PR branch. Tests have not been executed in an admitted LINGOforge worker in this session. No test pass, trusted provenance, gate acceptance or runtime readiness is claimed. The evidence verifier reports `PASS_INTEGRITY_ONLY` for local checksum integrity and explicitly reports signature/provenance as unverified. The pipeline precheck emits structured JSON and intentionally remains BLOCKED until trusted execution, semantic manifest validation, independent acceptance and release authorization are integrated.\n\n## Implementation work still required
+## v2.1 source implementation progress — 2026-12-16
 
-1. Establish source custody and repository ownership for the supplied standalone Client Spine scaffolder; it was not found at the supplied root script paths in the canonical Core repository.
-2. Implement immutable unsigned evidence generation and separate read-only independent verification.
-3. Extend governance validation to validate canonical manifest/schema/department/environment policy without rewriting it or inferring gate clearance.
-4. Implement structured, stage-by-stage non-mutating pipeline results.
-5. Implement LINGOforge worker admission, pinned runtime, build/test execution, artifact storage and provenance.
-6. Implement build-only Worker and Flutter targets without deployment side effects.
-7. Implement a release-request contract and LINGOforge-controlled executor with exact artifact/environment/approval binding.
-8. Implement remote emergency-lock engagement and independent readback; do not use local Wrangler or manifest edits as proof.
-9. Implement scoped Worker rollback separately from D1 recovery.
-10. Implement D1 recovery with separate approval, target validation, backup assessment, rehearsal and post-restore integrity checks.
-11. Remediate Worker authentication, tenant isolation, CORS, PII exposure, input validation, idempotency and audit continuity.
-12. Remediate Flutter compile defects, client-side secret assumptions, operator authorization, API configuration and accessibility.
-13. Add failure-injection tests and verify absence of forbidden side effects.
-14. Obtain independent security and QA acceptance for the exact candidate.
+A limited implementation slice has been added to the existing canonical Forge CLI package on the PR #851 review branch. It is source-level implementation, not a trusted runtime or accepted control plane.
+
+Implemented source:
+- `packages/forge-cli/lib/client-spine-evidence.mjs`: unsigned SHA-256 evidence generation and separate read-only verification; strict identity/path checks; NUL-byte rejection; exclusive evidence output creation; malformed repository identity rejection.
+- `packages/forge-cli/lib/client-spine-pipeline.mjs`: structured read-only precheck with explicit blocked stages and no provider calls or report-file mutation.
+- `packages/forge-cli/schemas/client-spine-evidence.schema.json` and `packages/forge-cli/schemas/client-spine-pipeline-report.schema.json`: versioned schema contracts.
+- `packages/forge-cli/test/client-spine-evidence.test.mjs`: 11 evidence-integrity and negative tests authored.
+- `packages/forge-cli/test/client-spine-evidence-hardening.test.mjs`: 5 path/identity/schema-shape edge-case tests authored.
+- `packages/forge-cli/test/client-spine-pipeline.test.mjs`: 2 read-only and fail-closed pipeline tests authored.
+- `packages/forge-cli/bin/forge.mjs`: `evidence-generate`, `evidence-verify`, and `pipeline-verify` command entry points.
+- `packages/forge-cli/package.json`: package-local test and command scripts.
+- `packages/forge-cli/CLIENT-SPINE-EVIDENCE.md`: operator instructions and explicit trust limitations.
+
+**Test status:** 18 tests are authored; none is recorded as passed in an admitted LINGOforge worker. The latest six GitHub Actions jobs failed before runner allocation: each completed in approximately two seconds, with `runner_id=0`, an empty runner name, and no job steps. These are runner-startup failures, not test assertion results. GitHub-hosted runners are not accepted as LINGOforge trust evidence.
+
+**Trust status:** the evidence verifier can report `PASS_INTEGRITY_ONLY` for local checksum integrity. It does not validate protected signatures or provenance. The pipeline precheck is deliberately fail-closed and returns `BLOCKED` pending trusted worker execution, semantic canonical-manifest validation, protected provenance/signing, independent acceptance, and release authorization. The report schema is present but is not yet enforced by a full JSON Schema implementation.
+
+## Implementation work still required
+
+1. Resolve source custody and ownership for the standalone Client Spine scaffolder; it was not found at the supplied root script paths in the canonical Core repository.
+2. Implement semantic validation of the canonical YAML manifest and linked policy/schema without rewriting the manifest.
+3. Integrate the Client Spine into an admitted LINGOforge worker runtime with pinned images, isolated execution, worker admission, lifecycle controls and inspectable logs.
+4. Add immutable artifact storage, protected signing, authenticated provenance and independent verification bound to the exact source SHA and environment.
+5. Implement build-only Worker, web, Flutter iOS/Android and device targets with reproducible toolchains.
+6. Implement the release-request contract and LINGOforge-controlled executor with exact artifact, environment and human-approval binding.
+7. Implement remote emergency-lock engagement and independent readback; local manifest edits or direct Wrangler calls are not proof.
+8. Implement scoped Worker rollback separately from D1 recovery.
+9. Implement D1 recovery with separate approval, target validation, backup assessment, rehearsal and post-restore integrity checks.
+10. Complete Worker authentication, tenant isolation, CORS, PII minimization, input validation, idempotency and audit-continuity remediation.
+11. Complete Flutter compile, API configuration, authorization, client-side secret-boundary and accessibility remediation.
+12. Execute the documented 34 failure-injection scenarios and all department acceptance suites in admitted LINGOforge workers.
+13. Populate evidence for all applicable departments and obtain independent security, architecture and QA acceptance for the exact candidate.
 
 ## Validation planned
 
-Run `node --check packages/forge-cli/bin/forge.mjs` and `node --test packages/forge-cli/test/forge.test.mjs` only in an admitted LINGOforge execution environment. YAML/OPA semantic validation and full multi-stack department pipelines remain follow-up implementation tasks. Do not substitute local or GitHub-hosted execution for G02/G03 evidence.
+Run `npm --prefix packages/forge-cli test` and syntax checks for the CLI and both Client Spine modules only in an admitted LINGOforge execution environment. The latest GitHub Actions attempts failed before runner allocation and therefore did not execute tests. A local run may be used for diagnosis only; it cannot satisfy G02/G03 evidence. YAML/OPA semantic validation and full multi-stack department pipelines remain open implementation tasks.
 
 ## Gate and release disposition
 
