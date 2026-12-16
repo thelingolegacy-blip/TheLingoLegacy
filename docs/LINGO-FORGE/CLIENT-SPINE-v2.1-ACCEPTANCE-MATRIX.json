@@ -543,9 +543,10 @@
       "packages/forge-cli/test/client-spine-pipeline.test.mjs",
       "packages/forge-cli/bin/forge.mjs pipeline-verify",
       "packages/forge-cli/schemas/client-spine-pipeline-report.schema.json",
-      "packages/forge-cli/test/client-spine-evidence-hardening.test.mjs"
+      "packages/forge-cli/test/client-spine-evidence-hardening.test.mjs",
+      "packages/forge-cli/test/client-spine-cli-hardening.test.mjs"
     ],
-    "tests_authored": 18,
+    "tests_authored": 21,
     "tests_executed_in_admitted_lingoforge_worker": false,
     "trusted_execution_provenance": false,
     "independent_acceptance": false,
@@ -571,7 +572,34 @@
       "runner_name": "",
       "job_steps": [],
       "tests_executed": false,
-      "trust_note": "GitHub-hosted jobs did not execute tests and are not accepted as LINGOforge trust evidence."
+      "trust_note": "GitHub-hosted jobs did not execute tests and are not accepted as LINGOforge trust evidence.",
+      "observed_at": "2026-12-16",
+      "pr_number": 851,
+      "pr_state": "CLOSED_MERGED",
+      "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+      "pr_head_checks": {
+        "total": 7,
+        "failed": 6,
+        "in_progress": 1
+      },
+      "merge_commit_checks": {
+        "total": 3,
+        "failed": 3
+      },
+      "test_cases_authored": 21,
+      "test_suites": 4,
+      "admitted_worker_test_execution": false,
+      "note": "GitHub Actions startup failures with runner_id=0 and no steps are not test results. These observations are a dated snapshot and require refresh before acceptance."
     }
+  },
+  "post_merge_reconciliation": {
+    "historical_pr": 851,
+    "state": "CLOSED_MERGED",
+    "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+    "remediation_branch": "lingoforge/post-merge-client-spine-remediation",
+    "review_vehicle": "Draft follow-on PR; preserve historical PR #851",
+    "independent_review": "NOT_OBSERVED_IN_INSPECTION_SNAPSHOT",
+    "gate_clearance": false,
+    "production_authorized": false
   }
 }
