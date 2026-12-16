@@ -391,3 +391,10 @@ No runtime command, test, fuzz run, SQLite recovery, browser acceptance, backend
 ### Additional Node structural hardening
 
 Node scoring-row and feedback arrays now require the ordinary current-realm `Array.prototype`; regression coverage rejects replaced prototypes. This is IMPLEMENTED in source and NOT EXECUTED. Inputs are expected to be JSON-decoded data; arbitrary Proxy objects are outside the supported scoring contract.
+
+
+## Candidate v2.2 continuation — scoring-row fuzz source addition
+
+**Source change:** Added `fuzz/qualify-scoring-rows.mjs`, a deterministic 100,000-case JSON-boundary harness for the Node `scoreRound` implementation. It generates valid and malformed JSON-representable requests, checks valid scores against an independent formula oracle, requires malformed requests to reject, and emits reproducibility digests and runtime identity.
+
+**Status:** IMPLEMENTED / NOT EXECUTED. This is single-runtime Node product evidence only. Node/Dart cross-runtime fuzz parity, admitted LINGOforge execution, independent review and all canonical gate transitions remain unverified or locked.
