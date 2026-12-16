@@ -11,7 +11,7 @@ function fail(message) {
 }
 
 function safeRelativePath(value, label = "artifact path") {
-  if (typeof value !== "string" || value.length === 0 || value.includes("\\0")) {
+  if (typeof value !== "string" || value.length === 0 || value.includes("\0")) {
     fail(`Invalid ${label}`);
   }
   if (path.isAbsolute(value) || /^[a-zA-Z]:[\\/]/.test(value)) {
@@ -146,7 +146,7 @@ export function verifyEvidenceBundle({ root, manifestPath }) {
   if (manifest.signature !== null) errors.push("This verifier does not validate signatures; use a separate protected signature verifier");
   if (!CANDIDATE.test(manifest.candidate_id || "")) errors.push("Invalid candidate_id");
   if (!COMMIT.test(manifest.commit_sha || "")) errors.push("Invalid commit_sha");
-  if (typeof manifest.repository !== "string" || manifest.repository.trim().length < 3) errors.push("Missing repository identity");
+  if (typeof manifest.repository !== "string" || !/^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$/.test(manifest.repository)) errors.push("Invalid repository identity; expected exact owner/name");
   if (!Array.isArray(manifest.artifacts) || manifest.artifacts.length === 0) errors.push("Manifest must contain at least one artifact");
 
   const manifestRelative = safeRelativePath(manifestPath, "manifest path");
