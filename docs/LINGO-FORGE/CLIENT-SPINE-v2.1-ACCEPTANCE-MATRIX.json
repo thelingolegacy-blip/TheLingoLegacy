@@ -258,10 +258,10 @@
     },
     {
       "id": "verify:pipeline",
-      "file": "scripts/verify-forge-pipeline.sh",
+      "file": "packages/forge-cli/bin/forge.mjs pipeline-verify",
       "mutates": "none",
       "trusted": false,
-      "implementation_status": "PLANNED"
+      "implementation_status": "READ_ONLY_PRECHECK_IMPLEMENTED_ALWAYS_BLOCKED_PENDING_TRUSTED_CONTROLS"
     },
     {
       "id": "build:spine",
@@ -538,16 +538,19 @@
       "packages/forge-cli/test/client-spine-evidence.test.mjs",
       "packages/forge-cli/bin/forge.mjs evidence-generate",
       "packages/forge-cli/bin/forge.mjs evidence-verify",
-      "packages/forge-cli/CLIENT-SPINE-EVIDENCE.md"
+      "packages/forge-cli/CLIENT-SPINE-EVIDENCE.md",
+      "packages/forge-cli/lib/client-spine-pipeline.mjs",
+      "packages/forge-cli/test/client-spine-pipeline.test.mjs",
+      "packages/forge-cli/bin/forge.mjs pipeline-verify"
     ],
-    "tests_authored": 7,
+    "tests_authored": 9,
     "tests_executed_in_admitted_lingoforge_worker": false,
     "trusted_execution_provenance": false,
     "independent_acceptance": false,
     "gate_clearance": false,
     "remaining": [
+      "semantic canonical YAML manifest/schema validation",
       "canonical manifest semantic validation",
-      "structured non-mutating pipeline",
       "LINGOforge worker admission and build executor",
       "release request and authorized deployment executor",
       "remote emergency lock and readback",
