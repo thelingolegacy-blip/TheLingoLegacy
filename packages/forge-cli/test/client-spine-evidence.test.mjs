@@ -129,3 +129,63 @@ test("rejects symlinked output parents before creating directories outside root"
     fs.rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test("rejects malformed digest and incorrect byte size", () => {
+  const root = fixture();
+  try {
+    generateEvidenceBundle({
+      root, files: ["dist/app.bin"], candidateId: "candidate-v2.1",
+      repository: "thelingolegacy-blip/TheLingoLegacy", commitSha: COMMIT
+    });
+    const manifestPath = path.join(root, ".forge/evidence/candidates/evidence-bundle.json");
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    manifest.artifacts[0].sha256 = "not-a-sha256";
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    let report = verifyEvidenceBundle({ root, manifestPath: ".forge/evidence/candidates/evidence-bundle.json" });
+    assert.equal(report.status, "FAIL");
+    assert.ok(report.errors.some(error => error.includes("Invalid SHA-256 digest")));
+    manifest.artifacts[0].sha256 = "0".repeat(64);
+    manifest.artifacts[0].size_bytes = 999;
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    report = verifyEvidenceBundle({ root, manifestPath: ".forge/evidence/candidates/evidence-bundle.json" });
+    assert.ok(report.errors.some(error => error.includes("SHA-256 mismatch")));
+    assert.ok(report.errors.some(error => error.includes("Byte-size mismatch")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("fails when a referenced artifact is missing", () => {
+  const root = fixture();
+  try {
+    generateEvidenceBundle({
+      root, files: ["dist/app.bin"], candidateId: "candidate-v2.1",
+      repository: "thelingolegacy-blip/TheLingoLegacy", commitSha: COMMIT
+    });
+    fs.rmSync(path.join(root, "dist", "app.bin"));
+    const report = verifyEvidenceBundle({ root, manifestPath: ".forge/evidence/candidates/evidence-bundle.json" });
+    assert.equal(report.status, "FAIL");
+    assert.ok(report.errors.some(error => error.includes("ENOENT")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("rejects evidence manifest self-reference", () => {
+  const root = fixture();
+  try {
+    generateEvidenceBundle({
+      root, files: ["dist/app.bin"], candidateId: "candidate-v2.1",
+      repository: "thelingolegacy-blip/TheLingoLegacy", commitSha: COMMIT
+    });
+    const manifestPath = path.join(root, ".forge/evidence/candidates/evidence-bundle.json");
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    manifest.artifacts.push({ path: ".forge/evidence/candidates/evidence-bundle.json", sha256: "0".repeat(64), size_bytes: 1 });
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+    const report = verifyEvidenceBundle({ root, manifestPath: ".forge/evidence/candidates/evidence-bundle.json" });
+    assert.equal(report.status, "FAIL");
+    assert.ok(report.errors.some(error => error.includes("cannot reference itself")));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
