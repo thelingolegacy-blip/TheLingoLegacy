@@ -119,6 +119,8 @@ export function verifyEvidenceBundle({ root, manifestPath }) {
 
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) fail("Evidence manifest must be a JSON object");
   if (manifest.schema_version !== "1.0.0") errors.push("Unsupported schema_version");
+  if (typeof manifest.evidence_id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(manifest.evidence_id)) errors.push("Invalid evidence_id");
+  if (typeof manifest.generated_at !== "string" || Number.isNaN(Date.parse(manifest.generated_at))) errors.push("Invalid generated_at");
   if (manifest.status !== "UNSIGNED_CHECKSUM_MANIFEST") errors.push("Manifest status must explicitly identify unsigned checksum evidence");
   if (manifest.signature !== null) errors.push("This verifier does not validate signatures; use a separate protected signature verifier");
   if (!CANDIDATE.test(manifest.candidate_id || "")) errors.push("Invalid candidate_id");
@@ -126,11 +128,16 @@ export function verifyEvidenceBundle({ root, manifestPath }) {
   if (typeof manifest.repository !== "string" || manifest.repository.trim().length < 3) errors.push("Missing repository identity");
   if (!Array.isArray(manifest.artifacts) || manifest.artifacts.length === 0) errors.push("Manifest must contain at least one artifact");
 
+  const manifestRelative = safeRelativePath(manifestPath, "manifest path");
   const seen = new Set();
   const results = [];
   for (const artifact of Array.isArray(manifest.artifacts) ? manifest.artifacts : []) {
     try {
       const relative = safeRelativePath(artifact?.path);
+      if (relative === manifestRelative) {
+        errors.push("Evidence manifest cannot reference itself");
+        continue;
+      }
       if (seen.has(relative)) {
         errors.push(`Duplicate artifact path: ${relative}`);
         continue;
