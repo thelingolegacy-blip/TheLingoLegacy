@@ -589,7 +589,63 @@
       "test_cases_authored": 21,
       "test_suites": 4,
       "admitted_worker_test_execution": false,
-      "note": "GitHub Actions startup failures with runner_id=0 and no steps are not test results. These observations are a dated snapshot and require refresh before acceptance."
+      "note": "GitHub Actions startup failures with runner_id=0 and no steps are not test results. These observations are a dated snapshot and require refresh before acceptance.",
+      "remediation_pr_854": {
+        "head_sha": "b6f59624ddfc9624935765f4ff5c13500b8a6b44",
+        "observed_at": "2026-12-16",
+        "workflow_runs": [
+          {
+            "name": "Crimson Smoke UI — static validation",
+            "run_id": 49744518336,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "validate",
+                "job_id": 153240816287,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Legacy CI Validation",
+            "run_id": 49744518349,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Python recovery gate unit tests",
+                "job_id": 153240816775,
+                "steps": []
+              },
+              {
+                "name": "Node.js engine and SAAAE tests",
+                "job_id": 153240817077,
+                "steps": []
+              },
+              {
+                "name": "CI workflow safety checks",
+                "job_id": 153240817129,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Forge - Bootstrap Baseline (Non-G02)",
+            "run_id": 49744518328,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Repository and Toolchain Baseline (Not G02)",
+                "job_id": 153240816950,
+                "steps": []
+              }
+            ]
+          }
+        ],
+        "interpretation": "All five inspected jobs reported empty step lists. These are workflow/job failures with no reported executed steps, not test assertion results or trusted LINGOforge evidence.",
+        "tests_executed": false,
+        "trusted_execution": false,
+        "gate_clearance": false
+      }
     }
   },
   "post_merge_reconciliation": {
