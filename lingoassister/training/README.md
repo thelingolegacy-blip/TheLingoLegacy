@@ -31,7 +31,7 @@ A learner qualifies only when:
 6. The trainer is qualified for the skill and for training, or a specific human-authorized bootstrap is recorded for trainer meta-skills.
 7. The reviewer is independent from learner and trainer.
 
-Qualification is not certification. Certification requires a separate authorized certifier with the skill-certifier capability, and the certifier must not be the learner, trainer or assessor.
+Qualification is not certification. LINGO WARP may make delegated skill-level admission decisions only after objective tests and independent review. Certification requires a separate authorized certifier with the skill-certifier capability, and the certifier must not be the learner, trainer or assessor.
 
 ## Trainer qualification
 
