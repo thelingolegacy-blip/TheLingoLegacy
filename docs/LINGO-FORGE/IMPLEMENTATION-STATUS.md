@@ -49,6 +49,13 @@ Implemented source:
 
 **Trust status:** the evidence verifier can report `PASS_INTEGRITY_ONLY` for local checksum integrity. It does not validate protected signatures or provenance. The pipeline precheck is deliberately fail-closed and returns `BLOCKED` pending trusted worker execution, semantic canonical-manifest validation, protected provenance/signing, independent acceptance, and release authorization. The report schema is present but is not yet enforced by a full JSON Schema implementation.
 
+### CLI verification hardening increment — 2026-12-16
+
+A further source-only hardening increment was committed to the same PR #851 branch:
+- `packages/forge-cli/bin/forge.mjs` now rejects artifact roots outside the canonical repository, rejects symlinked verification paths, validates referenced artifact paths before reading, and creates uniquely named verification reports with exclusive (`wx`) creation rather than overwriting a prior report.
+- `packages/forge-cli/test/client-spine-cli-hardening.test.mjs` adds three regression tests for repository-boundary rejection, symlink rejection, and immutable report creation.
+- The package now has 21 authored tests across the evidence, pipeline and CLI-hardening suites. They remain **UNVERIFIED** until executed in an admitted LINGOforge worker. No local or GitHub-hosted execution is being substituted for trusted Forge execution.
+
 ## Implementation work still required
 
 1. Resolve source custody and ownership for the standalone Client Spine scaffolder; it was not found at the supplied root script paths in the canonical Core repository.
