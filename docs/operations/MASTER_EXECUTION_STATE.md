@@ -50,3 +50,8 @@ PRESERVE → REPAIR → VERIFY → ACCEPT → AUTHORIZE → RELEASE.
 
 ## Completion rule
 No task is COMPLETE without compile/build evidence where applicable, passing tests, linked evidence, decision-log entry, queued successor, and required independent review. No release without explicit scope-specific human authorization.
+
+## Additional source and payment preflight
+- Lane 2 source inspection: LINGO ID JSON schema and SAAAE authorization modules/tests are present in Core source. Authorization implementation requires server-resolved trusted context, matches authenticated UID, and fails closed when audit persistence is unavailable. Firebase ID-token verifier checks RS256, audience, issuer, expiry and signing key. These are source observations only; tests were not executed.
+- Lane 3 Stripe connector inventory exposes one account in live mode only; no test-mode account is available in this session. No Stripe API operation was called and live-mode access was not used.
+- `.github/workflows/runner-dispatch-diagnostic.yml` contains a self-hosted G02 job guarded by `if: false`; this is an intentional protected-hold control and must not be enabled as a workaround.

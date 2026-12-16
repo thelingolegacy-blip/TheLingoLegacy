@@ -35,3 +35,9 @@
 
 ## Safety boundary
 No production resource, route, DNS, Worker, database, secret, payment setting, billing setting, migration, or release was changed. No credentials or secret values were read or written. G02 remains FAIL / UNVERIFIED; production remains PROTECTED HOLD.
+
+## Additional read-only source review
+- Lane 2: inspected `vsm/identity/lingo-id.schema.json`, `src/security/saaae/policy.mjs`, `src/security/saaae/policy.test.mjs`, `src/security/saaae/authorization.mjs`, `src/security/saaae/authorization.test.mjs`, `src/auth/firebase-id-token.mjs`, and its test file.
+- Source-level controls observed: server-side trusted context, authenticated identity binding, deny/indeterminate outcomes, mandatory durable audit for allow, Firebase RS256/audience/issuer/expiry checks. Tests are present but not run; no runtime acceptance claim.
+- Lane 3: Stripe account inventory returned a single live-mode account only. No test-mode account was available; no Stripe API calls were made.
+- G02 self-hosted diagnostic workflow is intentionally disabled by `if: false`; do not enable it to manufacture a run.

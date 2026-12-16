@@ -24,3 +24,7 @@
 - Supabase project status conflicts with unavailable/hibernated check responses; reconcile before relying on it.
 - No Stripe secret was read, printed, or validated.
 - No LINGOforge worker admission or task execution is evidenced.
+
+| EVD-013 | Core identity source review | LINGO ID schema, SAAAE policy/authorization implementation and tests, Firebase ID-token verifier and tests inspected | Source contracts observed; tests not run; no runtime acceptance |
+| EVD-014 | G02 diagnostic workflow | `.github/workflows/runner-dispatch-diagnostic.yml` uses self-hosted labels and `if: false` | Intentional disabled control; must not be re-enabled as workaround |
+| EVD-015 | Stripe connected account inventory | One connected account returned with `livemode=true`; no TEST-mode account exposed | Lane 3 blocked; no Stripe API call made |

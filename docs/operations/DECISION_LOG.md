@@ -21,3 +21,14 @@
 - Decision: G02 remains FAIL / UNVERIFIED; production remains PROTECTED HOLD.
 - Rationale: no admitted LINGOforge worker, no trusted run receipts, no complete independent acceptance package.
 - Status: mandatory; no release authorization implied.
+
+
+## DEC-2026-12-16-005 — Keep Lane 2 source review separate from execution acceptance
+- Decision: record the LINGO ID/SAAAE/Firebase source inspection as read-only contract review only; do not claim tests passed.
+- Rationale: no admitted LINGOforge worker is available to execute the existing test suites.
+- Status: source inspection complete; runtime verification blocked.
+
+## DEC-2026-12-16-006 — Do not use live Stripe account for test-mode wiring
+- Decision: do not call Stripe account-specific APIs or use the exposed live-mode account for this task.
+- Evidence: connected account inventory exposed only a live-mode account; no test-mode account was listed.
+- Status: Lane 3 blocked pending authorized test-mode account access.

@@ -17,3 +17,8 @@
 - No lane is marked RUNNING without worker identity, task ID, exact commit, environment, and run receipt.
 - TEST handshakes never count as LIVE evidence.
 - Keep all production changes, payment activation, migrations, and releases gated.
+
+## Source review update
+- **Lane 2:** Core source contract review completed read-only. LINGO ID schema, SAAAE policy/authorization modules, and Firebase token verifier are present. Existing test files were inspected but not executed. Lane 2 runtime/test execution remains BLOCKED until an admitted LINGOforge worker and usable Supabase read path are available.
+- **Lane 3:** BLOCKED. The connected Stripe session lists only a live-mode account; no test-mode account is exposed. Do not call Stripe using live mode. Obtain explicit test-mode account access before integration work.
+- **Lane 1:** confirmed the self-hosted G02 diagnostic workflow is intentionally disabled with `if: false`; do not re-enable it. The six latest Actions runs remain zero-job failures/startup failures; root cause is provider-side/unresolved.

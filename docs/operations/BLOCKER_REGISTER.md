@@ -12,3 +12,6 @@
 | ACC-008 | Lane dispatch cannot be proven | No Forge worker identity/task/run receipt | Parallel plan is not yet active execution | Dispatch only after worker admission; record task IDs and receipts | BLOCKED |
 
 No blocker may be closed by an agent assertion. Attach new evidence and reviewer decision.
+
+| ACC-009 | No Stripe TEST-mode account exposed | Stripe connected-account inventory lists only a live-mode account | Lane 3 cannot validate test-mode wiring | User/account owner connects or selects the intended TEST-mode Stripe account; never substitute live mode | BLOCKED |
+| ACC-010 | Lane 2 test execution unavailable | Source/tests inspected, but no admitted LINGOforge worker; Supabase reads timed out | Identity/auth implementation not runtime-accepted | Admit worker and restore read-only Supabase validation; execute tests on exact commit | BLOCKED |
