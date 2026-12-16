@@ -71,3 +71,7 @@ The deployed SAAAE schema is a real existing staging schema and must be preserve
 ## Gate effect
 
 No gate changes result from this inventory. G02 remains HOLD; G03/G04/G05 remain LOCKED; production remains BLOCKED. This is a read-only reconciliation record, not runtime acceptance or deployment authorization.
+
+## GitHub CI observation
+
+The PR #860 head commit `bb402e45377c0b96163e828b634864d79e1c827c` had one associated GitHub Actions run, `49754649613` (workflow: "LINGO Forge - Bootstrap Baseline (Non-G02)"). It completed with failure. The returned job record had no step details, and the job-log download returned 404 / BlobNotFound. This is a failed source-control CI observation, not an admitted LINGOforge execution and not G02 evidence. No retry was initiated because GitHub-hosted runners are explicitly outside the trusted execution path.
