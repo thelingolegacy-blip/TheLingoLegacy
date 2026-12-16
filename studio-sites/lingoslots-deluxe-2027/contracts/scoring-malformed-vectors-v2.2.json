@@ -1,0 +1,264 @@
+{
+  "contract_id": "lingoslots.scoring-malformed-vectors",
+  "contract_version": "2.2.0",
+  "cases": [
+    {
+      "id": "rows-null",
+      "rows": null,
+      "solved": false
+    },
+    {
+      "id": "rows-object",
+      "rows": {},
+      "solved": false
+    },
+    {
+      "id": "rows-empty",
+      "rows": [],
+      "solved": false
+    },
+    {
+      "id": "rows-over-six",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        },
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "row-null",
+      "rows": [
+        null
+      ],
+      "solved": false
+    },
+    {
+      "id": "row-array",
+      "rows": [
+        [
+          "CRANE",
+          [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        ]
+      ],
+      "solved": false
+    },
+    {
+      "id": "row-missing-word",
+      "rows": [
+        {
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "row-missing-feedback",
+      "rows": [
+        {
+          "word": "CRANE"
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "row-extra-field",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ],
+          "extra": true
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "word-lowercase",
+      "rows": [
+        {
+          "word": "crane",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "word-wrong-length",
+      "rows": [
+        {
+          "word": "CRANES",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "feedback-null",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": null
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "feedback-wrong-length",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "feedback-unknown-status",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "unknown"
+          ]
+        }
+      ],
+      "solved": false
+    },
+    {
+      "id": "solved-not-boolean",
+      "rows": [
+        {
+          "word": "CRANE",
+          "feedback": [
+            "absent",
+            "absent",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      ],
+      "solved": 0
+    },
+    {
+      "id": "solved-final-row-mismatch",
+      "rows": [
+        {
+          "word": "LINGO",
+          "feedback": [
+            "correct",
+            "correct",
+            "correct",
+            "correct",
+            "correct"
+          ]
+        }
+      ],
+      "solved": false
+    }
+  ]
+}
