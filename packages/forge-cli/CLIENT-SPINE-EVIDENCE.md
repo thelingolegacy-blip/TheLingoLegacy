@@ -1,0 +1,54 @@
+# Forge CLI — Client Spine evidence commands
+
+These commands are implemented in the existing canonical Forge CLI package. They do not create a separate control plane.
+
+## Evidence generation
+
+Generate a new, unsigned SHA-256 manifest for an explicit list of repository-relative files:
+
+```sh
+node packages/forge-cli/bin/forge.mjs evidence-generate \
+  --candidate-id client-spine-v2.1-candidate-001 \
+  --repository thelingolegacy-blip/TheLingoLegacy \
+  --commit-sha <full-40-character-commit-sha> \
+  --files packages/forge-cli/bin/forge.mjs,packages/forge-cli/lib/client-spine-evidence.mjs \
+  --output .forge/evidence/candidates/client-spine-v2.1-candidate-001/evidence-bundle.json
+```
+
+The output is created with exclusive file creation. It will not overwrite an existing manifest. Paths must be repository-relative, regular files, unique, and free of symlink components or traversal segments.
+
+## Evidence verification
+
+Verify the exact manifest and referenced files without modifying them:
+
+```sh
+node packages/forge-cli/bin/forge.mjs evidence-verify \
+  --manifest .forge/evidence/candidates/client-spine-v2.1-candidate-001/evidence-bundle.json
+```
+
+A successful result is named `PASS_INTEGRITY_ONLY`. It confirms only that the listed local file sizes and SHA-256 digests match the unsigned manifest. It does not establish:
+- LINGOforge worker admission or trusted execution;
+- source repository/commit authenticity beyond the declared fields;
+- protected signing or signer identity;
+- attestation provenance or artifact storage immutability;
+- independent reviewer acceptance;
+- G01–G05 gate acceptance or release authorization.
+
+The verifier is read-only. A failed verification exits nonzero and reports the mismatch. It never repairs or regenerates evidence.
+
+## Tests
+
+The package test command includes positive and negative evidence tests:
+
+```sh
+npm --prefix packages/forge-cli test
+```
+
+Run this only in the admitted LINGOforge environment when collecting trusted execution evidence. A local run is diagnostic only and cannot satisfy G02/G03.
+
+## Security and scope
+
+- No provider APIs, Wrangler, Cloudflare, Firebase, payment, deployment, rollback or D1 recovery commands are called.
+- No secrets are required or accepted by these commands.
+- No canonical gate state is modified.
+- SHA-256 is an integrity digest, not a digital signature.
