@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   chooseDemoWord,
   evaluateGuess,
@@ -168,4 +169,14 @@ test("rejects extra properties on the rows container", () => {
   const rows = [{ word: "CRANE", feedback: ["absent", "absent", "absent", "absent", "absent"] }];
   rows.metadata = "unexpected";
   assert.throws(() => scoreRound(rows, false), TypeError);
+});
+
+
+test("rejects the shared JSON-representable malformed scoring corpus", () => {
+  const corpus = JSON.parse(readFileSync(new URL("./contracts/scoring-malformed-vectors-v2.2.json", import.meta.url), "utf8"));
+  assert.equal(corpus.contract_version, "2.2.0");
+  assert.ok(Array.isArray(corpus.cases) && corpus.cases.length > 0);
+  for (const vector of corpus.cases) {
+    assert.throws(() => scoreRound(vector.rows, vector.solved), TypeError, vector.id);
+  }
 });
