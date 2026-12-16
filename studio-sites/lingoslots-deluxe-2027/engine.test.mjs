@@ -180,3 +180,14 @@ test("rejects the shared JSON-representable malformed scoring corpus", () => {
     assert.throws(() => scoreRound(vector.rows, vector.solved), TypeError, vector.id);
   }
 });
+
+
+test("rejects scoring arrays with replaced prototypes", () => {
+  const rows = [{ word: "CRANE", feedback: ["absent", "absent", "absent", "absent", "absent"] }];
+  Object.setPrototypeOf(rows, Object.create(Array.prototype));
+  assert.throws(() => scoreRound(rows, false), TypeError);
+
+  const feedback = ["absent", "absent", "absent", "absent", "absent"];
+  Object.setPrototypeOf(feedback, Object.create(Array.prototype));
+  assert.throws(() => scoreRound([{ word: "CRANE", feedback }], false), TypeError);
+});
