@@ -40,7 +40,7 @@ export PHASE1_EXPECTED_MIGRATION_ID='0001_g05_governance.sql'
 bash scripts/phase1/verify-d1-migrations.sh
 ```
 
-This lists remote migrations and performs a read-only table-count query. It does not apply migrations or claim write/rollback acceptance. Inspect migration contents/custody, target IDs, owner approval, backup/restore, compatibility and recovery rehearsal before a separately authorized migration run. Do not apply a G05 migration merely because a filename is referenced.
+The verifier first calls `wrangler d1 list --json` and requires each approved name/ID pair to match the live inventory; target names and IDs must be unique. It scopes the expected migration-name check to each target's own migration-list output (not a cumulative log), then runs a read-only JSON table-count query and requires a positive non-system table count. If the installed Wrangler version returns a different JSON inventory shape, the check fails closed and must be adapted against captured CLI output rather than weakening the identity check. It does not apply migrations or claim write/rollback acceptance. Inspect migration contents/custody, target IDs, owner approval, backup/restore, compatibility and recovery rehearsal before a separately authorized migration run. Do not apply a G05 migration merely because a filename is referenced.
 
 ## Trusted worker admission
 
