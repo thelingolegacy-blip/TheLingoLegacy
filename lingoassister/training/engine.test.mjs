@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   validateSkillRegistry, findSkillGaps, evaluateAdmission, certifyAdmission,
-  evaluateLevelAdvancement, createTrainingRecord, analyzeSubtractionRisk,
+  evaluateLevelAdvancement, evaluateHandshake, createTrainingRecord, analyzeSubtractionRisk,
   recommendStrengthening
 } from "./engine.mjs";
 
@@ -67,8 +67,9 @@ test("unverified evidence and critical failures block qualification",()=>{
 
 test("certification requires a separate qualified certifier",()=>{
   const q=evaluateAdmission(skill,goodAssessment());
-  assert.equal(certifyAdmission(q,{id:"cert-1",proficiencyLevel:"L6",certifiedSkillIds:["SKL-1005"]}).status,"CERTIFIED");
-  assert.equal(certifyAdmission(q,{id:"learner-1",proficiencyLevel:"L7",certifiedSkillIds:["SKL-1005"]}).status,"BLOCKED");
+  assert.equal(certifyAdmission(q,{id:"cert-1",proficiencyLevel:"L6",certifiedSkillIds:["SKL-1005",skill.id]}).status,"CERTIFIED");
+  assert.equal(certifyAdmission(q,{id:"learner-1",proficiencyLevel:"L7",certifiedSkillIds:["SKL-1005",skill.id]}).status,"BLOCKED");
+  assert.equal(certifyAdmission(q,{id:"trainer-1",proficiencyLevel:"L7",certifiedSkillIds:["SKL-1005",skill.id]}).status,"BLOCKED");
 });
 
 test("level advancement is one level at a time and evidence-gated",()=>{
@@ -94,4 +95,18 @@ test("strengthening recommendations address missing controls and independent rev
   const actions=recommendStrengthening(analysis);
   assert.ok(actions.some(x=>x.control==="tested_alternative_or_failover"));
   assert.ok(actions.some(x=>x.control==="independent_verification"));
+});
+
+test("TEST handshakes never count as LIVE",()=>{
+  const result=evaluateHandshake({mode:"TEST",environment:"staging",identityVerified:true,requestResponseCorrelated:true,independentlyVerified:true,observedAt:"2026-12-16T00:00:00Z",evidenceReference:"test-run-1"});
+  assert.equal(result.status,"TEST_ONLY");
+  assert.equal(result.countsAsLive,false);
+});
+
+test("LIVE handshake requires production identity and independent evidence",()=>{
+  const blocked=evaluateHandshake({mode:"LIVE",environment:"staging",identityVerified:true,requestResponseCorrelated:true,independentlyVerified:true,observedAt:"2026-12-16T00:00:00Z",evidenceReference:"run-1"});
+  assert.equal(blocked.countsAsLive,false);
+  const verified=evaluateHandshake({mode:"LIVE",environment:"production",identityVerified:true,requestResponseCorrelated:true,independentlyVerified:true,observedAt:"2026-12-16T00:00:00Z",evidenceReference:"run-2"});
+  assert.equal(verified.status,"LIVE_VERIFIED");
+  assert.equal(verified.countsAsLive,true);
 });
