@@ -193,3 +193,8 @@ Rollback must be tested in the admitted LINGOforge environment before G05. No ro
 | Production, signing and physical kiosk | PROTECTED HOLD / NOT AUTHORIZED |
 
 This runbook does not authorize merge to main, gate transition, signing, app-store submission, public distribution, payment activation, production deployment or physical kiosk operation.
+
+
+## 4.1 Shared malformed-input corpus
+
+`contracts/scoring-malformed-vectors-v2.2.json` is consumed by both Node and Dart test suites. It holds concrete JSON-representable invalid inputs and requires equivalent rejection in both runtimes. Node-only hostile-object tests remain separate for JavaScript features that cannot be represented in JSON or ordinary Dart collections. The corpus is source-authored; it has not yet been executed by LINGOforge.
