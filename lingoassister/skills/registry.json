@@ -13,7 +13,8 @@
     "security": "LINGO Shield / SAAAE",
     "human_authority": "Founder/CEO and designated authorized reviewers",
     "source_control": "GitHub",
-    "production_release": "G01-G05 evidence and exact-scope human authorization"
+    "production_release": "G01-G05 evidence and exact-scope human authorization",
+    "skill_admission": "LINGO WARP holds delegated authority from the Founder/CEO to define, train, assess and admit skills after objective admission evidence and independent review; this authority does not grant production release authority."
   },
   "governing_sequence": [
     "PRESERVE",
@@ -3678,6 +3679,7 @@
     "TEST handshakes never count as LIVE handshakes.",
     "No skill admission grants production authorization.",
     "Changes to a skill version trigger impact review and, where material, reassessment.",
-    "Historical skill versions and assessment records are immutable."
+    "Historical skill versions and assessment records are immutable.",
+    "Delegated skill admission authority does not override independent acceptance, security controls or G01-G05 production release gates."
   ]
 }
