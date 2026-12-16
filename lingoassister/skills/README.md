@@ -46,7 +46,7 @@ lingoassister/
 
 ## Skill families
 
-- **A — Intelligence, orchestration and continuous work:** 10 skills
+- **A — Intelligence, orchestration and continuous work:** 11 skills
 - **B — Discovery, gap detection and evolution:** 10 skills
 - **C — Failure analysis and resilience:** 10 skills
 - **D — Engineering and product development:** 27 skills
