@@ -24,6 +24,7 @@ export PHASE1_ENV=staging
 export CLOUDFLARE_ACCOUNT_ID='<approved-account-id>'
 export PHASE1_R2_BUCKET='<approved-nonproduction-bucket>'
 export PHASE1_R2_SCOPE_AUDIT_JSON='<reviewed-scope-attestation.json>'
+export PHASE1_R2_LIFECYCLE_REVIEW_JSON='<independent-lifecycle-review.json>'
 bash scripts/phase1/verify-r2-readiness.sh
 ```
 
