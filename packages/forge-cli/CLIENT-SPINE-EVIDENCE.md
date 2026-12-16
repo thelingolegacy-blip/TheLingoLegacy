@@ -52,3 +52,15 @@ Run this only in the admitted LINGOforge environment when collecting trusted exe
 - No secrets are required or accepted by these commands.
 - No canonical gate state is modified.
 - SHA-256 is an integrity digest, not a digital signature.
+
+## Read-only pipeline precheck
+
+The structured precheck reports every stage and always distinguishes local checksum integrity from trusted execution:
+
+```sh
+node packages/forge-cli/bin/forge.mjs pipeline-verify \
+  --manifest-path .forge/manifest.yaml \
+  --evidence-manifest .forge/evidence/candidates/client-spine-v2.1-candidate-001/evidence-bundle.json
+```
+
+It emits JSON to stdout only and does not write a report or contact providers. The current implementation intentionally returns `BLOCKED` because it does not yet integrate authenticated LINGOforge worker provenance, protected signing, independent acceptance, or release authorization. It records canonical manifest presence and digest only; it does not claim semantic YAML validation. This command is a diagnostic precheck, not a gate evaluator.
