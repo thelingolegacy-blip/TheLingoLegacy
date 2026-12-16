@@ -32,6 +32,7 @@
       "name": "Intelligence, orchestration and continuous work",
       "owner_role": "AI Systems Lead",
       "skill_ids": [
+        "SKL-0001",
         "SKL-0101",
         "SKL-0102",
         "SKL-0103",
