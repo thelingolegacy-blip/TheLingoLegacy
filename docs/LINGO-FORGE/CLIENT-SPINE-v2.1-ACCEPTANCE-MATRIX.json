@@ -543,9 +543,10 @@
       "packages/forge-cli/test/client-spine-pipeline.test.mjs",
       "packages/forge-cli/bin/forge.mjs pipeline-verify",
       "packages/forge-cli/schemas/client-spine-pipeline-report.schema.json",
-      "packages/forge-cli/test/client-spine-evidence-hardening.test.mjs"
+      "packages/forge-cli/test/client-spine-evidence-hardening.test.mjs",
+      "packages/forge-cli/test/client-spine-cli-hardening.test.mjs"
     ],
-    "tests_authored": 18,
+    "tests_authored": 21,
     "tests_executed_in_admitted_lingoforge_worker": false,
     "trusted_execution_provenance": false,
     "independent_acceptance": false,
@@ -571,7 +572,90 @@
       "runner_name": "",
       "job_steps": [],
       "tests_executed": false,
-      "trust_note": "GitHub-hosted jobs did not execute tests and are not accepted as LINGOforge trust evidence."
+      "trust_note": "GitHub-hosted jobs did not execute tests and are not accepted as LINGOforge trust evidence.",
+      "observed_at": "2026-12-16",
+      "pr_number": 851,
+      "pr_state": "CLOSED_MERGED",
+      "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+      "pr_head_checks": {
+        "total": 7,
+        "failed": 6,
+        "in_progress": 1
+      },
+      "merge_commit_checks": {
+        "total": 3,
+        "failed": 3
+      },
+      "test_cases_authored": 21,
+      "test_suites": 4,
+      "admitted_worker_test_execution": false,
+      "note": "GitHub Actions startup failures with runner_id=0 and no steps are not test results. These observations are a dated snapshot and require refresh before acceptance.",
+      "remediation_pr_854": {
+        "head_sha": "b6f59624ddfc9624935765f4ff5c13500b8a6b44",
+        "observed_at": "2026-12-16",
+        "workflow_runs": [
+          {
+            "name": "Crimson Smoke UI — static validation",
+            "run_id": 49744518336,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "validate",
+                "job_id": 153240816287,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Legacy CI Validation",
+            "run_id": 49744518349,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Python recovery gate unit tests",
+                "job_id": 153240816775,
+                "steps": []
+              },
+              {
+                "name": "Node.js engine and SAAAE tests",
+                "job_id": 153240817077,
+                "steps": []
+              },
+              {
+                "name": "CI workflow safety checks",
+                "job_id": 153240817129,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Forge - Bootstrap Baseline (Non-G02)",
+            "run_id": 49744518328,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Repository and Toolchain Baseline (Not G02)",
+                "job_id": 153240816950,
+                "steps": []
+              }
+            ]
+          }
+        ],
+        "interpretation": "All five inspected jobs reported empty step lists. These are workflow/job failures with no reported executed steps, not test assertion results or trusted LINGOforge evidence.",
+        "tests_executed": false,
+        "trusted_execution": false,
+        "gate_clearance": false
+      }
     }
+  },
+  "post_merge_reconciliation": {
+    "historical_pr": 851,
+    "state": "CLOSED_MERGED",
+    "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+    "remediation_branch": "lingoforge/post-merge-client-spine-remediation",
+    "review_vehicle": "Draft follow-on PR; preserve historical PR #851",
+    "independent_review": "NOT_OBSERVED_IN_INSPECTION_SNAPSHOT",
+    "gate_clearance": false,
+    "production_authorized": false
   }
 }

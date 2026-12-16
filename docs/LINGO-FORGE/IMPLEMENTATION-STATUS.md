@@ -32,7 +32,7 @@ The specification is the design authority for this candidate. A limited source i
 
 ## v2.1 source implementation progress — 2026-12-16
 
-A limited implementation slice has been added to the existing canonical Forge CLI package on the PR #851 review branch. It is source-level implementation, not a trusted runtime or accepted control plane.
+A limited implementation slice has been added to the existing canonical Forge CLI package in PR #851, which is now merged into `main` at `e38e3858e4cc875d8f957475a30a0d2c2669f0e6`. It is source-level implementation, not a trusted runtime or accepted control plane.
 
 Implemented source:
 - `packages/forge-cli/lib/client-spine-evidence.mjs`: unsigned SHA-256 evidence generation and separate read-only verification; strict identity/path checks; NUL-byte rejection; exclusive evidence output creation; malformed repository identity rejection.
@@ -45,7 +45,7 @@ Implemented source:
 - `packages/forge-cli/package.json`: package-local test and command scripts.
 - `packages/forge-cli/CLIENT-SPINE-EVIDENCE.md`: operator instructions and explicit trust limitations.
 
-**Test status:** 18 tests are authored; none is recorded as passed in an admitted LINGOforge worker. The latest six GitHub Actions jobs failed before runner allocation: each completed in approximately two seconds, with `runner_id=0`, an empty runner name, and no job steps. These are runner-startup failures, not test assertion results. GitHub-hosted runners are not accepted as LINGOforge trust evidence.
+**Test status:** 21 tests are authored across four suites (evidence: 11; evidence hardening: 5; pipeline: 2; CLI hardening: 3). None is recorded as passed in an admitted LINGOforge worker. The PR-head workflow run `49736542055` reported six failed checks/jobs before runner allocation; the three job records inspected had `runner_id=0`, an empty runner name, and no job steps. This is runner-startup failure evidence, not test assertion output. The merged commit also had failed checks. See `CLIENT-SPINE-v2.1-POST-MERGE-AUDIT.md` for the dated snapshot. GitHub-hosted runners are not accepted as LINGOforge trust evidence.
 
 **Trust status:** the evidence verifier can report `PASS_INTEGRITY_ONLY` for local checksum integrity. It does not validate protected signatures or provenance. The pipeline precheck is deliberately fail-closed and returns `BLOCKED` pending trusted worker execution, semantic canonical-manifest validation, protected provenance/signing, independent acceptance, and release authorization. The report schema is present but is not yet enforced by a full JSON Schema implementation.
 
@@ -54,7 +54,7 @@ Implemented source:
 A further source-only hardening increment was committed to the same PR #851 branch:
 - `packages/forge-cli/bin/forge.mjs` now rejects artifact roots outside the canonical repository, rejects symlinked verification paths, validates referenced artifact paths before reading, and creates uniquely named verification reports with exclusive (`wx`) creation rather than overwriting a prior report.
 - `packages/forge-cli/test/client-spine-cli-hardening.test.mjs` adds three regression tests for repository-boundary rejection, symlink rejection, and immutable report creation.
-- The package now has 21 authored tests across the evidence, pipeline and CLI-hardening suites. They remain **UNVERIFIED** until executed in an admitted LINGOforge worker. No local or GitHub-hosted execution is being substituted for trusted Forge execution.
+- The package now has 21 authored tests across four suites: evidence (11), evidence hardening (5), pipeline (2), and CLI hardening (3). The three CLI-hardening cases are included in the 21-case total. They remain **UNVERIFIED** until executed in an admitted LINGOforge worker. No local or GitHub-hosted execution is being substituted for trusted Forge execution.
 
 ## Implementation work still required
 
@@ -129,3 +129,10 @@ Observation record: docs/LINGO-FORGE/CLIENT-SPINE-v2.1-STAGING-RESOURCE-OBSERVAT
 Updated disposition: BLOCKED_RESOURCE_ROLE_AND_OWNERSHIP_APPROVAL. General inventory exists, but no service/resource is owner-approved for the Client Spine backend role. No Worker, D1, R2, route, DNS, secret, or policy mutation occurred. R2 access remains unverified. The canonical backend source/package and admitted LINGOforge worker execution are still absent from the reviewed candidate.
 
 The finalization register was extended with this correction. Gate states remain G01 BASELINE REVIEW REQUIRED; G02 HOLD; G03/G04/G05 LOCKED; payments LOCKED; production NOT AUTHORIZED.
+
+
+## Post-merge reconciliation — 2026-12-16
+
+PR #851 is CLOSED and MERGED into `main`; it is not an open draft. The merge commit is `e38e3858e4cc875d8f957475a30a0d2c2669f0e6`. The historical PR remains the source of the merged implementation and must not be described as the current remediation review vehicle. Controlled follow-on work is tracked on `lingoforge/post-merge-client-spine-remediation` and its draft PR. No gate state or production authorization changes are implied.
+
+The package test inventory is 21 authored cases across four suites (11 + 5 + 2 + 3). The acceptance matrix is reconciled to this inventory. Test execution in an admitted LINGOforge worker remains false; the GitHub Actions failures did not execute these tests.

@@ -2,7 +2,8 @@
 
 **Candidate:** LINGOforge Client Spine v2.1  
 **Repository:** `thelingolegacy-blip/TheLingoLegacy`  
-**Review vehicle:** PR #851 (existing draft; preserve branch and review history)  
+**Historical implementation PR:** #851 (CLOSED / MERGED into `main`; merge commit `e38e3858e4cc875d8f957475a30a0d2c2669f0e6`)  
+**Current remediation vehicle:** `lingoforge/post-merge-client-spine-remediation` (draft review; preserve PR #851 history)  
 **Disposition:** `PARTIALLY IMPLEMENTED — NOT ACCEPTED — PRODUCTION BLOCKED`  
 **Execution authority:** LINGOforge admitted workers only  
 **Source-control authority:** GitHub  
@@ -15,7 +16,7 @@ This register closes the documentation/reconciliation pass by assigning every ma
 
 **Disposition: DOCUMENTED / BASELINE REVIEW REQUIRED.**
 
-The controlling design remains the canonical `.forge/manifest.yaml`, existing repository policy, and PR #851. No competing manifest, runner registry, release authority, gate hierarchy, or payment-control plane is introduced. The existing draft PR remains the review vehicle.
+The controlling design remains the canonical `.forge/manifest.yaml`, existing repository policy, and the merged PR #851 baseline. No competing manifest, runner registry, release authority, gate hierarchy, or payment-control plane is introduced. Follow-on reconciliation is isolated to the post-merge remediation branch.
 
 **Closure evidence:** canonical manifest semantic validation; dependency/repository/resource identity reconciliation; scoped risk register; attributable human decisions; independent baseline review.
 
@@ -31,7 +32,7 @@ The Client Spine acceptance matrix identifies product journeys, PRDs, accessibil
 
 **Disposition: PARTIAL SOURCE IMPLEMENTATION / TESTS UNVERIFIED.**
 
-The existing Forge CLI contains evidence generation, evidence verification, read-only pipeline precheck, and CLI path/report hardening. The authored suite totals 21 tests. No admitted LINGOforge execution result is recorded. The evidence manifest is explicitly unsigned; the pipeline precheck is local/untrusted and intentionally blocks.
+The existing Forge CLI contains evidence generation, evidence verification, read-only pipeline precheck, and CLI path/report hardening. The authored suite totals 21 tests across four suites: evidence (11), evidence hardening (5), pipeline (2), and CLI hardening (3). No admitted LINGOforge execution result is recorded. The evidence manifest is explicitly unsigned; the pipeline precheck is local/untrusted and intentionally blocks.
 
 **Closure evidence:** admitted-worker test execution tied to exact source SHA; independent review of path-race and filesystem behavior; full schema validation; semantic manifest/policy validation; immutable artifact custody; protected signing and authenticated provenance.
 
@@ -201,3 +202,16 @@ The observation is recorded in `docs/LINGO-FORGE/CLIENT-SPINE-v2.1-STAGING-RESOU
 **Updated backend disposition:** `BLOCKED_RESOURCE_ROLE_AND_OWNERSHIP_APPROVAL`. A candidate resource is known, but its role is already assigned and it is not approved for Client Spine backend reuse. Required decision remains the owner-approved canonical backend package/repository and dedicated non-production service/resource mapping, including D1 ownership/migrations, R2 bucket and policy, identity issuer/audience/claims, logging/tracing, and admitted LINGOforge worker. No existing service or database is repurposed by inference.
 
 No resource was created, changed, enabled, migrated, or written. All gate and production states remain unchanged.
+
+
+## 22. Post-merge audit and reconciliation — 2026-12-16
+
+PR #851 is closed and merged, not an open draft. The verified merge commit is `e38e3858e4cc875d8f957475a30a0d2c2669f0e6`; `main` pointed to that commit at the time of inspection. The merged PR reported 57 commits, 20 changed files, 2,930 additions, and 57 deletions. The merge event does not constitute independent architecture/security/QA acceptance or gate clearance. No submitted PR reviews were observed in the inspection snapshot.
+
+The PR-head check snapshot contained seven checks: six failures and one in-progress review check. The merge-commit snapshot contained three failed checks. The associated PR-head jobs inspected had `runner_id=0`, no runner name, and no steps; therefore these are runner-allocation/startup failures, not successful or failed test assertions. The merge commit also had a failing Vercel status with description `Account is blocked.` These are time-bound observations and must be refreshed before any later acceptance decision.
+
+The package test inventory is reconciled to 21 authored test cases across four files: `client-spine-evidence.test.mjs` (11), `client-spine-evidence-hardening.test.mjs` (5), `client-spine-pipeline.test.mjs` (2), and `client-spine-cli-hardening.test.mjs` (3). The acceptance matrix must use 21. No test is marked executed in an admitted LINGOforge worker.
+
+The backend remains blocked by missing approved service ownership and dedicated non-production resource identity. The existing `asklingo-v2-staging` Worker and its D1 binding remain assigned to ASK LINGO/SAAAE-related staging and are not approved for Client Spine reuse. No resource is created, enabled, migrated, rebound, or repurposed by this reconciliation.
+
+**Current disposition:** historical PR reconciled; source remains partially implemented; backend and trusted execution remain blocked; 21 CLI tests and 34 failure-injection scenarios remain unexecuted; independent acceptance remains pending; G01 remains `BASELINE_REVIEW_REQUIRED`, G02 `HOLD`, G03–G05 `LOCKED`; payments remain locked; production remains unauthorized.
