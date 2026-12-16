@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { claimIdempotentOperation, completeIdempotentOperation } from "./idempotency.mjs";
 
 const base = {
-  principalId: "agent-01", tenantId: "tenant-a", operation: "wallet.transfer",
-  resourceId: "wallet-01", idempotencyKey: "request-key-00000001",
+  principalId: "agent-01", tenantId: "tenant-a", productDomain: "lingoarcade", environment: "staging",
+  operation: "wallet.transfer", resourceId: "wallet-01", idempotencyKey: "request-key-00000001",
   payload: { amount: 10, currency: "DOUGH" }
 };
 test("new operation receives a durable claim", async () => {
@@ -55,4 +55,34 @@ test("unconfirmed completion fails closed", async () => {
     payloadDigest: "a".repeat(64), outcome: { ok: true }
   });
   assert.equal(result.reason, "IDEMPOTENCY_COMPLETION_NOT_COMMITTED");
+});
+
+test("idempotency scope carries product domain and environment to the durable store", async () => {
+  let received;
+  const result = await claimIdempotentOperation({
+    ...base,
+    store: { claimAtomically: async input => { received = input; return { status: "claimed", claimId: "claim-scoped" }; } }
+  });
+  assert.equal(result.ok, true);
+  assert.deepEqual(received.scope, {
+    principalId: "agent-01",
+    tenantId: "tenant-a",
+    productDomain: "lingoarcade",
+    environment: "staging",
+    operation: "wallet.transfer",
+    resourceId: "wallet-01"
+  });
+});
+
+test("missing product domain or environment fails closed", async () => {
+  const missingDomain = { ...base };
+  delete missingDomain.productDomain;
+  assert.equal((await claimIdempotentOperation({
+    ...missingDomain, store: { claimAtomically: async () => ({ status: "claimed", claimId: "claim-x" }) }
+  })).reason, "IDEMPOTENCY_SCOPE_INVALID");
+  const missingEnvironment = { ...base };
+  delete missingEnvironment.environment;
+  assert.equal((await claimIdempotentOperation({
+    ...missingEnvironment, store: { claimAtomically: async () => ({ status: "claimed", claimId: "claim-y" }) }
+  })).reason, "IDEMPOTENCY_SCOPE_INVALID");
 });
