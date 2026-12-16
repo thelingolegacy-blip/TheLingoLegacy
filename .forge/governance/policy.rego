@@ -102,6 +102,19 @@ provenance_valid if {
   input.provenance.verifier != ""
 }
 
+caller_overrides_absent if {
+  not ("HUMAN_AUTHORIZE" in object.keys(input))
+  not ("PROTECTED_HOLD" in object.keys(input))
+  not ("human_authorize" in object.keys(input))
+  not ("protected_hold" in object.keys(input))
+  not ("override" in object.keys(input))
+  not ("bypass" in object.keys(input))
+  not ("HUMAN_AUTHORIZE" in object.keys(object.get(input, "authorization", {})))
+  not ("PROTECTED_HOLD" in object.keys(object.get(input, "authorization", {})))
+  not ("override" in object.keys(object.get(input, "authorization", {})))
+  not ("bypass" in object.keys(object.get(input, "authorization", {})))
+}
+
 independent_acceptance if {
   input.review.independent == true
   input.review.decision == "ACCEPTED"
@@ -111,6 +124,7 @@ independent_acceptance if {
 }
 
 allow_g02_clearance if {
+  caller_overrides_absent
   source_identity_valid
   three_clean_bootstrap_runs
   canonical_runner_valid
@@ -126,6 +140,9 @@ allow_g02_clearance if {
   input.authorization.scope == "G02_CLEARANCE_ONLY"
 }
 
+violations contains "G02-V00: Caller-settable HUMAN_AUTHORIZE, PROTECTED_HOLD, override, or bypass fields are prohibited." if {
+  not caller_overrides_absent
+}
 violations contains "G02-V01: Exact source/workflow/event/ref/commit/run/attempt identity is incomplete." if {
   not source_identity_valid
 }
