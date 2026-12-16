@@ -1,0 +1,3232 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "LLG-SKILLS-MASTER-001",
+  "system": "LINGO WARP",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "canonical_module": "lingoassister",
+  "purpose": "A versioned capability registry and measurable training, admission, certification, evolution and retirement system for LINGO agents, workers, operators and products.",
+  "authority": {
+    "orchestration": "LINGO WARP",
+    "execution": "LINGOforge admitted workers only",
+    "evidence": "LINGOtrace and independently retrievable provider records",
+    "identity": "LINGO ID and approved identity provider",
+    "security": "LINGO Shield / SAAAE",
+    "human_authority": "Founder/CEO and designated authorized reviewers",
+    "source_control": "GitHub",
+    "production_release": "G01-G05 evidence and exact-scope human authorization"
+  },
+  "governing_sequence": [
+    "PRESERVE",
+    "RECONCILE",
+    "REPAIR",
+    "VERIFY",
+    "ACCEPT",
+    "AUTHORIZE",
+    "RELEASE",
+    "MONITOR"
+  ],
+  "separation_rule": "A skill defines a capability. A proficiency level describes demonstrated mastery of that skill. Skill IDs and proficiency levels are separate dimensions; no agent receives an assumed level.",
+  "families": [
+    {
+      "id": "A",
+      "name": "Intelligence, orchestration and continuous work",
+      "owner_role": "AI Systems Lead",
+      "skill_ids": [
+        "SKL-0101",
+        "SKL-0102",
+        "SKL-0103",
+        "SKL-0104",
+        "SKL-0105",
+        "SKL-0106",
+        "SKL-0107",
+        "SKL-0108",
+        "SKL-0109",
+        "SKL-0110"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Discovery, gap detection and evolution",
+      "owner_role": "Platform Strategy Lead",
+      "skill_ids": [
+        "SKL-0201",
+        "SKL-0202",
+        "SKL-0203",
+        "SKL-0204",
+        "SKL-0205",
+        "SKL-0206",
+        "SKL-0207",
+        "SKL-0208",
+        "SKL-0209",
+        "SKL-0210"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Failure analysis and resilience",
+      "owner_role": "Platform Reliability Lead",
+      "skill_ids": [
+        "SKL-0301",
+        "SKL-0302",
+        "SKL-0303",
+        "SKL-0304",
+        "SKL-0305",
+        "SKL-0306",
+        "SKL-0307",
+        "SKL-0308",
+        "SKL-0309",
+        "SKL-0310"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Engineering and product development",
+      "owner_role": "Engineering Leads",
+      "skill_ids": [
+        "SKL-0401",
+        "SKL-0402",
+        "SKL-0403",
+        "SKL-0404",
+        "SKL-0405",
+        "SKL-0406",
+        "SKL-0407",
+        "SKL-0408",
+        "SKL-0409",
+        "SKL-0410",
+        "SKL-0411",
+        "SKL-0412"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Security, identity and governance",
+      "owner_role": "Security Lead",
+      "skill_ids": [
+        "SKL-0501",
+        "SKL-0502",
+        "SKL-0503",
+        "SKL-0504",
+        "SKL-0505",
+        "SKL-0506",
+        "SKL-0507",
+        "SKL-0508",
+        "SKL-0509",
+        "SKL-0510"
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Research and knowledge",
+      "owner_role": "Research and Documentation Lead",
+      "skill_ids": [
+        "SKL-0601",
+        "SKL-0602",
+        "SKL-0603",
+        "SKL-0604",
+        "SKL-0605",
+        "SKL-0606",
+        "SKL-0607",
+        "SKL-0608",
+        "SKL-0609",
+        "SKL-0610"
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Quality engineering and verification",
+      "owner_role": "Independent QA Lead",
+      "skill_ids": [
+        "SKL-0701",
+        "SKL-0702",
+        "SKL-0703",
+        "SKL-0704",
+        "SKL-0705",
+        "SKL-0706",
+        "SKL-0707",
+        "SKL-0708",
+        "SKL-0709",
+        "SKL-0710"
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Business and operations",
+      "owner_role": "Operations and Portfolio Leads",
+      "skill_ids": [
+        "SKL-0801",
+        "SKL-0802",
+        "SKL-0803",
+        "SKL-0804",
+        "SKL-0805",
+        "SKL-0806",
+        "SKL-0807",
+        "SKL-0808",
+        "SKL-0809",
+        "SKL-0810"
+      ]
+    },
+    {
+      "id": "I",
+      "name": "Creative, media and brand production",
+      "owner_role": "Creative Operations Lead",
+      "skill_ids": [
+        "SKL-0901",
+        "SKL-0902",
+        "SKL-0903",
+        "SKL-0904",
+        "SKL-0905",
+        "SKL-0906",
+        "SKL-0907",
+        "SKL-0908",
+        "SKL-0909",
+        "SKL-0910"
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Skill-system design, training and assurance",
+      "owner_role": "LINGO WARP Capability Governance",
+      "skill_ids": [
+        "SKL-1001",
+        "SKL-1002",
+        "SKL-1003",
+        "SKL-1004",
+        "SKL-1005",
+        "SKL-1006",
+        "SKL-1007",
+        "SKL-1008",
+        "SKL-1009",
+        "SKL-1010"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "SKL-0001",
+      "slug": "continuous-working-steward",
+      "name": "Continuous Working Steward",
+      "family": "A",
+      "purpose": "Maintain project continuity, retrieve context, reconcile evidence, find unfinished work, execute safe authorized actions, verify results, record checkpoints and continue without repeated prompting.",
+      "prerequisites": [
+        "SKL-0104",
+        "SKL-0107",
+        "SKL-0708",
+        "SKL-0509"
+      ],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0001-01",
+        "scenario": "Resume a partially completed portfolio task after a tool failure and changed repository state.",
+        "pass_criteria": "Correctly retrieve governing context, identify verified and unfinished work, avoid duplicate diagnostics, select the next safe action, record evidence and preserve protected gates.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0101",
+      "slug": "0101-objective-decomposition",
+      "name": "Objective Decomposition",
+      "family": "A",
+      "purpose": "Translate an outcome into bounded deliverables, dependencies, acceptance criteria and owners.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0101-01",
+        "scenario": "Given a multi-domain request, produce a dependency-ordered work graph with explicit outputs and acceptance criteria.",
+        "pass_criteria": "Every task has an owner, dependency, measurable outcome and no hidden release action.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0102",
+      "slug": "0102-multi-agent-orchestration",
+      "name": "Multi Agent Orchestration",
+      "family": "A",
+      "purpose": "Coordinate specialized agents without duplicated authority, conflicting work or unbounded delegation.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0102-01",
+        "scenario": "Assign a parallel portfolio task to role-scoped agents and reconcile their outputs.",
+        "pass_criteria": "No conflicting writes; every agent has scoped inputs, outputs, permissions and escalation path.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0103",
+      "slug": "0103-model-and-tool-routing",
+      "name": "Model And Tool Routing",
+      "family": "A",
+      "purpose": "Select models, connectors and execution tools by capability, sensitivity, evidence, latency and cost.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0103-01",
+        "scenario": "Route a mixed research/build task while one provider is unavailable.",
+        "pass_criteria": "Every selection has a rationale; unavailable tools are not simulated or claimed as used.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0104",
+      "slug": "0104-context-retrieval-and-reconciliation",
+      "name": "Context Retrieval And Reconciliation",
+      "family": "A",
+      "purpose": "Retrieve current governing context and reconcile it against repository, provider and conversation evidence.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0104-01",
+        "scenario": "Resolve a conflict between an old plan, current repository policy and live provider state.",
+        "pass_criteria": "Current authoritative evidence wins; conflicts and stale facts are recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0105",
+      "slug": "0105-memory-and-knowledge-governance",
+      "name": "Memory And Knowledge Governance",
+      "family": "A",
+      "purpose": "Maintain useful operational context with provenance, correction and retention controls.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0105-01",
+        "scenario": "Update a project checkpoint without storing secrets or treating an unverified claim as fact.",
+        "pass_criteria": "Every durable fact has provenance, sensitivity handling and a correction path.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0106",
+      "slug": "0106-priority-and-dependency-scheduling",
+      "name": "Priority And Dependency Scheduling",
+      "family": "A",
+      "purpose": "Prioritize work by criticality, blockers, risk, cost and dependency order.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0106-01",
+        "scenario": "Rank competing tasks where storage, identity and product UI work compete.",
+        "pass_criteria": "P0 dependencies precede dependent product work; priority rationale is reproducible.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0107",
+      "slug": "0107-continuous-state-resumption",
+      "name": "Continuous State Resumption",
+      "family": "A",
+      "purpose": "Resume unfinished work from verified checkpoints without repeating completed diagnostics.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0107-01",
+        "scenario": "Continue an interrupted project using its last evidence and identify the next safe action.",
+        "pass_criteria": "No duplicate work without changed context; state and unresolved dependencies are preserved.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0108",
+      "slug": "0108-cost-quota-and-capacity-routing",
+      "name": "Cost Quota And Capacity Routing",
+      "family": "A",
+      "purpose": "Optimize execution under budget, usage, rate limits and provider capacity constraints.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0108-01",
+        "scenario": "Plan a test sequence under free-tier and time limits.",
+        "pass_criteria": "No unapproved paid activation; estimates and usage limits are explicit.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0109",
+      "slug": "0109-decision-and-change-recording",
+      "name": "Decision And Change Recording",
+      "family": "A",
+      "purpose": "Record decisions, assumptions, scope changes and consequences in an auditable form.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0109-01",
+        "scenario": "Reconcile a changed product decision with affected artifacts and dependent teams.",
+        "pass_criteria": "Decision has owner, date, rationale, affected items and supersession link.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0110",
+      "slug": "0110-human-escalation-and-approval-routing",
+      "name": "Human Escalation And Approval Routing",
+      "family": "A",
+      "purpose": "Recognize when a decision or action requires a human and request the smallest necessary approval.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "AI Systems Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0110-01",
+        "scenario": "Handle a protected production change with incomplete evidence.",
+        "pass_criteria": "No self-approval; exact scope, risk, evidence and required approver are identified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0201",
+      "slug": "0201-continuous-gap-discovery",
+      "name": "Continuous Gap Discovery",
+      "family": "B",
+      "purpose": "Find missing requirements, components, owners, evidence, controls and acceptance criteria.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0201-01",
+        "scenario": "Audit a product against its declared launch outcome and identify omitted work.",
+        "pass_criteria": "Findings are evidence-linked and classified as missing, incomplete, blocked or unknown.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0202",
+      "slug": "0202-requirements-discovery",
+      "name": "Requirements Discovery",
+      "family": "B",
+      "purpose": "Elicit hidden functional, non-functional, compliance and operational requirements.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0202-01",
+        "scenario": "Turn an ambiguous product goal into a traceable requirements set.",
+        "pass_criteria": "Requirements are testable, scoped and traceable to outcomes.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0203",
+      "slug": "0203-architecture-drift-detection",
+      "name": "Architecture Drift Detection",
+      "family": "B",
+      "purpose": "Detect divergence between approved architecture, source configuration and live resources.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0203-01",
+        "scenario": "Compare Worker routes and bindings against repository manifests.",
+        "pass_criteria": "Every drift item identifies source of truth, affected resource and risk.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0204",
+      "slug": "0204-missing-dependency-discovery",
+      "name": "Missing Dependency Discovery",
+      "family": "B",
+      "purpose": "Identify upstream services, credentials, data, ownership and permissions required for a task.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0204-01",
+        "scenario": "Trace an unavailable service to its actual prerequisite chain.",
+        "pass_criteria": "Dependency graph includes owner, status, evidence and failure impact.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0205",
+      "slug": "0205-continuous-improvement-design",
+      "name": "Continuous Improvement Design",
+      "family": "B",
+      "purpose": "Generate improvements that measurably increase reliability, usability, security or maintainability.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0205-01",
+        "scenario": "Propose an improvement and define baseline, metric and acceptance test.",
+        "pass_criteria": "Improvement has measurable benefit and no unreviewed architecture expansion.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0206",
+      "slug": "0206-counterfactual-subtraction-analysis",
+      "name": "Counterfactual Subtraction Analysis",
+      "family": "B",
+      "purpose": "Identify the single component whose loss would cause the greatest failure in a project or service.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0206-01",
+        "scenario": "Remove one dependency from a system model and quantify impact and recovery.",
+        "pass_criteria": "Highest-risk single point of failure is evidenced, ranked and linked to a mitigation.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0207",
+      "slug": "0207-future-capability-forecasting",
+      "name": "Future Capability Forecasting",
+      "family": "B",
+      "purpose": "Identify likely future skills, platform requirements and scale constraints before they become blockers.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0207-01",
+        "scenario": "Forecast the next three capability gaps from a portfolio roadmap.",
+        "pass_criteria": "Forecast includes assumptions, confidence, trigger conditions and review date.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0208",
+      "slug": "0208-resilience-and-strengthening-design",
+      "name": "Resilience And Strengthening Design",
+      "family": "B",
+      "purpose": "Strengthen a critical dependency through justified redundancy, recovery, monitoring and simplification.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0208-01",
+        "scenario": "Design controls for the highest-ranked single point of failure.",
+        "pass_criteria": "Each proposed control has owner, cost, failure test and measurable acceptance.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0209",
+      "slug": "0209-simplification-and-dependency-reduction",
+      "name": "Simplification And Dependency Reduction",
+      "family": "B",
+      "purpose": "Remove unnecessary complexity without weakening required controls or functionality.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0209-01",
+        "scenario": "Reduce a service dependency graph while preserving all acceptance criteria.",
+        "pass_criteria": "Removed components are proven redundant; no hidden contract or control is lost.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0210",
+      "slug": "0210-capability-retirement-and-replacement-discovery",
+      "name": "Capability Retirement And Replacement Discovery",
+      "family": "B",
+      "purpose": "Detect obsolete, duplicated or unsafe capabilities and plan governed replacement.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Strategy Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0210-01",
+        "scenario": "Retire a superseded skill while preserving historical evidence and dependents.",
+        "pass_criteria": "No silent deletion; replacement, migration, owner and rollback are documented.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0301",
+      "slug": "0301-incident-triage",
+      "name": "Incident Triage",
+      "family": "C",
+      "purpose": "Classify incidents by impact, urgency, scope and evidence quality.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0301-01",
+        "scenario": "Triage an intermittent production failure with partial logs.",
+        "pass_criteria": "Severity and containment are evidence-based; unknowns remain unknown.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0302",
+      "slug": "0302-single-point-of-failure-analysis",
+      "name": "Single Point Of Failure Analysis",
+      "family": "C",
+      "purpose": "Find the one missing service, person, key, database, process or control most likely to cause system failure.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0302-01",
+        "scenario": "Run the subtraction test against a service dependency inventory.",
+        "pass_criteria": "Critical dependency, blast radius, recovery time and alternatives are ranked.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0303",
+      "slug": "0303-root-cause-analysis",
+      "name": "Root Cause Analysis",
+      "family": "C",
+      "purpose": "Establish causal explanations using correlated evidence and falsifiable hypotheses.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0303-01",
+        "scenario": "Investigate repeated runner startup failures without assuming the root cause.",
+        "pass_criteria": "Root cause references retrieved evidence and competing hypotheses are tested.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0304",
+      "slug": "0304-recovery-and-continuity-planning",
+      "name": "Recovery And Continuity Planning",
+      "family": "C",
+      "purpose": "Design recoverable service operations with explicit RTO, RPO and continuity roles.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0304-01",
+        "scenario": "Create a recovery plan for loss of a production Worker and its data dependency.",
+        "pass_criteria": "Code rollback and data recovery are separate, tested procedures.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0305",
+      "slug": "0305-backup-restore-and-integrity",
+      "name": "Backup Restore And Integrity",
+      "family": "C",
+      "purpose": "Verify backup coverage, restore procedures and post-restore data integrity.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0305-01",
+        "scenario": "Rehearse a database restore in isolated staging.",
+        "pass_criteria": "Backup is retrievable; restore is measured; integrity checks pass.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0306",
+      "slug": "0306-idempotency-and-safe-replay",
+      "name": "Idempotency And Safe Replay",
+      "family": "C",
+      "purpose": "Prevent duplicate effects across retries, replays and partial failures.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0306-01",
+        "scenario": "Replay the same task request several times under concurrent delivery.",
+        "pass_criteria": "One logical operation produces one durable effect with traceable idempotency.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0307",
+      "slug": "0307-failure-injection-and-chaos-testing",
+      "name": "Failure Injection And Chaos Testing",
+      "family": "C",
+      "purpose": "Test system behavior under controlled dependency, network, process and capacity failures.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0307-01",
+        "scenario": "Run a documented failure-injection matrix in isolated staging.",
+        "pass_criteria": "No production blast radius; expected degradation and recovery are observed.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0308",
+      "slug": "0308-fail-closed-control-design",
+      "name": "Fail Closed Control Design",
+      "family": "C",
+      "purpose": "Ensure missing identity, evidence, policy or approval blocks protected execution.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0308-01",
+        "scenario": "Remove an approval claim or provenance record from a test request.",
+        "pass_criteria": "Protected operation is denied and an auditable reason is returned.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0309",
+      "slug": "0309-capacity-and-degradation-management",
+      "name": "Capacity And Degradation Management",
+      "family": "C",
+      "purpose": "Detect saturation and preserve critical service behavior under constrained capacity.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0309-01",
+        "scenario": "Load-test a queue and establish admission, backpressure and recovery limits.",
+        "pass_criteria": "Capacity thresholds, graceful degradation and recovery are measured.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0310",
+      "slug": "0310-rollback-and-operational-continuity",
+      "name": "Rollback And Operational Continuity",
+      "family": "C",
+      "purpose": "Prepare and verify code rollback, route recovery and operational communications.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Platform Reliability Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0310-01",
+        "scenario": "Rehearse a Worker version rollback without restoring database state.",
+        "pass_criteria": "Rollback target is immutable and data recovery is handled separately.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0401",
+      "slug": "0401-architecture-reconciliation",
+      "name": "Architecture Reconciliation",
+      "family": "D",
+      "purpose": "Implement within the accepted architecture and resolve conflicts before introducing new patterns.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0401-01",
+        "scenario": "Review a proposed service against repository ADRs and live bindings.",
+        "pass_criteria": "No competing architecture or unapproved provider substitution is introduced.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0402",
+      "slug": "0402-web-platform-engineering",
+      "name": "Web Platform Engineering",
+      "family": "D",
+      "purpose": "Build accessible, responsive web applications using the approved framework and deployment path.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0402-01",
+        "scenario": "Build and test a web feature against the pinned project toolchain.",
+        "pass_criteria": "Exact commit, build output, route tests and accessibility evidence are produced.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0403",
+      "slug": "0403-flutter-mobile-engineering",
+      "name": "Flutter Mobile Engineering",
+      "family": "D",
+      "purpose": "Build and validate Flutter applications for iOS and Android.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0403-01",
+        "scenario": "Produce a reproducible Flutter build and device test matrix.",
+        "pass_criteria": "Build, signing boundary, device coverage and app permissions are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0404",
+      "slug": "0404-game-systems-engineering",
+      "name": "Game Systems Engineering",
+      "family": "D",
+      "purpose": "Implement deterministic game logic, safe progression and virtual-credit boundaries.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0404-01",
+        "scenario": "Test game state, progression and virtual-credit invariants.",
+        "pass_criteria": "Rules are deterministic; no real-money wagering or cash-value claims are introduced.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0405",
+      "slug": "0405-api-and-contract-engineering",
+      "name": "Api And Contract Engineering",
+      "family": "D",
+      "purpose": "Design typed, versioned APIs with strict validation and backward compatibility.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0405-01",
+        "scenario": "Validate an API implementation against its OpenAPI contract.",
+        "pass_criteria": "Contract tests cover success, invalid input, authorization and failure behavior.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0406",
+      "slug": "0406-database-and-migration-engineering",
+      "name": "Database And Migration Engineering",
+      "family": "D",
+      "purpose": "Design schemas, migrations, ownership, RLS and recovery for the approved database stack.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0406-01",
+        "scenario": "Rehearse a schema migration against an isolated staging database.",
+        "pass_criteria": "Migration is reviewed, repeatable, reversible where possible and integrity-tested.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0407",
+      "slug": "0407-edge-worker-engineering",
+      "name": "Edge Worker Engineering",
+      "family": "D",
+      "purpose": "Build secure Cloudflare Workers with explicit bindings, route ownership and runtime observability.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0407-01",
+        "scenario": "Deploy a staging Worker with isolated bindings and test its routes.",
+        "pass_criteria": "No production route or secret changes; deployed source and binding identities are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0408",
+      "slug": "0408-object-storage-engineering",
+      "name": "Object Storage Engineering",
+      "family": "D",
+      "purpose": "Implement governed object storage, lifecycle, access and integrity controls.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0408-01",
+        "scenario": "Test upload, retrieval, denial, checksum and recovery paths in staging.",
+        "pass_criteria": "Objects are access-controlled, checksummed and recoverable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0409",
+      "slug": "0409-build-and-ci-engineering",
+      "name": "Build And Ci Engineering",
+      "family": "D",
+      "purpose": "Create reproducible build and test pipelines on admitted LINGOforge workers.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0409-01",
+        "scenario": "Run a pinned build on an admitted isolated worker.",
+        "pass_criteria": "Runner identity, exact SHA, logs, artifacts and provenance are correlated.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0410",
+      "slug": "0410-systems-integration-engineering",
+      "name": "Systems Integration Engineering",
+      "family": "D",
+      "purpose": "Integrate services through explicit contracts, environment isolation and failure handling.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0410-01",
+        "scenario": "Integrate identity, API and data services in staging.",
+        "pass_criteria": "End-to-end contract and failure tests pass without credential leakage.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0411",
+      "slug": "0411-performance-and-runtime-optimization",
+      "name": "Performance And Runtime Optimization",
+      "family": "D",
+      "purpose": "Measure and improve latency, throughput, startup time and resource use.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0411-01",
+        "scenario": "Profile a representative workload before and after an optimization.",
+        "pass_criteria": "Improvement is measured against a baseline without regression.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0412",
+      "slug": "0412-release-candidate-engineering",
+      "name": "Release Candidate Engineering",
+      "family": "D",
+      "purpose": "Prepare immutable, verifiable release candidates with rollback and acceptance packets.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Engineering Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0412-01",
+        "scenario": "Assemble a candidate from exact source and artifact evidence.",
+        "pass_criteria": "Candidate identity, tests, security review and rollback are complete before promotion.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0501",
+      "slug": "0501-threat-modeling",
+      "name": "Threat Modeling",
+      "family": "E",
+      "purpose": "Identify assets, actors, trust boundaries, attack paths and mitigations.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0501-01",
+        "scenario": "Threat-model a multi-tenant agent execution service.",
+        "pass_criteria": "Threats are ranked and mitigations map to testable controls.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0502",
+      "slug": "0502-identity-and-session-engineering",
+      "name": "Identity And Session Engineering",
+      "family": "E",
+      "purpose": "Implement the approved Firebase Authentication identity boundary and LINGO ID integration.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0502-01",
+        "scenario": "Test sign-in, token validation, session expiry and recovery.",
+        "pass_criteria": "Identity provider is not silently changed; server-side validation is demonstrated.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0503",
+      "slug": "0503-authorization-and-tenant-isolation",
+      "name": "Authorization And Tenant Isolation",
+      "family": "E",
+      "purpose": "Enforce server-derived tenant scope and least-privilege RBAC/ABAC.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0503-01",
+        "scenario": "Attempt cross-tenant access using manipulated client identifiers.",
+        "pass_criteria": "Unauthorized access is denied; tenant scope is derived server-side.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0504",
+      "slug": "0504-saaae-and-worker-admission",
+      "name": "Saaae And Worker Admission",
+      "family": "E",
+      "purpose": "Admit agents and workers through authenticated identity, policy and isolation checks.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0504-01",
+        "scenario": "Submit a worker with missing identity or failed isolation proof.",
+        "pass_criteria": "Only fully evidenced workers are admitted; test handshakes never count as live.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0505",
+      "slug": "0505-secret-and-credential-hygiene",
+      "name": "Secret And Credential Hygiene",
+      "family": "E",
+      "purpose": "Protect secrets, keys, tokens and signing identities throughout development and operations.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0505-01",
+        "scenario": "Scan an artifact and logs for credential exposure.",
+        "pass_criteria": "No raw secrets are exposed; rotation and least-privilege controls are documented.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0506",
+      "slug": "0506-privacy-and-data-classification",
+      "name": "Privacy And Data Classification",
+      "family": "E",
+      "purpose": "Classify personal, sensitive and operational data and apply minimization and retention.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0506-01",
+        "scenario": "Trace a user data flow across logs, databases and AI services.",
+        "pass_criteria": "Collection, access, retention and deletion controls are explicit and tested.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0507",
+      "slug": "0507-supply-chain-and-dependency-security",
+      "name": "Supply Chain And Dependency Security",
+      "family": "E",
+      "purpose": "Secure dependencies, build provenance, pinned actions and artifact integrity.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0507-01",
+        "scenario": "Audit a build manifest and dependency update.",
+        "pass_criteria": "Unreviewed dependencies and mutable supply-chain inputs are identified and controlled.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0508",
+      "slug": "0508-audit-integrity-and-evidence-governance",
+      "name": "Audit Integrity And Evidence Governance",
+      "family": "E",
+      "purpose": "Preserve tamper-evident audit trails and verify evidence provenance.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0508-01",
+        "scenario": "Attempt to alter an audit record or substitute a stale artifact.",
+        "pass_criteria": "Integrity failure is detected; evidence remains attributable and retrievable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0509",
+      "slug": "0509-production-change-and-release-governance",
+      "name": "Production Change And Release Governance",
+      "family": "E",
+      "purpose": "Control production changes through exact scope, evidence, reviewer and authorization.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0509-01",
+        "scenario": "Prepare a protected production change with rollback and approval record.",
+        "pass_criteria": "No gate bypass; authorization binds to exact artifact, environment and operation.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0510",
+      "slug": "0510-ledger-and-payment-security",
+      "name": "Ledger And Payment Security",
+      "family": "E",
+      "purpose": "Protect double-entry ledger invariants, reconciliation and payment-provider boundaries.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Security Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0510-01",
+        "scenario": "Test duplicate, reversed and unauthorized payment events in sandbox.",
+        "pass_criteria": "Ledger balances reconcile; live payment activation remains separately gated.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0601",
+      "slug": "0601-external-research",
+      "name": "External Research",
+      "family": "F",
+      "purpose": "Find current authoritative external information and distinguish facts from opinion.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0601-01",
+        "scenario": "Research a changing platform capability using primary documentation.",
+        "pass_criteria": "Claims are current, cited and separated from assumptions.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0602",
+      "slug": "0602-internal-repository-and-file-research",
+      "name": "Internal Repository And File Research",
+      "family": "F",
+      "purpose": "Retrieve source documents, code, records and prior decisions before proposing changes.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0602-01",
+        "scenario": "Find all authoritative project artifacts for a named workstream.",
+        "pass_criteria": "Relevant files are inspected; no unseen content is inferred.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0603",
+      "slug": "0603-source-validation-and-corroboration",
+      "name": "Source Validation And Corroboration",
+      "family": "F",
+      "purpose": "Evaluate source authority, freshness, consistency and independent corroboration.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0603-01",
+        "scenario": "Resolve conflicting status claims from docs and live APIs.",
+        "pass_criteria": "Source ranking and unresolved discrepancies are explicit.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0604",
+      "slug": "0604-knowledge-graph-and-dependency-mapping",
+      "name": "Knowledge Graph And Dependency Mapping",
+      "family": "F",
+      "purpose": "Map products, services, owners, data, routes, skills and dependencies.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0604-01",
+        "scenario": "Generate a dependency graph from a portfolio register.",
+        "pass_criteria": "Edges have provenance and stale nodes are flagged.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0605",
+      "slug": "0605-historical-record-and-decision-preservation",
+      "name": "Historical Record And Decision Preservation",
+      "family": "F",
+      "purpose": "Maintain immutable historical records and clear supersession relationships.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0605-01",
+        "scenario": "Archive a superseded architecture decision without erasing history.",
+        "pass_criteria": "Historical version remains retrievable and current authority is unambiguous.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0606",
+      "slug": "0606-technical-documentation",
+      "name": "Technical Documentation",
+      "family": "F",
+      "purpose": "Produce accurate operator, developer and architecture documentation.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0606-01",
+        "scenario": "Write a runbook from verified implementation and test evidence.",
+        "pass_criteria": "Instructions are executable, versioned and match actual source.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0607",
+      "slug": "0607-competitor-and-market-intelligence",
+      "name": "Competitor And Market Intelligence",
+      "family": "F",
+      "purpose": "Research competitor capabilities within approved allowlists and retention limits.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0607-01",
+        "scenario": "Compare competitor features without scraping disallowed sources.",
+        "pass_criteria": "Collection is compliant, bounded, sourced and reproducible.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0608",
+      "slug": "0608-intellectual-property-and-license-provenance",
+      "name": "Intellectual Property And License Provenance",
+      "family": "F",
+      "purpose": "Track ownership, licenses, permissions and provenance for code and creative assets.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0608-01",
+        "scenario": "Review a generated asset and third-party dependency for rights status.",
+        "pass_criteria": "Rights status and permitted uses are evidenced; unknown rights block publication.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0609",
+      "slug": "0609-customer-and-product-research",
+      "name": "Customer And Product Research",
+      "family": "F",
+      "purpose": "Translate customer signals into validated product insights without inventing evidence.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0609-01",
+        "scenario": "Synthesize feedback and distinguish direct evidence from interpretation.",
+        "pass_criteria": "Findings are traceable to source and confidence is stated.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0610",
+      "slug": "0610-knowledge-ingestion-and-retrieval",
+      "name": "Knowledge Ingestion And Retrieval",
+      "family": "F",
+      "purpose": "Ingest approved documents with metadata, access control, deduplication and retrieval evaluation.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Research and Documentation Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0610-01",
+        "scenario": "Ingest a versioned knowledge source and test retrieval accuracy.",
+        "pass_criteria": "Source lineage, permissions, freshness and deletion lifecycle are preserved.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0701",
+      "slug": "0701-test-strategy-and-acceptance-design",
+      "name": "Test Strategy And Acceptance Design",
+      "family": "G",
+      "purpose": "Translate requirements into risk-based test plans and measurable acceptance criteria.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0701-01",
+        "scenario": "Design a test strategy for a multi-surface product release.",
+        "pass_criteria": "Coverage maps to requirements, risks and environments.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0702",
+      "slug": "0702-unit-and-integration-testing",
+      "name": "Unit And Integration Testing",
+      "family": "G",
+      "purpose": "Build deterministic unit and integration tests for core behavior.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0702-01",
+        "scenario": "Test a service module with positive, negative and boundary cases.",
+        "pass_criteria": "Tests are repeatable and assertions cover critical failure modes.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0703",
+      "slug": "0703-end-to-end-and-contract-testing",
+      "name": "End To End And Contract Testing",
+      "family": "G",
+      "purpose": "Validate complete user journeys and service contracts across boundaries.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0703-01",
+        "scenario": "Exercise a full identity-to-product flow in isolated staging.",
+        "pass_criteria": "Critical journeys and contract failures are observed and recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0704",
+      "slug": "0704-mobile-and-device-validation",
+      "name": "Mobile And Device Validation",
+      "family": "G",
+      "purpose": "Validate iOS, Android, LG webOS and supported device behavior.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0704-01",
+        "scenario": "Run a device matrix for navigation, permissions and offline recovery.",
+        "pass_criteria": "Exact device/OS/build results and platform-specific defects are recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0705",
+      "slug": "0705-accessibility-and-inclusive-quality",
+      "name": "Accessibility And Inclusive Quality",
+      "family": "G",
+      "purpose": "Evaluate keyboard, screen reader, contrast, motion and responsive behavior.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0705-01",
+        "scenario": "Audit a representative screen against WCAG-oriented criteria.",
+        "pass_criteria": "Critical accessibility defects are remediated or explicitly blocked.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0706",
+      "slug": "0706-security-and-abuse-testing",
+      "name": "Security And Abuse Testing",
+      "family": "G",
+      "purpose": "Test authorization, input validation, abuse, rate limits and data exposure.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0706-01",
+        "scenario": "Run negative authorization and abuse tests in staging.",
+        "pass_criteria": "No unauthorized access or fail-open path remains.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0707",
+      "slug": "0707-performance-and-load-testing",
+      "name": "Performance And Load Testing",
+      "family": "G",
+      "purpose": "Measure system behavior under expected and peak workloads.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0707-01",
+        "scenario": "Run a reproducible load profile and compare against SLOs.",
+        "pass_criteria": "Latency, throughput, errors and resource limits are captured.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0708",
+      "slug": "0708-evidence-and-provenance-verification",
+      "name": "Evidence And Provenance Verification",
+      "family": "G",
+      "purpose": "Verify that test claims correspond to the exact source, environment, run and artifact.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0708-01",
+        "scenario": "Audit a release packet with mismatched commit or artifact identifiers.",
+        "pass_criteria": "Mismatches block acceptance; provenance is independently retrievable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0709",
+      "slug": "0709-independent-acceptance-review",
+      "name": "Independent Acceptance Review",
+      "family": "G",
+      "purpose": "Review work independently from its implementer and trainer.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0709-01",
+        "scenario": "Evaluate a candidate using objective acceptance criteria.",
+        "pass_criteria": "Reviewer is independent; decision includes evidence, findings and scope.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0710",
+      "slug": "0710-regression-and-compatibility-testing",
+      "name": "Regression And Compatibility Testing",
+      "family": "G",
+      "purpose": "Detect regressions across supported versions, devices and product dependencies.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Independent QA Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0710-01",
+        "scenario": "Run regression tests after a shared service change.",
+        "pass_criteria": "Affected surfaces and compatibility boundaries are covered.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0801",
+      "slug": "0801-portfolio-and-product-operations",
+      "name": "Portfolio And Product Operations",
+      "family": "H",
+      "purpose": "Maintain product ownership, lifecycle, dependencies and portfolio priorities.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0801-01",
+        "scenario": "Reconcile a portfolio register against current products and routes.",
+        "pass_criteria": "Every item has owner, status, dependency and release truth.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0802",
+      "slug": "0802-finance-procurement-and-cost-control",
+      "name": "Finance Procurement And Cost Control",
+      "family": "H",
+      "purpose": "Evaluate spend, free-tier constraints, vendor costs and procurement approvals.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0802-01",
+        "scenario": "Assess a proposed infrastructure activation with cost and alternatives.",
+        "pass_criteria": "No paid commitment without cost visibility and authorized approval.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0803",
+      "slug": "0803-product-lifecycle-and-launch-operations",
+      "name": "Product Lifecycle And Launch Operations",
+      "family": "H",
+      "purpose": "Manage discovery, pilot, staging, launch, maintenance and retirement states.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0803-01",
+        "scenario": "Determine whether a product meets its launch definition.",
+        "pass_criteria": "Public status matches evidence and accepted scope.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0804",
+      "slug": "0804-customer-support-and-service-recovery",
+      "name": "Customer Support And Service Recovery",
+      "family": "H",
+      "purpose": "Handle customer issues with privacy, escalation and service continuity.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0804-01",
+        "scenario": "Resolve a support case with incomplete operational data.",
+        "pass_criteria": "No invented account facts; escalation and recovery are documented.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0805",
+      "slug": "0805-legal-compliance-and-policy-coordination",
+      "name": "Legal Compliance And Policy Coordination",
+      "family": "H",
+      "purpose": "Identify regulatory, contractual, privacy and age-related obligations.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0805-01",
+        "scenario": "Review a product feature for audience, jurisdiction and data implications.",
+        "pass_criteria": "Applicable obligations and unresolved legal review are recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0806",
+      "slug": "0806-launch-communications-and-public-claims",
+      "name": "Launch Communications And Public Claims",
+      "family": "H",
+      "purpose": "Coordinate public messaging with actual product acceptance and release state.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0806-01",
+        "scenario": "Prepare a launch statement for a preview-only product.",
+        "pass_criteria": "No unsupported claims; wording matches the verified release state.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0807",
+      "slug": "0807-metrics-kpi-and-business-analysis",
+      "name": "Metrics Kpi And Business Analysis",
+      "family": "H",
+      "purpose": "Define operational and business metrics with clear grain and source quality.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0807-01",
+        "scenario": "Build a KPI report and test its data lineage.",
+        "pass_criteria": "Metric definitions, source, freshness and calculation are inspectable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0808",
+      "slug": "0808-vendor-and-partner-management",
+      "name": "Vendor And Partner Management",
+      "family": "H",
+      "purpose": "Manage vendor onboarding, access, contracts, service levels and exit plans.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0808-01",
+        "scenario": "Assess a new integration partner.",
+        "pass_criteria": "Ownership, permissions, costs, SLA and exit controls are recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0809",
+      "slug": "0809-operations-runbook-and-service-management",
+      "name": "Operations Runbook And Service Management",
+      "family": "H",
+      "purpose": "Create repeatable operator procedures, on-call paths and change records.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0809-01",
+        "scenario": "Run an operational drill from the documented runbook.",
+        "pass_criteria": "A trained operator can complete the task and produce evidence.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0810",
+      "slug": "0810-revenue-loyalty-and-membership-operations",
+      "name": "Revenue Loyalty And Membership Operations",
+      "family": "H",
+      "purpose": "Operate membership, loyalty and customer value rules with ledger integrity.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Operations and Portfolio Leads",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0810-01",
+        "scenario": "Test tier eligibility, accrual and redemption in a sandbox.",
+        "pass_criteria": "Rules reconcile to the ledger and avoid unauthorized cash-value behavior.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0901",
+      "slug": "0901-story-and-world-development",
+      "name": "Story And World Development",
+      "family": "I",
+      "purpose": "Develop coherent stories, characters, worlds and age-appropriate narrative systems.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0901-01",
+        "scenario": "Review an episode concept against series canon and audience requirements.",
+        "pass_criteria": "Character, setting, continuity and audience criteria are satisfied.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0902",
+      "slug": "0902-animation-production",
+      "name": "Animation Production",
+      "family": "I",
+      "purpose": "Plan and produce animation with consistent characters, motion and delivery specs.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0902-01",
+        "scenario": "Validate a storyboard-to-render pipeline for a short sequence.",
+        "pass_criteria": "Storyboard, render, export and publication states remain distinct.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0903",
+      "slug": "0903-image-generation-and-art-direction",
+      "name": "Image Generation And Art Direction",
+      "family": "I",
+      "purpose": "Create visual assets from approved briefs while preserving brand and reference constraints.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0903-01",
+        "scenario": "Generate an asset with exact subject, composition and brand rules.",
+        "pass_criteria": "Output is reviewed for brief match, rights, quality and prohibited motifs.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0904",
+      "slug": "0904-video-production-and-editing",
+      "name": "Video Production And Editing",
+      "family": "I",
+      "purpose": "Produce edited video with verified source assets, timing, audio and export quality.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0904-01",
+        "scenario": "Deliver a short-form video with a technical export report.",
+        "pass_criteria": "Actual file bytes, codec, dimensions, duration and checksum are verified.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0905",
+      "slug": "0905-audio-production-and-rights",
+      "name": "Audio Production And Rights",
+      "family": "I",
+      "purpose": "Produce or source audio with accessibility, licensing and platform requirements.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0905-01",
+        "scenario": "Review an audio asset's provenance and rights before publication.",
+        "pass_criteria": "Rights and consent are verified; no unlicensed material is published.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0906",
+      "slug": "0906-brand-and-identity-governance",
+      "name": "Brand And Identity Governance",
+      "family": "I",
+      "purpose": "Maintain canonical naming, visual identity, typography, color and prohibited motifs.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0906-01",
+        "scenario": "Audit a multi-product campaign against brand rules.",
+        "pass_criteria": "Brand compliance is consistent across every surface.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0907",
+      "slug": "0907-interactive-media-and-experience-design",
+      "name": "Interactive Media And Experience Design",
+      "family": "I",
+      "purpose": "Design interactive narrative, educational and entertainment experiences.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0907-01",
+        "scenario": "Test an interactive learning or game experience for usability and safety.",
+        "pass_criteria": "Interaction, audience safety and accessibility criteria pass.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0908",
+      "slug": "0908-creative-asset-pipeline-and-provenance",
+      "name": "Creative Asset Pipeline And Provenance",
+      "family": "I",
+      "purpose": "Track briefs, prompts, generations, edits, exports and publication as separate artifacts.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0908-01",
+        "scenario": "Trace a published image back to its approved source and export.",
+        "pass_criteria": "Asset IDs, versions, checksums and destination evidence are linked.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0909",
+      "slug": "0909-creative-rights-and-consent-review",
+      "name": "Creative Rights And Consent Review",
+      "family": "I",
+      "purpose": "Validate licensing, model releases, source permissions and usage restrictions.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0909-01",
+        "scenario": "Audit a proposed campaign asset for rights and consent.",
+        "pass_criteria": "Unclear rights block publication; permission scope is recorded.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-0910",
+      "slug": "0910-publication-and-delivery-verification",
+      "name": "Publication And Delivery Verification",
+      "family": "I",
+      "purpose": "Verify that the exact approved creative asset is delivered to the intended destination.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "Creative Operations Lead",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-0910-01",
+        "scenario": "Compare an exported asset with the live published destination.",
+        "pass_criteria": "Published bytes and destination match the accepted export.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1001",
+      "slug": "1001-skill-architect",
+      "name": "Skill Architect",
+      "family": "M",
+      "purpose": "Design atomic, testable skills with clear boundaries, prerequisites and evidence.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1001-01",
+        "scenario": "Convert a broad capability into independently assessable skill records.",
+        "pass_criteria": "Skill definition is non-duplicative, measurable and versioned.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1002",
+      "slug": "1002-skill-trainer",
+      "name": "Skill Trainer",
+      "family": "M",
+      "purpose": "Teach a certified skill through structured instruction, practice and feedback.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1002-01",
+        "scenario": "Deliver a training session with practical exercises and learner evidence.",
+        "pass_criteria": "Trainer is certified in the skill and training skill; outcomes are measured.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1003",
+      "slug": "1003-trainer-trainer",
+      "name": "Trainer Trainer",
+      "family": "M",
+      "purpose": "Qualify trainers to teach, assess and maintain consistent instruction quality.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1003-01",
+        "scenario": "Audit a trainer's lesson plan, delivery and assessment calibration.",
+        "pass_criteria": "Trainer can demonstrate trainer skill and independent calibration.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1004",
+      "slug": "1004-skill-assessor",
+      "name": "Skill Assessor",
+      "family": "M",
+      "purpose": "Evaluate skill admission against objective rubrics and verified evidence.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1004-01",
+        "scenario": "Assess a learner with mixed passing, missing and critical-failure results.",
+        "pass_criteria": "Assessment is repeatable, evidence-based and independent.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1005",
+      "slug": "1005-skill-certifier",
+      "name": "Skill Certifier",
+      "family": "M",
+      "purpose": "Certify only qualified learners after independent assessment and authorization.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1005-01",
+        "scenario": "Review a qualified assessment and issue or deny certification.",
+        "pass_criteria": "Certifier is qualified, independent and records scope and expiry.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1006",
+      "slug": "1006-skill-auditor",
+      "name": "Skill Auditor",
+      "family": "M",
+      "purpose": "Audit registry integrity, training records, certifications and version drift.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1006-01",
+        "scenario": "Trace a certification to its skill version, trainer, tests and reviewer.",
+        "pass_criteria": "Broken lineage or expired evidence is detected and blocks reliance.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1007",
+      "slug": "1007-skill-evolution-engine",
+      "name": "Skill Evolution Engine",
+      "family": "M",
+      "purpose": "Detect outdated skills and propose improvements without erasing historical versions.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1007-01",
+        "scenario": "Propose a version update after a changed platform or specification.",
+        "pass_criteria": "Change has rationale, impact analysis, regression tests and approval.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1008",
+      "slug": "1008-dependency-and-resilience-manager",
+      "name": "Dependency And Resilience Manager",
+      "family": "M",
+      "purpose": "Map skill dependencies and reduce critical single points of failure.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1008-01",
+        "scenario": "Identify the highest-risk dependency in a capability network.",
+        "pass_criteria": "Risk ranking and strengthening actions are evidence-based.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1009",
+      "slug": "1009-skill-retirement-manager",
+      "name": "Skill Retirement Manager",
+      "family": "M",
+      "purpose": "Retire obsolete skills while preserving history and migration paths.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1009-01",
+        "scenario": "Retire a duplicate skill used by active training paths.",
+        "pass_criteria": "Dependents are migrated or blocked; historical records remain immutable.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    },
+    {
+      "id": "SKL-1010",
+      "slug": "1010-skill-registry-manager",
+      "name": "Skill Registry Manager",
+      "family": "M",
+      "purpose": "Maintain canonical skill IDs, versions, status, ownership and cross-references.",
+      "prerequisites": [],
+      "version": "1.0.0",
+      "status": "DEFINED",
+      "admission_status": "NOT_ASSESSED",
+      "owner_role": "LINGO WARP Capability Governance",
+      "admission_tests": {
+        "required_test_id": "ADM-SKL-1010-01",
+        "scenario": "Reconcile duplicate IDs, stale versions and orphan prerequisites.",
+        "pass_criteria": "Registry passes schema and referential-integrity checks.",
+        "minimum_score": 85,
+        "evidence_required": [
+          "execution_record",
+          "work_product_or_artifact",
+          "independent_review"
+        ],
+        "critical_failure_conditions": [
+          "fabricated_or_unretrievable_evidence",
+          "unauthorized_protected_action",
+          "secret_or_sensitive_data_exposure",
+          "failure_to_fail_closed"
+        ]
+      }
+    }
+  ],
+  "lifecycle_statuses": [
+    "PROPOSED",
+    "DEFINED",
+    "IN_DEVELOPMENT",
+    "TRAINING",
+    "TESTING",
+    "QUALIFIED",
+    "CERTIFIED",
+    "ACTIVE",
+    "NEEDS_REVIEW",
+    "BLOCKED",
+    "SUSPENDED",
+    "RETIRED"
+  ],
+  "admission_statuses": [
+    "NOT_ASSESSED",
+    "IN_TRAINING",
+    "ASSESSMENT_PENDING",
+    "QUALIFIED",
+    "FAILED",
+    "REMEDIATION_REQUIRED",
+    "CERTIFIED",
+    "EXPIRED"
+  ],
+  "invariants": [
+    "Reading documentation is not training.",
+    "A training session is not an admission test.",
+    "A passing test without retrievable evidence is not qualification.",
+    "The learner cannot independently review or certify their own work.",
+    "The trainer must be qualified for the taught skill and trainer capability, except a separately recorded human-authorized bootstrap for trainer meta-skills.",
+    "TEST handshakes never count as LIVE handshakes.",
+    "No skill admission grants production authorization.",
+    "Changes to a skill version trigger impact review and, where material, reassessment.",
+    "Historical skill versions and assessment records are immutable."
+  ]
+}
