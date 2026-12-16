@@ -26,7 +26,10 @@
     "forge:verify": "npm test && node --test packages/forge-cli/test/forge.test.mjs && node packages/forge-cli/bin/forge.mjs verify --gate G02",
     "test:firebase-token": "node --test src/auth/*.test.mjs",
     "test:tv-hub": "node --test src/tv-community-hub/*.test.mjs",
-    "test:tv-hub:all": "node --test src/auth/*.test.mjs src/tv-community-hub/*.test.mjs"
+    "test:tv-hub:all": "node --test src/auth/*.test.mjs src/tv-community-hub/*.test.mjs",
+    "validate:lingoforge:ci": "node scripts/validate-lingoforge-ci.mjs --manifest-only",
+    "test:two-site-lock": "node --test scripts/tests/two-site-lock-validator.test.mjs",
+    "validate:lingoforge:artifacts": "node scripts/validate-lingoforge-ci.mjs --strict-artifacts"
   },
   "engines": {
     "node": ">=20"
