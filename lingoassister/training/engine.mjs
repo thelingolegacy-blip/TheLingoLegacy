@@ -75,7 +75,8 @@ export function evaluateAdmission(skill, assessment) {
   const certified = new Set(assessment.learner?.certifiedSkillIds ?? []);
   for (const prerequisite of skill.prerequisites ?? []) if (!certified.has(prerequisite)) missing.push(`prerequisite_not_certified:${prerequisite}`);
   const trainerSkills = new Set(assessment.trainer?.certifiedSkillIds ?? []);
-  const bootstrap = ["SKL-1002","SKL-1003"].includes(skill.id) && assessment.trainer?.bootstrapAuthorization?.approved === true && assessment.trainer.bootstrapAuthorization.reference;
+  const trainerBootstrap = assessment.trainer?.bootstrapAuthorization;
+  const bootstrap = ["SKL-1002","SKL-1003"].includes(skill.id) && trainerBootstrap?.approved === true && Boolean(trainerBootstrap.reference) && Boolean(trainerBootstrap.approverId) && trainerBootstrap.approverId !== assessment.trainer.id && Array.isArray(trainerBootstrap.authorizedSkillIds) && trainerBootstrap.authorizedSkillIds.includes(skill.id);
   if (!bootstrap) {
     if (!trainerSkills.has(skill.id)) missing.push("trainer_not_certified_in_skill");
     if (!trainerSkills.has("SKL-1002")) missing.push("trainer_not_certified_as_trainer");
@@ -100,9 +101,13 @@ export function certifyAdmission(qualification, certifier) {
   const missing = [];
   if (qualification?.status !== "QUALIFIED") missing.push("qualified_assessment_required");
   if (!certifier?.id) missing.push("certifier_identity");
-  if (!(certifier?.certifiedSkillIds ?? []).includes("SKL-1005")) missing.push("certifier_skill_required");
-  if (qualification?.skillId && !(certifier?.certifiedSkillIds ?? []).includes(qualification.skillId)) missing.push("certifier_not_certified_in_skill");
-  if (rank(certifier?.proficiencyLevel) < rank("L6")) missing.push("certifier_must_be_L6_or_higher");
+  const certifierBootstrap = certifier?.bootstrapAuthorization;
+  const bootstrap = certifierBootstrap?.approved === true && Boolean(certifierBootstrap.reference) && Boolean(certifierBootstrap.approverId) && certifierBootstrap.approverId !== certifier.id && Array.isArray(certifierBootstrap.authorizedSkillIds) && certifierBootstrap.authorizedSkillIds.includes(qualification?.skillId);
+  if (!bootstrap) {
+    if (!(certifier?.certifiedSkillIds ?? []).includes("SKL-1005")) missing.push("certifier_skill_required");
+    if (qualification?.skillId && !(certifier?.certifiedSkillIds ?? []).includes(qualification.skillId)) missing.push("certifier_not_certified_in_skill");
+    if (rank(certifier?.proficiencyLevel) < rank("L6")) missing.push("certifier_must_be_L6_or_higher");
+  }
   for (const key of ["learnerId","trainerId","reviewerId"]) if (certifier?.id && qualification?.[key] === certifier.id) missing.push("certifier_must_be_independent");
   if (certifier?.id && qualification?.trainerId === certifier.id) missing.push("certifier_cannot_be_trainer");
   if (missing.length) return { status:"BLOCKED", missing:[...new Set(missing)], certified:false };
