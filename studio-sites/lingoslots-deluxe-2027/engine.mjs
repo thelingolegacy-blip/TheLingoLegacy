@@ -87,8 +87,15 @@ function assertPlainDataRecord(row, rowIndex) {
   return { word: Object.getOwnPropertyDescriptor(row, "word").value, feedback: Object.getOwnPropertyDescriptor(row, "feedback").value };
 }
 
+function assertCanonicalArray(value, label) {
+  if (!Array.isArray(value) || Object.getPrototypeOf(value) !== Array.prototype) {
+    throw new TypeError(label + " must be an ordinary array.");
+  }
+}
+
 function validateFeedbackArray(feedback, rowIndex) {
-  if (!Array.isArray(feedback) || feedback.length !== WORD_LENGTH) throw new TypeError("Scoring row " + rowIndex + " feedback must contain exactly five statuses.");
+  assertCanonicalArray(feedback, "Scoring row " + rowIndex + " feedback");
+  if (feedback.length !== WORD_LENGTH) throw new TypeError("Scoring row " + rowIndex + " feedback must contain exactly five statuses.");
   const keys = Reflect.ownKeys(feedback);
   if (keys.length !== WORD_LENGTH + 1 || !keys.includes("length")) throw new TypeError("Scoring row " + rowIndex + " feedback must be a dense array without extra properties.");
   const values = [];
@@ -103,7 +110,8 @@ function validateFeedbackArray(feedback, rowIndex) {
 
 function validateScoringRows(rows, solved) {
   if (typeof solved !== "boolean") throw new TypeError("The solved flag must be a boolean.");
-  if (!Array.isArray(rows) || rows.length < 1 || rows.length > MAX_ATTEMPTS) throw new TypeError("Scoring rows must contain between 1 and " + MAX_ATTEMPTS + " entries.");
+  assertCanonicalArray(rows, "Scoring rows");
+  if (rows.length < 1 || rows.length > MAX_ATTEMPTS) throw new TypeError("Scoring rows must contain between 1 and " + MAX_ATTEMPTS + " entries.");
   const validated = [];
   for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
     const rowDescriptor = Object.getOwnPropertyDescriptor(rows, String(rowIndex));
