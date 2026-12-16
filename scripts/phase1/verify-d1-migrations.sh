@@ -11,13 +11,33 @@ command -v jq >/dev/null || fail "jq missing."
 : "${WRANGLER_CONFIG:?Set reviewed non-production Wrangler config}"
 : "${PHASE1_D1_TARGETS_JSON:?Set approved D1 target register}"
 : "${PHASE1_EXPECTED_MIGRATION_ID:?Set reviewed migration ID}"
-[[ -f "$WRANGLER_CONFIG" && -f "$PHASE1_D1_TARGETS_JSON" ]] || fail "Config or targets missing."
+: "${PHASE1_MIGRATION_FILE:?Set reviewed migration SQL file}"
+: "${PHASE1_EXPECTED_MIGRATION_SHA256:?Set approved migration SHA-256}"
+: "${PHASE1_EXPECTED_WORKER_NAME:?Set exact staging Worker name}"
+: "${PHASE1_EXPECTED_D1_BINDING:?Set exact D1 binding name}"
+: "${PHASE1_EXPECTED_D1_NAME:?Set exact D1 database name}"
+: "${PHASE1_EXPECTED_D1_ID:?Set exact D1 database ID}"
+[[ -f "$WRANGLER_CONFIG" && -f "$PHASE1_D1_TARGETS_JSON" && -f "$PHASE1_MIGRATION_FILE" ]] || fail "Config, targets, or reviewed migration file missing."
+[[ "$PHASE1_EXPECTED_MIGRATION_SHA256" =~ ^[a-f0-9]{64}$ ]] || fail "Expected migration SHA-256 must be lowercase hex."
+ACTUAL_MIGRATION_SHA256="$(sha256sum "$PHASE1_MIGRATION_FILE" | awk '{print $1}')"
+[[ "$ACTUAL_MIGRATION_SHA256" == "$PHASE1_EXPECTED_MIGRATION_SHA256" ]] || fail "Migration file checksum does not match owner-approved checksum."
 jq -e '
  type=="array" and length>0 and
- all(.[]; (.name|type=="string" and length>0) and (.id|type=="string" and length>0)) and
+ all(.[]; (.name|type=="string" and length>0) and (.id|type=="string" and length>0) and (.environment=="staging" or .environment=="non-production") and (.name!="lingo-production")) and
  ([.[].name]|unique|length)==length and ([.[].id]|unique|length)==length
 ' "$PHASE1_D1_TARGETS_JSON" >/dev/null || fail "Targets must contain unique approved name/id pairs."
-grep -F 'lingo-liquidator-runtime-staging' "$WRANGLER_CONFIG" >/dev/null || fail "Expected staging Worker/config identity absent."
+python3 - "$WRANGLER_CONFIG" "$PHASE1_EXPECTED_WORKER_NAME" "$PHASE1_EXPECTED_D1_BINDING" "$PHASE1_EXPECTED_D1_NAME" "$PHASE1_EXPECTED_D1_ID" <<'PY' || fail "Wrangler config name/D1 binding does not match the exact approved staging target."
+import sys, tomllib
+path, worker, binding, db_name, db_id = sys.argv[1:]
+with open(path, "rb") as f:
+    cfg = tomllib.load(f)
+assert cfg.get("name") == worker, "Worker name mismatch"
+assert worker == "lingo-liquidator-runtime-staging", "Only the approved staging Worker is allowed"
+matches = [x for x in cfg.get("d1_databases", []) if x.get("binding") == binding and x.get("database_name") == db_name and x.get("database_id") == db_id]
+assert len(matches) == 1, "Exact D1 binding/name/ID pair missing or duplicated"
+assert db_name != "lingo-production", "Production database is forbidden"
+print(f"worker={worker} d1_binding={binding} database={db_name} id_match=PASS")
+PY
 
 # Verify the exact account-visible D1 name-to-ID pairs before querying any target.
 wrangler d1 list --json --config "$WRANGLER_CONFIG" >"$TMP/d1-list.json" 2>"$TMP/d1-list.stderr" || {
@@ -29,6 +49,7 @@ while IFS= read -r t; do
  jq -e --arg n "$NAME" --arg id "$ID" '
   any(.[]; .name==$n and ((.uuid // .database_id // .id // "")==$id))
  ' "$TMP/d1-list.json" >/dev/null || fail "Approved D1 name/ID pair does not match remote inventory: $NAME."
+ [[ "$NAME" == "$PHASE1_EXPECTED_D1_NAME" && "$ID" == "$PHASE1_EXPECTED_D1_ID" ]] || fail "Remote target is not the exact Worker-bound approved D1 database."
  echo "database=$NAME id=$ID inventory_match=PASS" | tee -a "$LOG"
 
  # Migration evidence is scoped to this target only; never search the cumulative log.
@@ -48,5 +69,6 @@ while IFS= read -r t; do
  ' "$TMP/schema.json" >/dev/null || fail "Could not prove a positive non-system table count for $NAME."
  echo "schema_table_count=POSITIVE database=$NAME" | tee -a "$LOG"
 done < <(jq -c '.[]' "$PHASE1_D1_TARGETS_JSON")
+echo "migration_file_sha256=$ACTUAL_MIGRATION_SHA256" | tee -a "$LOG"
 echo "status=PARTIAL_READ_ONLY_CHECKS_ONLY; no migration, write, rollback or restore executed" | tee -a "$LOG"
 echo "log=$LOG"
