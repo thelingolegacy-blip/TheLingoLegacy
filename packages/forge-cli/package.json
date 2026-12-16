@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "evidence:generate": "node ./bin/forge.mjs evidence-generate",
-    "evidence:verify": "node ./bin/forge.mjs evidence-verify"
+    "evidence:verify": "node ./bin/forge.mjs evidence-verify",
+    "pipeline:verify": "node ./bin/forge.mjs pipeline-verify"
   },
   "engines": {
     "node": ">=20"
