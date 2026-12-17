@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "1.0.0",
+  "baselineId": "LINGO-PORTFOLIO-BASELINE-2026-12-16",
+  "effectiveDate": "2026-12-16",
+  "organization": "THE LINGO LEGACY",
+  "tagline": "One Legacy. Many Worlds.",
+  "branding": {
+    "palette": [
+      "black",
+      "crimson",
+      "gold"
+    ],
+    "crimsonShadow": "#C41E3A",
+    "starFree": true,
+    "publicSites": [
+      "https://thelingolegacy.com",
+      "Kotton's Code / kottonscode"
+    ],
+    "isolatedSites": [
+      "launch.thelingolegacy.com"
+    ],
+    "rule": "No unapproved public-site expansion; no star glyphs in brand marks, product names, icons, badges or promotional artwork."
+  },
+  "governance": {
+    "sequence": [
+      "PRESERVE",
+      "REPAIR",
+      "BUILD",
+      "EXECUTE",
+      "VERIFY",
+      "ACCEPT",
+      "AUTHORIZE",
+      "RELEASE"
+    ],
+    "forgeAuthority": "LINGOforge is the sole canonical build, engineering, automation, testing, worker-admission, orchestration, artifact-provenance and release-execution platform.",
+    "warpAuthority": "LINGO WARP coordinates portfolio work and orchestration; it does not bypass Forge controls.",
+    "traceAuthority": "LINGOtrace captures service traces, root-cause evidence and incident analysis.",
+    "githubRole": "Source control, version history, pull requests and review only; GitHub Actions runners are not the canonical execution foundation or G02 acceptance authority.",
+    "excludedExecutionPlatforms": [
+      "AppDeploy",
+      "GitHub-hosted Actions runners",
+      "GitHub self-hosted Actions runners"
+    ],
+    "releasePosture": "FAIL_CLOSED",
+    "productionAuthorized": false,
+    "paidProvisioningAuthorized": false,
+    "livePaymentsAuthorized": false,
+    "approvalRule": "No production deployment, live payment enablement, paid provisioning, destructive migration, credential rotation or access expansion without a distinct explicit human authorization."
+  },
+  "architecture": {
+    "publicWebsites": "B12 is the public website-builder layer; verify existing sites and domain ownership before creating or publishing additional sites.",
+    "productApplications": "Current repository README describes Next.js, React, TypeScript and Cloudflare Workers/OpenNext for product applications.",
+    "edge": "Cloudflare Workers and Pages; production routes and DNS remain unchanged absent separate approval.",
+    "identity": "LINGO ID with SAAAE; server-side identity validation and default-deny RBAC/ABAC.",
+    "payments": "Stripe test mode only until staging acceptance and separate live-mode approval; LINGO-owned double-entry ledger remains authoritative.",
+    "execution": "LINGOforge-controlled isolated workers and pinned build environments; evidence must be inspectable and attributable.",
+    "dataAndStorage": "Storage and database are P0 prerequisites before Forge host admission.",
+    "optionalCompute": "DigitalOcean is non-production pilot only after exact account-side plan, security review, cost review and separate apply approval."
+  },
+  "portfolio": [
+    {
+      "family": "Parent",
+      "name": "THE LINGO LEGACY / LINGO",
+      "status": "canonical"
+    },
+    {
+      "family": "Commerce and lifestyle",
+      "name": "LINGOlane",
+      "products": [
+        "Loyalty Lane Apparel",
+        "Loyalty Lane Designs & Promotions",
+        "Laundry-Cycle"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Gaming",
+      "name": "LINGOslots",
+      "products": [
+        "That's My Lingo",
+        "Spades Is My Lingo",
+        "Uhno Lingo U-No",
+        "Lingo Lions Eruptions",
+        "Cashman Lingo Mania"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Gaming",
+      "name": "LINGOarcade",
+      "products": [
+        "Tricias Escape",
+        "Doughboys Oasis",
+        "Crazy Weasols",
+        "Silly in Philly",
+        "Jersey Shore: The Undead"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Publishing",
+      "name": "LINGOlibrary",
+      "products": [
+        "KottonsCode",
+        "The Block I Grew Up On",
+        "Say It Again",
+        "Dice Shift Hotel",
+        "Legacy Legends"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Media",
+      "name": "LINGOmedia",
+      "products": [
+        "Rise of Zavione"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "World and services",
+      "name": "LINGOworld",
+      "products": [
+        "LINGOai / askLINGO",
+        "LINGOboom",
+        "LINGOtravel",
+        "LINGOcampus",
+        "LINGOsupport",
+        "LINGOwifi",
+        "LINGOvoice",
+        "LINGOshield",
+        "LINGOlounge",
+        "LINGOdonations"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Identity and platform",
+      "name": "LINGO ID",
+      "products": [
+        "SSO",
+        "Free",
+        "PLUS",
+        "LegacyXclub BLACK",
+        "SOVEREIGN"
+      ],
+      "status": "platform"
+    },
+    {
+      "family": "Platform",
+      "name": "LINGO Nexus",
+      "status": "internal/platform"
+    },
+    {
+      "family": "Studios",
+      "name": "LINGO Studios",
+      "products": [
+        "Map",
+        "Directory",
+        "LINGO WARP",
+        "Equipment & Rights Bay",
+        "Production Desk equipment strip"
+      ],
+      "status": "portfolio"
+    },
+    {
+      "family": "Life and persona",
+      "name": "LINGO LIFE / MR. LINGO",
+      "status": "portfolio",
+      "note": "MR. LINGO is a fictional avatar, not the founder."
+    },
+    {
+      "family": "Platform",
+      "name": "LINGOzap",
+      "status": "product"
+    },
+    {
+      "family": "Internal engineering",
+      "name": "LINGOforge",
+      "status": "canonical internal platform"
+    },
+    {
+      "family": "Infrastructure",
+      "name": "LINGOcloud",
+      "status": "governed infrastructure"
+    },
+    {
+      "family": "Observability",
+      "name": "LINGOtrace",
+      "status": "required evidence capability"
+    },
+    {
+      "family": "Orchestration",
+      "name": "LINGO WARP",
+      "status": "canonical orchestration"
+    }
+  ],
+  "currentControls": {
+    "gates": [
+      {
+        "id": "G01",
+        "name": "Source and Dependency Integrity",
+        "status": "BASELINE_REVIEW_REQUIRED"
+      },
+      {
+        "id": "G02",
+        "name": "CI Startup Recovery and Build Provenance",
+        "status": "HOLD"
+      },
+      {
+        "id": "G03",
+        "name": "Cross-Department Integration and QA",
+        "status": "LOCKED"
+      },
+      {
+        "id": "G04",
+        "name": "Security and Compliance Audit",
+        "status": "LOCKED"
+      },
+      {
+        "id": "G05",
+        "name": "Production Release Authorization",
+        "status": "LOCKED"
+      }
+    ],
+    "activeHold": "G02",
+    "runnerExpected": "lingo-legacy-g02",
+    "runnerRequiredLabels": [
+      "self-hosted",
+      "linux",
+      "x64",
+      "lingo-g02"
+    ],
+    "hostedBaselineCountsAsG02": false,
+    "knownBlockers": [
+      "G02 independent Forge worker admission and three clean pinned Docker executions not evidenced",
+      "G03 startup failure unresolved; GitHub Actions runs cannot substitute for Forge execution",
+      "G04 R2 LINGO_ASSETS access and six D1 migrations require verified repair/dry-run evidence",
+      "G05 requires explicit human authorization and complete prior gate acceptance",
+      "Production endpoints and routes previously observed in 403/423 states require controlled diagnosis; no unlock is implied"
+    ]
+  },
+  "evidenceRequirements": {
+    "common": [
+      "source SHA",
+      "pinned image digest",
+      "worker identity and admission record",
+      "run IDs",
+      "complete logs",
+      "artifact inventory",
+      "artifact checksums",
+      "provenance attestation",
+      "test results",
+      "independent reviewer",
+      "explicit acceptance record"
+    ],
+    "g02": "Three clean independent executions on LINGOforge-controlled Docker workers using pinned images.",
+    "departmentEvidence": [
+      "repo-inventory.json",
+      "build-graph.json",
+      "evidence-bundle.json",
+      "playwright-report.json",
+      "preview-health.json",
+      "flutter-test.json",
+      "firebase-config-check.json",
+      "game-build-manifest.json",
+      "headless-test-results.xml",
+      "eval-scorecard.json",
+      "agent-trace-audit.json",
+      "openapi-diff.json",
+      "migration-dryrun.json",
+      "api-test-report.json",
+      "ci-startup-diagnostic.json",
+      "sbom.cdx.json",
+      "provenance.intoto.jsonl",
+      "opa-policy-verdict.json",
+      "g02-clearance-certificate.json"
+    ]
+  },
+  "costAndProcurement": {
+    "mandate": "Zero-cost-first; no paid provisioning without separate approval.",
+    "bomStatus": "Inventory framework established; exact provider quantities, account entitlements, quotes and monthly costs remain unverified until account-side evidence is captured.",
+    "requiredFields": [
+      "component",
+      "purpose",
+      "owner",
+      "environment",
+      "quantity",
+      "free-tier eligibility",
+      "unit price",
+      "monthly estimate",
+      "billing account",
+      "approval reference",
+      "evidence timestamp"
+    ],
+    "unknownCostIsNotZero": true
+  },
+  "verifiedRepositoryFacts": {
+    "repository": "thelingolegacy-blip/TheLingoLegacy",
+    "manifestPath": ".forge/manifest.yaml",
+    "manifestObservedActiveHold": "G02",
+    "manifestObservedProductionDeployments": "BLOCKED",
+    "manifestObservedEvidenceRetentionDays": 90,
+    "manifestObservedG02Runner": "lingo-legacy-g02",
+    "manifestObservedHostedBaselineIsG02Evidence": false,
+    "packageScriptObserved": "forge:verify",
+    "caveat": "Repository configuration and script presence do not prove a successful build, worker execution, gate acceptance or production readiness."
+  },
+  "checkpoint": {
+    "latestRelatedPullRequest": 882,
+    "pullRequestUrl": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/882",
+    "pullRequestState": "OPEN",
+    "pullRequestMerged": false,
+    "observedHeadSha": "4dfda6467d934847c669cbb661ba8f12d298bede",
+    "observedCiSummary": {
+      "failedWorkflows": 6,
+      "failedJobs": 10,
+      "artifacts": 0,
+      "jobLogFetchesReturning404": 10
+    },
+    "note": "PR #882 is unmerged; CI evidence failed and log retrieval was unavailable. It must not be represented as accepted or merged."
+  },
+  "statuses": {
+    "established": [
+      "Canonical naming and portfolio family map captured in this baseline",
+      "Fail-closed gate sequence and release authority rules captured",
+      "LINGOforge/GitHub responsibility boundary captured",
+      "Current repository manifest gate posture read back"
+    ],
+    "pending": [
+      "Independent review and successful verification of PR #882",
+      "Actual LINGOforge host/worker access and three clean G02 runs",
+      "G03 integration recovery and evidence",
+      "G04 storage/database/security acceptance",
+      "G05 explicit human authorization",
+      "Complete account-backed BOM and cost validation",
+      "Per-product implementation and acceptance evidence across the full portfolio"
+    ],
+    "unknown": [
+      "Live provider billing and quotas",
+      "Exact cloud resource inventory beyond inspected repository records",
+      "Current production health of each endpoint and product",
+      "Legal entity, trademark, domain ownership and licensing status unless independently documented"
+    ]
+  }
+}

@@ -29,7 +29,8 @@
     "test:tv-hub:all": "node --test src/auth/*.test.mjs src/tv-community-hub/*.test.mjs",
     "validate:lingoforge:ci": "node scripts/validate-lingoforge-ci.mjs --manifest-only",
     "test:two-site-lock": "node --test scripts/tests/two-site-lock-validator.test.mjs",
-    "validate:lingoforge:artifacts": "node scripts/validate-lingoforge-ci.mjs --strict-artifacts"
+    "validate:lingoforge:artifacts": "node scripts/validate-lingoforge-ci.mjs --strict-artifacts",
+    "portfolio:baseline": "node scripts/load-lingo-portfolio-baseline.mjs"
   },
   "engines": {
     "node": ">=20"
