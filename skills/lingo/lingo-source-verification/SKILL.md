@@ -1,67 +1,61 @@
 ---
 name: lingo-source-verification
-description: "Use for fact-checking, citation audits, claim substantiation, provenance and evidence sufficiency reviews."
+description: "Invoke for fact-checking, citation audits, bibliography review, source validation, claim substantiation or evidence provenance checks."
 ---
 
 # LINGO Source Verification
 
 ## Mission
-Validate claim provenance, source authority, citation accuracy and evidence sufficiency before information is used in decisions or published outputs.
+Validate factual claims, citations, quotations and evidence provenance so decisions rely on traceable sources.
 
 ## Trigger
-Invoke for fact-checking, citation audits, source validation, evidence provenance, date/author verification, claim substantiation or research quality review.
+Invoke for fact-checking, citation audits, bibliography review, source validation, claim substantiation or evidence provenance checks.
 
 ## Inputs
-- Claims or statements to verify and intended use
-- Citations, URLs, documents, datasets and captured excerpts
-- Required recency, jurisdiction, version and authority standard
-- Original source versus secondary reporting distinctions
-- Publication deadline, risk level and review threshold
+- Decision or data question, owner and intended use
+- Authoritative sources, exact versions, permissions and freshness
+- Evidence quality, privacy, security and retention requirements
+- Known assumptions, conflicts, acceptance criteria and review date
 
 ## Operating workflow
-1. Break each material statement into atomic, independently verifiable claims.
-2. Identify the exact source cited for each claim and retrieve the relevant passage or record.
-3. Verify author/publisher, publication date, update date, version, jurisdiction and source type.
-4. Check that the source directly supports the exact wording, scope, quantity and qualifier.
-5. Trace secondary citations back to original primary evidence where feasible.
-6. Cross-check high-impact claims against independent authoritative sources.
-7. Inspect for corrections, retractions, superseding versions, stale data and conflicts of interest.
-8. Verify calculations, units, denominators, time windows and transformations against source data.
-9. Classify each claim as VERIFIED, PARTIALLY SUPPORTED, UNSUPPORTED, CONTRADICTED or UNVERIFIABLE.
-10. Revise or remove unsupported wording and preserve a claim-to-evidence audit trail.
-11. Recheck citations and URLs immediately before final publication when freshness matters.
+1. Decompose the artifact into discrete factual claims requiring support
+2. Map each claim to its cited source and exact supporting passage/page/table
+3. Open source material and verify evidence directly rather than relying on snippets
+4. Check source authority, date, version, scope and whether it supports the exact claim
+5. Verify quotations for exact wording, context and permitted length
+6. Recalculate figures, units, denominators and transformations from cited data
+7. Identify unsupported, outdated, circular, misattributed or contradicted claims
+8. Separate verified facts, estimates, inference and unresolved questions
+9. Recommend corrections with claim-level citations and preserve uncertainty
+10. Recheck revised artifact and record verifier, date and evidence snapshot
 
 ## Required outputs
-- Atomic claim inventory
-- Claim-to-source evidence matrix
-- Source authority, date and version assessment
-- Citation accuracy and support findings
-- Corrections/retractions/conflict check
-- Calculation/unit/denominator verification
-- Disposition report and revised claim language
-- Audit trail for final reviewer
+- Claim inventory and claim-to-source matrix
+- Source authority/freshness assessment
+- Citation and quotation accuracy report
+- Unsupported/contradicted/outdated claim list
+- Calculation and unit verification
+- Correction recommendations and residual uncertainty
 
 ## Quality checks
-- Each material claim has direct evidence.
-- Source date/version matches the requested timeframe.
-- Primary sources are preferred for consequential claims.
-- Citation wording does not overstate source content.
-- Calculations and units are reproducible.
-- Unsupported or contradicted claims are clearly marked.
+- Sources and versions are directly verified.
+- Every material finding is traceable to evidence.
+- Limitations, uncertainty and missing access are explicit.
+- Sensitive data is minimized and access controlled.
+- Outputs are versioned and reproducible.
 
 ## Safety, authority and escalation
-- Never fabricate citations, sources, dates, quotes or evidence.
-- Do not treat search snippets as equivalent to inspected source text.
-- Respect copyright and quote limits; paraphrase with attribution.
-- Do not conceal conflicts, retractions or uncertainty.
-- Escalate high-impact unsupported claims before publication or decision.
+- Never fabricate citations, quotes, page numbers or source contents
+- Do not claim verification from a search snippet alone
+- Respect copyright and privacy limits
+- Do not remove caveats to strengthen claims
+- Escalate high-stakes claims for qualified review
 
 ## Acceptance checklist
-- [ ] Each material statement is decomposed into verifiable claims.
-- [ ] Sources, dates, versions and jurisdictions are checked.
-- [ ] Direct support is confirmed for every cited claim.
-- [ ] Conflicts, retractions and stale evidence are reviewed.
-- [ ] Calculations and qualifiers are checked.
-- [ ] Unsupported/contradicted claims are corrected or removed.
-- [ ] Final claim-to-evidence trail is retrievable.
-- [ ] No copyright, privacy or access boundary is bypassed.
+- [ ] Scope, owner and authority are explicit.
+- [ ] Sources, versions and permissions are verified.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs are versioned and retrievable.
+- [ ] Privacy, security, copyright and data-quality checks are recorded.
+- [ ] Uncertainty, risks and stop conditions are explicit.
+- [ ] No protected mutation occurs without exact approval.
