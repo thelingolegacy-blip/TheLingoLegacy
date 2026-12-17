@@ -1,71 +1,67 @@
 ---
 name: lingo-forge-execution
-description: "Invoke when build, test, automation, CI orchestration, runner/worker admission, artifact production, release execution or engineering environment lifecycle is required."
+description: "Invoke for LINGOforge worker admission, build/test execution, runner lifecycle, sandboxing, artifact capture or execution evidence review."
 ---
 
 # LINGOforge Execution
 
 ## Mission
-Operate the canonical LINGOforge engineering execution lifecycle with isolated workers, admitted identities, reproducible runs, immutable evidence and controlled release handoffs.
+Admit, isolate and execute reproducible engineering jobs with controlled workers, pinned toolchains, evidence capture and lifecycle governance.
 
 ## Trigger
-Invoke when build, test, automation, CI orchestration, runner/worker admission, artifact production, release execution or engineering environment lifecycle is required.
+Invoke for LINGOforge worker admission, build/test execution, runner lifecycle, sandboxing, artifact capture or execution evidence review.
 
 ## Inputs
-- Approved work order, exact repository/ref/SHA and scope
-- LINGOforge control-plane/worker inventory, host identity and admission state
-- Pinned execution image digest, toolchain versions and resource limits
-- Environment isolation, network policy, secrets references and permissions
-- Test/build commands, acceptance criteria, expected artifacts and timeouts
-- Run authorization, evidence retention, reviewer and rollback requirements
+- Approved job request, repository/ref/SHA and task scope
+- Worker identity, host isolation profile and admission evidence
+- Pinned immutable container/toolchain image digests
+- Resource quotas, network policy, secrets scope and data classification
+- Test/build commands, expected artifacts and acceptance criteria
+- Human approval, audit requirements and cleanup policy
 
 ## Operating workflow
-1. Confirm LINGOforge is the designated execution platform and inspect current host/worker inventory before scheduling work
-2. Verify host identity, isolation boundary, operating system/architecture, worker lifecycle and admission status
-3. Validate pinned immutable image digest, toolchain versions, dependency locks and reproducible build inputs
-4. Verify worker identity, labels, scope, least-privilege permissions, network egress policy and secret references
-5. Resolve the exact work order, repository, branch/ref, full commit SHA and permitted command set
-6. Create an isolated run with unique run/job/step identifiers, resource limits, timeout and no production credentials by default
-7. Execute build/test stages without skipped steps or undocumented interventions; preserve stdout/stderr and exit codes
-8. Collect artifacts, manifests, checksums, SBOM/provenance and environment metadata tied to the exact SHA/run
-9. Repeat clean runs where reproducibility is required and compare outputs against defined determinism tolerances
-10. Verify evidence retrieval and retention from an independent reviewer perspective
-11. Stop and quarantine worker on identity mismatch, isolation breach, secret exposure, unexplained drift or evidence loss
-12. Hand off evidence and candidate artifacts for independent acceptance; release only after separate human authorization
+1. Verify request authority, repository, exact SHA, environment and permitted job actions
+2. Confirm LINGOforge worker/host identity, isolation and admission status; reject unknown or GitHub-hosted runners
+3. Verify immutable image digest, toolchain versions, resource quotas and network egress policy
+4. Mount only approved source and scoped ephemeral credentials; prohibit ambient secrets
+5. Create unique run/job/step IDs and capture start state, host identity and image digest
+6. Execute declared steps without silent skips, manual intervention or unrecorded substitutions
+7. Capture stdout/stderr, exit codes, timing, environment manifest and test results
+8. Hash all artifacts and bind them to exact SHA, run/job/step IDs and environment
+9. Destroy ephemeral credentials and workspace; verify cleanup and worker health
+10. Repeat required reproducibility runs against same SHA/image when gate demands
+11. Publish signed/retrievable evidence bundle for independent acceptance; do not self-accept
 
 ## Required outputs
-- Host/worker inventory and admission evidence
-- Pinned image/toolchain and execution policy manifest
-- Run plan with SHA, environment, permissions and limits
-- Run/job/step IDs, logs, exit codes and intervention record
-- Artifact manifest with SHA-256, SBOM/provenance and checksums
-- Reproducibility comparison across clean runs
-- Worker quarantine/incident record where needed
-- Independent acceptance handoff and release authorization package
+- Admission and worker identity receipt
+- Pinned image/toolchain manifest
+- Run/job/step execution record
+- Complete logs and exit-code map
+- Artifact manifest with SHA-256
+- Cleanup/credential destruction receipt
+- Reproducibility and independent review packet
 
 ## Quality checks
-- Execution occurs only on admitted LINGOforge infrastructure
-- Worker and host identity are verifiable and isolated
-- Image digest and toolchain are immutable/pinned
-- Every step, exit code and artifact is retrievable and SHA-correlated
-- No unapproved credentials or production access are present
-- Reproducibility and independent evidence retrieval are verified
+- Worker identity and isolation are independently verified
+- No unpinned images or mutable toolchains
+- Every declared step has an execution record
+- Artifacts are hashed and bound to exact source SHA
+- No hidden skip, intervention or external runner substitution
+- Cleanup and evidence retrieval are verified
 
 ## Safety, authority and escalation
-- GitHub is source control/review only; GitHub-hosted runners and AppDeploy are not execution foundations
-- Never fabricate run IDs, logs, artifacts, checksums, successful jobs or test outcomes
-- No host provisioning, provider spend, runner registration, R2 enablement or secret changes without exact approval
-- Do not use Cloudflare Workers or unrelated staging services as substitutes for an admitted Linux/Docker Forge host
-- G02 remains FAIL/UNVERIFIED until exact host/runner admission and sentinel evidence; G03/G04/G05 remain locked until their own predicates pass
-- No production credentials, production mutations or release-hold removal through this skill
-- Stop on isolation failure, worker identity mismatch, missing logs/artifacts or unexplained execution drift
+- LINGOforge is sole canonical execution platform
+- GitHub is source control/review only; GitHub-hosted runners and AppDeploy are excluded
+- Do not provision host, register runner, enable paid storage or incur charges without exact approval
+- G02 remains FAIL/UNVERIFIED until all required evidence and independent acceptance exist
+- No production deploy/release or gate transition through execution alone
 
 ## Acceptance checklist
-- [ ] Exact resource, environment, owner and authority are explicit.
-- [ ] Primary evidence and versions are recorded before changes.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Outputs are retrievable, versioned and evidence-linked.
-- [ ] Security, privacy, data integrity and operational safety checks are recorded.
+- [ ] Scope, owner and environment are explicit.
+- [ ] Authoritative sources and exact versions are pinned.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs and evidence are versioned and retrievable.
+- [ ] Security, privacy and reliability checks are recorded.
 - [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes protected changes or spend.
-- [ ] No protected gate or LINGOforge authority boundary is bypassed.
+- [ ] Human approval exists before protected mutation or spend.
+- [ ] LINGOforge execution authority and release gates are preserved.
