@@ -1,0 +1,60 @@
+version: "1.0.0"
+status: test-plan-not-execution-record
+global:
+  - id: T-SEN-001
+    test: every_event_has_schema_version_and_utc_timestamps
+    expected: invalid_event_rejected
+  - id: T-SEN-002
+    test: simulated_fixture_cannot_satisfy_live_gate
+    expected: gate_remains_blocked
+  - id: T-SEN-003
+    test: missing_runner_identity_or_raw_logs
+    expected: G02_FAIL_OR_UNKNOWN
+  - id: T-SEN-004
+    test: artifact_sha256_mismatch
+    expected: artifact_quarantined
+  - id: T-SEN-005
+    test: cross-service_trace_parent_chain
+    expected: all_spans_resolve_to_same_correlation
+  - id: T-SEN-006
+    test: sensitive_identifier_in_event
+    expected: event_rejected_and_security_alerted
+  - id: T-SEN-007
+    test: unauthorized_route_or_worker_change
+    expected: denied_and_audited
+  - id: T-SEN-008
+    test: rollback_to_last_known_good
+    expected: verified_restore_without_data_loss
+product_suites:
+  identity:
+    - registration-happy-path
+    - login-session-refresh-logout
+    - role-and-tenant-isolation
+    - account-recovery
+    - session-revocation
+  public_web:
+    - root-and-www-routing
+    - canonical-redirects-and-tls
+    - public-page-rendering
+    - mobile-responsive-and-accessibility
+  liquidators:
+    - idempotent-retry
+    - duplicate-message-suppression
+    - dead-letter-and-replay-approval
+    - reconciliation-total-and-audit
+  agents:
+    - allowlisted-tool-enforcement
+    - data-scope-enforcement
+    - human-escalation
+    - prompt-policy-digest-verification
+    - test-handshake-not-counted-as-live
+  data:
+    - migration-order-and-checksum
+    - schema-drift-detection
+    - backup-restore
+    - access-control-and-tenant-isolation
+  payments:
+    - test-mode-only-until-approval
+    - ledger-reconciliation
+    - idempotency-and-refund-controls
+    - no-production-money-movement-without-human-authorization
