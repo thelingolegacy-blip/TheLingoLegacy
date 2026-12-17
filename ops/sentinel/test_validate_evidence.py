@@ -35,8 +35,8 @@ class EvidencePackageTests(unittest.TestCase):
         now = datetime.now(timezone.utc)
         iso = lambda value: value.isoformat().replace("+00:00", "Z")
         self.manifest = {
-            "execution_id": "lf-exec-000001", "job_id": "lf-job-000001",
-            "runner_id": "runner-03", "image_digest": "sha256:" + "a" * 64,
+            "execution_id": "lf-exec-000001", "job_id": 7001,
+            "runner_id": 3001, "image_digest": "sha256:" + "a" * 64,
             "commit_sha": "b" * 40, "environment": "test", "evidence_mode": "TEST",
             "started_at": iso(now - timedelta(minutes=2)),
             "completed_at": iso(now - timedelta(minutes=1)),
@@ -46,7 +46,7 @@ class EvidencePackageTests(unittest.TestCase):
         }
         payloads = {
             "execution-manifest.json": self.manifest,
-            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "runner_id": "runner-03", "authenticated": True},
+            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "runner_id": 3001, "authenticated": True},
             "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
             "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
             "test-results.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
@@ -76,9 +76,52 @@ class EvidencePackageTests(unittest.TestCase):
     def test_test_evidence_cannot_satisfy_production(self):
         self.assertEqual(self.validate("production")["decision"], "REJECTED")
 
-    def test_missing_artifact_is_unknown(self):
+    def test_missing_artifact_is_rejected_as_incomplete_package(self):
         (self.root / "raw-execution.log").unlink()
-        self.assertEqual(validate_package(self.root, "test")["decision"], "UNKNOWN")
+        self.assertEqual(validate_package(self.root, "test")["decision"], "REJECTED")
+
+    def test_unexpected_package_entry_is_rejected(self):
+        (self.root / "notes.txt").write_text("not part of the signed package")
+        result = self.validate()
+        self.assertEqual(result["decision"], "REJECTED")
+        self.assertTrue(any("unexpected package entry" in item for item in result["errors"]))
+
+    def test_symlinked_artifact_is_rejected(self):
+        outside = self.root.parent / f"{self.root.name}-outside.log"
+        outside.write_text("outside package")
+        try:
+            (self.root / "raw-execution.log").unlink()
+            (self.root / "raw-execution.log").symlink_to(outside)
+            result = self.validate()
+            self.assertEqual(result["decision"], "REJECTED")
+            self.assertTrue(any("unsafe package entry" in item for item in result["errors"]))
+        finally:
+            outside.unlink(missing_ok=True)
+
+    def test_non_object_assertion_is_rejected_without_crashing(self):
+        p = self.root / "acceptance-assertions.json"
+        data = json.loads(p.read_text()); data["assertions"] = ["not-an-object"]
+        p.write_text(json.dumps(data))
+        result = self.validate()
+        self.assertEqual(result["decision"], "REJECTED")
+        self.assertTrue(any("must be an object" in item for item in result["errors"]))
+
+    def test_duplicate_assertion_ids_are_rejected(self):
+        p = self.root / "acceptance-assertions.json"
+        data = json.loads(p.read_text())
+        data["assertions"].append(dict(data["assertions"][0]))
+        p.write_text(json.dumps(data))
+        result = self.validate()
+        self.assertEqual(result["decision"], "REJECTED")
+        self.assertTrue(any("duplicate id" in item for item in result["errors"]))
+
+    def test_non_numeric_provider_job_id_is_rejected(self):
+        p = self.root / "execution-manifest.json"
+        data = json.loads(p.read_text()); data["job_id"] = "lf-job-000001"
+        p.write_text(json.dumps(data))
+        result = self.validate()
+        self.assertEqual(result["decision"], "REJECTED")
+        self.assertTrue(any("job_id must be a positive provider-issued numeric ID" in item for item in result["errors"]))
 
     def test_duplicate_execution_id_is_rejected(self):
         class DuplicateRegistry(FakeRegistry):

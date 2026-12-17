@@ -73,6 +73,39 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _positive_provider_id(value: Any) -> bool:
+    """Accept positive integer IDs (or their decimal API string form), never bools."""
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, int):
+        return value > 0
+    return isinstance(value, str) and value.isdecimal() and int(value) > 0
+
+
+def _package_boundary_errors(root: Path) -> list[str]:
+    """Require an exact flat package of regular files; reject symlinks and extras."""
+    errors: list[str] = []
+    try:
+        entries = list(root.iterdir())
+    except OSError as exc:
+        return [f"package directory cannot be inspected ({type(exc).__name__})"]
+    names = {entry.name for entry in entries}
+    expected = set(FILES)
+    for name in sorted(expected - names):
+        errors.append(f"missing required artifact: {name}")
+    for name in sorted(names - expected):
+        errors.append(f"unexpected package entry: {name}")
+    for entry in entries:
+        if entry.name not in expected:
+            continue
+        try:
+            if entry.is_symlink() or not entry.is_file() or entry.resolve().parent != root:
+                errors.append(f"unsafe package entry: {entry.name} must be a regular in-directory file")
+        except OSError:
+            errors.append(f"unsafe package entry: {entry.name} cannot be resolved")
+    return errors
+
+
 def validate_package(
     root: Path,
     target_environment: str,
@@ -84,10 +117,11 @@ def validate_package(
     unknown: list[str] = []
     invalidated: list[str] = []
     root = root.resolve()
-    missing = [name for name in FILES if not (root / name).is_file()]
-    if missing:
-        return {"decision": "UNKNOWN", "errors": [f"missing required artifact: {n}" for n in missing],
-                "unknown": ["package completeness cannot be established"]}
+    boundary_errors = _package_boundary_errors(root)
+    if boundary_errors:
+        return {"decision": "REJECTED", "errors": boundary_errors,
+                "unknown": ["package boundary and completeness cannot be established"],
+                "deployment_authorized": False}
 
     manifest = _json(root, "execution-manifest.json", errors)
     runner = _json(root, "runner-attestation.json", errors)
@@ -102,9 +136,11 @@ def validate_package(
     assert manifest and runner and image and timestamps and tests and assertions and review
     required = ("execution_id", "job_id", "runner_id", "image_digest", "commit_sha",
                 "environment", "evidence_mode", "started_at", "completed_at",
-                "created_at", "expires_at", "initiated_by")
+                "created_at", "expires_at", "initiated_by", "target_resource", "superseded")
     for field in required:
-        if not manifest.get(field):
+        if field not in manifest or manifest.get(field) is None:
+            errors.append(f"execution-manifest.json missing {field}")
+        elif isinstance(manifest.get(field), str) and not manifest[field].strip():
             errors.append(f"execution-manifest.json missing {field}")
 
     execution_id, job_id = manifest.get("execution_id"), manifest.get("job_id")
@@ -115,6 +151,14 @@ def validate_package(
         errors.append("ENVIRONMENT_MISMATCH: production requires evidence_mode=LIVE")
     if manifest.get("evidence_mode") not in ("LIVE", "TEST"):
         errors.append("evidence_mode must be LIVE or TEST for acceptance")
+    if not _positive_provider_id(job_id):
+        errors.append("job_id must be a positive provider-issued numeric ID")
+    if not _positive_provider_id(manifest.get("runner_id")):
+        errors.append("runner_id must be a positive provider-issued numeric ID")
+    if not isinstance(manifest.get("superseded"), bool):
+        errors.append("superseded must be an explicit boolean")
+    if not isinstance(manifest.get("target_resource"), str) or not manifest.get("target_resource", "").strip():
+        errors.append("target_resource must be a non-empty string")
     if not DIGEST.fullmatch(str(manifest.get("image_digest", ""))):
         errors.append("image_digest must be immutable sha256 digest")
     if not re.fullmatch(r"[a-f0-9]{40}", str(manifest.get("commit_sha", ""))):
@@ -175,16 +219,37 @@ def validate_package(
 
     # Assertion-to-test traceability.
     assertion_items = assertions.get("assertions")
-    test_ids = set(tests.get("test_ids", []))
+    raw_test_ids = tests.get("test_ids")
+    if not isinstance(raw_test_ids, list) or any(not isinstance(item, str) or not item.strip() for item in raw_test_ids):
+        errors.append("test-results.json test_ids must be an array of non-empty strings")
+        test_ids: set[str] = set()
+    else:
+        test_ids = set(raw_test_ids)
+        if len(test_ids) != len(raw_test_ids):
+            errors.append("test-results.json test_ids must be unique")
     if not isinstance(assertion_items, list) or not assertion_items:
         errors.append("acceptance-assertions.json requires a non-empty assertions array")
     else:
+        assertion_ids: set[str] = set()
         for index, item in enumerate(assertion_items):
+            if not isinstance(item, dict):
+                errors.append(f"assertion[{index}] must be an object")
+                continue
+            assertion_id = item.get("id")
+            if not isinstance(assertion_id, str) or not assertion_id.strip():
+                errors.append(f"assertion[{index}] requires a non-empty string id")
+            elif assertion_id in assertion_ids:
+                errors.append(f"assertion[{index}] has a duplicate id")
+            else:
+                assertion_ids.add(assertion_id)
             if item.get("result") != "PASS":
                 errors.append(f"assertion[{index}] is not PASS")
-            refs = item.get("test_ids", [])
-            if not refs or not set(refs).issubset(test_ids):
-                errors.append(f"assertion[{index}] is not linked to actual test-results.json test IDs")
+            refs = item.get("test_ids")
+            if (not isinstance(refs, list) or not refs
+                    or any(not isinstance(ref, str) or not ref.strip() for ref in refs)
+                    or len(set(refs)) != len(refs)
+                    or not set(refs).issubset(test_ids)):
+                errors.append(f"assertion[{index}] is not linked to unique actual test-results.json test IDs")
 
     # Separation of duties: reviewer must not be the execution initiator or runner identity.
     reviewer_id = review.get("reviewer_id")
