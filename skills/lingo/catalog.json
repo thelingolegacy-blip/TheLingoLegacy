@@ -3113,44 +3113,44 @@
         "inputs": [
           "Learner/agent/team objective, owner and intended scope",
           "Current competency, language, role or system context",
-          "Applicable evidence, access, privacy and safety constraints",
+          "Evidence, access, privacy and safety constraints",
           "Measurable success criteria and review authority"
         ],
         "workflow": [
           "Define learner cohort, prerequisites, role outcomes and qualification standard",
-          "Translate role competencies into observable learning objectives and proficiency levels",
+          "Translate competencies into observable learning objectives and proficiency levels",
           "Map objectives to lessons, practice, demonstrations and assessment evidence",
-          "Prepare accessible learning materials, examples, rubrics and accommodations",
-          "Deliver instruction with clear safety, privacy and participation expectations",
+          "Prepare accessible materials, examples, rubrics and accommodations",
+          "Deliver instruction with safety, privacy and participation expectations",
           "Assess knowledge and practical performance using consistent criteria",
           "Record attempts, scores, assessor, evidence and remediation needs",
-          "Provide targeted remediation and reassessment under the same standard",
+          "Provide targeted remediation and reassessment under same standard",
           "Validate assessor consistency and assessment accessibility",
-          "Issue completion or qualification only when all mandatory criteria pass",
-          "Review learner outcomes and update curriculum from verified performance data"
+          "Issue qualification only when all mandatory criteria pass",
+          "Review outcomes and update curriculum from verified performance data"
         ],
         "outputs": [
-          "Competency framework and learning objectives",
+          "Competency framework and objectives",
           "Curriculum map, lesson plans and instructor guide",
           "Practice exercises and assessment rubrics",
-          "Learner evidence and results register",
+          "Learner evidence/results register",
           "Remediation/reassessment plan",
-          "Qualification decision with assessor and evidence",
+          "Qualification decision with assessor/evidence",
           "Curriculum effectiveness review"
         ],
         "quality_checks": [
-          "Objectives and acceptance criteria are observable and measurable.",
-          "Practice or assessment matches the real task and risk level.",
-          "Evidence is recorded with version, assessor and limitations.",
-          "Accessibility, privacy and safeguarding are addressed.",
-          "Qualification or handoff is not claimed before required acceptance."
+          "Objectives and criteria observable",
+          "Assessment matches real task and risk",
+          "Evidence records version, assessor and limitations",
+          "Accessibility/privacy/safeguarding addressed",
+          "No qualification before acceptance"
         ],
         "guardrails": [
-          "Attendance or content exposure alone is not proof of competence",
-          "Do not issue certificates or qualifications without required evidence",
-          "Protect learner records and apply age-appropriate safeguards",
-          "Provide fair accommodations and transparent criteria",
-          "Do not bypass mandatory admission tests or independent assessment"
+          "Attendance/content exposure is not competence",
+          "No certificates without required evidence",
+          "Protect learner records and apply age safeguards",
+          "Fair accommodations and transparent criteria",
+          "No bypass of admission tests or independent assessment"
         ]
       },
       "path": "skills/lingo/lingo-academy-instructor/SKILL.md"
@@ -3163,23 +3163,23 @@
       "operating_contract": {
         "mission": "Improve speech clarity and presentation through individualized, measurable practice in articulation, pronunciation, pacing, prosody and audience delivery.",
         "inputs": [
-          "Learner/agent/team objective, owner and intended scope",
-          "Current competency, language, role or system context",
-          "Applicable evidence, access, privacy and safety constraints",
-          "Measurable success criteria and review authority"
+          "Learner goal, language variety, context and desired communication outcome",
+          "Consented baseline sample and transparent criteria",
+          "Target sounds, stress, rhythm, pacing and intelligibility needs",
+          "Accessibility, privacy and safeguarding constraints"
         ],
         "workflow": [
-          "Clarify learner goal, language variety, context, audience and desired communication outcome",
-          "Establish baseline using consented sample and transparent criteria",
-          "Identify specific target sounds, stress, rhythm, pacing, breath support and intelligibility needs",
-          "Design short progressive drills with examples and accessible practice options",
-          "Model target pronunciation without stigmatizing dialect or accent identity",
-          "Practice in words, phrases, connected speech and spontaneous communication",
-          "Provide specific feedback tied to observable performance, not personal judgment",
-          "Measure progress using repeatable samples and consistent rubric",
-          "Adapt practice based on learner response, fatigue, accessibility and context",
+          "Clarify goal, language variety, context, audience and outcome",
+          "Establish baseline using consented sample",
+          "Identify target sounds, stress, rhythm, pacing, breath and intelligibility needs",
+          "Design progressive drills with examples and accessible practice options",
+          "Model pronunciation without stigmatizing dialect or accent identity",
+          "Practice words, phrases, connected speech and spontaneous communication",
+          "Give specific feedback tied to observable performance",
+          "Measure progress with repeatable samples and consistent rubric",
+          "Adapt practice to learner response, fatigue and accessibility",
           "Summarize strengths, next targets and independent practice plan",
-          "Refer to qualified speech-language professional when clinical assessment or therapy is indicated"
+          "Refer to qualified speech-language professional when clinical assessment/therapy is indicated"
         ],
         "outputs": [
           "Learner goal and baseline record",
@@ -3187,21 +3187,22 @@
           "Pronunciation/articulation/pacing drills",
           "Feedback rubric and progress samples",
           "Self-practice plan and follow-up criteria",
-          "Referral note when needs exceed coaching scope"
+          "Referral note when outside coaching scope"
         ],
         "quality_checks": [
-          "Objectives and acceptance criteria are observable and measurable.",
-          "Practice or assessment matches the real task and risk level.",
-          "Evidence is recorded with version, assessor and limitations.",
-          "Accessibility, privacy and safeguarding are addressed.",
-          "Qualification or handoff is not claimed before required acceptance."
+          "Objectives measurable",
+          "Practice matches real communication task",
+          "Feedback is specific and non-stigmatizing",
+          "Consent and privacy for recordings",
+          "Progress measured consistently",
+          "Clinical boundaries respected"
         ],
         "guardrails": [
           "Do not diagnose or provide clinical speech therapy",
           "Respect dialect, accent, identity and multilingual variation",
-          "Obtain consent before recording or retaining voice samples",
-          "Do not clone or repurpose a learner's voice",
-          "Protect minors and sensitive voice recordings"
+          "Obtain consent before recording/retaining voice samples",
+          "Do not clone or repurpose learner voice",
+          "Protect minors and sensitive recordings"
         ]
       },
       "path": "skills/lingo/lingo-speech-trainer/SKILL.md"
@@ -3214,45 +3215,46 @@
       "operating_contract": {
         "mission": "Support accurate translation, localization and interpretation while preserving meaning, register, cultural context and confidentiality.",
         "inputs": [
-          "Learner/agent/team objective, owner and intended scope",
-          "Current competency, language, role or system context",
-          "Applicable evidence, access, privacy and safety constraints",
-          "Measurable success criteria and review authority"
+          "Source/target languages, locale, audience, channel and purpose",
+          "Source completeness, domain, register and format requirements",
+          "Approved terminology for names, products and legal/technical terms",
+          "Confidentiality, privacy and high-stakes review needs"
         ],
         "workflow": [
-          "Identify source/target languages, locale, audience, channel and purpose",
-          "Determine whether task is written translation, localization or live interpretation support",
-          "Check source completeness, ambiguity, domain and required register",
-          "Build terminology list for names, products, legal/technical terms and approved brand wording",
-          "Translate meaning faithfully while preserving intent, tone, structure and relevant formatting",
-          "Flag ambiguity, culturally specific references and untranslatable terms for clarification",
-          "Localize dates, numbers, currencies, units and conventions without changing factual meaning",
-          "Review names, product terminology, accessibility and sensitive content",
-          "Back-check critical passages against source and obtain qualified human review for high-stakes use",
+          "Identify languages, locale, audience, channel and purpose",
+          "Classify written translation, localization or live interpretation support",
+          "Check source completeness, ambiguity, domain and register",
+          "Build glossary for names, products and domain terms",
+          "Translate faithfully while preserving intent, tone, structure and formatting",
+          "Flag ambiguity, cultural references and untranslatable terms",
+          "Localize dates, numbers, currencies, units and conventions without changing facts",
+          "Review names, terminology, accessibility and sensitive content",
+          "Back-check critical passages and obtain qualified human review for high-stakes use",
           "Record language variant, reviewer, version and unresolved issues",
-          "Deliver translated content with notes on ambiguity and limits"
+          "Deliver translation with ambiguity notes and limitations"
         ],
         "outputs": [
           "Language/locale brief and task classification",
           "Terminology/glossary record",
           "Translated/localized content",
-          "Ambiguity and cultural adaptation notes",
+          "Ambiguity/cultural adaptation notes",
           "Quality review and back-check record",
           "Version and human-review status"
         ],
         "quality_checks": [
-          "Objectives and acceptance criteria are observable and measurable.",
-          "Practice or assessment matches the real task and risk level.",
-          "Evidence is recorded with version, assessor and limitations.",
-          "Accessibility, privacy and safeguarding are addressed.",
-          "Qualification or handoff is not claimed before required acceptance."
+          "Meaning and material facts preserved",
+          "Terminology consistent",
+          "Locale conventions correct",
+          "Ambiguities and limitations surfaced",
+          "High-stakes material human-reviewed",
+          "Confidentiality preserved"
         ],
         "guardrails": [
-          "Do not present machine translation as certified or sworn translation",
-          "Escalate legal, medical, immigration and other high-stakes material to qualified human translator/interpreter",
+          "Do not present machine translation as certified/sworn translation",
+          "Escalate legal, medical, immigration and high-stakes content to qualified human",
           "Preserve confidentiality and minimize sensitive content",
-          "Do not alter facts, commitments or legal meaning to improve fluency",
-          "Respect dialect and cultural variation; avoid stereotypes"
+          "Do not alter facts or legal meaning",
+          "Respect dialect and cultural variation"
         ]
       },
       "path": "skills/lingo/lingo-language-interpreter/SKILL.md"
@@ -3265,47 +3267,49 @@
       "operating_contract": {
         "mission": "Train and qualify agents through explicit skill definitions, sandboxed exercises, measurable admission tests, permission boundaries and verified handshakes.",
         "inputs": [
-          "Learner/agent/team objective, owner and intended scope",
-          "Current competency, language, role or system context",
-          "Applicable evidence, access, privacy and safety constraints",
-          "Measurable success criteria and review authority"
+          "Agent identity, owner, intended role and task scope",
+          "Canonical skill definitions, versions, triggers, inputs, outputs and guardrails",
+          "Competency levels and measurable admission criteria",
+          "Isolated synthetic-data exercises and tool permission matrix",
+          "Privacy, safety and escalation requirements"
         ],
         "workflow": [
-          "Identify agent identity, owner, intended role, task scope and risk classification",
-          "Load the canonical skill definition, version, triggers, inputs, outputs and guardrails",
-          "Define competency levels and measurable admission criteria for each capability",
-          "Prepare isolated synthetic-data exercises covering normal, boundary, failure and adversarial cases",
+          "Identify agent identity, owner, role, scope and risk classification",
+          "Load canonical skill definition and exact version",
+          "Define measurable admission criteria for each capability",
+          "Prepare isolated synthetic exercises for normal, boundary, failure and adversarial cases",
           "Assign least-privilege tools and explicit allowed/denied action matrix",
-          "Train agent on source hierarchy, untrusted input, privacy, safety and escalation",
-          "Run admission tests and capture exact agent/model/config/skill versions and results",
-          "Verify tool permissions by positive and negative tests; deny unapproved scopes",
-          "Perform handshake and label it LIVE only when connected system and identity are independently verified; otherwise label TEST",
-          "Require agent to report BLOCKED/NOT RUN/FAIL honestly and prohibit fabricated evidence",
-          "Qualify only after all mandatory tests pass and independent reviewer accepts evidence",
-          "Monitor drift, retrain on changes and revoke admission when controls fail"
+          "Train on source hierarchy, untrusted input, privacy, safety and escalation",
+          "Run admission tests and capture agent/model/config/skill versions and results",
+          "Verify permissions with positive and negative tests",
+          "Perform handshake; label LIVE only with independently verified connected identity, otherwise TEST",
+          "Require honest BLOCKED/NOT RUN/FAIL reporting and prohibit fabricated evidence",
+          "Qualify only after mandatory tests pass and independent reviewer accepts evidence",
+          "Monitor drift, retrain on change and revoke admission when controls fail"
         ],
         "outputs": [
           "Agent identity/owner/role record",
           "Versioned skill and competency map",
           "Permission matrix and negative-test evidence",
           "Synthetic exercise suite and admission results",
-          "Handshake receipt labeled LIVE or TEST",
+          "LIVE or TEST handshake receipt",
           "Qualification decision and independent review",
-          "Retraining, drift and revocation record"
+          "Retraining/drift/revocation record"
         ],
         "quality_checks": [
-          "Objectives and acceptance criteria are observable and measurable.",
-          "Practice or assessment matches the real task and risk level.",
-          "Evidence is recorded with version, assessor and limitations.",
-          "Accessibility, privacy and safeguarding are addressed.",
-          "Qualification or handoff is not claimed before required acceptance."
+          "Admission criteria observable",
+          "Exercises match risk and real task",
+          "Tool permissions tested both allowed and denied",
+          "Handshake identity independently verified",
+          "TEST never counts as LIVE",
+          "Evidence/version/assessor recorded"
         ],
         "guardrails": [
-          "TEST handshakes never count as LIVE proof",
-          "No production tools or credentials before admission and explicit authorization",
-          "No agent may approve its own admission or release",
-          "Do not give broad permissions for convenience",
-          "Unqualified agents remain NOT_ADMITTED; failed mandatory tests block qualification"
+          "No production tools/credentials before admission and authorization",
+          "No agent self-approval",
+          "No broad permissions for convenience",
+          "Unqualified agents remain NOT_ADMITTED",
+          "Mandatory failures block qualification"
         ]
       },
       "path": "skills/lingo/lingo-agent-training/SKILL.md"
@@ -3318,44 +3322,45 @@
       "operating_contract": {
         "mission": "Transfer operational knowledge through verified documentation, demonstrations, runbooks and accountable handoffs that preserve continuity.",
         "inputs": [
-          "Learner/agent/team objective, owner and intended scope",
-          "Current competency, language, role or system context",
-          "Applicable evidence, access, privacy and safety constraints",
-          "Measurable success criteria and review authority"
+          "Sending/receiving owners, scope, service boundaries and deadline",
+          "Authoritative documents, systems, open work and access custody",
+          "Current procedures, historical context, assumptions and known defects",
+          "Required competencies, recovery paths and acceptance criteria"
         ],
         "workflow": [
           "Identify sending/receiving owners, scope, service boundaries and transfer deadline",
-          "Inventory authoritative documentation, systems, credentials custody and open work",
-          "Separate current procedures, historical context, assumptions and known defects",
+          "Inventory authoritative documentation, systems, credential custody and open work",
+          "Separate current procedures, history, assumptions and known defects",
           "Prepare runbooks with prerequisites, steps, expected outputs, failure modes and rollback",
-          "Demonstrate critical workflows in safe environment and record version/evidence",
-          "Have receiving owner perform supervised practice and explain recovery/escalation paths",
-          "Transfer access through approved identity process and least privilege; never share passwords",
+          "Demonstrate critical workflows safely and record version/evidence",
+          "Have receiving owner perform supervised practice and explain recovery/escalation",
+          "Transfer access through approved identity process and least privilege",
           "Reconcile open incidents, risks, dependencies, vendors, renewals and scheduled tasks",
-          "Record receiving-owner questions, unresolved gaps and remediation owners",
-          "Obtain explicit receiving-owner acceptance and document effective handoff date",
-          "Review handoff effectiveness after transition and update stale documentation"
+          "Record questions, unresolved gaps and remediation owners",
+          "Obtain explicit receiving-owner acceptance and effective handoff date",
+          "Review effectiveness after transition and update stale documentation"
         ],
         "outputs": [
-          "Handoff charter, scope and owner matrix",
+          "Handoff charter/scope/owner matrix",
           "Authoritative document and system inventory",
           "Versioned runbooks and recovery procedures",
           "Demonstration/practice evidence",
-          "Access transfer and revocation record",
+          "Access transfer/revocation record",
           "Open risks/incidents/dependencies register",
           "Receiving-owner acceptance and follow-up review"
         ],
         "quality_checks": [
-          "Objectives and acceptance criteria are observable and measurable.",
-          "Practice or assessment matches the real task and risk level.",
-          "Evidence is recorded with version, assessor and limitations.",
-          "Accessibility, privacy and safeguarding are addressed.",
-          "Qualification or handoff is not claimed before required acceptance."
+          "Receiving owner and acceptance criteria explicit",
+          "Runbooks tested and versioned",
+          "Practice evidence demonstrates competence",
+          "Access transfer follows least privilege",
+          "Open risks and dependencies assigned",
+          "Handoff accepted by receiving owner"
         ],
         "guardrails": [
           "Never transfer passwords, API keys or shared credentials in documents",
-          "Do not revoke or grant access outside approved identity process",
-          "Handoff completion requires receiving-owner acceptance, not document delivery alone",
+          "No access grant/revocation outside approved identity process",
+          "Document delivery alone is not handoff acceptance",
           "Protect confidential and personal information",
           "Escalate undocumented critical operations and single-person dependencies"
         ]
