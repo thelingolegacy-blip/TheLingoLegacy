@@ -102,3 +102,20 @@ These Pages records are separate from the Cloudflare Workers apex deployment. A 
 ## 10. Scope and limitations
 
 This record is a read-only observation and a source-level skill-system implementation plan. It is not a deployment, release, activation, training completion, certification or production acceptance. No DNS, Worker route, Worker version, D1 row/schema, R2 subscription, Supabase schema, Firebase resource, payment setting, secret, runner host or customer record was changed.
+
+
+## 11. PR #865 exact-head CI dispatch observation
+
+A fresh read-only check of PR #865 head `eaf66c94ec6e1934f9368b1bf6b1b2547cfa0a93` found three associated GitHub Actions workflow runs, all completed with `failure`:
+
+| Workflow run | Workflow | Job ID | Job conclusion | Runner ID | Runner name | Steps | Artifacts |
+|---|---|---:|---|---:|---|---:|---:|
+| 49930402920 | LINGO Forge - Bootstrap Baseline (Non-G02) | 153892154965 | failure | 0 | empty | 0 | none |
+| 49930402979 | LINGO Legacy CI Validation | 153892152109, 153892152440, 153892152628 | failure (all three jobs) | 0 for all jobs | empty | 0 for all jobs | none |
+| 49930402847 | Crimson Smoke UI — static validation | 153892152720 | failure | 0 | empty | 0 | none |
+
+The authoritative Actions job API returned `runner_id: 0`, empty `runner_name`, and empty `steps` for every job inspected. No artifacts were returned. Job-log retrieval was not available through the connected GitHub interface. Therefore these are **dispatch/assignment failures with no test execution evidence**; they do not establish that the Node, Python, registry, training-engine or UI tests passed or failed at the code level.
+
+These hosted workflows are not accepted as LINGOforge execution evidence and cannot satisfy G02. Do not rerun or change runner labels to manufacture a green result. Preserve the run IDs and resolve runner dispatch only through the canonical, admitted LINGOforge execution plane. After admission, execute the exact PR head in an isolated environment, retain logs and artifact checksums, and obtain independent verification.
+
+**Updated disposition:** PR #865 remains open and Draft. The skill engine's 17 test cases remain NOT RUN. The three GitHub Actions runs above are FAILED / NO ASSIGNMENT, not successful execution.
