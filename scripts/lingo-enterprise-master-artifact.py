@@ -106,7 +106,7 @@ def main():
    "gate_transition":"This script never changes gate state; evidence must be independently accepted through LINGOforge."},
   "summary":{"result":"INCOMPLETE / NOT ACCEPTED","production_release_authorized":False,"blockers":["No live cloud/provider/database/identity/billing/device queries are performed","No verified inventory or procurement feed was supplied","No training or assessment records were supplied","No LINGOforge runner execution receipt was generated","Missing source files require owner review"]}
  }
- (out/"enterprise-master-artifact.json").write_text(json.dumps(report,indent=2)+"\\n",encoding="utf-8")
+ (out/"enterprise-master-artifact.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
  lines=["# THE LINGO LEGACY — Enterprise Master Artifact","",f"- Generated UTC: {now}",f"- Version: {VERSION}",f"- Commit: {report['repository']['commit'] or 'UNKNOWN'}","- Mode: READ-ONLY",f"- Result: **{report['summary']['result']}**",f"- Departments: {len(depts)}",f"- Required department fields: {total}","- Production release authorized: **NO**","","## Governance",f"- Execution: {GOVERNANCE['execution_authority']}",f"- Orchestration: {GOVERNANCE['orchestration']}",f"- Observability: {GOVERNANCE['observability']}",f"- Gates: {json.dumps(GOVERNANCE['gates'])}","","## Department coverage"]
  for d in depts:lines.append(f"- **{d['department']}** — {d['field_count']} required fields; NOT EVIDENCED")
  lines += ["","## Portfolio"]
@@ -115,7 +115,7 @@ def main():
  for f in checks:lines.append(f"- {'FOUND' if f['exists'] else 'MISSING'} — {f['path']}")
  lines += ["","## Gate acceptance","- G02 remains FAIL / UNVERIFIED until all eight G02 evidence requirements are independently accepted.","- G03/G04 remain LOCKED; G05 remains HUMAN_AUTHORIZE.","- No infrastructure is provisioned and no deployment or release is authorized.","","## Blockers"]
  lines += [f"- {x}" for x in report["summary"]["blockers"]]
- (out/"enterprise-master-artifact.md").write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+ (out/"enterprise-master-artifact.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
  print(json.dumps({"result":report["summary"]["result"],"departments":len(depts),"required_fields":total,"json":str(out/"enterprise-master-artifact.json"),"markdown":str(out/"enterprise-master-artifact.md"),"missing_key_files":report["source_evidence"]["missing_key_files"]},indent=2))
  return 2 if a.strict and report["summary"]["result"]!="COMPLETE / ACCEPTED" else 0
 if __name__=="__main__":raise SystemExit(main())
