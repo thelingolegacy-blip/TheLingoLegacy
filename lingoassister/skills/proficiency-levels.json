@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "LLG-SKILLS-PROFICIENCY-001",
+  "applies_to": "Each learner-skill pair independently; never a single assumed level for an agent or person.",
+  "levels": [
+    {
+      "id": "L0",
+      "name": "UNREGISTERED",
+      "meaning": "No governed skill record or demonstrated capability.",
+      "entry": "No record.",
+      "promotion": "Create a versioned skill record and learner assignment."
+    },
+    {
+      "id": "L1",
+      "name": "DEFINED",
+      "meaning": "Skill requirements, prerequisites and admission criteria are understood.",
+      "entry": "Skill definition reviewed.",
+      "promotion": "Complete an approved learning plan."
+    },
+    {
+      "id": "L2",
+      "name": "LEARNING",
+      "meaning": "Instruction and guided practice are underway.",
+      "entry": "Learning plan and trainer assigned.",
+      "promotion": "Complete supervised exercises and practice evidence."
+    },
+    {
+      "id": "L3",
+      "name": "PRACTICED",
+      "meaning": "Learner can perform defined exercises under supervision.",
+      "entry": "Practice tasks completed with feedback.",
+      "promotion": "Pass the required practical assessment."
+    },
+    {
+      "id": "L4",
+      "name": "QUALIFIED",
+      "meaning": "Learner passed admission tests for the exact skill version.",
+      "entry": "All mandatory tests pass, threshold met, evidence verified and independent review complete.",
+      "promotion": "Independent certification by an authorized certifier."
+    },
+    {
+      "id": "L5",
+      "name": "CERTIFIED",
+      "meaning": "An independent certifier accepted the learner's evidence for the exact skill version and scope.",
+      "entry": "L4 qualification and separate certification record.",
+      "promotion": "Demonstrate repeated reliable execution, mentorship and advanced scenarios."
+    },
+    {
+      "id": "L6",
+      "name": "ADVANCED",
+      "meaning": "Learner handles complex cases, failure modes and mentoring within scope.",
+      "entry": "Multiple independent successful executions, advanced scenarios and mentor review.",
+      "promotion": "Produce a validated skill improvement and teach others with calibrated outcomes."
+    },
+    {
+      "id": "L7",
+      "name": "EVOLUTIONARY",
+      "meaning": "Learner improves the skill, validates changes and develops other qualified practitioners.",
+      "entry": "Evidence of skill evolution, trainer calibration and independent review.",
+      "promotion": "Maintain through reassessment; no level above L7."
+    }
+  ],
+  "reassessment_triggers": [
+    "skill version materially changes",
+    "platform/API/security specification changes",
+    "failed critical assessment",
+    "incident reveals capability gap",
+    "certification expires",
+    "long inactivity beyond skill-specific policy"
+  ],
+  "rules": [
+    "Levels are not skill IDs.",
+    "Levels are not inherited across related skills.",
+    "Certification is scoped to skill ID, version, environment and evidence.",
+    "A failed reassessment suspends reliance on the affected certification until remediation."
+  ]
+}

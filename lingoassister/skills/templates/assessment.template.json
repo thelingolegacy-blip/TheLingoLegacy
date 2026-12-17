@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "assessment_id": "ASM-SKL-####-learner-reference-YYYYMMDD",
+  "learner": {
+    "id": "",
+    "role": "",
+    "certifiedSkillIds": []
+  },
+  "skillId": "SKL-####",
+  "skillVersion": "1.0.0",
+  "trainer": {
+    "id": "",
+    "proficiencyLevel": "L6",
+    "certifiedSkillIds": [],
+    "bootstrapAuthorization": null
+  },
+  "reviewer": {
+    "id": "",
+    "independent": true
+  },
+  "prerequisitesMet": false,
+  "tests": [
+    {
+      "testId": "ADM-SKL-####-01",
+      "passed": false,
+      "score": 0,
+      "criticalFailure": false,
+      "evidence": [
+        {
+          "source": "",
+          "reference": "",
+          "observedAt": "",
+          "digest": "",
+          "independentlyVerified": false
+        }
+      ]
+    }
+  ],
+  "decision": "ASSESSMENT_PENDING",
+  "missing": [],
+  "reviewedAt": ""
+}
