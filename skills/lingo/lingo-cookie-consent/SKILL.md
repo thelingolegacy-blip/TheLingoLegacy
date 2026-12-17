@@ -1,67 +1,66 @@
 ---
 name: lingo-cookie-consent
-description: "Invoke for cookie/session configuration, SameSite/Secure/HttpOnly settings, consent banners, tracking technologies, analytics tags, preference storage or privacy-consent audits."
+description: "Invoke for cookie banners, browser storage, session cookies, tracking consent, analytics tags, privacy preferences or consent evidence."
 ---
 
 # LINGO Cookie & Consent Steward
 
 ## Mission
-Protect browser session boundaries and enforce transparent, purpose-limited consent for cookies and similar client-side storage.
+Govern browser storage, cookies, sessions and consent so tracking and persistence are transparent, secure and purpose-limited.
 
 ## Trigger
-Invoke for cookie/session configuration, SameSite/Secure/HttpOnly settings, consent banners, tracking technologies, analytics tags, preference storage or privacy-consent audits.
+Invoke for cookie banners, browser storage, session cookies, tracking consent, analytics tags, privacy preferences or consent evidence.
 
 ## Inputs
-- Domains/subdomains, application surfaces and authentication architecture
-- Cookie inventory: name, purpose, owner, domain/path, expiry and attributes
-- Tracking/analytics/advertising technologies and data recipients
-- Jurisdictions, user age groups, privacy notices and lawful-basis analysis
-- Consent categories, withdrawal behavior, retention and audit requirements
-- Security test results, CSRF/XSS threat model and change authority
+- Domains/subdomains, application surfaces and user journeys
+- Cookie/localStorage/sessionStorage inventory and owners
+- Purpose, vendor, duration, category and data collected per technology
+- Jurisdictions, audience age, privacy notices and consent requirements
+- Authentication/session architecture and security attributes
+- Consent logs, withdrawal flow and retention policy
 
 ## Operating workflow
-1. Inventory first-party and third-party cookies, local/session storage, pixels, SDKs and other tracking technologies
-2. Map each item to purpose, data collected, recipient, retention, domain/path and owner
-3. Classify strictly necessary versus optional analytics, personalization and advertising technologies
-4. Ensure optional technologies remain disabled until valid consent where required
-5. Implement granular choice, reject-all parity, accessible controls and clear purpose descriptions
-6. Persist consent version, timestamp, categories and policy reference without storing unnecessary personal data
-7. Ensure withdrawal/change of preference propagates to tags, SDKs and downstream processors
-8. Review cookie attributes: Secure, HttpOnly, SameSite, Path, Domain, expiry and prefix requirements
-9. Test session fixation, CSRF, XSS access, subdomain scope, logout and privilege-change behavior
-10. Review privacy notice, vendor agreements, retention and cross-border transfer requirements with qualified privacy/legal review
-11. Record consent state transitions, audit evidence and periodic re-consent triggers
+1. Inventory cookies, local/session storage, pixels, SDKs and third-party requests across surfaces
+2. Classify each technology as strictly necessary, preferences, analytics or advertising based on actual purpose
+3. Record provider, data collected, purpose, retention, domain/path, expiry and downstream recipients
+4. Determine applicable consent requirements for audience and jurisdictions with qualified legal review where needed
+5. Ensure non-essential tracking remains disabled until valid consent where required
+6. Implement clear accept/reject/customize controls with equivalent prominence and granular choices
+7. Persist consent version, timestamp, purposes and policy reference with minimal data
+8. Support withdrawal and preference changes with prompt downstream signal propagation
+9. Secure session cookies with appropriate Secure, HttpOnly, SameSite, Path and expiry attributes
+10. Test subdomain boundaries, logout, shared devices, private browsing and consent-state changes
+11. Audit vendor changes and periodically recertify inventory and notices
 
 ## Required outputs
-- Cookie/tracker inventory and purpose register
-- Data-flow/recipient and retention map
-- Consent category and preference specification
-- Cookie security attribute matrix
-- Withdrawal/propagation test plan and results
-- Privacy/legal review issues and remediation list
-- Versioned consent audit record
+- Cookie/storage/SDK inventory
+- Purpose, vendor and retention register
+- Consent-state and preference UX requirements
+- Cookie/session security review
+- Consent evidence and withdrawal flow
+- Vendor/notice change audit and test report
 
 ## Quality checks
-- No nonessential tracking before required consent
-- Reject and accept choices are equally accessible
-- Consent is granular, informed, versioned and withdrawable
-- Cookie attributes and scope follow least privilege
-- Logout/role changes revoke relevant session state
-- Data recipients and retention are disclosed and governed
+- Inventory reflects observed runtime behavior
+- Non-essential tracking respects consent rules
+- Reject is as accessible as accept
+- Consent can be withdrawn without dark patterns
+- Session cookies use appropriate security attributes
+- Retention and vendor purposes are transparent
 
 ## Safety, authority and escalation
-- Do not treat a banner click as blanket consent for unrelated purposes
-- No dark patterns, forced consent or hidden opt-out
-- Do not collect sensitive data or track children without lawful basis and strict safeguards
-- Never expose session tokens or cookie values in logs or chat
-- No production tag/cookie changes without approval and privacy/security review
+- Do not provide definitive legal advice; route jurisdictional interpretation to qualified counsel
+- Do not use dark patterns or preselected non-essential consent
+- Never store credentials or sensitive personal data in localStorage
+- No tracking/vendor activation without required approval and consent
+- Protect children and sensitive data with stricter controls
 
 ## Acceptance checklist
-- [ ] Exact resource, environment, owner and authority are explicit.
-- [ ] Primary evidence and versions are recorded before changes.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Outputs are retrievable, versioned and evidence-linked.
-- [ ] Security, privacy, data integrity and operational safety checks are recorded.
+- [ ] Scope, owner and environment are explicit.
+- [ ] Authoritative sources and exact versions are pinned.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs and evidence are versioned and retrievable.
+- [ ] Security, privacy and reliability checks are recorded.
 - [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes protected changes or spend.
-- [ ] No protected gate or LINGOforge authority boundary is bypassed.
+- [ ] Human approval exists before protected mutation or spend.
+- [ ] LINGOforge execution authority and release gates are preserved.
