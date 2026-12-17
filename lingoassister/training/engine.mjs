@@ -18,6 +18,7 @@ const text = (value, field) => {
 export function validateSkillRegistry(registry) {
   const errors = [];
   if (!registry || !Array.isArray(registry.skills)) return { valid:false, errors:["skills array is required"], skillCount:0 };
+  if (registry.skills.length === 0) return { valid:false, errors:["skills array must contain at least one skill"], skillCount:0 };
   const ids = new Set();
   const familyIds = new Set((registry.families ?? []).map(item => item.id));
   for (const skill of registry.skills) {
