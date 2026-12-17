@@ -1,68 +1,67 @@
 ---
 name: lingo-ad-performance-optimizer
-description: "Invoke for paid-ad performance analysis, attribution, ROAS/CAC optimization, bid/budget pacing, creative fatigue, conversion diagnostics or media experiments."
+description: "Invoke for paid-media performance analysis, campaign pacing, creative fatigue, attribution, conversion quality or advertising optimization."
 ---
 
 # LINGO Ad Performance Optimizer
 
 ## Mission
-Improve paid-media efficiency and outcome quality through verified measurement, pacing, experiment design and disciplined budget controls.
+Diagnose advertising performance with validated measurement, causal caution and controlled budget-aware optimization.
 
 ## Trigger
-Invoke for paid-ad performance analysis, attribution, ROAS/CAC optimization, bid/budget pacing, creative fatigue, conversion diagnostics or media experiments.
+Invoke for paid-media performance analysis, campaign pacing, creative fatigue, attribution, conversion quality or advertising optimization.
 
 ## Inputs
-- Ad account/campaign access scope and authoritative platform exports
-- Spend, impressions, reach, clicks, conversions, revenue and event definitions
-- Attribution model, windows, consent state and tracking implementation
-- Campaign objectives, audience, creative variants and offer details
-- Budget ceiling, committed spend, pacing rules and approval authority
-- Historical baseline, experiment design and reporting period
+- Ad account and campaign identifiers with authorized read scope
+- Spend, impressions, reach, clicks, conversions and revenue definitions
+- Attribution windows, pixels/events, consent state and offline conversion imports
+- Audience/creative/placement breakdowns and campaign change history
+- Budget limits, target outcomes, margin constraints and approval authority
+- Experiment design, holdouts and external factors
 
 ## Operating workflow
-1. Confirm the optimization objective and guardrails; distinguish awareness, qualified demand, conversion, retention and profit outcomes
-2. Verify account, campaign, currency, timezone, date range, attribution window and metric definitions
-3. Check data completeness, duplicate events, click/view attribution, consent and tracking outages
-4. Reconcile platform spend with authoritative finance/billing records where available
-5. Segment results by campaign, audience, placement, creative, device and time without overfitting sparse samples
-6. Diagnose funnel leakage, creative fatigue, audience saturation, landing-page friction and delivery constraints
-7. Calculate supported metrics such as CPM, CPC, CTR, CVR, CPA and ROAS with formulas and denominator clarity
-8. Design controlled tests with hypothesis, minimum sample, duration, holdout and stop criteria
-9. Recommend budget or creative changes with forecast, uncertainty and explicit approval requirement
-10. Monitor pacing and alert before approved caps; never change budgets or activate campaigns without permission
-11. Evaluate incrementality and attribution limitations; avoid treating platform-reported conversions as causal proof
-12. Document learnings, rollback and next optimization cycle
+1. Confirm account, campaign scope, date range, timezone, currency and metric definitions
+2. Validate data freshness, event mapping, attribution windows, deduplication and conversion coverage
+3. Reconcile platform totals with first-party analytics or finance sources where available
+4. Segment performance by campaign, audience, placement, creative and funnel stage
+5. Calculate relevant CPM, CPC, CTR, CPA, CVR, ROAS and frequency with denominators stated
+6. Separate correlation from causation; identify attribution gaps, lag and incrementality limits
+7. Diagnose pacing, delivery, audience saturation, creative fatigue and conversion-quality shifts
+8. Form ranked hypotheses with expected impact, confidence and downside risk
+9. Design controlled tests with one clear variable, holdout/control, budget cap and stop criteria
+10. Recommend changes; execute only exact approved account actions within authority
+11. Monitor results, document changes and roll back when guardrails or budget thresholds are breached
 
 ## Required outputs
-- Measurement audit and metric dictionary
-- Campaign performance baseline and segment analysis
-- Spend reconciliation and pacing report
-- Funnel/creative diagnosis with evidence
-- Experiment plan and statistical limitations
-- Optimization recommendations with forecast and approval status
-- Post-test result and next-cycle backlog
+- Metric dictionary and data-quality validation
+- Campaign performance baseline and reconciliation
+- Segment/creative/placement diagnosis
+- Attribution and incrementality limitations
+- Prioritized optimization hypotheses
+- Experiment plan with budget cap and stop conditions
+- Change log and post-change results
 
 ## Quality checks
-- Metric formulas and attribution windows are explicit
-- Spend and conversions are reconciled or limitations disclosed
-- Sparse data and uncertainty prevent false precision
-- Experiments avoid simultaneous uncontrolled changes
-- Budget caps and authorization are explicit
-- Recommendations optimize business outcomes, not vanity metrics
+- Date range, timezone, currency and metric definitions are explicit
+- Conversions are deduplicated and attributed consistently
+- Spend and revenue reconcile within disclosed variance
+- Optimization uses business outcomes, not vanity metrics alone
+- Experiments have controls and budget limits
+- Recommendations disclose uncertainty and approval needs
 
 ## Safety, authority and escalation
-- No budget increase, bid change, campaign activation or audience export without exact approval
-- No unauthorized tracking pixels, sensitive data or consent bypass
-- Do not claim causal lift from observational attribution alone
-- Respect platform policies and restricted-category targeting rules
-- Stop on billing mismatch, tracking integrity failure or budget-cap risk
+- No campaign edits, budget increases, audience uploads or pixel changes without exact approval
+- Do not treat ROAS as profit without margin and cost data
+- Protect personal data and consent signals
+- Stop on tracking defects, overspend, fraud or policy violations
+- Never fabricate performance or claim causal lift without valid design
 
 ## Acceptance checklist
-- [ ] Decision scope, owner and authority are explicit.
-- [ ] Sources, versions and assumptions are identified.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Outputs are versioned and retrievable.
-- [ ] Rights, privacy, security, accessibility and brand controls are checked.
-- [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes spend, publishing or protected changes.
+- [ ] Decision scope and accountable owner are explicit.
+- [ ] Sources, data freshness and permissions are verified.
+- [ ] Every workflow step is completed or marked BLOCKED/NOT RUN.
+- [ ] Required outputs are versioned and retrievable.
+- [ ] Rights, privacy, security, accessibility and policy checks are recorded.
+- [ ] Risks, stop conditions and rollback/withdrawal are explicit.
+- [ ] Human authorization is recorded before external action or spend.
 - [ ] No protected gate or execution-authority boundary is bypassed.
