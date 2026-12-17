@@ -38,6 +38,7 @@ class TrustedRegistry(Protocol):
     def is_execution_id_unique(self, execution_id: str) -> bool: ...
     def is_job_id_unique(self, job_id: str) -> bool: ...
     def is_superseded(self, execution_id: str) -> bool: ...
+    def is_revoked(self, execution_id: str) -> bool: ...
 
 
 class TrustVerifier(Protocol):
@@ -81,6 +82,7 @@ def validate_package(
 ) -> dict[str, Any]:
     errors: list[str] = []
     unknown: list[str] = []
+    invalidated: list[str] = []
     root = root.resolve()
     missing = [name for name in FILES if not (root / name).is_file()]
     if missing:
@@ -128,7 +130,7 @@ def validate_package(
     if expires and expires <= current:
         errors.append("EXPIRED: fresh execution and verification required")
     if manifest.get("superseded") is True:
-        errors.append("INVALIDATED: evidence package is marked superseded")
+        invalidated.append("package manifest marks this execution superseded")
 
     # Every artifact must carry the same execution/job/environment identity.
     identity = {"execution_id": execution_id, "job_id": job_id, "environment": env}
@@ -195,22 +197,29 @@ def validate_package(
 
     # These controls cannot be established from self-asserted JSON fields.
     if registry is None:
-        unknown.append("authoritative LINGOforge execution/job registry adapter unavailable")
+        unknown.append("authoritative LINGOforge execution/job/revocation registry adapter unavailable")
     else:
-        authoritative_execution = registry.get_execution(str(execution_id))
-        authoritative_job = registry.get_job(str(job_id))
-        if not authoritative_execution or not authoritative_job:
-            errors.append("execution or job absent from authoritative LINGOforge registry")
-        else:
-            for field in ("execution_id", "job_id", "runner_id", "image_digest", "commit_sha", "environment"):
-                if authoritative_execution.get(field) != manifest.get(field):
-                    errors.append(f"authoritative execution registry mismatch: {field}")
-            if authoritative_job.get("execution_id") != execution_id:
-                errors.append("authoritative job is not bound to this execution")
-        if not registry.is_execution_id_unique(str(execution_id)) or not registry.is_job_id_unique(str(job_id)):
-            errors.append("INVESTIGATION_REQUIRED: duplicate execution or job ID")
-        if registry.is_superseded(str(execution_id)):
-            errors.append("INVALIDATED: authoritative registry marks execution superseded")
+        try:
+            authoritative_execution = registry.get_execution(str(execution_id))
+            authoritative_job = registry.get_job(str(job_id))
+            if not authoritative_execution or not authoritative_job:
+                errors.append("execution or job absent from authoritative LINGOforge registry")
+            else:
+                for field in ("execution_id", "job_id", "runner_id", "image_digest", "commit_sha", "environment"):
+                    if authoritative_execution.get(field) != manifest.get(field):
+                        errors.append(f"authoritative execution registry mismatch: {field}")
+                if authoritative_job.get("execution_id") != execution_id:
+                    errors.append("authoritative job is not bound to this execution")
+            if not registry.is_execution_id_unique(str(execution_id)) or not registry.is_job_id_unique(str(job_id)):
+                errors.append("INVESTIGATION_REQUIRED: duplicate execution or job ID")
+            if registry.is_superseded(str(execution_id)):
+                invalidated.append("authoritative registry marks execution superseded")
+            # Revocation is an authoritative registry decision, never a package self-assertion.
+            if registry.is_revoked(str(execution_id)):
+                invalidated.append("authoritative registry has revoked this execution")
+        except Exception as exc:
+            # Registry outages, timeouts, and adapter failures must never be treated as not-revoked.
+            unknown.append(f"authoritative registry/revocation lookup unavailable: {type(exc).__name__}")
 
     if verifier is None:
         unknown.append("trusted cryptographic attestation verifier unavailable")
@@ -224,7 +233,9 @@ def validate_package(
                                                  checksum_path.read_bytes()):
             errors.append("package/reviewer signature verification failed")
 
-    if errors:
+    if invalidated:
+        decision = "INVALIDATED"
+    elif errors:
         decision = "REJECTED"
     elif unknown:
         decision = "UNKNOWN"
@@ -232,7 +243,7 @@ def validate_package(
         decision = "VERIFIED — ELIGIBLE FOR ACCEPTANCE"
     return {"decision": decision, "execution_id": execution_id, "job_id": job_id,
             "target_environment": target_environment, "errors": errors, "unknown": unknown,
-            "deployment_authorized": False}
+            "invalidated": invalidated, "deployment_authorized": False}
 
 
 def main() -> int:
