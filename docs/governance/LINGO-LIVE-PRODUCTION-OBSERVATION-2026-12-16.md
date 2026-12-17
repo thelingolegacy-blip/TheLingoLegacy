@@ -119,3 +119,16 @@ The authoritative Actions job API returned `runner_id: 0`, empty `runner_name`, 
 These hosted workflows are not accepted as LINGOforge execution evidence and cannot satisfy G02. Do not rerun or change runner labels to manufacture a green result. Preserve the run IDs and resolve runner dispatch only through the canonical, admitted LINGOforge execution plane. After admission, execute the exact PR head in an isolated environment, retain logs and artifact checksums, and obtain independent verification.
 
 **Updated disposition:** PR #865 remains open and Draft. The skill engine's 17 test cases remain NOT RUN. The three GitHub Actions runs above are FAILED / NO ASSIGNMENT, not successful execution.
+
+
+## 12. Post-audit commit CI dispatch recheck
+
+After recording section 11, the audit-document commit advanced PR #865 to `f2aaf38ef1ffb030ed796e307ac2c3b8ba7fa64c`. The resulting three workflow runs were checked again:
+
+| Workflow run | Workflow | Job IDs | Result |
+|---|---|---|---|
+| 49943778834 | LINGO Legacy CI Validation | 153938213450, 153938213918, 153938213952 | All three jobs completed as failure; each has runner ID 0, empty runner name and zero steps. |
+| 49943778810 | LINGO Forge - Bootstrap Baseline (Non-G02) | 153938212409 | Failure; runner ID 0, empty runner name and zero steps. |
+| 49943778833 | Crimson Smoke UI — static validation | 153938212839 | Failure; runner ID 0, empty runner name and zero steps. |
+
+The CI run was initially observed as queued, but its subsequent job readback showed all jobs completed as failures without runner assignment or instantiated steps. This does not provide test execution evidence. No retry or runner-policy change was made. G02 remains HOLD / FAIL-UNVERIFIED.
