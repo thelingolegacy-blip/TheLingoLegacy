@@ -41,7 +41,7 @@ class EvidencePackageTests(unittest.TestCase):
             "completed_at": iso(now - timedelta(minutes=1)),
             "created_at": iso(now - timedelta(seconds=30)),
             "expires_at": iso(now + timedelta(days=1)),
-            "initiated_by": "build-operator", "superseded": False
+            "initiated_by": "build-operator", "target_resource": "sentinel-test-fixture", "superseded": False
         }
         payloads = {
             "execution-manifest.json": self.manifest,
