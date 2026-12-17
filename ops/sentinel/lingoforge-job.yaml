@@ -1,0 +1,47 @@
+apiVersion: forge.lingolegacy.io/v1alpha1
+kind: ForgeJob
+metadata:
+  name: sentinel-evidence-validation
+  owner: LINGOforge
+  classification: INTERNAL
+spec:
+  executionAuthority: LINGOforge
+  mode: TEST
+  admission:
+    requireRegisteredWorker: true
+    requireIsolatedWorkspace: true
+    requirePinnedImageDigest: true
+    requireReadOnlySourceMount: true
+    denyProductionCredentials: true
+    denyProductionNetworkMutation: true
+  inputs:
+    - name: evidence-manifest
+      type: file
+      required: true
+    - name: evidence-artifacts
+      type: directory
+      required: true
+  steps:
+    - id: validate-manifest-and-artifact-chain
+      command: ["python3", "ops/sentinel/validate_evidence.py", "evidence/manifest.json"]
+      timeoutSeconds: 60
+    - id: unit-tests
+      command: ["python3", "-m", "unittest", "discover", "-s", "ops/sentinel", "-p", "test_*.py", "-v"]
+      timeoutSeconds: 60
+    - id: export-attestation
+      command: ["forge", "evidence", "seal", "--manifest", "evidence/manifest.json", "--output", "artifacts/sentinel-attestation.json"]
+      timeoutSeconds: 60
+  outputs:
+    - artifacts/sentinel-attestation.json
+    - artifacts/test-results.txt
+    - artifacts/sha256sums.txt
+  evidence:
+    requireExecutionId: true
+    requireWorkerIdentity: true
+    requireRawLogs: true
+    requireStepRecords: true
+    requireSha256: true
+    appendOnly: true
+  release:
+    productionPromotion: false
+    humanAuthorizationRequired: true
