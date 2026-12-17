@@ -1,0 +1,42 @@
+version: "1.0.0"
+snapshot:
+  observed_at: "2026-12-16"
+  source: Cloudflare account API read-only inventory
+  d1_database_count: 7
+  r2_api_status: BLOCKED_NOT_ENABLED
+  mutation_performed: false
+d1:
+  databases:
+    - name: My-binding
+      observed_table_count: 0
+    - name: asklingo-v2-staging-isolated-20261130
+      observed_table_count: 0
+    - name: asklingo-v2-staging-20261122
+      observed_table_count: 0
+    - name: lingo-game-engine-staging-20261107
+      observed_table_count: 0
+    - name: lingo-loyalty-staging
+      observed_table_count: 0
+    - name: world-engine-db
+      observed_table_count: 0
+    - name: lingo-production
+      observed_table_count: 0
+  acceptance: BLOCKED
+  notes:
+    - Cloudflare metadata reports seven databases and zero tables in each database.
+    - This metadata is not a substitute for application-level migration inventory, schema diff, backup/restore test, or data-preservation verification.
+    - Do not run migrations or reset databases based on this snapshot.
+r2:
+  api_result: ERROR_10042
+  message: R2 must be enabled through the Cloudflare Dashboard.
+  bucket_inventory: UNAVAILABLE
+  acceptance: BLOCKED
+  notes:
+    - No R2 bucket inventory or object verification could be obtained.
+    - Do not claim the evidence vault is provisioned or operational.
+required_recovery:
+  - Confirm D1 database ownership and intended environment from approved LINGOforge registry.
+  - Reconcile all six required migrations against each intended database without destructive changes.
+  - Produce schema digests, migration checksums, backup evidence, and restore test evidence.
+  - Enable R2 only through an authorized account administrator workflow, then re-run read-only bucket and access checks.
+  - Establish append-only evidence-vault retention, access controls, and digest verification before Sentinel evidence is treated as durable.
