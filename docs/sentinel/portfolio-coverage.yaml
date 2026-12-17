@@ -1,0 +1,65 @@
+version: "1.0.0"
+status: inventory-baseline-not-runtime-attestation
+policy:
+  unknown_is_not_pass: true
+  require_runtime_discovery: true
+  require_live_evidence_for_production: true
+  require_lingo_forge_execution: true
+products:
+  - {id: lingolane, name: LINGOlane, family: commerce-loyalty, status: inventory-required}
+  - {id: lingoslots, name: LINGOslots, family: gaming, status: inventory-required}
+  - {id: thats-my-lingo, name: That's My Lingo, family: gaming, status: inventory-required}
+  - {id: spades-is-my-lingo, name: Spades Is My Lingo, family: gaming, status: inventory-required}
+  - {id: uhno-lingo-u-no, name: Uhno Lingo U-No, family: gaming, status: inventory-required}
+  - {id: lingo-lions-eruptions, name: Lingo Lions Eruptions, family: gaming, status: inventory-required}
+  - {id: cashman-lingo-mania, name: Cashman Lingo Mania, family: gaming, status: inventory-required}
+  - {id: lingoslots-deluxe-2027, name: LINGOSLOTS DELUXE 2027, family: gaming, status: virtual-only-scope-review}
+  - {id: lingoarcade, name: LINGOarcade, family: games, status: inventory-required}
+  - {id: tricias-escape, name: Tricias Escape, family: games, status: inventory-required}
+  - {id: doughboys-oasis, name: Doughboys Oasis, family: games, status: inventory-required}
+  - {id: crazy-weasols, name: Crazy Weasols, family: games, status: inventory-required}
+  - {id: silly-in-philly, name: Silly in Philly, family: games, status: inventory-required}
+  - {id: jersey-shore-the-undead, name: Jersey Shore: The Undead, family: games, status: inventory-required}
+  - {id: lingolibrary, name: LINGOlibrary, family: media-publishing, status: inventory-required}
+  - {id: kottonscode, name: Kotton's Code, family: education-media, status: separate-public-site}
+  - {id: the-block-i-grew-up-on, name: The Block I Grew Up On, family: media-publishing, status: inventory-required}
+  - {id: say-it-again, name: Say It Again, family: media-publishing, status: inventory-required}
+  - {id: dice-shift-hotel, name: Dice Shift Hotel, family: media-publishing, status: inventory-required}
+  - {id: legacy-legends, name: Legacy Legends, family: media-publishing, status: inventory-required}
+  - {id: lingomedia, name: LINGOmedia, family: media, status: inventory-required}
+  - {id: rise-of-zavione, name: Rise of Zavione, family: media, status: inventory-required}
+  - {id: lingoworld, name: LINGOworld, family: world-platform, status: inventory-required}
+  - {id: lingo-life, name: LINGO LIFE / MR. LINGO, family: lifestyle, status: inventory-required}
+  - {id: lingozap, name: LINGOzap, family: payments-utility, status: security-and-ledger-gated}
+  - {id: asklingo, name: askLINGO, family: identity-assistant, status: identity-and-safety-gated}
+  - {id: lingo-id, name: LINGO ID, family: identity, status: identity-and-security-gated}
+  - {id: lingo-studios, name: LINGO STUDIOS, family: production, status: inventory-required}
+  - {id: lingo-warp, name: LINGO WARP, family: orchestration, status: inventory-required}
+  - {id: lingoforge, name: LINGOforge, family: engineering-platform, status: canonical-execution-platform}
+  - {id: lingocloud, name: LINGOcloud, family: infrastructure, status: forge-governed}
+  - {id: lingotrace, name: LINGOtrace, family: observability, status: proposed-observability-layer}
+runtime_registries:
+  workers: authoritative-lingoforge-discovery-required
+  liquidators: authoritative-lingoforge-discovery-required
+  agents: authoritative-lingoforge-discovery-required
+  queues: authoritative-runtime-discovery-required
+  databases: provider-and-lingoforge-reconciliation-required
+  environments: [local, test, development, staging, production]
+required_fields_for_each_runtime:
+  - immutable_runtime_id
+  - canonical_name
+  - product_owner
+  - environment
+  - source_repository
+  - source_commit
+  - artifact_digest
+  - runtime_platform
+  - execution_identity
+  - permissions_scope
+  - dependencies
+  - health_contract
+  - telemetry_contract_version
+  - evidence_manifest_refs
+  - last_verified_at
+  - admission_state
+  - release_authorization_ref
