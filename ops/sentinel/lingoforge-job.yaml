@@ -15,26 +15,27 @@ spec:
     denyProductionCredentials: true
     denyProductionNetworkMutation: true
   inputs:
-    - name: evidence-manifest
-      type: file
-      required: true
-    - name: evidence-artifacts
+    - name: evidence-package
       type: directory
       required: true
+      description: Directory containing the nine literal Sentinel v1.0 artifacts.
   steps:
     - id: validate-manifest-and-artifact-chain
-      command: ["python3", "ops/sentinel/validate_evidence.py", "evidence/manifest.json"]
+      command: ["python3", "ops/sentinel/validate_evidence.py", "evidence/package", "--environment", "test"]
       timeoutSeconds: 60
     - id: unit-tests
       command: ["python3", "-m", "unittest", "discover", "-s", "ops/sentinel", "-p", "test_*.py", "-v"]
       timeoutSeconds: 60
-    - id: export-attestation
-      command: ["forge", "evidence", "seal", "--manifest", "evidence/manifest.json", "--output", "artifacts/sentinel-attestation.json"]
-      timeoutSeconds: 60
   outputs:
-    - artifacts/sentinel-attestation.json
-    - artifacts/test-results.txt
-    - artifacts/sha256sums.txt
+    - evidence/package/execution-manifest.json
+    - evidence/package/runner-attestation.json
+    - evidence/package/container-image-attestation.json
+    - evidence/package/execution-timestamps.json
+    - evidence/package/raw-execution.log
+    - evidence/package/test-results.json
+    - evidence/package/sha256-manifest.txt
+    - evidence/package/acceptance-assertions.json
+    - evidence/package/independent-review.json
   evidence:
     requireExecutionId: true
     requireWorkerIdentity: true
