@@ -2468,46 +2468,46 @@
       "operating_contract": {
         "mission": "Inspect database schemas and datasets for integrity, freshness, completeness, anomalies and governance risks using read-only methods by default.",
         "inputs": [
-          "Decision or data question, owner and intended use",
-          "Authoritative sources, exact versions, permissions and freshness",
+          "Decision/data question, owner and intended use",
+          "Authoritative sources, versions, permissions and freshness",
           "Evidence quality, privacy, security and retention requirements",
           "Known assumptions, conflicts, acceptance criteria and review date"
         ],
         "workflow": [
           "Confirm exact project, environment, database identity and read-only permission",
           "Inventory schemas, tables, views, columns, types, keys, indexes and constraints",
-          "Determine table grain, authoritative source and lineage for important entities",
-          "Inspect migration history and compare declared schema with observed schema",
+          "Determine table grain, authoritative source and lineage",
+          "Inspect migration history and compare declared versus observed schema",
           "Profile freshness, row counts, nulls, duplicates, cardinality, ranges and referential integrity",
-          "Test domain invariants and cross-table reconciliations with bounded read-only queries",
-          "Identify schema drift, orphan records, unexpected distributions and sensitive-data exposure",
-          "Assess indexes and query patterns without changing production",
-          "Document coverage limitations, timeouts, stale metadata and inaccessible resources",
-          "Prepare minimal remediation proposals with owner, risk, rollback and approval needs",
-          "Repeat read-only checks after approved repair and compare evidence"
+          "Test domain invariants and reconciliations with bounded read-only queries",
+          "Identify schema drift, orphan records, anomalies and sensitive-data exposure",
+          "Assess indexes/query patterns without changing production",
+          "Document timeouts, stale metadata and inaccessible resources",
+          "Prepare minimal remediation proposals with owner, risk, rollback and approval",
+          "Repeat read-only checks after approved repair"
         ],
         "outputs": [
           "Resource/environment identity receipt",
           "Schema and migration inventory",
           "Data-grain, lineage and ownership map",
           "Quality profile and anomaly report",
-          "Referential integrity and reconciliation results",
+          "Integrity/reconciliation results",
           "Sensitive-data exposure assessment",
-          "Remediation plan and post-repair verification criteria"
+          "Remediation and post-repair verification criteria"
         ],
         "quality_checks": [
-          "Sources and versions are directly verified.",
-          "Every material finding is traceable to evidence.",
-          "Limitations, uncertainty and missing access are explicit.",
-          "Sensitive data is minimized and access controlled.",
-          "Outputs are versioned and reproducible."
+          "Sources and versions directly verified",
+          "Findings trace to evidence",
+          "Coverage limitations explicit",
+          "Sensitive data minimized",
+          "Outputs reproducible"
         ],
         "guardrails": [
-          "Never query or expose secrets or unnecessary personal data",
-          "Do not write, migrate, delete, truncate or repair production data without exact approval",
-          "Supabase PostgreSQL remains authoritative relational/financial store; D1 is edge projection/cache/events only",
-          "Preserve existing database resources; no replacement or duplicate creation",
-          "Report timeouts and incomplete coverage honestly"
+          "Never expose secrets or unnecessary personal data",
+          "No production writes/migrations/deletes without approval",
+          "Supabase PostgreSQL authoritative relational/financial store; D1 edge projection/cache/events only",
+          "Preserve existing DB resources",
+          "Report timeouts/incomplete coverage honestly"
         ]
       },
       "path": "skills/lingo/lingo-data-inspector/SKILL.md"
@@ -2520,23 +2520,23 @@
       "operating_contract": {
         "mission": "Maintain approved, source-linked project knowledge with provenance, versioning, access controls, retention and correction workflows.",
         "inputs": [
-          "Decision or data question, owner and intended use",
-          "Authoritative sources, exact versions, permissions and freshness",
+          "Knowledge purpose, audience, owner and retention need",
+          "Authorized source material and exact versions",
           "Evidence quality, privacy, security and retention requirements",
           "Known assumptions, conflicts, acceptance criteria and review date"
         ],
         "workflow": [
           "Define knowledge purpose, audience, owner and retention need",
           "Collect only relevant source material from authorized locations",
-          "Record provenance, author/owner, date, version, exact source and confidence",
-          "Separate approved decisions, current facts, proposals, assumptions and historical context",
+          "Record provenance, author/owner, date, version, source and confidence",
+          "Separate approved decisions, current facts, proposals, assumptions and history",
           "Reconcile conflicts against authority hierarchy and latest accepted source; preserve unresolved conflicts",
           "Link decisions to superseding decisions and maintain change history",
           "Minimize sensitive personal, credential and confidential information",
-          "Apply access controls and retention/expiry labels before publishing",
+          "Apply access controls and retention/expiry labels",
           "Validate retrieval accuracy with source links and freshness indicators",
-          "Process corrections and deletion requests across copies, indexes and downstream references",
-          "Review stale records periodically and archive or expire under owner-approved policy"
+          "Process corrections/deletion across copies, indexes and downstream references",
+          "Review stale records and archive/expire under owner-approved policy"
         ],
         "outputs": [
           "Knowledge record with provenance and authority",
@@ -2547,18 +2547,18 @@
           "Correction/deletion and review log"
         ],
         "quality_checks": [
-          "Sources and versions are directly verified.",
-          "Every material finding is traceable to evidence.",
-          "Limitations, uncertainty and missing access are explicit.",
-          "Sensitive data is minimized and access controlled.",
-          "Outputs are versioned and reproducible."
+          "Sources and versions directly verified",
+          "Findings trace to evidence",
+          "Limitations and missing access explicit",
+          "Sensitive data minimized and access controlled",
+          "Outputs versioned and reproducible"
         ],
         "guardrails": [
-          "Do not store passwords, API keys, tokens or sensitive personal secrets",
-          "Do not treat memory as authorization or source-of-truth records",
-          "Never silently rewrite approved decisions or discard contradictory evidence",
-          "Respect correction, deletion and retention controls",
-          "Publish only to approved destinations and audiences"
+          "Never store passwords, API keys, tokens or sensitive personal secrets",
+          "Memory is not authorization or source of truth",
+          "Never silently rewrite approved decisions or discard conflict evidence",
+          "Respect correction/deletion and retention controls",
+          "Publish only to approved destinations"
         ]
       },
       "path": "skills/lingo/lingo-knowledge-memory/SKILL.md"
@@ -2569,47 +2569,51 @@
       "focus": "document, PDF, transcript and metadata extraction",
       "description": "Use when work requires document, PDF, transcript and metadata extraction.",
       "operating_contract": {
-        "mission": "Extract structured, searchable information from documents, PDFs, transcripts and media metadata while preserving page-level provenance and uncertainty.",
+        "mission": "Extract structured, traceable information from documents and media while preserving source fidelity, privacy and uncertainty.",
         "inputs": [
-          "Authorized scope, owner, source versions and environment",
-          "Applicable criteria, permissions, evidence and risk constraints",
-          "Expected outputs, acceptance thresholds and review authority"
+          "Authorized source files/URLs",
+          "File types, page ranges, languages, scans and media properties",
+          "Target schema and output format",
+          "OCR/transcription tool versions and confidence thresholds",
+          "Privacy, copyright, retention and access restrictions"
         ],
         "workflow": [
-          "Verify source identity, version, access authorization and extraction scope",
-          "Inspect document type, page count, encoding, language and whether content is scanned or native text",
-          "Preserve original file and calculate integrity hash before processing",
-          "Select extraction method appropriate to text, tables, forms, images, audio or video metadata",
-          "Retain page, line, timestamp, bounding-box or source-location references where available",
-          "Separate verbatim extraction from normalized/derived fields and label transformations",
-          "Mark OCR/transcription uncertainty, illegible spans, missing pages and ambiguous values",
-          "Validate extracted fields against source samples and expected schema",
-          "Detect duplicates, reading-order errors, table alignment issues and encoding corruption",
-          "Redact or exclude sensitive content not required for the task",
-          "Deliver structured output with provenance, confidence, exceptions and reproducible settings"
+          "Inventory sources, hashes, formats, size, page/frame counts and provenance",
+          "Confirm access rights, privacy classification and allowed processing location",
+          "Choose native text, layout parsing, OCR, ASR or metadata extraction by source type",
+          "Preserve page/section/timecode coordinates and original ordering",
+          "Extract tables with headers, units, footnotes and relationships",
+          "Record language, encoding, tool/model version, confidence and transformations",
+          "Validate fields against source pages/frames using representative sampling",
+          "Flag low-confidence OCR/ASR, handwriting, ambiguous tables and malformed files",
+          "Normalize only with reversible transformations and preserve raw values",
+          "Deduplicate by source identity/hash without collapsing versions",
+          "Apply retention/access rules and deliver source-linked outputs"
         ],
         "outputs": [
-          "Source/version/hash manifest",
-          "Extraction schema and method record",
-          "Structured extracted text/tables/metadata",
-          "Page/line/timecode provenance map",
-          "OCR/transcription confidence and exception report",
-          "Validation and completeness report",
-          "Retention/redaction and output manifest"
+          "Source inventory/checksum manifest",
+          "Extraction method/tool/version record",
+          "Structured text, tables, transcripts and metadata",
+          "Page/section/timecode provenance map",
+          "Confidence/validation report",
+          "Exception review queue",
+          "Normalized dataset with raw-source preservation",
+          "Retention/access audit"
         ],
         "quality_checks": [
-          "Evidence is authentic, complete, current and traceable.",
-          "Exact versions, identities and environment are recorded.",
-          "Limitations and unverified states are explicit.",
-          "Findings are reproducible and severity is justified.",
-          "Independent review is used where required."
+          "Source hashes preserved",
+          "Coordinates/order/units retained",
+          "OCR/ASR confidence disclosed",
+          "Tables validated against layout",
+          "Normalization reversible",
+          "Sensitive content protected"
         ],
         "guardrails": [
-          "Do not invent text where source is illegible or missing",
-          "Preserve original source; never overwrite it with extracted output",
-          "Respect copyright, privacy and access permissions",
-          "Do not expose sensitive fields beyond approved purpose",
-          "Mark OCR/AI-derived content as machine-extracted and unverified until checked"
+          "No restricted/private processing without authorization",
+          "OCR/ASR is not authoritative without verification",
+          "Respect copyright, consent and retention",
+          "Do not infer sensitive traits",
+          "Escalate low-confidence critical content"
         ]
       },
       "path": "skills/lingo/lingo-content-extraction/SKILL.md"
@@ -2620,47 +2624,50 @@
       "focus": "historical file, media and version retrieval",
       "description": "Use when work requires historical file, media and version retrieval.",
       "operating_contract": {
-        "mission": "Locate, classify and retrieve historical files, media and versions with integrity, access and retention provenance.",
+        "mission": "Locate and restore historical files, media and versions with provenance, integrity, retention and access controls intact.",
         "inputs": [
-          "Authorized scope, owner, source versions and environment",
-          "Applicable criteria, permissions, evidence and risk constraints",
-          "Expected outputs, acceptance thresholds and review authority"
+          "Resource name, likely location, owner and date/version range",
+          "Archive indexes and access permissions",
+          "Metadata, checksums, version history and linked references",
+          "Retention/legal-hold/deletion/privacy constraints",
+          "Restore target, format and integrity criteria"
         ],
         "workflow": [
-          "Clarify artifact identity, time range, owner and intended retrieval purpose",
-          "Search only authorized archive and repository locations",
-          "Inventory candidate files with exact path/ID, owner, modified date, version and size",
-          "Compare names and content metadata without assuming similarly named files are identical",
-          "Verify checksums or other integrity evidence where available",
-          "Trace lineage across copies, edits, exports, attachments and superseding versions",
-          "Identify canonical/latest accepted artifact separately from historical drafts",
-          "Check access permissions, legal holds, retention and rights before retrieval or reuse",
-          "Materialize or restore only the selected authorized artifact and preserve source metadata",
-          "Validate content completeness, readability and integrity after retrieval",
-          "Record retrieval receipt, provenance, duplicates and any unresolved gaps"
+          "Clarify retrieval objective and exact identity/date/version range",
+          "Search authoritative archive/library indexes before filename guesses",
+          "Verify owner, path, version, timestamp, size, type and access rights",
+          "Compare candidates and distinguish canonical source from copies/exports",
+          "Inspect version history and linked decision/production records",
+          "Validate checksums before opening/restoring",
+          "Restore/materialize minimum required bytes to approved destination",
+          "Preserve original archive and record copy lineage, transformation and checksum",
+          "Review malware/format risks and sanitize safely",
+          "Honor retention/legal hold/deletion/access rules",
+          "Deliver provenance, limitations and retrieval reference"
         ],
         "outputs": [
-          "Archive search scope and location register",
-          "Candidate inventory with IDs/versions/metadata",
-          "Integrity and lineage report",
-          "Canonical versus historical version determination",
-          "Access/retention/rights assessment",
-          "Retrieval/restore receipt and output hash",
-          "Archive gaps and follow-up actions"
+          "Archive search/candidate inventory",
+          "Canonical identity/owner/version determination",
+          "Metadata/checksum report",
+          "Version comparison/lineage map",
+          "Approved restore/materialization record",
+          "Retention/legal-hold/access review",
+          "Retrieval handoff and limitations"
         ],
         "quality_checks": [
-          "Evidence is authentic, complete, current and traceable.",
-          "Exact versions, identities and environment are recorded.",
-          "Limitations and unverified states are explicit.",
-          "Findings are reproducible and severity is justified.",
-          "Independent review is used where required."
+          "Authoritative indexes and exact identity used",
+          "Versions and duplicates distinguished",
+          "Integrity checked before restore",
+          "Original preserved",
+          "Access/retention honored",
+          "Missing coverage disclosed"
         ],
         "guardrails": [
-          "Never delete, purge or overwrite archived content without exact approval",
-          "Respect legal holds, retention schedules and restricted access",
-          "Do not infer identity from filename alone",
-          "Preserve original metadata and provenance",
-          "Do not expose confidential archive content to unauthorized audiences"
+          "Never infer sandbox paths or fabricate availability",
+          "No delete/overwrite without approval",
+          "Preserve legal holds",
+          "Protect confidential/personal files",
+          "Escalate checksum mismatch and missing originals"
         ]
       },
       "path": "skills/lingo/lingo-archive-intelligence/SKILL.md"
@@ -2671,47 +2678,52 @@
       "focus": "independent gate, security and readiness audits",
       "description": "Use when work requires independent gate, security and readiness audits.",
       "operating_contract": {
-        "mission": "Independently assess whether requirements, controls, evidence and acceptance claims are complete, reliable and free of self-approval conflicts.",
+        "mission": "Independently assess requirements, controls, evidence and acceptance predicates without performing or approving the work being audited.",
         "inputs": [
-          "Authorized scope, owner, source versions and environment",
-          "Applicable criteria, permissions, evidence and risk constraints",
-          "Expected outputs, acceptance thresholds and review authority"
+          "Audit objective, scope, criteria, environment and review period",
+          "Requirements, policies, threat models and acceptance predicates",
+          "Exact SHAs, resource IDs, versions, run IDs, logs, artifacts and checksums",
+          "Prior findings, remediation evidence and owner responses",
+          "Auditor independence/conflict disclosures and evidence access",
+          "Decision authority, severity model and recipients"
         ],
         "workflow": [
-          "Confirm audit mandate, scope, criteria, independence and conflicts of interest",
-          "Freeze the evidence population with exact versions, timestamps and resource identities",
-          "Map each requirement/control to objective evidence and responsible owner",
-          "Test evidence authenticity, integrity, completeness, freshness and traceability",
-          "Reperform selected calculations, tests or control checks where authorized and feasible",
-          "Sample negative cases, exception handling, access boundaries and rollback evidence",
-          "Distinguish design adequacy, implementation presence, operating effectiveness and sustained effectiveness",
-          "Record failures, gaps, exceptions and compensating controls with severity and impact",
-          "Challenge management assertions and seek contradictory evidence",
-          "Issue findings with criteria, condition, cause, consequence and corrective action",
-          "Conclude only on evidence within scope; identify limitations and independent reviewer sign-off"
+          "Confirm audit scope, criteria, independence and conflicts",
+          "Enumerate requirements and acceptance predicates from authoritative sources",
+          "Build requirement-control-evidence matrix with exact identifiers",
+          "Independently retrieve and inspect artifacts, logs, runs, resources and approvals",
+          "Test evidence integrity, completeness, freshness, reproducibility and SHA/environment correlation",
+          "Sample controls and authorized negative/fail-closed cases",
+          "Classify PASS, FAIL, PARTIAL, NOT TESTED or NOT EVIDENCED; missing evidence is never PASS",
+          "Assess severity, exploitability, impact, likelihood, compensating controls and residual risk",
+          "Independently validate remediation rather than relying on owner statements",
+          "Report scope limits, inaccessible systems, sampling limits and contradictions",
+          "Issue independent disposition and required follow-up evidence",
+          "Keep acceptance, authorization and release with designated authorities"
         ],
         "outputs": [
-          "Audit plan, scope and independence declaration",
-          "Requirement/control-to-evidence matrix",
-          "Evidence integrity and completeness assessment",
-          "Test procedures and reperformance results",
-          "Findings, exceptions and severity register",
-          "Management response and corrective-action tracker",
-          "Independent opinion with limitations and sign-off"
+          "Audit charter and independence statement",
+          "Requirement/control/evidence matrix",
+          "Evidence integrity/freshness assessment",
+          "Test cases and findings",
+          "Severity/remediation register",
+          "Scope limits and residual-risk statement",
+          "Independent disposition and follow-up plan"
         ],
         "quality_checks": [
-          "Evidence is authentic, complete, current and traceable.",
-          "Exact versions, identities and environment are recorded.",
-          "Limitations and unverified states are explicit.",
-          "Findings are reproducible and severity is justified.",
-          "Independent review is used where required."
+          "Independence and scope explicit",
+          "Every conclusion maps to inspectable evidence",
+          "Missing evidence is NOT EVIDENCED, not PASS",
+          "Tests correlate to exact SHA/environment/resource",
+          "Negative/fail-closed cases considered",
+          "Remediation independently rechecked"
         ],
         "guardrails": [
-          "Auditor must not accept own implementation or waive own failed controls",
-          "No gate passes based on source edits, claims or unexecuted tests",
-          "Do not modify audited systems or evidence during audit",
-          "Preserve adverse evidence and unresolved exceptions",
-          "G02/G03/G04/G05 remain held until their own evidence and acceptance criteria are satisfied"
+          "Auditor does not implement the change being accepted",
+          "Auditor does not grant human release authority unless separately designated",
+          "Never fabricate tests, signatures, logs or checksums",
+          "Preserve evidence/confidentiality; no destructive audit actions",
+          "Escalate conflicts, tampering and critical control failure"
         ]
       },
       "path": "skills/lingo/lingo-independent-auditor/SKILL.md"
