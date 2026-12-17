@@ -105,7 +105,7 @@ class EvidencePackageTests(unittest.TestCase):
         data = json.loads((self.root / "execution-manifest.json").read_text())
         data["superseded"] = True
         (self.root / "execution-manifest.json").write_text(json.dumps(data))
-        self.assertEqual(self.validate()["decision"], "REJECTED")
+        self.assertEqual(self.validate()["decision"], "INVALIDATED")
 
     def test_authoritatively_revoked_execution_is_invalidated(self):
         class RevokedRegistry(FakeRegistry):
