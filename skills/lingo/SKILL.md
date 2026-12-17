@@ -31,6 +31,85 @@ Release sequence: `SOURCE → EXECUTION → EVIDENCE → INDEPENDENT VERIFICATIO
 8. Route security, privacy, rights and independent acceptance to specialist controls.
 9. Reconcile dependencies and report evidence, gaps and human decisions.
 
+## Specialist routing index
+
+Route to the narrowest specialist below; use multiple specialists only when the work has independent disciplines or handoffs. The canonical IDs must match `catalog.json` exactly.
+
+### Portfolio, executive and delivery
+- `lingo-warp-command`
+- `lingo-executive-intelligence`
+- `lingo-first-principles`
+- `lingo-project-director`
+- `lingo-resource-manager`
+- `lingo-continuous-improvement`
+
+### Studio, creative and production
+- `lingo-studio-command`
+- `lingo-brand-builder`
+- `lingo-creative-director`
+- `lingo-screenplay-studio`
+- `lingo-film-tv-production`
+- `lingo-animation-director`
+- `lingo-commercial-production`
+- `lingo-virtual-production`
+- `lingo-cinematography`
+- `lingo-audio-production`
+- `lingo-post-production`
+- `lingo-voice-and-performance`
+
+### Marketing, audience and distribution
+- `lingo-advertising-director`
+- `lingo-flyer-designer`
+- `lingo-campaign-builder`
+- `lingo-social-media-growth`
+- `lingo-commercial-copywriter`
+- `lingo-product-launch`
+- `lingo-brand-identity`
+- `lingo-audience-intelligence`
+- `lingo-ad-performance-optimizer`
+- `lingo-promotion-distribution`
+
+### Engineering and runtime operations
+- `lingo-engineering-director`
+- `lingo-prompt-engineer`
+- `lingo-code-inspector`
+- `lingo-system-debugger`
+- `lingo-configuration-manager`
+- `lingo-sync-and-merge`
+- `lingo-cache-manager`
+- `lingo-cookie-consent`
+- `lingo-network-diagnostics`
+- `lingo-performance-optimizer`
+- `lingo-forge-execution`
+
+### Research, data and knowledge
+- `lingo-trace-intelligence`
+- `lingo-research-director`
+- `lingo-web-crawler`
+- `lingo-competitive-intelligence`
+- `lingo-source-verification`
+- `lingo-data-inspector`
+- `lingo-knowledge-memory`
+- `lingo-content-extraction`
+- `lingo-archive-intelligence`
+
+### Assurance, security, rights and recovery
+- `lingo-independent-auditor`
+- `lingo-verification-engine`
+- `lingo-security-guardian`
+- `lingo-privacy-compliance`
+- `lingo-recovery-and-repair`
+- `lingo-release-acceptance`
+- `lingo-rights-and-consent`
+- `lingo-disaster-recovery`
+
+### Learning and knowledge transfer
+- `lingo-academy-instructor`
+- `lingo-speech-trainer`
+- `lingo-language-interpreter`
+- `lingo-agent-training`
+- `lingo-knowledge-transfer`
+
 ## Non-negotiable boundaries
 - G02 remains FAIL/HOLD until all canonical predicates are independently verified. G03/G04/G05 remain LOCKED; production remains PROTECTED HOLD.
 - No agent or implementer may accept its own work or authorize its own release.
