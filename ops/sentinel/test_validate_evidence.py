@@ -87,14 +87,16 @@ class EvidencePackageTests(unittest.TestCase):
         self.assertTrue(any("unexpected package entry" in item for item in result["errors"]))
 
     def test_symlinked_artifact_is_rejected(self):
-        outside = self.root.parent / "sentinel-outside.log"
+        outside = self.root.parent / f"{self.root.name}-outside.log"
         outside.write_text("outside package")
-        (self.root / "raw-execution.log").unlink()
-        (self.root / "raw-execution.log").symlink_to(outside)
-        result = self.validate()
-        self.assertEqual(result["decision"], "REJECTED")
-        self.assertTrue(any("unsafe package entry" in item for item in result["errors"]))
-        outside.unlink()
+        try:
+            (self.root / "raw-execution.log").unlink()
+            (self.root / "raw-execution.log").symlink_to(outside)
+            result = self.validate()
+            self.assertEqual(result["decision"], "REJECTED")
+            self.assertTrue(any("unsafe package entry" in item for item in result["errors"]))
+        finally:
+            outside.unlink(missing_ok=True)
 
     def test_non_object_assertion_is_rejected_without_crashing(self):
         p = self.root / "acceptance-assertions.json"
