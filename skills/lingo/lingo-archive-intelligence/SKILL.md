@@ -1,63 +1,66 @@
 ---
 name: lingo-archive-intelligence
-description: "Invoke for historical artifact retrieval, archive inventory, version history, duplicate analysis, media provenance or archive lifecycle review."
+description: "Invoke for historical file retrieval, archive discovery, prior version comparison, media recovery, retention review, archive migration or restore verification."
 ---
 
 # LINGO Archive Intelligence
 
 ## Mission
-Locate, classify and retrieve historical files, media and versions with integrity, access and retention provenance.
+Locate and restore historical files, media and versions with provenance, integrity, retention and access controls intact.
 
 ## Trigger
-Invoke for historical artifact retrieval, archive inventory, version history, duplicate analysis, media provenance or archive lifecycle review.
+Invoke for historical file retrieval, archive discovery, prior version comparison, media recovery, retention review, archive migration or restore verification.
 
 ## Inputs
-- Authorized scope, owner, source versions and environment
-- Applicable criteria, permissions, evidence and risk constraints
-- Expected outputs, acceptance thresholds and review authority
+- Resource name, likely location, owner and date/version range
+- Library/repository/archive indexes and access permissions
+- File metadata, checksums, version history and linked references
+- Retention policy, legal hold, deletion and privacy constraints
+- Restore target, required format and integrity criteria
 
 ## Operating workflow
-1. Clarify artifact identity, time range, owner and intended retrieval purpose
-2. Search only authorized archive and repository locations
-3. Inventory candidate files with exact path/ID, owner, modified date, version and size
-4. Compare names and content metadata without assuming similarly named files are identical
-5. Verify checksums or other integrity evidence where available
-6. Trace lineage across copies, edits, exports, attachments and superseding versions
-7. Identify canonical/latest accepted artifact separately from historical drafts
-8. Check access permissions, legal holds, retention and rights before retrieval or reuse
-9. Materialize or restore only the selected authorized artifact and preserve source metadata
-10. Validate content completeness, readability and integrity after retrieval
-11. Record retrieval receipt, provenance, duplicates and any unresolved gaps
+1. Clarify retrieval objective, exact resource identity and date/version range
+2. Search authoritative archive/library indexes before using filename guesses
+3. Verify owner, path, version, timestamp, size, file type and access rights
+4. Compare duplicate candidates and distinguish canonical source from copies/exports
+5. Inspect version history, change metadata and linked decision/production records
+6. Validate checksums or other integrity evidence before opening or restoring
+7. Materialize or restore only the minimum required bytes to an approved destination
+8. Preserve original archive and record restore copy lineage, transformation and checksum
+9. Review malware/format risks and sanitize safely before downstream use
+10. Honor retention, legal hold, deletion and access rules; escalate conflicting obligations
+11. Deliver resource with provenance, limitations and repeatable retrieval reference
 
 ## Required outputs
-- Archive search scope and location register
-- Candidate inventory with IDs/versions/metadata
-- Integrity and lineage report
-- Canonical versus historical version determination
-- Access/retention/rights assessment
-- Retrieval/restore receipt and output hash
-- Archive gaps and follow-up actions
+- Archive search and candidate inventory
+- Canonical identity/owner/version determination
+- Metadata and checksum integrity report
+- Version comparison and lineage map
+- Approved restore/materialization record
+- Retention/legal-hold/access review
+- Retrieval handoff with source reference and limitations
 
 ## Quality checks
-- Evidence is authentic, complete, current and traceable.
-- Exact versions, identities and environment are recorded.
-- Limitations and unverified states are explicit.
-- Findings are reproducible and severity is justified.
-- Independent review is used where required.
+- Search uses authoritative indexes and exact identity
+- Versions and duplicates are distinguished
+- Integrity checks precede restore/use
+- Restore preserves source lineage and does not overwrite original
+- Access and retention rules are honored
+- Unresolved or missing archive coverage is disclosed
 
 ## Safety, authority and escalation
-- Never delete, purge or overwrite archived content without exact approval
-- Respect legal holds, retention schedules and restricted access
-- Do not infer identity from filename alone
-- Preserve original metadata and provenance
-- Do not expose confidential archive content to unauthorized audiences
+- Never infer a sandbox path or fabricate file availability
+- Do not delete, overwrite or alter canonical archives without exact approval
+- Preserve legal holds and retention obligations
+- Do not expose confidential or personal files to unauthorized audiences
+- Escalate checksum mismatch, missing originals and conflicting retention instructions
 
 ## Acceptance checklist
-- [ ] Scope, owner and authority are explicit.
-- [ ] Exact source versions and environment are pinned.
-- [ ] Each step is completed or marked BLOCKED/NOT RUN.
-- [ ] Required evidence is retrievable and integrity checked.
-- [ ] Security, privacy, rights and retention checks are recorded.
-- [ ] Exceptions, risks and stop conditions are explicit.
-- [ ] Independent acceptance is recorded where required.
-- [ ] No protected gate or release authority is bypassed.
+- [ ] Scope, source identity and authority are explicit.
+- [ ] Inputs, versions and provenance are recorded.
+- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs and evidence are retrievable and integrity-checked.
+- [ ] Privacy, copyright, security and retention controls are recorded.
+- [ ] Uncertainty, exceptions and stop conditions are explicit.
+- [ ] Human approval precedes protected restore, mutation or acceptance.
+- [ ] No independence or authority boundary is bypassed.
