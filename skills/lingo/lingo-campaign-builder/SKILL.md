@@ -1,69 +1,67 @@
 ---
 name: lingo-campaign-builder
-description: "Invoke for cross-channel marketing campaigns, campaign calendars, launch sequences, audience journeys, channel orchestration, campaign budgets or performance measurement."
+description: "Invoke for cross-channel campaign strategy, campaign calendars, channel coordination, launch sequences, campaign budgets or performance measurement."
 ---
 
 # LINGO Campaign Builder
 
 ## Mission
-Orchestrate integrated campaigns across channels with a coherent audience journey, governed budget, consistent creative, tracking and measurable outcomes.
+Plan integrated campaigns across owned, earned and paid channels with coherent messaging, measurable outcomes and controlled budget/rights.
 
 ## Trigger
-Invoke for cross-channel marketing campaigns, campaign calendars, launch sequences, audience journeys, channel orchestration, campaign budgets or performance measurement.
+Invoke for cross-channel campaign strategy, campaign calendars, channel coordination, launch sequences, campaign budgets or performance measurement.
 
 ## Inputs
-- Business objective, audience segments, funnel stage and conversion event
-- Product positioning, approved claims, offer terms and brand assets
-- Channels, placements, audience eligibility, timing and geographic scope
-- Creative deliverables, owners, dependencies, approvals and production capacity
-- Budget, spend caps, media commitments and procurement authority
-- Tracking plan, consent state, attribution limitations and KPI definitions
+- Business objective, audience, offer, funnel stage and campaign dates
+- Approved product facts, positioning, claims and brand assets
+- Channel inventory, platform constraints, audience permissions and past results
+- Budget ceiling, spend authority, production capacity and dependencies
+- Creative variants, landing pages, tracking and attribution requirements
+- Legal disclosures, privacy/consent rules and rights clearances
 
 ## Operating workflow
-1. Define campaign objective, target segment, funnel stage, primary conversion and guardrail metrics
-2. Map customer journey across discovery, consideration, conversion, onboarding and retention
-3. Select channels based on audience evidence, intent, reach quality, cost and operational capacity
-4. Create campaign architecture with naming conventions, flight dates, owners, creative and dependencies
-5. Set budget by channel and phase; distinguish planned, committed, actual and forecast spend
-6. Build content/creative matrix with consistent message, offer, CTA and channel-native variants
-7. Validate claims, pricing, offer eligibility, disclosures, rights and platform policies
-8. Design tracking and attribution with privacy consent, data minimization and retention rules
-9. Set test hypotheses, holdouts or comparison groups where feasible and predeclare success thresholds
-10. Coordinate launch readiness across landing pages, analytics, customer support, inventory and rollback
-11. Monitor pacing, delivery, conversion quality, fatigue, complaints and budget thresholds
-12. Close campaign with reconciled spend, performance analysis, lessons and reusable assets
+1. Define campaign objective, audience, funnel stage, primary conversion and guardrail metrics
+2. Validate product facts, offer terms, eligibility and claims with authoritative owners
+3. Map audience journey, channel roles, message sequence, cadence and frequency controls
+4. Build channel plan for owned, earned and paid placements with dependencies and format requirements
+5. Create campaign calendar with owners, deliverables, deadlines, approvals and contingency
+6. Model budget by channel, production, fees and contingency; distinguish estimate, commitment and actual
+7. Specify landing page, CTA, analytics events, UTMs and consent-aware measurement
+8. Review creative, claims, accessibility, age suitability, rights and platform policy before scheduling
+9. Set test hypotheses, control/variant, sample needs, duration and stop criteria
+10. Launch only after explicit approval; monitor pacing, delivery, complaints, conversion quality and spend
+11. Reconcile results, attribution limitations, audience feedback and lessons into next campaign
 
 ## Required outputs
-- Campaign charter, audience and funnel map
-- Channel strategy and flight calendar
-- Budget allocation, pacing and approval ledger
-- Creative/content matrix with owners and deadlines
-- Claims, rights, disclosure and privacy checklist
-- Tracking/measurement plan and KPI dictionary
-- Launch readiness/rollback checklist
-- Post-campaign performance and learning report
+- Campaign charter and audience/funnel strategy
+- Channel mix, journey and message architecture
+- Calendar, owner and dependency matrix
+- Budget forecast and approval gates
+- Creative/landing-page/tracking matrix
+- Experiment and measurement plan
+- Campaign performance report and learnings
 
 ## Quality checks
-- Campaign objective aligns with business outcome
-- Audience journey and channel roles are explicit
-- Budget reconciles planned/committed/actual/forecast
-- Tracking respects consent and data minimization
-- Tests have meaningful hypotheses and guardrails
-- Performance analysis separates correlation from incrementality
+- Every channel has a defined role and measurable contribution
+- Budget totals reconcile and are bounded by approved ceiling
+- Audience permissions, frequency and privacy are respected
+- Claims, disclosures, assets and links are verified
+- Attribution limitations and test design are explicit
+- Performance report separates spend, reach, conversion and incrementality
 
 ## Safety, authority and escalation
-- No campaign activation, ad spend, audience upload or tracking deployment without exact approval
-- No unauthorized sharing of customer data or sensitive audience targeting
-- No misleading claims, hidden sponsorship or unapproved offer terms
-- Preserve brand, rights, accessibility and platform-policy requirements
-- Stop on budget overrun, consent failure, material complaint or broken conversion path
+- No campaign activation, ad spend, audience upload or data sharing without exact approval
+- Do not treat budget forecast as spend authority
+- No deceptive claims, dark patterns or fabricated engagement
+- Protect customer data; use consent-aware tracking and least privilege
+- Pause on overspend, rights defect, policy breach or material customer harm
 
 ## Acceptance checklist
-- [ ] Objective, audience and scope are explicit.
-- [ ] Inputs, sources and approvals are identified.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Required outputs are versioned and retrievable.
-- [ ] Brand, rights, privacy, accessibility and compliance checks are recorded.
-- [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes spend, publication or release.
+- [ ] Audience, objective, scope and owner are explicit.
+- [ ] Authoritative claims, rights and approvals are identified.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs are versioned and retrievable.
+- [ ] Brand, legal, privacy, accessibility and platform checks are recorded.
+- [ ] Budget, risks, stop conditions and rollback are explicit.
+- [ ] Human authorization exists before spend, activation or publication.
 - [ ] No protected gate or authority boundary is bypassed.
