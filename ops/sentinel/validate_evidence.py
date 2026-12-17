@@ -122,7 +122,7 @@ def validate_package(
     created, expires = _time(manifest.get("created_at")), _time(manifest.get("expires_at"))
     if not all((started, completed, created, expires)):
         errors.append("execution timestamps must be timezone-aware RFC3339 values")
-    elif completed < started or created > completed or expires <= created:
+    elif completed < started or created < completed or expires <= created:
         errors.append("invalid execution/creation/expiration timestamp ordering")
     current = now or datetime.now(timezone.utc)
     if expires and expires <= current:
