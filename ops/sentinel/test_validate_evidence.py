@@ -1,70 +1,123 @@
-"""Unit tests for the fail-closed SENTINEL evidence validator."""
+"""Policy tests for LINGOforge Sentinel evidence package validation."""
 import hashlib
+import json
 import tempfile
 import unittest
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from validate_evidence import validate
+
+from validate_evidence import FILES, validate_package
 
 
-class EvidenceValidatorTests(unittest.TestCase):
+class FakeRegistry:
+    def __init__(self, manifest):
+        self.manifest = manifest
+    def get_execution(self, execution_id):
+        return dict(self.manifest) if execution_id == self.manifest["execution_id"] else None
+    def get_job(self, job_id):
+        return {"execution_id": self.manifest["execution_id"]} if job_id == self.manifest["job_id"] else None
+    def is_execution_id_unique(self, execution_id): return True
+    def is_job_id_unique(self, job_id): return True
+    def is_superseded(self, execution_id): return False
+
+
+class FakeVerifier:
+    def verify_runner_attestation(self, payload, manifest): return True
+    def verify_image_attestation(self, payload, manifest): return True
+    def verify_package_signature(self, review_payload, manifest_payload, checksum_payload): return True
+
+
+class EvidencePackageTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        (self.root / "run.log").write_text("sentinel test log\n", encoding="utf-8")
-        digest = "sha256:" + hashlib.sha256((self.root / "run.log").read_bytes()).hexdigest()
+        now = datetime.now(timezone.utc)
+        iso = lambda value: value.isoformat().replace("+00:00", "Z")
         self.manifest = {
-            "manifest_version": "1.0.0",
-            "evidence_id": "evidence-test-0001",
-            "evidence_mode": "TEST",
-            "environment": "test",
-            "subject": {"kind": "worker", "id": "worker-test", "name": "fixture"},
-            "source": {"repository": "owner/repo", "commit_sha": "a" * 40},
-            "execution": {
-                "platform": "LINGOforge", "execution_id": "exec-test",
-                "worker_id": "worker-test", "worker_name": "isolated-test",
-                "runner_group": "test-isolated",
-                "image_digest": "sha256:" + "b" * 64,
-                "started_at": "2026-12-16T10:00:00Z",
-                "completed_at": "2026-12-16T10:01:00Z",
-                "status": "completed", "conclusion": "success",
-                "steps": [{"name": "sentinel", "status": "success",
-                           "started_at": "2026-12-16T10:00:10Z",
-                           "completed_at": "2026-12-16T10:00:50Z"}],
-                "sentinel_exit_code": 0
-            },
-            "artifacts": [{"artifact_id": "log-1", "kind": "raw_log",
-                           "uri": "run.log", "digest": digest}],
-            "assertions": [{"assertion_id": "TEST-001", "result": "PASS",
-                            "evidence_refs": ["log-1"]}],
-            "review": {"reviewer_ref": "independent-reviewer",
-                       "independent": True, "decision": "ACCEPT",
-                       "reviewed_at": "2026-12-16T10:02:00Z"}
+            "execution_id": "lf-exec-000001", "job_id": "lf-job-000001",
+            "runner_id": "runner-03", "image_digest": "sha256:" + "a" * 64,
+            "commit_sha": "b" * 40, "environment": "test", "evidence_mode": "TEST",
+            "started_at": iso(now - timedelta(minutes=2)),
+            "completed_at": iso(now - timedelta(minutes=1)),
+            "created_at": iso(now - timedelta(seconds=30)),
+            "expires_at": iso(now + timedelta(days=1)),
+            "initiated_by": "build-operator", "superseded": False
         }
+        payloads = {
+            "execution-manifest.json": self.manifest,
+            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "runner_id": "runner-03", "authenticated": True},
+            "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
+            "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
+            "test-results.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
+            "acceptance-assertions.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "assertions": [{"id": "A-001", "result": "PASS", "test_ids": ["T-001"]}]},
+            "independent-review.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "reviewer_id": "independent-reviewer", "independent": True, "decision": "ACCEPT", "signature": "test-signature"}
+        }
+        for name, value in payloads.items():
+            (self.root / name).write_text(json.dumps(value), encoding="utf-8")
+        (self.root / "raw-execution.log").write_bytes(b"real test fixture log\n")
+        hashed = [n for n in FILES if n != "sha256-manifest.txt"]
+        lines = [f"{hashlib.sha256((self.root / n).read_bytes()).hexdigest()}  {n}" for n in hashed]
+        (self.root / "sha256-manifest.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        self.registry = FakeRegistry(self.manifest)
+        self.verifier = FakeVerifier()
 
-    def tearDown(self):
-        self.tmp.cleanup()
+    def tearDown(self): self.tmp.cleanup()
 
-    def test_valid_test_packet_passes_non_live_validation(self):
-        self.assertEqual(validate(self.manifest, self.root), [])
+    def validate(self, target="test", registry=None, verifier=None):
+        return validate_package(self.root, target, registry or self.registry,
+                                verifier or self.verifier)
 
-    def test_simulated_or_test_packet_cannot_pass_live_gate(self):
-        errors = validate(self.manifest, self.root, require_live=True)
-        self.assertIn("live gate requires evidence_mode=LIVE", errors)
+    def test_complete_test_package_is_eligible_not_deployment_authorized(self):
+        result = self.validate()
+        self.assertEqual(result["decision"], "VERIFIED — ELIGIBLE FOR ACCEPTANCE")
+        self.assertFalse(result["deployment_authorized"])
 
-    def test_unpinned_or_missing_runner_fails(self):
-        self.manifest["execution"]["worker_id"] = ""
-        self.manifest["execution"]["image_digest"] = "latest"
-        errors = validate(self.manifest, self.root)
-        self.assertTrue(any("worker_id" in e for e in errors))
-        self.assertTrue(any("image_digest" in e for e in errors))
+    def test_test_evidence_cannot_satisfy_production(self):
+        self.assertEqual(self.validate("production")["decision"], "REJECTED")
 
-    def test_digest_mismatch_fails(self):
-        self.manifest["artifacts"][0]["digest"] = "sha256:" + "0" * 64
-        self.assertTrue(any("digest mismatch" in e for e in validate(self.manifest, self.root)))
+    def test_missing_artifact_is_unknown(self):
+        (self.root / "raw-execution.log").unlink()
+        self.assertEqual(validate_package(self.root, "test")["decision"], "UNKNOWN")
 
-    def test_non_independent_review_fails(self):
-        self.manifest["review"]["independent"] = False
-        self.assertTrue(any("independent" in e for e in validate(self.manifest, self.root)))
+    def test_duplicate_execution_id_is_rejected(self):
+        class DuplicateRegistry(FakeRegistry):
+            def is_execution_id_unique(self, execution_id): return False
+        self.assertEqual(self.validate(registry=DuplicateRegistry(self.manifest))["decision"], "REJECTED")
+
+    def test_mismatched_runner_identity_is_rejected(self):
+        p = self.root / "runner-attestation.json"
+        data = json.loads(p.read_text()); data["runner_id"] = "other-runner"
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_modified_log_fails_hash_validation(self):
+        (self.root / "raw-execution.log").write_bytes(b"altered")
+        self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_expired_package_requires_reexecution(self):
+        data = json.loads((self.root / "execution-manifest.json").read_text())
+        data["expires_at"] = "2000-01-01T00:00:00Z"
+        (self.root / "execution-manifest.json").write_text(json.dumps(data))
+        self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_superseded_package_is_invalidated(self):
+        data = json.loads((self.root / "execution-manifest.json").read_text())
+        data["superseded"] = True
+        (self.root / "execution-manifest.json").write_text(json.dumps(data))
+        self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_self_review_is_rejected(self):
+        p = self.root / "independent-review.json"
+        data = json.loads(p.read_text()); data["reviewer_id"] = "build-operator"
+        p.write_text(json.dumps(data))
+        self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_missing_trust_adapters_returns_unknown(self):
+        result = validate_package(self.root, "test")
+        self.assertEqual(result["decision"], "UNKNOWN")
+
+    def test_no_release_authorization_is_implicit(self):
+        self.assertFalse(self.validate()["deployment_authorized"])
 
 
 if __name__ == "__main__":
