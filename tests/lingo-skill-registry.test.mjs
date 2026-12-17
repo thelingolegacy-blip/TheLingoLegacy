@@ -26,9 +26,11 @@ test("every module has a complete standalone skill file and operating contract",
     const source = fs.readFileSync(path.join(root, skill.path), "utf8");
     assert.match(source, /^---\n/);
     assert.ok(source.includes(`name: ${skill.name}`));
-    assert.match(source, /description: "Use when /);
+    assert.match(source, /description: "(?:Use when |Invoke (?:when|for) )/);
     for (const heading of ["## Mission", "## Trigger", "## Inputs", "## Operating workflow", "## Required outputs", "## Quality checks", "## Safety, authority and escalation", "## Acceptance checklist"]) assert.ok(source.includes(heading), `${skill.name} missing ${heading}`);
     for (const key of ["mission", "inputs", "workflow", "outputs", "quality_checks", "guardrails"]) assert.ok(skill.operating_contract[key]?.length, `${skill.name} missing ${key}`);
+    assert.ok(skill.operating_contract.workflow.length >= 8, `${skill.name} workflow is not substantive`);
+    assert.ok(skill.operating_contract.outputs.length >= 5, `${skill.name} outputs are not substantive`);
   }
 });
 
