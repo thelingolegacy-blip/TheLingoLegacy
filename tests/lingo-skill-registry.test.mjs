@@ -31,3 +31,19 @@ test("every module has a complete standalone skill file and operating contract",
     for (const key of ["mission", "inputs", "workflow", "outputs", "quality_checks", "guardrails"]) assert.ok(skill.operating_contract[key]?.length, `${skill.name} missing ${key}`);
   }
 });
+
+test("specialist skills have real triggers and domain-specific procedures", () => {
+  const contracts = new Set();
+  for (const skill of catalog.skills) {
+    const source = fs.readFileSync(path.join(root, skill.path), "utf8");
+    const trigger = source.match(/^## Trigger\\s*\\n+([^\\n#]+)/m)?.[1]?.trim();
+    assert.ok(trigger && !/^undefined$/i.test(trigger) && !/placeholder|todo|tbd/i.test(trigger), `${skill.name} has no usable trigger`);
+    const workflow = source.split("## Operating workflow")[1]?.split(/^## /m)[0] ?? "";
+    const outputs = source.split("## Required outputs")[1]?.split(/^## /m)[0] ?? "";
+    assert.ok(workflow.trim().length >= 180, `${skill.name} needs a substantive workflow`);
+    assert.ok(outputs.trim().length >= 80, `${skill.name} needs domain-specific outputs`);
+    const normalized = `${workflow}\\n${outputs}`.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    assert.ok(!contracts.has(normalized), `${skill.name} duplicates another skill's workflow and outputs`);
+    contracts.add(normalized);
+  }
+});
