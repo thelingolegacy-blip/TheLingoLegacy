@@ -7,7 +7,8 @@
 
 begin;
 
-create schema if not exists g02;
+-- Intentionally fail if the namespace already exists; inventory and reconcile it first.
+create schema g02;
 
 create table g02.developers (
   id uuid primary key default gen_random_uuid(),
@@ -388,20 +389,23 @@ create index outbox_events_pending_idx on g02.outbox_events(status, available_at
 -- Enable RLS on every table in this proposed domain.
 -- No policies are created here: access is intentionally denied until a separately
 -- reviewed policy migration has been tested against Firebase JWT claims and tenant roles.
-do $$
+do $
 declare
-  t record;
+  table_name text;
+  g02_tables text[] := array[
+    'developers','organizations','organization_members','projects','project_members',
+    'courses','lessons','enrollments','competencies','skill_evidence',
+    'workspace_templates','workspaces','workspace_events','agent_tasks','agent_approvals',
+    'execution_jobs','build_artifacts','test_results','security_findings','entitlements',
+    'budget_policies','usage_ledger','audit_events','idempotency_keys','outbox_events'
+  ];
 begin
-  for t in
-    select tablename
-    from pg_tables
-    where schemaname = 'g02'
-  loop
-    execute format('alter table g02.%I enable row level security', t.tablename);
-    execute format('alter table g02.%I force row level security', t.tablename);
-    execute format('revoke all on table g02.%I from public, anon, authenticated', t.tablename);
+  foreach table_name in array g02_tables loop
+    execute format('alter table g02.%I enable row level security', table_name);
+    execute format('alter table g02.%I force row level security', table_name);
+    execute format('revoke all on table g02.%I from public, anon, authenticated', table_name);
   end loop;
-end $$;
+end $;
 
 revoke all on schema g02 from public, anon, authenticated;
 
