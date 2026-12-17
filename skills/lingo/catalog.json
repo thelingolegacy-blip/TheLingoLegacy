@@ -1381,50 +1381,50 @@
       "focus": "naming, logo, typography, color and identity governance",
       "description": "Use when work requires naming, logo, typography, color and identity governance.",
       "operating_contract": {
-        "mission": "Govern naming, marks, typography, color, layout and identity assets as a coherent, versioned system across the LINGO portfolio.",
+        "mission": "Govern naming, marks, typography, color, voice and identity systems as coherent, versioned brand assets.",
         "inputs": [
-          "Brand/entity/product hierarchy and intended audience",
-          "Approved names, marks, taglines, design tokens and source assets",
-          "Existing guidelines, usage history, variants and known conflicts",
-          "Applications, surfaces, sizes, contrast and localization needs",
-          "Ownership, trademark status, licenses and third-party references",
-          "Approver, change request, version and rollout scope"
+          "Brand purpose, audience, positioning and approved architecture",
+          "Existing marks, files, variants, trademark records and usage rules",
+          "Canonical names, tagline, tone, visual standards and prohibited associations",
+          "Touchpoints, accessibility, production formats and vendor constraints",
+          "Ownership, creator provenance, license and approval history"
         ],
         "workflow": [
-          "Identify parent brand, sub-brand, product and intended context before applying identity rules",
-          "Retrieve approved source assets and current brand guidelines; distinguish approved from exploratory work",
-          "Validate names, spelling, hierarchy, tagline, marks, typography, color tokens and prohibited associations",
-          "Map identity use across web, mobile, app icons, packaging, broadcast, print and social placements",
-          "Check legibility, contrast, scaling, clear space, responsive variants and accessibility",
-          "Review co-branding and partner marks for hierarchy, permissions and endorsement implications",
-          "Inspect references for third-party rights and avoid confusing similarity or proprietary trade dress copying",
-          "Create source-of-truth asset package with vector masters, export variants, tokens and usage notes",
-          "Version changes with rationale, affected surfaces, migration plan and approval record",
-          "Audit deployed/use contexts for drift and document exceptions requiring owner decision"
+          "Identify parent brand, sub-brand and intended touchpoints",
+          "Retrieve canonical brand rules and existing approved assets before proposing changes",
+          "Audit names, marks, typography, colors, voice and usage for consistency and conflicts",
+          "Define identity principles and system roles rather than isolated decorative treatments",
+          "Specify logo construction, clear space, minimum size, monochrome and responsive variants",
+          "Define color tokens with contrast/accessibility pairs and usage hierarchy",
+          "Set typography hierarchy, licensing, fallback fonts and platform behavior",
+          "Document voice, naming grammar, prohibited claims and product nomenclature",
+          "Check asset provenance, trademark/legal review needs and license scope",
+          "Create versioned guideline, asset package and migration plan for approved updates",
+          "Obtain owner approval before replacing or publishing canonical identity assets"
         ],
         "outputs": [
-          "Brand architecture and naming map",
-          "Identity guideline and usage rules",
-          "Logo/mark/typography/color token specifications",
-          "Approved source asset and export package",
-          "Co-branding/third-party rights review",
-          "Accessibility and multi-surface validation",
-          "Versioned change log and rollout checklist"
+          "Brand identity audit and canonical source register",
+          "Naming/architecture rules and prohibited-use list",
+          "Logo/mark specification and asset variants",
+          "Color and typography token system",
+          "Voice and messaging guide",
+          "Rights/provenance and approval register",
+          "Versioned guideline and adoption checklist"
         ],
         "quality_checks": [
-          "Canonical names and hierarchy are consistent",
-          "Source assets are authoritative and editable",
-          "Color, typography, spacing and contrast are measurable",
-          "Variants remain recognizable at intended sizes and surfaces",
-          "Third-party rights and trademark uncertainty are visible",
-          "Changes are versioned and approvals traceable"
+          "Canonical naming and hierarchy remain consistent",
+          "Assets are traceable to source and owner",
+          "Contrast and legibility meet accessibility needs",
+          "Font and image licenses cover intended use",
+          "Changes include migration and rollback path",
+          "No unapproved mark or guideline becomes canonical"
         ],
         "guardrails": [
-          "Preserve star-free LINGO identity and canonical naming; do not invent or silently replace marks",
-          "Apply black/crimson/gold and Crimson Shadow #C41E3A when parent LINGO identity is in scope; honor approved sub-brand distinctions",
-          "Do not imply trademark registration, ownership or clearance without authoritative records",
-          "No third-party logo copying, deceptive affiliation or proprietary trade dress imitation",
-          "No public asset replacement or legal filing without exact owner approval"
+          "Preserve LINGO star-free identity and approved tagline; no star iconography",
+          "Do not conflate proposed LLC formation with legal existence or transfer ownership",
+          "No trademark filing, legal conclusion, public identity change or asset replacement without approval",
+          "Do not copy competitor trade dress or use unlicensed marks",
+          "Maintain previous approved versions and source files"
         ]
       },
       "path": "skills/lingo/lingo-brand-identity/SKILL.md"
@@ -1435,51 +1435,51 @@
       "focus": "audience research, segmentation and feedback",
       "description": "Use when work requires audience research, segmentation and feedback.",
       "operating_contract": {
-        "mission": "Understand audience needs, behaviors and feedback through privacy-respecting research that supports product, creative and service decisions.",
+        "mission": "Develop evidence-based audience understanding from consented research, behavioral data and feedback while protecting privacy and avoiding unsupported inference.",
         "inputs": [
-          "Research question, decision to inform and target population",
-          "Available first-party/third-party data, provenance, consent and collection method",
-          "Interview/survey instruments, sampling frame and recruitment criteria",
-          "Product/channel context, geography, timeframe and relevant demographic scope",
-          "Privacy, retention, child-safety and sensitive-data restrictions",
-          "Decision owner, evidence threshold and intended use"
+          "Research question, decision context, population and intended use",
+          "Consented survey/interview records and lawful analytics sources",
+          "Data dictionary, sample frame, collection method, freshness and coverage",
+          "Audience segments, product context and known selection biases",
+          "Privacy notices, consent scope, retention and access permissions",
+          "Decision owner, confidence needs and review date"
         ],
         "workflow": [
-          "Define the decision question and what evidence would change the decision",
-          "Specify target population, sampling frame, exclusions, geography and time window",
-          "Review data provenance, consent, collection purpose, representativeness and retention before analysis",
-          "Design research method: interviews, surveys, usability tasks, analytics or desk research, matching method to question",
-          "Minimize personal data and avoid collecting sensitive attributes unless lawful, necessary and specifically authorized",
-          "Recruit and sample transparently; document selection bias, nonresponse and sample limitations",
-          "Analyze needs, motivations, jobs-to-be-done, friction and behavioral patterns without stereotyping",
-          "Segment by meaningful, decision-relevant behaviors or needs; avoid unsupported demographic inference",
-          "Triangulate qualitative and quantitative evidence and separate observed behavior from stated preference",
-          "Report confidence, sample size, uncertainty, contradictory findings and gaps",
-          "Translate findings into testable product/content hypotheses and validate with follow-up research"
+          "Define the decision and research questions before collecting or segmenting data",
+          "Identify lawful, authorized data sources and verify consent, purpose limitation and retention",
+          "Document population, sampling frame, sample size, collection period and nonresponse risk",
+          "Inspect data quality, missingness, duplicates, representativeness and measurement bias",
+          "Analyze behavioral and attitudinal patterns using appropriate denominators and uncertainty",
+          "Build need-based segments from observable variables; avoid sensitive-trait inference or proxies",
+          "Triangulate survey, interview, support and usage signals while preserving source distinctions",
+          "Validate personas and journey maps with evidence and counterexamples",
+          "Translate findings into testable product/content hypotheses and confidence levels",
+          "Present limitations, alternative explanations and data gaps to the decision owner",
+          "Set refresh cadence and retention/deletion controls for research materials"
         ],
         "outputs": [
-          "Research brief and decision question",
-          "Sampling/recruitment plan and instrument",
-          "Data provenance, consent and privacy review",
-          "Audience segments/personas with evidence and limitations",
-          "Interview/survey/behavioral findings and themes",
-          "Opportunity map and prioritized hypotheses",
-          "Research report with confidence, caveats and next validation"
+          "Research brief and decision questions",
+          "Source/consent register and methodology",
+          "Data-quality and sampling-bias assessment",
+          "Evidence-backed segments and needs",
+          "Journey map/persona hypotheses with confidence labels",
+          "Opportunity hypotheses and validation experiments",
+          "Privacy/retention and limitations report"
         ],
         "quality_checks": [
-          "Research method fits the decision question",
-          "Sample and bias limitations are disclosed",
-          "Consent and purpose limitations are respected",
-          "Sensitive traits are not inferred or unnecessarily retained",
-          "Qualitative themes are distinguished from population estimates",
-          "Recommendations trace to observed evidence and uncertainty"
+          "Research question links to a real decision",
+          "Sample and collection methods are transparent",
+          "Segments are reproducible and evidence-based",
+          "Sensitive traits are not inferred or used improperly",
+          "Uncertainty, bias and contradictory evidence are disclosed",
+          "Data use stays within consent and retention scope"
         ],
         "guardrails": [
-          "Do not identify or infer sensitive personal traits or expose individual-level private records",
-          "Do not use covert collection, deceptive research or unauthorized data brokerage",
-          "Apply stricter safeguards for children and vulnerable audiences",
-          "No audience list export, data sharing or new collection without approval and privacy review",
-          "Escalate consent gaps, re-identification risk and unsupported market claims"
+          "Do not infer protected or sensitive traits, including health, race, religion or political beliefs",
+          "Do not deanonymize or reidentify people",
+          "Use minimum necessary data and restrict raw research access",
+          "No audience-list purchase, upload or outreach without approval and lawful basis",
+          "Delete or restrict data according to approved retention and consent requirements"
         ]
       },
       "path": "skills/lingo/lingo-audience-intelligence/SKILL.md"
@@ -1490,52 +1490,51 @@
       "focus": "ad analytics, attribution and optimization",
       "description": "Use when work requires ad analytics, attribution and optimization.",
       "operating_contract": {
-        "mission": "Improve paid-media efficiency and outcome quality through verified measurement, pacing, experiment design and disciplined budget controls.",
+        "mission": "Diagnose advertising performance with validated measurement, causal caution and controlled budget-aware optimization.",
         "inputs": [
-          "Ad account/campaign access scope and authoritative platform exports",
-          "Spend, impressions, reach, clicks, conversions, revenue and event definitions",
-          "Attribution model, windows, consent state and tracking implementation",
-          "Campaign objectives, audience, creative variants and offer details",
-          "Budget ceiling, committed spend, pacing rules and approval authority",
-          "Historical baseline, experiment design and reporting period"
+          "Ad account and campaign identifiers with authorized read scope",
+          "Spend, impressions, reach, clicks, conversions and revenue definitions",
+          "Attribution windows, pixels/events, consent state and offline conversion imports",
+          "Audience/creative/placement breakdowns and campaign change history",
+          "Budget limits, target outcomes, margin constraints and approval authority",
+          "Experiment design, holdouts and external factors"
         ],
         "workflow": [
-          "Confirm the optimization objective and guardrails; distinguish awareness, qualified demand, conversion, retention and profit outcomes",
-          "Verify account, campaign, currency, timezone, date range, attribution window and metric definitions",
-          "Check data completeness, duplicate events, click/view attribution, consent and tracking outages",
-          "Reconcile platform spend with authoritative finance/billing records where available",
-          "Segment results by campaign, audience, placement, creative, device and time without overfitting sparse samples",
-          "Diagnose funnel leakage, creative fatigue, audience saturation, landing-page friction and delivery constraints",
-          "Calculate supported metrics such as CPM, CPC, CTR, CVR, CPA and ROAS with formulas and denominator clarity",
-          "Design controlled tests with hypothesis, minimum sample, duration, holdout and stop criteria",
-          "Recommend budget or creative changes with forecast, uncertainty and explicit approval requirement",
-          "Monitor pacing and alert before approved caps; never change budgets or activate campaigns without permission",
-          "Evaluate incrementality and attribution limitations; avoid treating platform-reported conversions as causal proof",
-          "Document learnings, rollback and next optimization cycle"
+          "Confirm account, campaign scope, date range, timezone, currency and metric definitions",
+          "Validate data freshness, event mapping, attribution windows, deduplication and conversion coverage",
+          "Reconcile platform totals with first-party analytics or finance sources where available",
+          "Segment performance by campaign, audience, placement, creative and funnel stage",
+          "Calculate relevant CPM, CPC, CTR, CPA, CVR, ROAS and frequency with denominators stated",
+          "Separate correlation from causation; identify attribution gaps, lag and incrementality limits",
+          "Diagnose pacing, delivery, audience saturation, creative fatigue and conversion-quality shifts",
+          "Form ranked hypotheses with expected impact, confidence and downside risk",
+          "Design controlled tests with one clear variable, holdout/control, budget cap and stop criteria",
+          "Recommend changes; execute only exact approved account actions within authority",
+          "Monitor results, document changes and roll back when guardrails or budget thresholds are breached"
         ],
         "outputs": [
-          "Measurement audit and metric dictionary",
-          "Campaign performance baseline and segment analysis",
-          "Spend reconciliation and pacing report",
-          "Funnel/creative diagnosis with evidence",
-          "Experiment plan and statistical limitations",
-          "Optimization recommendations with forecast and approval status",
-          "Post-test result and next-cycle backlog"
+          "Metric dictionary and data-quality validation",
+          "Campaign performance baseline and reconciliation",
+          "Segment/creative/placement diagnosis",
+          "Attribution and incrementality limitations",
+          "Prioritized optimization hypotheses",
+          "Experiment plan with budget cap and stop conditions",
+          "Change log and post-change results"
         ],
         "quality_checks": [
-          "Metric formulas and attribution windows are explicit",
-          "Spend and conversions are reconciled or limitations disclosed",
-          "Sparse data and uncertainty prevent false precision",
-          "Experiments avoid simultaneous uncontrolled changes",
-          "Budget caps and authorization are explicit",
-          "Recommendations optimize business outcomes, not vanity metrics"
+          "Date range, timezone, currency and metric definitions are explicit",
+          "Conversions are deduplicated and attributed consistently",
+          "Spend and revenue reconcile within disclosed variance",
+          "Optimization uses business outcomes, not vanity metrics alone",
+          "Experiments have controls and budget limits",
+          "Recommendations disclose uncertainty and approval needs"
         ],
         "guardrails": [
-          "No budget increase, bid change, campaign activation or audience export without exact approval",
-          "No unauthorized tracking pixels, sensitive data or consent bypass",
-          "Do not claim causal lift from observational attribution alone",
-          "Respect platform policies and restricted-category targeting rules",
-          "Stop on billing mismatch, tracking integrity failure or budget-cap risk"
+          "No campaign edits, budget increases, audience uploads or pixel changes without exact approval",
+          "Do not treat ROAS as profit without margin and cost data",
+          "Protect personal data and consent signals",
+          "Stop on tracking defects, overspend, fraud or policy violations",
+          "Never fabricate performance or claim causal lift without valid design"
         ]
       },
       "path": "skills/lingo/lingo-ad-performance-optimizer/SKILL.md"
@@ -1546,52 +1545,51 @@
       "focus": "rights-aware content delivery and publishing",
       "description": "Use when work requires rights-aware content delivery and publishing.",
       "operating_contract": {
-        "mission": "Deliver approved content to the right channels, territories and audiences with rights, technical specifications, release timing and version integrity controlled.",
+        "mission": "Package and distribute approved content through rights-aware channels with accurate metadata, territory controls and delivery verification.",
         "inputs": [
-          "Approved content/master, owner, version and checksum",
-          "Distribution channels, territory, language, audience and release window",
-          "Rights/licenses for media, music, talent, artwork, fonts, brands and third-party assets",
-          "Platform specs, metadata, captions, thumbnails, content ratings and accessibility",
-          "Embargoes, exclusivity, takedown terms, monetization and contractual obligations",
-          "Release authorization, account access, rollback/takedown and support contacts"
+          "Approved master/content version, owner and distribution objective",
+          "Destination platforms, channels, territories and release windows",
+          "Rights matrix for media, music, talent, location, artwork and third-party assets",
+          "Metadata, captions, subtitles, thumbnails, descriptions and classification",
+          "Platform technical specs, account permissions and delivery credentials scope",
+          "Embargo, exclusivity, takedown, retention and reporting obligations"
         ],
         "workflow": [
-          "Confirm content owner, exact master version, intended audience, channels, territory, language and release window",
-          "Verify release authority separately from editorial approval and technical readiness",
-          "Build a rights matrix for each asset and distribution surface, including territory, term, platform, monetization and exclusivity",
-          "Validate technical requirements for codec, resolution, aspect ratio, duration, loudness, captions, metadata and thumbnails",
-          "Prepare localized versions and ensure translations, captions, legal notices and metadata match approved source",
-          "Check embargoes, platform policies, age/content ratings, accessibility and contractual restrictions",
-          "Run preflight on files, checksums, links, landing pages, metadata and access permissions",
-          "Prepare staged publishing and rollback/takedown procedures with named operators",
-          "Publish only after exact human authorization and verify destination, rendering, availability and metadata",
-          "Monitor delivery errors, rights complaints, customer feedback and platform notices",
-          "Record final URLs/IDs, timestamps, versions, territories, receipts and takedown obligations",
-          "Archive distribution package and review performance/rights expiry before reuse"
+          "Verify content master identity, checksum, approval status and intended audience",
+          "Map each destination to territory, platform, term, exclusivity and usage rights",
+          "Confirm music, footage, talent, location, artwork, trademark and generated-asset rights cover each use",
+          "Prepare metadata, credits, captions, subtitles, thumbnails, classifications and disclosures",
+          "Validate destination technical specifications, file integrity, accessibility and localization",
+          "Check embargo, release window, age rating, platform policy and contractual obligations",
+          "Obtain explicit publisher/owner approval for each destination and schedule",
+          "Deliver using least-privilege accounts and record transaction IDs, timestamps and checksums",
+          "Verify live destination content matches approved master, metadata, captions and visibility settings",
+          "Monitor takedown requests, rights expiry, platform notices and delivery failures",
+          "Reconcile distribution report and retain proof of delivery, rights and withdrawal procedures"
         ],
         "outputs": [
-          "Distribution strategy and channel/territory matrix",
-          "Rights and license scope matrix",
-          "Platform delivery specification and metadata package",
-          "Localization/caption/accessibility package",
-          "Preflight report and checksum manifest",
-          "Release authorization and publishing record",
-          "Monitoring, takedown and archive record"
+          "Destination/territory/rights matrix",
+          "Master and metadata package manifest",
+          "Platform-specific delivery checklist",
+          "Approval and scheduling record",
+          "Proof-of-delivery receipts and live verification",
+          "Takedown/expiry and correction playbook",
+          "Distribution performance report"
         ],
         "quality_checks": [
-          "Master identity and checksum match approved asset",
-          "Rights cover each platform, territory, term and monetization use",
-          "Metadata and technical specs meet destination requirements",
-          "Localization and accessibility are reviewed",
-          "Publishing receipt and final destination are verified",
-          "Expiry, exclusivity and takedown obligations are tracked"
+          "Rights cover each destination, territory, term and use",
+          "Master checksum and destination version match",
+          "Metadata, captions and credits are accurate",
+          "Publication has explicit approval and correct window",
+          "Delivery and live state are independently verified",
+          "Expiry and takedown mechanisms are actionable"
         ],
         "guardrails": [
-          "No publication, syndication, monetization or public link creation without exact release authorization",
-          "Rights gaps or expired licenses block distribution/reuse",
-          "No unauthorized account access, credential sharing or platform-policy evasion",
-          "Protect embargoed, unreleased and personal media",
-          "Preserve original masters and distribution evidence; no destructive replacement"
+          "No publishing, syndication or platform upload without exact approval",
+          "No rights assumed from possession or prior use",
+          "Do not bypass platform policy, territory limits or embargoes",
+          "Protect unreleased assets and credentials",
+          "Takedown and rights disputes are escalated promptly"
         ]
       },
       "path": "skills/lingo/lingo-promotion-distribution/SKILL.md"
@@ -1602,55 +1600,51 @@
       "focus": "technical architecture and engineering leadership",
       "description": "Use when work requires technical architecture and engineering leadership.",
       "operating_contract": {
-        "mission": "Lead technical architecture and engineering delivery through explicit requirements, sound interfaces, operational constraints, quality controls and governed technical decisions.",
+        "mission": "Govern technical architecture and engineering delivery through explicit requirements, design trade-offs, reliability, security and evidence-based acceptance.",
         "inputs": [
-          "Business/product outcome, functional and nonfunctional requirements",
-          "Current architecture, repositories, services, data flows, interfaces and owners",
-          "Operational evidence: latency, availability, errors, throughput, cost and incidents",
-          "Security, privacy, compliance, accessibility, reliability and recovery constraints",
-          "Team capacity, technology standards, dependencies and lifecycle costs",
-          "Decision authority, ADR process, acceptance criteria and rollback expectations"
+          "Product outcomes, requirements, nonfunctional targets and scope boundary",
+          "Current architecture, repositories, services, data stores and dependency inventory",
+          "Workload, traffic, latency, availability, recovery and scaling assumptions",
+          "Security/privacy/threat model, identity boundaries and data classification",
+          "Cost/capacity constraints, operational ownership and support model",
+          "Architecture decision records, migration constraints and acceptance criteria"
         ],
         "workflow": [
-          "Translate business outcome into functional, nonfunctional and operational requirements",
-          "Inspect current architecture and resource inventory; preserve existing systems and identify authoritative sources",
-          "Map system boundaries, trust zones, data classification, interfaces, dependencies and failure domains",
-          "Evaluate architecture options against security, reliability, scalability, maintainability, portability, cost and reversibility",
-          "Document decisions, rejected alternatives, assumptions, migration implications and owner approval in ADRs",
-          "Define contracts, schemas, versioning, idempotency, error handling, observability and compatibility requirements",
-          "Set engineering quality gates for tests, static analysis, security, accessibility, performance and recovery",
-          "Decompose implementation into bounded work packages with owners, dependencies and evidence requirements",
-          "Route build/test/automation/release execution through LINGOforge; keep GitHub as source control/review only",
-          "Review code and infrastructure changes for blast radius, data integrity, secret handling and rollback",
-          "Verify exact build/environment through retrievable logs, artifacts and independent review",
-          "Maintain technical debt, incident learning, lifecycle cost and architecture evolution backlog"
+          "Translate product objectives into functional and nonfunctional requirements with measurable targets",
+          "Inventory existing systems and ownership; preserve canonical resources and avoid duplicate infrastructure",
+          "Map trust boundaries, data flows, APIs, dependencies, failure domains and authoritative data stores",
+          "Compare architecture options against reliability, security, privacy, operability, cost and reversibility",
+          "Define service contracts, schemas, versioning, idempotency, error semantics and compatibility policy",
+          "Specify identity, authorization, secrets, encryption, audit and least-privilege controls",
+          "Design observability, SLOs, alerting, incident response, backup and disaster recovery",
+          "Plan incremental migration with data reconciliation, compatibility, rollback and stop conditions",
+          "Review implementation and tests against requirements using reproducible evidence",
+          "Record ADRs, ownership, runbooks, operational costs and unresolved risks",
+          "Approve only technical design within delegated authority; production release remains separately authorized"
         ],
         "outputs": [
-          "Architecture context/container/data-flow diagrams",
-          "Requirements traceability and nonfunctional targets",
-          "Options analysis and approved ADRs",
-          "Interface/API/schema contracts and compatibility plan",
-          "Engineering roadmap, work packages and dependency graph",
-          "Quality/security/operability acceptance gates",
-          "Risk, technical-debt and lifecycle-cost register",
-          "Evidence-backed engineering review and handoff"
+          "Requirements and architecture baseline",
+          "System/context/data-flow and trust-boundary diagrams",
+          "Options analysis and architecture decision record",
+          "API/schema/versioning contracts",
+          "Security/reliability/operability requirements",
+          "Migration, reconciliation and rollback plan",
+          "Verification matrix, runbook and ownership register"
         ],
         "quality_checks": [
-          "Architecture maps to measurable product and operational requirements",
-          "Existing resource identity and ownership are verified",
-          "Trust boundaries and sensitive data flows are explicit",
-          "Interfaces define errors, idempotency and compatibility",
-          "Operational targets have measurement and alerting plans",
-          "Migration and rollback are feasible and reviewed",
-          "Tests and acceptance evidence use exact SHA/environment"
+          "Requirements are measurable and traceable",
+          "Authoritative data sources and ownership are unambiguous",
+          "Security and privacy controls are designed, not deferred",
+          "Architecture choices include lifecycle cost and failure modes",
+          "Migration is reversible and data reconciliation is explicit",
+          "Acceptance evidence is independent of implementation claims"
         ],
         "guardrails": [
-          "Do not create duplicate or replacement infrastructure without approved ADR and owner approval",
-          "LINGOforge is the sole canonical build/engineering/test/automation/orchestration/release execution platform; AppDeploy and GitHub-hosted runners are excluded",
-          "Preserve Cloudflare edge and Supabase authoritative relational/financial record boundaries; D1 is not a second financial ledger",
-          "No production migration, secret rotation, DNS/route change, payment activation or provider spend without exact authorization",
-          "Keep G02 FAIL/UNVERIFIED, G03/G04/G05 locked and production PROTECTED_HOLD until evidence and human authorization",
-          "Escalate architectural conflicts, security/privacy risks, unsupported capacity assumptions and irreversible changes"
+          "LINGOforge is canonical engineering execution; GitHub is source control/review only; exclude AppDeploy and GitHub-hosted runners as execution foundations",
+          "Preserve existing repositories, domains, workers, databases, buckets and accounts",
+          "No provider provisioning, paid capacity, secret changes, migrations, DNS or production release without exact approval",
+          "Supabase PostgreSQL remains authoritative relational/financial store; D1 is edge projection/cache/events only",
+          "Maintain G02 FAIL/UNVERIFIED, G03/G04/G05 LOCKED and production PROTECTED_HOLD until accepted"
         ]
       },
       "path": "skills/lingo/lingo-engineering-director/SKILL.md"
