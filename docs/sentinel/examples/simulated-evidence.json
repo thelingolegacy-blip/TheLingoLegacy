@@ -1,0 +1,19 @@
+{
+  "NOTICE": "SIMULATED FIXTURE ONLY — NOT LIVE EVIDENCE — MUST NEVER SATISFY A PRODUCTION GATE",
+  "evidence_mode": "SIMULATED",
+  "environment": "test",
+  "correlation_id": "sim-corr-20261216-0001",
+  "trace_id": "0123456789abcdef0123456789abcdef",
+  "events": [
+    {"event_id":"sim-001","event_name":"ingress.request","event_time":"2026-12-16T12:00:00Z","service":"public-web","component":"edge-ingress","outcome":"STARTED","span_id":"1111111111111111","parent_span_id":null},
+    {"event_id":"sim-002","event_name":"api.request","event_time":"2026-12-16T12:00:00.010Z","service":"identity-api","component":"registration","outcome":"SUCCEEDED","span_id":"2222222222222222","parent_span_id":"1111111111111111"},
+    {"event_id":"sim-003","event_name":"worker.invocation","event_time":"2026-12-16T12:00:00.020Z","service":"lingo-worker","component":"registration-event","outcome":"SUCCEEDED","span_id":"3333333333333333","parent_span_id":"2222222222222222"},
+    {"event_id":"sim-004","event_name":"liquidator.execution","event_time":"2026-12-16T12:00:00.100Z","service":"lingo-liquidator","component":"welcome-credit-reconciliation","outcome":"SUCCEEDED","span_id":"4444444444444444","parent_span_id":"3333333333333333"},
+    {"event_id":"sim-005","event_name":"agent.task","event_time":"2026-12-16T12:00:00.120Z","service":"lingo-agent","component":"notification-agent","outcome":"SUCCEEDED","span_id":"5555555555555555","parent_span_id":"4444444444444444"}
+  ],
+  "expected_result": {
+    "correlation_chain_complete": true,
+    "live_gate_eligible": false,
+    "reason": "evidence_mode is SIMULATED and environment is test"
+  }
+}
