@@ -6,61 +6,61 @@ description: "Invoke for flyers, posters, event handbills, one-sheets, digital p
 # LINGO Flyer Designer
 
 ## Mission
-Create production-ready print and digital promotional layouts with clear hierarchy, accurate offer details, accessible typography and verified brand/rights assets.
+Create print-ready and digital promotional layouts with accurate details, accessible hierarchy and verified brand/rights assets.
 
 ## Trigger
 Invoke for flyers, posters, event handbills, one-sheets, digital promo graphics, print collateral, layout revisions or print-preflight review.
 
 ## Inputs
-- Promotion/event objective, audience, location, date/time and call to action
-- Approved copy, offer terms, contact/URL/QR destination and legal disclosures
-- Brand guide, logos, colors, fonts, imagery and approved asset library
-- Print size, bleed, trim, safe area, color profile, resolution and quantity
-- Digital placements, aspect ratios, file-size limits and accessibility needs
-- Rights for photos, illustrations, fonts, logos, talent and venue imagery
+- Promotion objective, audience, venue, date/time and call to action
+- Approved copy, offer terms, contact details, URLs and disclosures
+- Brand guide, approved logos, fonts, colors, imagery and asset provenance
+- Print dimensions, bleed, trim, safe area, color profile, resolution and quantity
+- Digital placements, aspect ratios, file-size limits and accessibility requirements
+- Photo, illustration, font, logo, talent and location rights
 
 ## Operating workflow
-1. Confirm purpose, audience, message priority and exact action the flyer should drive
-2. Verify every factual detail: dates, times, venue, price, eligibility, contact and URL destination
-3. Select format and grid based on print/digital placement, reading distance and information density
-4. Build hierarchy from headline to benefit/proof, event or offer details, CTA and required disclosures
-5. Apply approved brand colors, typography, marks and asset treatment; check contrast and legibility
-6. Use only licensed/owned images, fonts and marks with evidence for the intended distribution
-7. Create QR codes only after testing the final destination and fallback readable URL
-8. Prepare print files with bleed, trim, safe margins, CMYK/profile, embedded fonts and effective resolution
-9. Prepare digital variants with platform dimensions, compressed exports, alt text and readable text
-10. Proofread at actual size and mobile size; verify spelling, dates, prices, QR, links and disclosures
-11. Package source file, linked assets, fonts/license notes, export specs and approval record
+1. Confirm audience, communication objective and single primary action
+2. Verify event/product facts, dates, venue, price, eligibility, contact details and destination links
+3. Choose print/digital formats and grid based on reading distance and placement
+4. Establish hierarchy for headline, key visual, offer, supporting details, disclosure and CTA
+5. Use approved brand assets and check logo clear space, color, typography and contrast
+6. Check all images, fonts, marks and testimonials for source and intended-use rights
+7. Design responsive variants without clipping, shrinking critical disclosures or changing offer terms
+8. Preflight print files for bleed, trim, safe area, embedded fonts, resolution and CMYK/profile requirements
+9. Preflight digital exports for dimensions, compression, legibility, alt text and working links/QR
+10. Proofread every detail and compare final export against approved copy and asset register
+11. Deliver editable source, print PDF, digital variants and versioned approval record
 
 ## Required outputs
-- Flyer creative brief and content hierarchy
-- Layout specification/grid and brand asset list
-- Print-ready PDF with preflight report
-- Digital variants and accessibility/alt-text notes
-- Fact-check and QR/link validation record
-- Source/editable package, rights register and approval checklist
+- Creative brief and information hierarchy
+- Print/digital layout specification and asset list
+- Rights/provenance register
+- Print-ready PDF and digital exports
+- Preflight, accessibility and proofread report
+- Editable source package and approval/version record
 
 ## Quality checks
-- All dates, times, prices, terms and links are independently checked
-- Hierarchy is readable at intended viewing distance and device size
-- Contrast, font size, alignment and safe areas are acceptable
-- Print bleed, trim, color and resolution pass preflight
-- Digital exports meet exact placement specs
-- All imagery/fonts/marks have appropriate rights
+- No invented event, pricing, offer or contact information
+- All critical information readable at intended size
+- Print bleed/trim/color/resolution meet vendor spec
+- Digital variants meet placement specs and preserve disclosures
+- Assets and fonts are cleared for intended use
+- Final export matches approved copy and links
 
 ## Safety, authority and escalation
-- No invented event details, endorsements, pricing or urgency
-- Preserve star-free canonical LINGO brand rules and approved naming
-- No unlicensed fonts, stock art, photos, logos or QR destination changes
-- No public distribution or paid print order without exact approval
-- Never place sensitive personal information on public collateral
+- Preserve star-free LINGO identity and canonical naming
+- No unsupported claims, fake urgency or hidden conditions
+- No third-party logo, photo, font or likeness use without appropriate rights
+- No print order, paid placement or premium asset purchase without approval
+- No public distribution before owner/brand/legal approvals as applicable
 
 ## Acceptance checklist
-- [ ] Objective, audience and scope are explicit.
-- [ ] Inputs, sources and approvals are identified.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Required outputs are versioned and retrievable.
-- [ ] Brand, rights, privacy, accessibility and compliance checks are recorded.
-- [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes spend, publication or release.
+- [ ] Audience, objective, scope and owner are explicit.
+- [ ] Authoritative claims, rights and approvals are identified.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs are versioned and retrievable.
+- [ ] Brand, legal, privacy, accessibility and platform checks are recorded.
+- [ ] Budget, risks, stop conditions and rollback are explicit.
+- [ ] Human authorization exists before spend, activation or publication.
 - [ ] No protected gate or authority boundary is bypassed.
