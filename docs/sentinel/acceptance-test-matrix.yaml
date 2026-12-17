@@ -1,60 +1,66 @@
 version: "1.0.0"
-status: test-plan-not-execution-record
-global:
-  - id: T-SEN-001
-    test: every_event_has_schema_version_and_utc_timestamps
-    expected: invalid_event_rejected
-  - id: T-SEN-002
-    test: simulated_fixture_cannot_satisfy_live_gate
-    expected: gate_remains_blocked
-  - id: T-SEN-003
-    test: missing_runner_identity_or_raw_logs
-    expected: G02_FAIL_OR_UNKNOWN
-  - id: T-SEN-004
-    test: artifact_sha256_mismatch
-    expected: artifact_quarantined
-  - id: T-SEN-005
-    test: cross-service_trace_parent_chain
-    expected: all_spans_resolve_to_same_correlation
-  - id: T-SEN-006
-    test: sensitive_identifier_in_event
-    expected: event_rejected_and_security_alerted
-  - id: T-SEN-007
-    test: unauthorized_route_or_worker_change
-    expected: denied_and_audited
-  - id: T-SEN-008
-    test: rollback_to_last_known_good
-    expected: verified_restore_without_data_loss
+status: normative-test-plan-not-execution-record
+evidence_package:
+  required_artifacts:
+    - execution-manifest.json
+    - runner-attestation.json
+    - container-image-attestation.json
+    - execution-timestamps.json
+    - raw-execution.log
+    - test-results.json
+    - sha256-manifest.txt
+    - acceptance-assertions.json
+    - independent-review.json
+  checksum_rule: sha256-manifest.txt covers exactly the other eight required artifacts; package signature covers manifest and checksum manifest.
+  identity_keys: [execution_id, job_id, environment]
+  trust_requirements: [authoritative_lingoforge_registry, trusted_signature_verifier]
+tests:
+  - id: SEN-EV-001
+    test: authentic_test_package_with_trusted_adapters
+    expected: VERIFIED_ELIGIBLE_FOR_ACCEPTANCE
+  - id: SEN-EV-002
+    test: test_evidence_submitted_for_production
+    expected: REJECTED_ENVIRONMENT_MISMATCH
+  - id: SEN-EV-003
+    test: missing_required_artifact
+    expected: UNKNOWN
+  - id: SEN-EV-004
+    test: duplicate_execution_or_job_id
+    expected: INVESTIGATION_REQUIRED_AND_REJECTED
+  - id: SEN-EV-005
+    test: mismatched_execution_job_runner_image_commit_or_environment
+    expected: REJECTED
+  - id: SEN-EV-006
+    test: modified_log_or_artifact
+    expected: REJECTED_SHA256_MISMATCH
+  - id: SEN-EV-007
+    test: expired_evidence
+    expected: REEXECUTION_REQUIRED
+  - id: SEN-EV-008
+    test: superseded_or_revoked_evidence
+    expected: INVALIDATED
+  - id: SEN-EV-009
+    test: reviewer_is_initiator_or_runner
+    expected: REVIEW_REJECTED
+  - id: SEN-EV-010
+    test: invalid_runner_or_image_signature
+    expected: REJECTED
+  - id: SEN-EV-011
+    test: authoritative_registry_unavailable
+    expected: UNKNOWN
+  - id: SEN-EV-012
+    test: trusted_verifier_unavailable
+    expected: UNKNOWN
+  - id: SEN-EV-013
+    test: successful_execution_without_release_authorization
+    expected: NO_DEPLOYMENT_AUTHORIZATION
+  - id: SEN-EV-014
+    test: assertions_not_linked_to_actual_test_ids
+    expected: REJECTED
 product_suites:
-  identity:
-    - registration-happy-path
-    - login-session-refresh-logout
-    - role-and-tenant-isolation
-    - account-recovery
-    - session-revocation
-  public_web:
-    - root-and-www-routing
-    - canonical-redirects-and-tls
-    - public-page-rendering
-    - mobile-responsive-and-accessibility
-  liquidators:
-    - idempotent-retry
-    - duplicate-message-suppression
-    - dead-letter-and-replay-approval
-    - reconciliation-total-and-audit
-  agents:
-    - allowlisted-tool-enforcement
-    - data-scope-enforcement
-    - human-escalation
-    - prompt-policy-digest-verification
-    - test-handshake-not-counted-as-live
-  data:
-    - migration-order-and-checksum
-    - schema-drift-detection
-    - backup-restore
-    - access-control-and-tenant-isolation
-  payments:
-    - test-mode-only-until-approval
-    - ledger-reconciliation
-    - idempotency-and-refund-controls
-    - no-production-money-movement-without-human-authorization
+  identity: [registration, login-refresh-logout, role-tenant-isolation, recovery, revocation]
+  public_web: [root-www-routing, tls-canonicalization, page-rendering, responsive-accessibility]
+  liquidators: [idempotent-retry, duplicate-suppression, dead-letter-replay-approval, reconciliation]
+  agents: [tool-allowlist, data-scope, human-escalation, prompt-policy-digest, test-not-live]
+  data: [migration-order-checksum, schema-drift, backup-restore, tenant-isolation]
+  payments: [test-mode-only, ledger-reconciliation, idempotency-refunds, no-production-money-movement-without-authorization]
