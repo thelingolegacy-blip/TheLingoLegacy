@@ -138,7 +138,9 @@ def validate_package(
                 "environment", "evidence_mode", "started_at", "completed_at",
                 "created_at", "expires_at", "initiated_by", "target_resource", "superseded")
     for field in required:
-        if not manifest.get(field):
+        if field not in manifest or manifest.get(field) is None:
+            errors.append(f"execution-manifest.json missing {field}")
+        elif isinstance(manifest.get(field), str) and not manifest[field].strip():
             errors.append(f"execution-manifest.json missing {field}")
 
     execution_id, job_id = manifest.get("execution_id"), manifest.get("job_id")
