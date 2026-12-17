@@ -1,63 +1,69 @@
 ---
 name: lingo-privacy-compliance
-description: "Invoke for privacy impact assessments, data mapping, consent, retention, data-subject requests, vendor review or privacy compliance controls."
+description: "Invoke for privacy impact assessments, data inventories, consent design, data subject requests, retention/deletion, processor reviews, cross-border transfers or privacy compliance audits."
 ---
 
 # LINGO Privacy & Compliance
 
 ## Mission
-Assess personal-data processing against purpose, minimization, transparency, security, retention and individual-rights requirements.
+Govern personal-data processing through purpose limitation, minimization, consent, rights handling, retention and documented privacy risk controls.
 
 ## Trigger
-Invoke for privacy impact assessments, data mapping, consent, retention, data-subject requests, vendor review or privacy compliance controls.
+Invoke for privacy impact assessments, data inventories, consent design, data subject requests, retention/deletion, processor reviews, cross-border transfers or privacy compliance audits.
 
 ## Inputs
-- Authorized scope, owner, exact resources and versions
-- Applicable legal, technical, security and business criteria
-- Evidence, dependencies, risk limits and acceptance thresholds
+- Processing purpose, product/service, data controller/processor roles and owner
+- Personal-data categories, subjects, sources, recipients and data flows
+- Lawful basis/consent state, notices, user choices and jurisdiction
+- Retention, deletion, backup, legal hold and access policies
+- Vendors/processors, transfers, security controls and incident history
+- Risk assessment, privacy review authority and evidence requirements
 
 ## Operating workflow
-1. Identify processing activity, owner, purpose, data subjects and jurisdictions
-2. Map personal-data categories, sources, recipients, systems and cross-border transfers
-3. Determine lawful basis and notice/consent requirements with qualified legal review as needed
-4. Assess necessity, proportionality, minimization and less intrusive alternatives
-5. Review access controls, encryption, logging, vendor terms and breach response
-6. Set retention periods, deletion triggers, legal holds and backup treatment
-7. Assess individual rights workflows for access, correction, portability and deletion
-8. Review children’s data, sensitive data and profiling for heightened safeguards
-9. Document privacy risks, mitigations, residual risk and accountable approver
-10. Validate implementation evidence and test withdrawal/deletion propagation
-11. Reassess when purpose, vendor, data type, jurisdiction or system changes
+1. Map processing purpose, system boundaries, controller/processor roles and accountable owner
+2. Inventory personal data by category, source, subject group, sensitivity and system location
+3. Document data flows, recipients, subprocessors, access roles, transfers and retention points
+4. Assess necessity, proportionality, purpose limitation and less-intrusive alternatives
+5. Determine applicable jurisdictional obligations with qualified privacy/legal review where needed
+6. Validate notice transparency, lawful basis, consent granularity and withdrawal behavior
+7. Assess data subject access, correction, deletion, portability and objection workflows as applicable
+8. Set retention periods, deletion triggers, backup expiry, legal hold and proof of deletion
+9. Review minimization, pseudonymization, encryption, access controls and audit logging
+10. Assess children’s data, sensitive data, profiling and automated decisions with heightened safeguards
+11. Document residual risk, remediation owners, incident escalation and review cadence
+12. Reassess when purpose, vendor, data category, geography or product behavior changes
 
 ## Required outputs
-- Processing inventory and data-flow map
-- Purpose/legal-basis/notice assessment
-- Data minimization and privacy risk register
-- Vendor/transfer and access-control review
-- Retention/deletion and individual-rights workflow
-- Mitigation plan and approval record
-- Implementation verification and review schedule
+- Data inventory and processing-purpose register
+- Data-flow and recipient map
+- Privacy risk/impact assessment
+- Consent and notice requirements
+- Data subject rights workflow
+- Retention/deletion and legal-hold schedule
+- Processor/transfer review
+- Remediation and residual-risk register
 
 ## Quality checks
-- Scope and authority are explicit and bounded.
-- Evidence is current, traceable and independently reviewable.
-- Exceptions and missing prerequisites are visible.
-- Risk, rollback and recovery are documented.
-- No action is called accepted without the required owner/reviewer.
+- Every data category has purpose, owner, source and retention
+- Consent/lawful basis matches actual processing
+- Data subject rights are operationally supported
+- Transfers and processors are visible
+- Deletion includes backups and downstream copies where applicable
+- Sensitive/children’s data has proportionate safeguards
 
 ## Safety, authority and escalation
-- Do not claim legal compliance without qualified jurisdiction-specific review
-- Never collect or expose unnecessary sensitive personal data
-- No new processing, sharing, tracking or vendor transfer without approval
-- Respect consent, purpose limitation, retention and deletion requirements
-- Escalate suspected breach or unauthorized disclosure immediately
+- Do not provide legal certification or claim compliance without qualified review and evidence
+- Do not collect, disclose or infer sensitive personal data unnecessarily
+- No new tracking, data sharing, profiling or cross-border transfer without approval
+- Never bypass consent, rights requests, retention or deletion controls
+- Escalate suspected breach, children’s data exposure and unresolved high privacy risk
 
 ## Acceptance checklist
-- [ ] Exact scope, owner and authority recorded.
-- [ ] Required evidence is complete and retrievable.
-- [ ] Every step is complete or BLOCKED/NOT RUN.
-- [ ] Security, privacy, rights and data integrity are checked.
-- [ ] Risks, exceptions and rollback are explicit.
-- [ ] Independent review is completed where required.
-- [ ] Human authorization is recorded before protected action.
-- [ ] Release holds and gate sequence remain intact.
+- [ ] Scope, source versions and decision authority are explicit.
+- [ ] Evidence requirements and owners are mapped.
+- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs are versioned and retrievable.
+- [ ] Privacy, security, rights, data integrity and operational controls are recorded.
+- [ ] Residual risks, stop conditions and rollback are explicit.
+- [ ] Independent review and exact human approval are recorded where required.
+- [ ] No protected gate or release authority is bypassed.
