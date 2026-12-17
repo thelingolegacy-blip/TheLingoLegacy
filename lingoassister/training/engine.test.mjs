@@ -22,6 +22,13 @@ test("registry validates and requires distinct skill and level dimensions",()=>{
   assert.equal(validateSkillRegistry({skills:[{...registry.skills[0],level:"L5"}]}).valid,false);
 });
 
+test("registry rejects an empty skills array to match the registry schema",()=>{
+  const result=validateSkillRegistry({skills:[]});
+  assert.equal(result.valid,false);
+  assert.equal(result.skillCount,0);
+  assert.ok(result.errors.includes("skills array must contain at least one skill"));
+});
+
 test("registry rejects unknown prerequisites and duplicate IDs",()=>{
   const base={id:"SKL-0001",slug:"a",name:"A",family:"A",purpose:"A sufficiently long purpose.",prerequisites:["SKL-9999"],version:"1.0.0",status:"DEFINED",admission_status:"NOT_ASSESSED",owner_role:"Ops",admission_tests:{required_test_id:"ADM-1",scenario:"A scenario.",pass_criteria:"A pass criterion."}};
   const result=validateSkillRegistry({skills:[base,{...base,slug:"b"}]});
