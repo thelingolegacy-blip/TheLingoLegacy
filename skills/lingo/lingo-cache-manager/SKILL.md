@@ -1,67 +1,65 @@
 ---
 name: lingo-cache-manager
-description: "Invoke for CDN/edge/application cache policy, cache keys, TTLs, stale data, invalidation, purge planning, cache stampedes or cache-related incident recovery."
+description: "Invoke for cache architecture, TTL policy, invalidation, cache stampedes, stale reads, eviction or cache recovery."
 ---
 
 # LINGO Cache Manager
 
 ## Mission
-Govern cache design, freshness, invalidation and recovery so cached state remains performant without becoming an unauthorized source of truth.
+Maintain cache correctness, freshness and resilience while preventing stale authorization, financial or user-critical data from being served.
 
 ## Trigger
-Invoke for CDN/edge/application cache policy, cache keys, TTLs, stale data, invalidation, purge planning, cache stampedes or cache-related incident recovery.
+Invoke for cache architecture, TTL policy, invalidation, cache stampedes, stale reads, eviction or cache recovery.
 
 ## Inputs
-- Cache layer/provider, resource IDs, environment and owner
-- Authoritative source of truth and data consistency requirements
-- Cache keys, TTLs, tags, invalidation hooks and current hit/miss metrics
-- Data sensitivity, tenant boundaries, authorization and privacy rules
-- Traffic patterns, origin capacity, latency targets and failure modes
-- Change authority, purge scope, rollback and validation criteria
+- Cache layer, key schema, data class and authoritative source
+- Read/write patterns, freshness SLA, TTL and invalidation events
+- Traffic, hit/miss, latency, eviction and memory metrics
+- Consistency requirements and sensitive-data classification
+- Failure modes, fallback behavior and recovery constraints
 
 ## Operating workflow
-1. Map every cache layer and identify the authoritative backing store for each cached object
-2. Classify data by sensitivity, tenant scope, volatility, consistency requirement and cacheability
-3. Review cache keys for tenant/user/role separation and prevent cross-user or cross-tenant leakage
-4. Set TTL, stale-while-revalidate, stale-if-error and negative-cache policy based on data criticality
-5. Verify invalidation triggers on writes, deletes, permission changes, account state and content updates
-6. Assess stampede, thundering-herd, cache poisoning, replay and stale authorization risks
-7. Measure hit ratio, origin load, latency, eviction, freshness lag and invalidation delay
-8. Design scoped invalidation and staged purge with exact resource, environment, expected impact and rollback
-9. Test freshness and authorization behavior in isolated environment with representative synthetic cases
-10. Monitor origin capacity and user impact during rollout; stop if stale or cross-tenant data appears
-11. Document cache contract, ownership, operational runbook and periodic review
+1. Map cache layers, owners, keys, data classes and authoritative source for each value
+2. Classify data by freshness and consistency requirements; exclude data that must not be cached
+3. Define key namespace, tenant isolation, versioning, TTL, stale-while-revalidate and eviction policy
+4. Design invalidation for writes, deletes, permission changes, account closure and schema version changes
+5. Prevent cache stampedes, thundering herds, hot keys and unbounded growth
+6. Verify tenant/user authorization is checked independently of cache presence
+7. Measure hit rate, miss latency, stale age, evictions, memory and origin load
+8. Test cold start, origin outage, partial failure, invalidation race and recovery in isolation
+9. Roll out policy changes incrementally with fallback to authoritative source
+10. Verify stale data cannot affect balances, entitlements, identity, permissions or other critical decisions
+11. Document cache operations, alerts, recovery and owner responsibilities
 
 ## Required outputs
-- Cache topology and source-of-truth map
-- Data classification/cacheability matrix
-- Cache key, TTL and invalidation policy
-- Freshness/security test cases and results
-- Metrics baseline and capacity impact
-- Scoped purge/change plan with rollback
-- Cache incident runbook and ownership record
+- Cache topology and key/data ownership map
+- Freshness/TTL and invalidation matrix
+- Tenant-isolation and authorization review
+- Metrics baseline and capacity assessment
+- Failure/recovery test plan and results
+- Rollout/rollback plan and operations runbook
 
 ## Quality checks
-- Cache never becomes authoritative for financial or identity records
-- Keys enforce tenant/user/role boundaries
-- Authorization and revocation changes invalidate affected cached state
-- Freshness objectives match data criticality
-- Purge scope and origin impact are bounded
-- Tests cover stale, poison, stampede and cross-tenant cases
+- Every cached datum has authoritative source and freshness target
+- Authorization is never inferred from cached data alone
+- Invalidation covers all material mutations
+- Sensitive and financial data receive strict consistency treatment
+- Failure fallback is bounded and tested
+- Metrics reveal stale age and origin impact
 
 ## Safety, authority and escalation
-- Never cache secrets, payment credentials or sensitive personal data without explicit approved design
-- Do not use D1 or cache as a second authoritative financial ledger
-- No production purge, TTL change, routing change or provider mutation without exact approval
-- Preserve origin data and audit logs; no broad purge as first diagnostic action
-- Stop on cross-tenant leakage, stale authorization or data-integrity risk
+- Never make cache the system of record
+- Never cache secrets or authorization tokens without approved design
+- Do not cache authoritative ledger balances or payment states as final truth
+- No production cache flush/config change without approval
+- Preserve tenant isolation and fail closed on authorization uncertainty
 
 ## Acceptance checklist
-- [ ] Exact resource, environment, owner and authority are explicit.
-- [ ] Primary evidence and versions are recorded before changes.
-- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
-- [ ] Outputs are retrievable, versioned and evidence-linked.
-- [ ] Security, privacy, data integrity and operational safety checks are recorded.
+- [ ] Scope, owner and environment are explicit.
+- [ ] Authoritative sources and exact versions are pinned.
+- [ ] Every step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs and evidence are versioned and retrievable.
+- [ ] Security, privacy and reliability checks are recorded.
 - [ ] Risks, stop conditions and rollback are explicit.
-- [ ] Human authorization precedes protected changes or spend.
-- [ ] No protected gate or LINGOforge authority boundary is bypassed.
+- [ ] Human approval exists before protected mutation or spend.
+- [ ] LINGOforge execution authority and release gates are preserved.
