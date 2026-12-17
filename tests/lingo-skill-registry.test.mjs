@@ -49,3 +49,11 @@ test("specialist skills have real triggers and domain-specific procedures", () =
     contracts.add(normalized);
   }
 });
+
+test("master router indexes every canonical specialist exactly once", () => {
+  const router = fs.readFileSync(path.join(root, "skills/lingo/SKILL.md"), "utf8");
+  for (const skill of catalog.skills) {
+    const occurrences = router.split(`\`${skill.name}\``).length - 1;
+    assert.equal(occurrences, 1, `master router must index ${skill.name} exactly once`);
+  }
+});
