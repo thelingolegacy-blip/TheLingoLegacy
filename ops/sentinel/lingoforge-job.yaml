@@ -26,9 +26,6 @@ spec:
     - id: unit-tests
       command: ["python3", "-m", "unittest", "discover", "-s", "ops/sentinel", "-p", "test_*.py", "-v"]
       timeoutSeconds: 60
-    - id: export-test-results
-      command: ["forge", "evidence", "export-test-results", "--format", "json", "--output", "evidence/package/test-results.json"]
-      timeoutSeconds: 60
   outputs:
     - evidence/package/execution-manifest.json
     - evidence/package/runner-attestation.json
