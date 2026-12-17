@@ -57,6 +57,12 @@ tests:
   - id: SEN-EV-014
     test: assertions_not_linked_to_actual_test_ids
     expected: REJECTED
+  - id: SEN-EV-015
+    test: authoritative_registry_revokes_execution
+    expected: INVALIDATED
+  - id: SEN-EV-016
+    test: authoritative_revocation_registry_unavailable_or_times_out
+    expected: UNKNOWN
 product_suites:
   identity: [registration, login-refresh-logout, role-tenant-isolation, recovery, revocation]
   public_web: [root-www-routing, tls-canonicalization, page-rendering, responsive-accessibility]
