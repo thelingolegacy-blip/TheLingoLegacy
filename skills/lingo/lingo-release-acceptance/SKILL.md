@@ -1,64 +1,69 @@
 ---
 name: lingo-release-acceptance
-description: "Invoke for release-candidate review, go/no-go packets, production readiness, gate acceptance or final release evidence reconciliation."
+description: "Invoke for release candidate readiness, acceptance packets, go/no-go reviews, gate evidence mapping, deployment eligibility or formal release disposition."
 ---
 
 # LINGO Release Acceptance
 
 ## Mission
-Evaluate release candidates against complete evidence, independent acceptance, human authorization and rollback readiness without self-authorizing release.
+Assemble and independently evaluate release-candidate evidence while keeping technical acceptance, human authorization and release execution separate.
 
 ## Trigger
-Invoke for release-candidate review, go/no-go packets, production readiness, gate acceptance or final release evidence reconciliation.
+Invoke for release candidate readiness, acceptance packets, go/no-go reviews, gate evidence mapping, deployment eligibility or formal release disposition.
 
 ## Inputs
-- Authorized scope, owner, exact resources and versions
-- Applicable legal, technical, security and business criteria
-- Evidence, dependencies, risk limits and acceptance thresholds
+- Release candidate name, exact SHA, environment and target resources
+- Approved scope, requirements, acceptance criteria and gate predicates
+- Build/test logs, artifacts, checksums, SBOM/provenance and execution identities
+- Security, privacy, accessibility, rights, financial and operational reviews
+- Rollback/restore plan, monitoring, support readiness and incident contacts
+- Independent reviewer, human authorizer, change window and expiry
 
 ## Operating workflow
-1. Confirm exact release scope, product, version/SHA, environment and change window
-2. Verify requirement baseline and map every acceptance criterion to evidence
-3. Check build provenance, admitted runner identity, pinned toolchain and reproducibility receipts
-4. Review functional, integration, security, privacy, accessibility, financial and rights evidence
-5. Verify migrations, data reconciliation, backup/restore and rollback readiness where relevant
-6. Check monitoring, incident response, support ownership, capacity and customer communications
-7. Inspect failed, skipped, blocked, flaky and inconclusive tests; never hide exceptions
-8. Obtain independent reviewer findings and resolve or formally accept residual risks by authority
-9. Confirm G02/G03/G04 prerequisites and exact G05 human authorization for scoped change
-10. Prepare go/no-go recommendation with evidence, limitations, rollback and expiry
-11. Release only when the designated human authorizer approves exact scope; otherwise maintain hold
-12. After authorized release, verify actual version/state and preserve release receipt
+1. Pin release candidate identity, full SHA, target environment, resource versions and exact scope
+2. Enumerate all requirements and gate predicates from authoritative governance records
+3. Map every predicate to evidence, owner, reviewer, freshness and retrieval location
+4. Verify LINGOforge execution identity, run/job/step IDs, logs, exit codes and artifact checksums
+5. Check reproducibility, skipped steps, retries, interventions and missing evidence
+6. Review security, privacy, accessibility, rights, financial reconciliation, operations and disaster recovery
+7. Verify rollback/restore, monitoring, support coverage, incident escalation and change window
+8. Classify each criterion PASS, FAIL, BLOCKED, NOT RUN or NOT EVIDENCED; no silent aggregation
+9. Obtain independent acceptance and record dissent, exceptions and residual-risk owner
+10. Prepare exact-scope human authorization request with SHA, environment, resources, evidence, rollback, window and expiry
+11. Release only after separate human authorization; verify post-release state and preserve audit record
 
 ## Required outputs
-- Release scope and SHA/environment manifest
-- Requirement-to-evidence acceptance matrix
-- Build/test/reproducibility and security review
-- Migration/reconciliation/backup/rollback packet
-- Independent acceptance and exception register
-- Exact-scope G05 authorization record
-- Go/no-go recommendation and post-release receipt
+- Release candidate identity and scope record
+- Requirement/gate evidence matrix
+- Execution identity and artifact integrity report
+- Domain acceptance reviews and unresolved findings
+- Rollback/restore and operations readiness record
+- Independent acceptance disposition
+- Exact-scope human authorization packet
+- Post-release verification and audit record
 
 ## Quality checks
-- Scope and authority are explicit and bounded.
-- Evidence is current, traceable and independently reviewable.
-- Exceptions and missing prerequisites are visible.
-- Risk, rollback and recovery are documented.
-- No action is called accepted without the required owner/reviewer.
+- All evidence maps to exact SHA/environment/resource version
+- Missing or inaccessible evidence is not PASS
+- Independent review is distinct from implementation owner
+- Rollback and incident readiness are demonstrated
+- Exceptions have owner, expiry and accepted residual risk
+- Human authorization is separate and exact-scope
 
 ## Safety, authority and escalation
-- Acceptance assessment is not authorization to release
-- Never pass a gate on source edits, incomplete tests or self-asserted evidence
-- G02 remains FAIL/UNVERIFIED; G03/G04/G05 remain locked until criteria pass
-- Production remains PROTECTED_HOLD absent exact G05 human authorization
-- No deploy, migration, payment activation, DNS change or hold removal without approval
+- Acceptance does not itself authorize release
+- Never fabricate run evidence, signatures, approvals, checksums or test outcomes
+- Keep G02 FAIL/UNVERIFIED until runner/host admission predicates pass
+- Keep G03/G04/G05 locked until their own criteria and independent acceptance pass
+- Production remains PROTECTED_HOLD absent exact human authorization
+- No deployment, migration, payment activation, DNS/route change or hold removal by implication
 
 ## Acceptance checklist
-- [ ] Exact scope, owner and authority recorded.
-- [ ] Required evidence is complete and retrievable.
-- [ ] Every step is complete or BLOCKED/NOT RUN.
-- [ ] Security, privacy, rights and data integrity are checked.
-- [ ] Risks, exceptions and rollback are explicit.
-- [ ] Independent review is completed where required.
-- [ ] Human authorization is recorded before protected action.
-- [ ] Release holds and gate sequence remain intact.
+- [ ] Scope, source versions and decision authority are explicit.
+- [ ] Evidence requirements and owners are mapped.
+- [ ] Each workflow step is completed or marked BLOCKED/NOT RUN.
+- [ ] Outputs are versioned and retrievable.
+- [ ] Privacy, security, rights, data integrity and operational controls are recorded.
+- [ ] Residual risks, stop conditions and rollback are explicit.
+- [ ] Independent review and exact human approval are recorded where required.
+- [ ] No protected gate or release authority is bypassed.
