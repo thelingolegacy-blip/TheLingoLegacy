@@ -19,6 +19,7 @@ class FakeRegistry:
     def is_execution_id_unique(self, execution_id): return True
     def is_job_id_unique(self, job_id): return True
     def is_superseded(self, execution_id): return False
+    def is_revoked(self, execution_id): return False
 
 
 class FakeVerifier:
@@ -105,6 +106,21 @@ class EvidencePackageTests(unittest.TestCase):
         data["superseded"] = True
         (self.root / "execution-manifest.json").write_text(json.dumps(data))
         self.assertEqual(self.validate()["decision"], "REJECTED")
+
+    def test_authoritatively_revoked_execution_is_invalidated(self):
+        class RevokedRegistry(FakeRegistry):
+            def is_revoked(self, execution_id): return True
+        result = self.validate(registry=RevokedRegistry(self.manifest))
+        self.assertEqual(result["decision"], "INVALIDATED")
+        self.assertIn("authoritative registry has revoked this execution", result["invalidated"])
+
+    def test_revocation_registry_outage_returns_unknown(self):
+        class UnavailableRegistry(FakeRegistry):
+            def is_revoked(self, execution_id):
+                raise TimeoutError("registry unavailable")
+        result = self.validate(registry=UnavailableRegistry(self.manifest))
+        self.assertEqual(result["decision"], "UNKNOWN")
+        self.assertTrue(any("revocation lookup unavailable" in item for item in result["unknown"]))
 
     def test_self_review_is_rejected(self):
         p = self.root / "independent-review.json"
