@@ -13,8 +13,9 @@
 | Product applications | **Next.js + React + TypeScript on Cloudflare Workers/OpenNext** | Authenticated product experiences, application workflows, games, accounts, dashboards and custom APIs. |
 | Payments | **Stripe** | Test-first checkout, subscriptions, refunds, merchant/platform capabilities where required. Stripe does not replace LINGO identity, authorization or ledger. |
 | Edge and delivery | **Cloudflare Workers & Pages** | Existing production edge, routing, security and asset delivery. Keep production DNS/routes unchanged absent separate approval. |
-| Source and release control | **GitHub** | Canonical source, review, CI/CD, artifact provenance and release evidence. |
-| Optional isolated compute | **DigitalOcean** | Non-production backend pilot only after exact account-side Terraform plan, security review, cost review and separate apply approval. |
+| Source control and review | **GitHub** | Canonical source repository, version history, pull requests and code review. GitHub-hosted and self-hosted Actions runners are not the canonical LINGOforge execution foundation or G02 acceptance authority. |
+| Engineering and execution | **LINGOforge** | Sole canonical build, engineering, automation, testing, worker admission, orchestration, artifact provenance and release-execution platform. |
+| Optional isolated compute | **DigitalOcean** | Non-production backend pilot only after exact account-side Terraform plan, security review, cost review and separate apply approval. Not a substitute for LINGOforge. |
 | Identity and policy | **LINGO ID + SAAAE** | Server-side identity validation, default-deny RBAC/ABAC, approvals and audit enforcement. |
 | Financial records | **LINGO-owned ledger** | Server-authoritative double-entry balances, idempotency and reconciliation. Never trust client-side wallet or payment state. |
 
@@ -39,9 +40,10 @@ Product names and ownership must follow the current portfolio master. Superseded
 - Worker entrypoint: `worker.js`; configuration: `wrangler.jsonc`; compatibility date: `2026-09-01`.
 - Separate Studio build-validation Worker: `lingo-legacy-studio-build`, entrypoint `cloudflare/studio-worker.js`, configuration `cloudflare/wrangler.toml`, compatibility date `2026-10-04`. It is not the apex/www production Worker.
 - Application architecture: Next.js App Router, React, TypeScript, dynamic SSR/route handlers, OpenNext for Cloudflare.
-- Production authority path: `GitHub → CI gates → reviewed Cloudflare Worker deployment → runtime/API → Cloudflare assets → canonical domain`.
+- Engineering execution path: `GitHub source/review → LINGOforge-controlled worker admission → isolated build/test execution → signed and inspectable evidence → independent acceptance → separately authorized deployment`.
 - No Vercel dependency is part of the approved production path.
 - B12-hosted marketing sites remain distinct from the Cloudflare-hosted product application runtime.
+- AppDeploy and GitHub-hosted runners are not approved substitutes for LINGOforge execution authority.
 
 ## 4. Payment and authorization safety
 
@@ -55,7 +57,7 @@ Product names and ownership must follow the current portfolio master. Superseded
 
 ## 5. Verification contract
 
-A successful build alone never marks production LIVE. Repository state, executed CI jobs, retrievable logs, artifact checksums, Worker deployment, domain routing, backend bindings, observability, authorization, security and live probes must agree.
+A successful build alone never marks production LIVE. Repository state, actual LINGOforge worker execution, retrievable logs, artifact checksums, signed provenance, runtime deployment, domain routing, backend bindings, observability, authorization, security and live probes must agree.
 
 Runtime probes include:
 
@@ -69,11 +71,18 @@ Runtime probes include:
 
 Required sequence:
 
-`SOURCE → EXECUTION EVIDENCE → VERIFICATION → ACCEPTANCE → AUTHORITY → PROMOTION`
+`SOURCE → FORGE EXECUTION → EVIDENCE → VERIFICATION → ACCEPTANCE → HUMAN AUTHORITY → PROMOTION`
+
+A GitHub Actions run, hosted bootstrap, local diagnostic, simulated fixture, documentation artifact or source commit is not by itself G02 execution evidence.
 
 ## 6. Current release authority
 
-- G02 runner execution: **FAIL / UNVERIFIED** until a nonzero runner identity, actual executed job steps, retrievable logs and artifact evidence are independently confirmed.
+- Portfolio establishment documentation: merged in PR #872; documentation presence is not implementation acceptance.
+- Unified SENTINEL telemetry/evidence documentation: merged in PR #873; its SIMULATED-only fixtures are not live acceptance evidence.
+- `package.json` currently defines `forge:verify`, `forge:status`, `validate:lingoforge:ci` and `validate:lingoforge:artifacts`.
+- This README's earlier statement that `forge:verify` was absent is stale and superseded by the current package manifest.
+- The `forge:verify` command runs repository tests, Forge CLI tests and the Forge evidence precheck. It is not proof that those tests have passed; its final verification step may correctly block when required G02 evidence is absent.
+- G02 runner execution: **FAIL / UNVERIFIED** until LINGOforge-controlled worker identity, actual executed steps, retrievable logs, artifact checksums and independently reviewed provenance are confirmed.
 - Production promotion: **BLOCKED / FAIL-CLOSED**.
 - Last-known-good production state: **PROTECTED**.
 - Production mutation freeze: **ACTIVE** unless an explicit, current release record says otherwise.
@@ -90,17 +99,25 @@ Required sequence:
 
 Irreversible or production-impacting actions—including production DNS changes, secret rotation, data migration, deletion, lifting protected hold, live payment activation, infrastructure provisioning and core production deployment—require a separately recorded explicit approval. No source scaffold, proposed plan, preview or successful build is proof of production readiness.
 
-
 ## 8. LINGO Forge operator entrypoint
 
 LINGO Forge is governed by the canonical control-plane manifest at `.forge/manifest.yaml`. The current state is fail-closed: G02 is on HOLD, G03 and G04 remain locked pending their prerequisites, and G05 production authorization is LOCKED. Do not replace this manifest with a reduced example or infer clearance from file presence.
 
-Run the additive repository finalizer from the repository root (or any subdirectory):
+The current repository operator commands are:
+
+```bash
+npm run forge:status
+npm run forge:verify
+npm run validate:lingoforge:ci
+npm run validate:lingoforge:artifacts
+```
+
+Run the additive repository finalizer from the repository root (or any subdirectory) only when its intended effects have been reviewed:
 
 ```bash
 bash scripts/finalize-forge-setup.sh
 ```
 
-The finalizer preserves existing governance and documentation, retains `.forge/artifacts/.gitkeep`, and checks that the manifest still holds G02 and blocks production. It runs `npm run forge:verify` only when that repository script is actually defined. If the verifier is absent, it exits blocked rather than manufacturing a PASS. A source commit or successful local file check is not G02 CI provenance.
+The finalizer preserves existing governance and documentation, retains `.forge/artifacts/.gitkeep`, and checks that the manifest still holds G02 and blocks production. It runs `npm run forge:verify` only when that repository script is actually defined. If the verifier is absent, it exits blocked rather than manufacturing a PASS.
 
-**Current limitation:** the current branch's `package.json` does not define `forge:verify`; GitHub Actions run `48715405784` for the finalization commit ended in `startup_failure` with zero jobs. G02 therefore remains HOLD and production remains BLOCKED until executable pipeline implementation and inspectable exact-commit evidence exist.
+**Current limitation:** the package script is now present, but the existence of the script is not evidence of a successful run. The prior README claim that it was absent has been corrected. The latest inspected bootstrap and hosted-canary workflow runs associated with the portfolio documentation merge both failed and returned zero artifacts. Their job logs were not retrievable through the available GitHub interface. These outcomes do not establish LINGOforge worker admission, three clean executions, G02 clearance or release authority. G02 therefore remains HOLD and production remains BLOCKED until the canonical Forge execution foundation produces inspectable, independently accepted evidence.
