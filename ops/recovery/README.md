@@ -62,3 +62,56 @@ python ops/recovery/unified_gate.py \
 ```
 
 Without the full trusted verifier configuration, authorization remains BLOCKED. The nonce registry directory must already exist, must not be a symlink, must not be group/world writable, and must be durable/shared across all verifiers accepting the same approvals. Atomic file creation prevents duplicate consumption only among processes sharing that registry filesystem; it is not a distributed ledger. This path has not yet been executed or certified in CI. It does not bypass the canonical runner contract, evidence verification, or the production lock.
+
+
+## G02 three-run acceptance implementation (P01–P09)
+
+ops/recovery/g02_acceptance.py is the sequence-level acceptance authority. It is separate from the single-envelope C0–C6 evaluator: one green diagnostic workflow or one passing evidence envelope cannot satisfy G02. Acceptance requires exactly three distinct, consecutive remote runs against the same repository, branch, and full commit SHA.
+
+### Required evidence per run
+
+- Exact repository, branch, full 40-character commit SHA, workflow run ID, attempt, job ID, and workflow head SHA.
+- Completed successful workflow and actual successful step records, including sentinel exit code 0 and a source reference for sentinel output.
+- Canonical runner ID, exact name lingo-legacy-g02, runner group, labels self-hosted, linux, x64, lingo-g02, and a 64-character environment fingerprint.
+- Actual downloaded, non-empty workflow-log ZIP and artifact ZIP bytes; SHA-256 is recomputed from those bytes. Each artifact is correlated to run ID, attempt, and exact commit SHA.
+- A signed canonical JSON verification manifest, independently produced by a trusted verifier whose identity differs from the evidence producer. The signature binds run, attempt, job, commit, runner identity, labels, environment fingerprint, sentinel result, log hash, and artifact ID/hash index.
+- A shared sequence ID, positions 1–3, predecessor links, and strictly increasing non-overlapping UTC execution timestamps.
+
+The environment fingerprint must be generated from the canonical runner under the approved fingerprint procedure and independently attested in the signed manifest. A self-reported hash-shaped string is not proof. The verifier public key and expected verifier identity must be pinned out of band, not supplied by the evidence producer or pull request.
+
+### Retrieve actual GitHub evidence
+
+The retrieval adapter downloads run metadata, job/step records, complete workflow logs, and artifact ZIPs. It hashes the exact downloaded ZIP bytes and retains source references and run/attempt/commit correlation fields. Private repositories require a GitHub token with minimum Actions read access through the GITHUB_TOKEN environment variable; never place credentials in evidence JSON or command-line arguments. Downloads are HTTPS-only, restricted to approved GitHub hosts, bounded in size, and retained without extraction so hashes cover the exact downloaded bytes.
+
+Example collector call from a trusted operator environment:
+
+    from pathlib import Path
+    import os
+    from ops.recovery.g02_acceptance import retrieve_github_run
+
+    retrieved = retrieve_github_run(
+        "thelingolegacy-blip/TheLingoLegacy",
+        run_id=123456789,
+        artifact_dir=Path("/secure/g02-evidence/run-123456789"),
+        token=os.environ.get("GITHUB_TOKEN"),
+    )
+
+Reconcile returned run metadata and job records with runner-host telemetry before assembling the complete evidence record. GitHub job metadata alone does not establish the environment fingerprint or independent verification. Missing, expired, empty, inaccessible, or mismatched artifacts reject the run.
+
+### Signed verification manifest
+
+The independent verifier signs canonical UTF-8 JSON using OpenSSL-compatible SHA-256 signing. The detached signature is base64-encoded in the run record. The manifest includes verifier identity, UTC verification time, status, run ID, attempt, job ID, exact commit SHA, canonical runner identity and fingerprint, sentinel result, log hash, and ordered artifact ID/hash index. The verifier public key and expected identity are protected configuration. The signing private key remains outside the repository and runner.
+
+### Sequence evaluation and machine-readable report
+
+    python -m ops.recovery.g02_acceptance --sequence /secure/g02-evidence/three-runs.json --expected-sha FULL_SHA --repository thelingolegacy-blip/TheLingoLegacy --branch APPROVED_BRANCH --sequence-id UNIQUE_SEQUENCE_ID --trusted-verifier INDEPENDENT_VERIFIER --verifier-public-key /etc/lingo/trust/g02-verifier-public.pem --report /secure/g02-evidence/g02-acceptance-report.json
+
+The JSON report contains the three run outcomes, timestamps, runner identity, environment fingerprint, recomputed byte hashes, signed-manifest references, errors, and evidence index. Exit code 0 means the three-run evidence protocol passed; 1 means evidence failed acceptance; 2 means the input or invocation could not be evaluated. Even a PASS report sets production_release_authorized to false. Human independent acceptance and separate explicit release authorization remain mandatory.
+
+Run the full recovery suite with:
+
+    python -m unittest discover -s ops/recovery/tests -v
+
+Regression tests generate disposable keys and real ZIP payloads and exercise missing, failed, duplicate, substituted, corrupted, out-of-order, wrong-runner, fingerprint-drift, and invalid-signature cases. Test keys are not production trust keys.
+
+**Control boundary:** this implementation does not enable currently guarded workflows, register or restart runners, alter billing or Actions policy, merge to main, deploy, or release production. G02 remains HOLD until three real qualifying remote executions are collected and independently accepted. Production remains BLOCKED.
