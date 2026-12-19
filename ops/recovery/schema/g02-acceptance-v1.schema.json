@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/g02-acceptance-v1.schema.json",
+  "title": "LINGO G02 Three-Run Acceptance Input v1",
+  "description": "Evidence input for exactly three consecutive, canonical self-hosted G02 executions. Every local path must refer to bytes retrieved from the source reference and independently hashed by the verifier.",
+  "type": "array",
+  "minItems": 3,
+  "maxItems": 3,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["sequence", "source", "run", "runner", "execution", "downloads", "verification"],
+    "properties": {
+      "sequence": {
+        "type": "object",
+        "required": ["sequence_id", "position", "previous_run_id"],
+        "properties": {
+          "sequence_id": {"type": "string", "minLength": 1},
+          "position": {"type": "integer", "minimum": 1, "maximum": 3},
+          "previous_run_id": {"type": ["integer", "null"]}
+        }
+      },
+      "source": {
+        "type": "object",
+        "required": ["repository", "branch", "commit_sha"],
+        "properties": {
+          "repository": {"type": "string"},
+          "branch": {"type": "string"},
+          "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+        }
+      },
+      "run": {
+        "type": "object",
+        "required": ["run_id", "run_attempt", "job_id", "head_sha", "status", "conclusion", "started_at_utc", "completed_at_utc"],
+        "properties": {
+          "run_id": {"type": "integer", "minimum": 1},
+          "run_attempt": {"type": "integer", "minimum": 1},
+          "job_id": {"type": "integer", "minimum": 1},
+          "head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "status": {"const": "completed"},
+          "conclusion": {"const": "success"},
+          "started_at_utc": {"type": "string", "format": "date-time"},
+          "completed_at_utc": {"type": "string", "format": "date-time"}
+        }
+      },
+      "runner": {
+        "type": "object",
+        "required": ["id", "name", "group", "labels", "environment_fingerprint"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 1},
+          "name": {"const": "lingo-legacy-g02"},
+          "group": {"type": "string", "minLength": 1},
+          "labels": {"type": "array", "items": {"type": "string"}},
+          "environment_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      },
+      "execution": {
+        "type": "object",
+        "required": ["steps", "sentinel_exit_code", "sentinel_output_reference"],
+        "properties": {
+          "steps": {"type": "array", "minItems": 1},
+          "sentinel_exit_code": {"const": 0},
+          "sentinel_output_reference": {"type": "string", "minLength": 1}
+        }
+      },
+      "downloads": {
+        "type": "object",
+        "required": ["logs_path", "logs_sha256", "logs_source_reference", "artifacts"],
+        "properties": {
+          "logs_path": {"type": "string"},
+          "logs_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "logs_source_reference": {"type": "string"},
+          "artifacts": {"type": "array", "minItems": 1}
+        }
+      },
+      "verification": {
+        "type": "object",
+        "required": ["producer_identity", "verifier_identity", "manifest", "signature_base64", "manifest_reference"],
+        "properties": {
+          "producer_identity": {"type": "string"},
+          "verifier_identity": {"type": "string"},
+          "manifest": {"type": "object"},
+          "signature_base64": {"type": "string"},
+          "manifest_reference": {"type": "string"}
+        }
+      }
+    }
+  }
+}
