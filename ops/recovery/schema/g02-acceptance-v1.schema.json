@@ -31,10 +31,12 @@
       },
       "run": {
         "type": "object",
-        "required": ["run_id", "run_attempt", "job_id", "head_sha", "status", "conclusion", "started_at_utc", "completed_at_utc"],
+        "required": ["run_id", "run_attempt", "run_number", "workflow_id", "job_id", "head_sha", "status", "conclusion", "started_at_utc", "completed_at_utc"],
         "properties": {
           "run_id": {"type": "integer", "minimum": 1},
-          "run_attempt": {"type": "integer", "minimum": 1},
+          "run_attempt": {"const": 1},
+          "run_number": {"type": "integer", "minimum": 1},
+          "workflow_id": {"type": "integer", "minimum": 1},
           "job_id": {"type": "integer", "minimum": 1},
           "head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
           "status": {"const": "completed"},
