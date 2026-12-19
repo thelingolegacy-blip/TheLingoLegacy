@@ -115,3 +115,6 @@ Run the full recovery suite with:
 Regression tests generate disposable keys and real ZIP payloads and exercise missing, failed, duplicate, substituted, corrupted, out-of-order, wrong-runner, fingerprint-drift, and invalid-signature cases. Test keys are not production trust keys.
 
 **Control boundary:** this implementation does not enable currently guarded workflows, register or restart runners, alter billing or Actions policy, merge to main, deploy, or release production. G02 remains HOLD until three real qualifying remote executions are collected and independently accepted. Production remains BLOCKED.
+
+
+The three runs must also belong to the same workflow ID and have consecutive workflow run numbers with no intervening run. Each qualifying run must be a fresh attempt 1; rerunning a prior workflow run does not count as a new qualifying execution. These values are bound into the independently signed manifest and the final evidence index.
