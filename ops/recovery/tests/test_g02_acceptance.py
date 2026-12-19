@@ -22,7 +22,7 @@ def make_signed_manifest(root: Path, run_id: int, attempt: int, job_id: int,
         "verifier_identity": verifier,
         "verified_at_utc": "2026-12-19T12:00:00Z",
         "status": "PASS", "run_id": run_id, "run_attempt": attempt,
-        "job_id": job_id, "commit_sha": SHA, "logs_sha256": logs_hash,
+        "job_id": job_id, "run_number": run_id - 99, "workflow_id": 44, "commit_sha": SHA, "logs_sha256": logs_hash,
         "runner": {"runner_id": 77, "name": "lingo-legacy-g02", "group": "lingo-g02",
                    "labels": ["lingo-g02", "linux", "self-hosted", "x64"], "environment_fingerprint": "f" * 64},
         "sentinel_exit_code": 0,
@@ -63,7 +63,7 @@ class G02AcceptanceTests(unittest.TestCase):
         return {
             "sequence": {"sequence_id": "g02-seq-001", "position": start + 1, "previous_run_id": previous},
             "source": {"repository": REPO, "branch": BRANCH, "commit_sha": SHA},
-            "run": {"run_id": run_id, "run_attempt": attempt, "job_id": job_id, "head_sha": SHA,
+            "run": {"run_id": run_id, "run_attempt": attempt, "run_number": run_id - 99, "workflow_id": 44, "job_id": job_id, "head_sha": SHA,
                     "status": "completed", "conclusion": "success", "started_at_utc": t0.isoformat(), "completed_at_utc": t1.isoformat()},
             "runner": {"id": 77, "name": "lingo-legacy-g02", "group": "lingo-g02",
                        "labels": ["self-hosted", "linux", "x64", "lingo-g02"], "environment_fingerprint": "f" * 64},
@@ -159,6 +159,18 @@ class G02AcceptanceTests(unittest.TestCase):
     def test_environment_hash_must_be_valid(self):
         records = self.good_sequence(); records[0]["runner"]["environment_fingerprint"] = "not-a-hash"
         self.assertEqual(self.evaluate(records)["runs"][0]["status"], "FAIL")
+
+    def test_intervening_workflow_run_number_blocks(self):
+        records = self.good_sequence(); records[2]["run"]["run_number"] = 105
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_different_workflows_block_sequence(self):
+        records = self.good_sequence(); records[2]["run"]["workflow_id"] = 45
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_rerun_attempt_is_not_a_fresh_execution(self):
+        records = self.good_sequence(); records[1]["run"]["run_attempt"] = 2
+        self.assertEqual(self.evaluate(records)["runs"][1]["status"], "FAIL")
 
     def test_only_exactly_three_runs_are_allowed(self):
         records = self.good_sequence() + [self.record(103, start=3, previous=102)]
