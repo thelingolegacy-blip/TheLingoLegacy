@@ -113,8 +113,9 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
     if source.get("repository") != expected_repository: errors.append("repository mismatch")
     if source.get("branch") != expected_branch: errors.append("branch mismatch")
     if source.get("commit_sha") != expected_sha or run.get("head_sha") != expected_sha: errors.append("run source SHA mismatch")
-    for field in ("run_id", "run_attempt", "job_id"):
+    for field in ("run_id", "run_attempt", "run_number", "job_id", "workflow_id"):
         if not isinstance(run.get(field), int) or run[field] <= 0: errors.append(f"positive {field} required")
+    if run.get("run_attempt") != 1: errors.append("each qualifying execution must be a fresh workflow run attempt 1")
     if run.get("status") != "completed" or run.get("conclusion") != "success": errors.append("remote workflow run is not completed successfully")
     if runner.get("name") != "lingo-legacy-g02": errors.append("canonical runner name mismatch")
     if not isinstance(runner.get("id"), int) or runner.get("id", 0) <= 0: errors.append("canonical runner ID missing")
@@ -162,8 +163,10 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
     else:
         ok, reason = verify_signed_manifest(manifest, signature, verifier_public_key, trusted_verifier)
         if not ok: errors.append(reason)
-        if manifest.get("run_id") != run.get("run_id") or manifest.get("run_attempt") != run.get("run_attempt") or manifest.get("job_id") != run.get("job_id") or manifest.get("commit_sha") != expected_sha:
-            errors.append("signed manifest run/attempt/job/commit correlation mismatch")
+        if (manifest.get("run_id") != run.get("run_id") or manifest.get("run_attempt") != run.get("run_attempt")
+                or manifest.get("run_number") != run.get("run_number") or manifest.get("workflow_id") != run.get("workflow_id")
+                or manifest.get("job_id") != run.get("job_id") or manifest.get("commit_sha") != expected_sha):
+            errors.append("signed manifest workflow/run/attempt/job/commit correlation mismatch")
         signed_runner = manifest.get("runner")
         expected_runner = {"runner_id": runner.get("id"), "name": runner.get("name"), "group": runner.get("group"),
                            "labels": sorted(runner.get("labels", [])),
@@ -177,7 +180,8 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
         expected_artifacts = [{"artifact_id": a.get("artifact_id"), "sha256": a.get("sha256")} for a in artifact_records] if isinstance(artifact_records, list) else None
         if manifest_artifacts != expected_artifacts: errors.append("signed manifest artifact index mismatch")
 
-    return {"run_id": run.get("run_id"), "run_attempt": run.get("run_attempt"), "job_id": run.get("job_id"),
+    return {"run_id": run.get("run_id"), "run_attempt": run.get("run_attempt"), "run_number": run.get("run_number"),
+            "workflow_id": run.get("workflow_id"), "job_id": run.get("job_id"),
             "commit_sha": source.get("commit_sha"), "runner_id": runner.get("id"),
             "runner_name": runner.get("name"), "environment_fingerprint": runner.get("environment_fingerprint"),
             "started_at_utc": run.get("started_at_utc"), "completed_at_utc": run.get("completed_at_utc"),
@@ -204,6 +208,11 @@ def evaluate_sequence(records: list[dict[str, Any]], expected_sha: str,
     if len({r.get("run_id") for r in results}) != len(results): errors.append("three distinct remote workflow run IDs required")
     if any(r.get("status") != "PASS" for r in results): errors.append("every run must independently pass all evidence checks")
     if any(r.get("commit_sha") != expected_sha for r in results): errors.append("source SHA substitution detected")
+    workflow_ids = {record.get("run", {}).get("workflow_id") for record in records}
+    run_numbers = [record.get("run", {}).get("run_number") for record in records]
+    if len(workflow_ids) != 1 or None in workflow_ids: errors.append("all three runs must belong to the same workflow")
+    if any(not isinstance(n, int) for n in run_numbers) or any(run_numbers[i] != run_numbers[i - 1] + 1 for i in range(1, len(run_numbers))):
+        errors.append("workflow run numbers must be consecutive with no intervening run")
     fingerprints = {r.get("environment_fingerprint") for r in results}
     runner_ids = {r.get("runner_id") for r in results}
     if len(fingerprints) != 1 or None in fingerprints: errors.append("environment fingerprint must remain identical across all three runs")
@@ -232,6 +241,7 @@ def evaluate_sequence(records: list[dict[str, Any]], expected_sha: str,
 
     accepted = not errors and len(results) == 3
     evidence_index = [{"position": i + 1, "run_id": r.get("run_id"), "run_attempt": r.get("run_attempt"),
+                       "run_number": r.get("run_number"), "workflow_id": r.get("workflow_id"),
                        "job_id": r.get("job_id"), "commit_sha": r.get("commit_sha"),
                        "logs": r.get("logs"), "artifacts": r.get("artifacts"),
                        "verifier_identity": r.get("verifier_identity"),
