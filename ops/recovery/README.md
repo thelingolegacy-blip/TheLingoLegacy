@@ -118,3 +118,6 @@ Regression tests generate disposable keys and real ZIP payloads and exercise mis
 
 
 The three runs must also belong to the same workflow ID and have consecutive workflow run numbers with no intervening run. Each qualifying run must be a fresh attempt 1; rerunning a prior workflow run does not count as a new qualifying execution. These values are bound into the independently signed manifest and the final evidence index.
+
+
+GitHub's signed artifact/log downloads may redirect to GitHub-controlled Azure Blob Storage. The collector validates every HTTPS redirect target, permits only the documented GitHub hosts and the Azure Blob Storage suffix, strips authorization when crossing hosts, and rejects incomplete first-page job/artifact listings rather than silently omitting evidence.
