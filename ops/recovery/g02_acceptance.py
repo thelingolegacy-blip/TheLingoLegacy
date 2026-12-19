@@ -30,6 +30,10 @@ REQUIRED_LABELS = {"self-hosted", "linux", "x64", "lingo-g02"}
 ALLOWED_DOWNLOAD_HOSTS = {"api.github.com", "github.com", "objects.githubusercontent.com", "raw.githubusercontent.com"}
 
 
+def _allowed_download_host(host: str | None) -> bool:
+    return bool(host) and (host in ALLOWED_DOWNLOAD_HOSTS or host.endswith(".blob.core.windows.net"))
+
+
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
@@ -258,13 +262,29 @@ def evaluate_sequence(records: list[dict[str, Any]], expected_sha: str,
 def _github_get(url: str, token: str | None, max_bytes: int = 250 * 1024 * 1024) -> bytes:
     from urllib.parse import urlparse
     parsed = urlparse(url)
-    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_DOWNLOAD_HOSTS:
-        raise ValueError("download URL must use HTTPS and an approved GitHub host")
+    if parsed.scheme != "https" or not _allowed_download_host(parsed.hostname):
+        raise ValueError("download URL must use HTTPS and an approved GitHub or GitHub artifact-storage host")
+
+    class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            target = urlparse(newurl)
+            if target.scheme != "https" or not _allowed_download_host(target.hostname):
+                raise urllib.error.HTTPError(newurl, code, "redirect target is not an approved HTTPS artifact host", headers, fp)
+            redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+            if redirected is not None and urlparse(req.full_url).hostname != target.hostname:
+                redirected.remove_header("Authorization")
+                redirected.remove_unredirected_header("Authorization")
+            return redirected
+
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "LINGO-G02-Evidence-Collector/1"}
     if token and parsed.hostname == "api.github.com": headers["Authorization"] = f"Bearer {token}"
     request = urllib.request.Request(url, headers=headers)
+    opener = urllib.request.build_opener(SafeRedirectHandler)
     try:
-        with urllib.request.urlopen(request, timeout=60) as response:
+        with opener.open(request, timeout=60) as response:
+            final_url = urlparse(response.geturl())
+            if final_url.scheme != "https" or not _allowed_download_host(final_url.hostname):
+                raise ValueError("final download URL is not an approved HTTPS artifact host")
             if response.status != 200: raise RuntimeError(f"download returned HTTP {response.status}")
             data = response.read(max_bytes + 1)
     except urllib.error.HTTPError as exc:
@@ -291,6 +311,8 @@ def retrieve_github_run(repository: str, run_id: int, artifact_dir: Path,
     jobs_meta = json.loads(_github_get(base + "/jobs?per_page=100", token).decode("utf-8"))
     jobs = jobs_meta.get("jobs")
     if not isinstance(jobs, list) or not jobs: raise ValueError("GitHub returned no job records for this run")
+    if isinstance(jobs_meta.get("total_count"), int) and jobs_meta["total_count"] != len(jobs):
+        raise ValueError("job listing is incomplete; paginate before evidence acceptance")
     logs = _github_get(base + "/logs", token)
     logs_path = artifact_dir / f"run-{run_id}-logs.zip"
     logs_path.write_bytes(logs)
@@ -298,6 +320,8 @@ def retrieve_github_run(repository: str, run_id: int, artifact_dir: Path,
     meta = json.loads(_github_get(base + "/artifacts?per_page=100", token).decode("utf-8"))
     items = meta.get("artifacts")
     if not isinstance(items, list) or not items: raise ValueError("no workflow artifacts were returned")
+    if isinstance(meta.get("total_count"), int) and meta["total_count"] != len(items):
+        raise ValueError("artifact listing is incomplete; paginate before evidence acceptance")
     artifact_records = []
     for item in items:
         aid = item.get("id")
