@@ -38,9 +38,9 @@
     "runner": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["runner_id", "name", "group", "labels", "environment_fingerprint"],
+      "required": ["id", "name", "group", "labels", "environment_fingerprint"],
       "properties": {
-        "runner_id": {"type": "integer", "minimum": 1},
+        "id": {"type": "integer", "minimum": 1},
         "name": {"const": "lingo-legacy-g02"},
         "group": {"type": "string", "minLength": 1},
         "labels": {
