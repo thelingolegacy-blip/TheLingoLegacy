@@ -1,0 +1,591 @@
+openapi: 3.1.0
+info:
+  title: G02 DELUXE Application API
+  version: 1.0.0
+  description: >
+    Proposed contract only. No endpoint is asserted to be deployed. All protected
+    operations require server-verified Firebase identity, LINGO ID/SAAAE authorization,
+    tenant-scoped data access, audit correlation, and applicable quota/budget checks.
+servers:
+  - url: https://{staging-api-host}/api/v1
+    description: Placeholder; exact staging host must be approved and verified.
+    variables:
+      staging-api-host:
+        default: staging-api.example.invalid
+security:
+  - FirebaseBearer: []
+tags:
+  - name: Developer
+  - name: Academy
+  - name: Projects
+  - name: Workspaces
+  - name: Agents
+  - name: Executions
+  - name: Verification
+  - name: Entitlements
+  - name: Usage
+paths:
+  /developers/me:
+    get:
+      tags: [Developer]
+      operationId: getCurrentDeveloper
+      summary: Get the authenticated developer profile
+      responses:
+        '200':
+          description: Developer profile
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Developer'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/DependencyUnavailable'}
+  /academy/courses:
+    get:
+      tags: [Academy]
+      operationId: listCourses
+      security: []
+      parameters:
+        - in: query
+          name: cursor
+          schema: {type: string, maxLength: 512}
+        - in: query
+          name: limit
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+      responses:
+        '200':
+          description: Published course catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Course'}
+                  nextCursor: {type: [string, 'null']}
+        '503': {$ref: '#/components/responses/DependencyUnavailable'}
+  /academy/enrollments:
+    post:
+      tags: [Academy]
+      operationId: createEnrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [courseId]
+              properties:
+                courseId: {type: string, format: uuid}
+      responses:
+        '201':
+          description: Enrollment created or returned idempotently
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Enrollment'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /projects:
+    get:
+      tags: [Projects]
+      operationId: listProjects
+      parameters:
+        - in: query
+          name: organizationId
+          schema: {type: string, format: uuid}
+        - in: query
+          name: cursor
+          schema: {type: string, maxLength: 512}
+        - in: query
+          name: limit
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+      responses:
+        '200':
+          description: Tenant-scoped projects
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Project'}
+                  nextCursor: {type: [string, 'null']}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    post:
+      tags: [Projects]
+      operationId: createProject
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, slug]
+              properties:
+                organizationId: {type: string, format: uuid}
+                name: {type: string, minLength: 1, maxLength: 120}
+                slug: {type: string, pattern: '^[a-z0-9][a-z0-9-]{1,62}$'}
+                description: {type: string, maxLength: 2000}
+                repositoryUrl: {type: string, format: uri, maxLength: 500}
+      responses:
+        '201':
+          description: Project created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Project'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /workspaces:
+    post:
+      tags: [Workspaces]
+      operationId: requestWorkspace
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [templateId, projectId, environment]
+              properties:
+                templateId: {type: string, format: uuid}
+                projectId: {type: string, format: uuid}
+                environment: {type: string, enum: [forge_test, staging]}
+                requestedProfile:
+                  type: string
+                  enum: [starter-small, starter-medium]
+                  description: Server maps this name to an approved quota profile.
+      responses:
+        '202':
+          description: Request accepted for validation/queueing; not proof of provisioning
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Workspace'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/DependencyUnavailable'}
+  /workspaces/{workspaceId}:
+    get:
+      tags: [Workspaces]
+      operationId: getWorkspace
+      parameters:
+        - $ref: '#/components/parameters/WorkspaceId'
+      responses:
+        '200':
+          description: Workspace state visible to authorized principal
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Workspace'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /workspaces/{workspaceId}/suspend:
+    post:
+      tags: [Workspaces]
+      operationId: suspendWorkspace
+      parameters:
+        - $ref: '#/components/parameters/WorkspaceId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Suspend request accepted; final state is read from workspace status
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Workspace'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /workspaces/{workspaceId}/restore:
+    post:
+      tags: [Workspaces]
+      operationId: requestWorkspaceRestore
+      parameters:
+        - $ref: '#/components/parameters/WorkspaceId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Restore request accepted for policy and quota checks
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Workspace'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /agents/tasks:
+    post:
+      tags: [Agents]
+      operationId: createAgentTask
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [projectId, taskType, instruction, requestedCapabilities]
+              properties:
+                projectId: {type: string, format: uuid}
+                taskType: {type: string, enum: [explain, document, test_generation, code_review, bounded_code_change]}
+                instruction: {type: string, minLength: 1, maxLength: 12000}
+                requestedCapabilities:
+                  type: array
+                  uniqueItems: true
+                  maxItems: 12
+                  items: {type: string, maxLength: 80}
+                maxCostMinor: {type: integer, minimum: 0, maximum: 0}
+                currency: {type: string, pattern: '^[A-Z]{3}$'}
+      responses:
+        '202':
+          description: Agent task accepted for policy evaluation; execution may require approval
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AgentTask'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/DependencyUnavailable'}
+  /agents/tasks/{taskId}:
+    get:
+      tags: [Agents]
+      operationId: getAgentTask
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Agent task status and sanitized result reference
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AgentTask'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /agents/tasks/{taskId}/approvals:
+    post:
+      tags: [Agents]
+      operationId: decideAgentApproval
+      description: Human-only decision endpoint. Requires approver scope, fresh MFA/step-up where policy requires, exact task/action binding, expiry, nonce and audit.
+      parameters:
+        - in: path
+          name: taskId
+          required: true
+          schema: {type: string, format: uuid}
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [approvalId, decision, reason]
+              properties:
+                approvalId: {type: string, format: uuid}
+                decision: {type: string, enum: [approved, rejected]}
+                reason: {type: string, minLength: 3, maxLength: 1000}
+      responses:
+        '200':
+          description: Decision recorded
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Approval'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /executions:
+    post:
+      tags: [Executions]
+      operationId: requestExecution
+      description: Requests a bounded LINGOforge execution. This API does not execute shell commands itself.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [projectId, sourceSha, jobType, environment]
+              properties:
+                projectId: {type: string, format: uuid}
+                workspaceId: {type: string, format: uuid}
+                sourceSha: {type: string, pattern: '^[0-9a-f]{40}$'}
+                jobType: {type: string, enum: [build, unit_test, integration_test, security_scan, package]}
+                environment: {type: string, enum: [forge_test, staging]}
+      responses:
+        '202':
+          description: Job request recorded; no execution result implied
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Execution'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '503': {$ref: '#/components/responses/DependencyUnavailable'}
+  /executions/{executionId}:
+    get:
+      tags: [Executions]
+      operationId: getExecution
+      parameters:
+        - in: path
+          name: executionId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Execution status and evidence references
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Execution'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /verification/projects/{projectId}:
+    get:
+      tags: [Verification]
+      operationId: getProjectVerification
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        '200':
+          description: Project verification summary; unknown and blocked states remain explicit
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/VerificationSummary'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /billing/entitlements:
+    get:
+      tags: [Entitlements]
+      operationId: getEntitlements
+      responses:
+        '200':
+          description: Server-derived feature and quota entitlements
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: {$ref: '#/components/schemas/Entitlement'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /usage/summary:
+    get:
+      tags: [Usage]
+      operationId: getUsageSummary
+      parameters:
+        - in: query
+          name: period
+          schema: {type: string, enum: [day, week, month, billing_period], default: month}
+      responses:
+        '200':
+          description: Metered usage and approved budget status; no charge is initiated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UsageSummary'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+components:
+  securitySchemes:
+    FirebaseBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Firebase Authentication ID token verified server-side; LINGO ID/SAAAE authorization is still required.
+  parameters:
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema: {type: string, minLength: 16, maxLength: 128}
+    WorkspaceId:
+      in: path
+      name: workspaceId
+      required: true
+      schema: {type: string, format: uuid}
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unauthorized:
+      description: Missing or invalid identity
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Identity lacks required scope or tenant access
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: Resource not found or not visible to caller
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: Idempotency or lifecycle conflict
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    RateLimited:
+      description: Quota, concurrency, or rate limit reached
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    DependencyUnavailable:
+      description: Required identity, policy, database, budget, or execution dependency unavailable
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Error:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        correlationId: {type: string, format: uuid}
+        retryAfterSeconds: {type: integer, minimum: 0}
+    Developer:
+      type: object
+      required: [id, status]
+      properties:
+        id: {type: string, format: uuid}
+        handle: {type: [string, 'null']}
+        displayName: {type: [string, 'null']}
+        status: {type: string, enum: [active, suspended, closed]}
+    Course:
+      type: object
+      required: [id, slug, title, difficulty, version]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        title: {type: string}
+        difficulty: {type: string, enum: [beginner, intermediate, advanced, expert]}
+        version: {type: integer}
+    Enrollment:
+      type: object
+      required: [id, courseId, status]
+      properties:
+        id: {type: string, format: uuid}
+        courseId: {type: string, format: uuid}
+        status: {type: string, enum: [enrolled, in_progress, completed, withdrawn]}
+    Project:
+      type: object
+      required: [id, name, slug, status]
+      properties:
+        id: {type: string, format: uuid}
+        organizationId: {type: [string, 'null'], format: uuid}
+        name: {type: string}
+        slug: {type: string}
+        status: {type: string, enum: [active, archived, suspended]}
+    Workspace:
+      type: object
+      required: [id, lifecycleState, environment, createdAt]
+      properties:
+        id: {type: string, format: uuid}
+        projectId: {type: string, format: uuid}
+        templateId: {type: string, format: uuid}
+        environment: {type: string, enum: [forge_test, staging]}
+        lifecycleState:
+          type: string
+          enum: [requested, validated, queued, provisioning, ready, active, suspended, archived, failed, quarantined, expired]
+        createdAt: {type: string, format: date-time}
+        expiresAt: {type: [string, 'null'], format: date-time}
+    AgentTask:
+      type: object
+      required: [id, taskState, requestedCapabilities]
+      properties:
+        id: {type: string, format: uuid}
+        taskState: {type: string, enum: [proposed, awaiting_approval, approved, running, completed, failed, cancelled, expired]}
+        requestedCapabilities:
+          type: array
+          items: {type: string}
+        approvalRequired: {type: boolean}
+        resultRef: {type: [string, 'null']}
+    Approval:
+      type: object
+      required: [id, decision, decidedAt]
+      properties:
+        id: {type: string, format: uuid}
+        decision: {type: string, enum: [approved, rejected]}
+        decidedAt: {type: string, format: date-time}
+    Execution:
+      type: object
+      required: [id, executionState, sourceSha, environment]
+      properties:
+        id: {type: string, format: uuid}
+        executionState: {type: string, enum: [requested, queued, admitted, running, succeeded, failed, cancelled, quarantined, unknown]}
+        sourceSha: {type: string, pattern: '^[0-9a-f]{40}$'}
+        environment: {type: string, enum: [forge_test, staging]}
+        evidenceManifestRef: {type: [string, 'null']}
+        evidenceManifestSha256: {type: [string, 'null'], pattern: '^[0-9a-f]{64}$'}
+    VerificationSummary:
+      type: object
+      required: [projectId, disposition, checks]
+      properties:
+        projectId: {type: string, format: uuid}
+        disposition: {type: string, enum: [PASS, FAIL, BLOCKED, UNKNOWN, NOT_RUN]}
+        checks:
+          type: array
+          items:
+            type: object
+            required: [checkId, status]
+            properties:
+              checkId: {type: string}
+              status: {type: string, enum: [passed, failed, blocked, unknown, not_run]}
+              evidenceRef: {type: [string, 'null']}
+    Entitlement:
+      type: object
+      required: [code, status, limits]
+      properties:
+        code: {type: string}
+        status: {type: string, enum: [active, suspended, expired, revoked]}
+        limits: {type: object, additionalProperties: true}
+    UsageSummary:
+      type: object
+      required: [period, items, budgetState]
+      properties:
+        period: {type: string}
+        items:
+          type: array
+          items:
+            type: object
+            required: [kind, quantity, unit]
+            properties:
+              kind: {type: string}
+              quantity: {type: number, minimum: 0}
+              unit: {type: string}
+              estimatedCostMinor: {type: [integer, 'null']}
+              actualCostMinor: {type: [integer, 'null']}
+              currency: {type: [string, 'null'], pattern: '^[A-Z]{3}$'}
+        budgetState: {type: string, enum: [within_budget, warning, capped, unknown]}
