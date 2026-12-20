@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import io
 import json
 import os
 import re
@@ -23,7 +24,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "lingo.g02-acceptance.v1"
+SCHEMA_VERSION = "lingo.g02-acceptance.v2"
+VERIFICATION_SCHEMA_VERSION = "lingo.g02-verification.v2"
+EVIDENCE_MODES = {"LIVE", "TEST"}
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 HASH_RE = re.compile(r"^[0-9a-f]{64}$")
 REQUIRED_LABELS = {"self-hosted", "linux", "x64", "lingo-g02"}
@@ -64,6 +67,15 @@ def _read_bytes(path_value: Any) -> bytes | None:
         return None
 
 
+def _nonempty_zip(raw: bytes) -> bool:
+    """Inspect archive structure without extracting untrusted contents."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            return any(not entry.is_dir() and entry.file_size > 0 for entry in archive.infolist())
+    except (zipfile.BadZipFile, OSError, ValueError):
+        return False
+
+
 def _verify_openssl(payload: bytes, signature: bytes, public_key: Path) -> bool:
     if not public_key.is_file() or public_key.is_symlink() or not signature:
         return False
@@ -101,11 +113,49 @@ def verify_signed_manifest(manifest: dict[str, Any], signature_b64: str,
     return True, "independent manifest signature verified"
 
 
+def _positive_integer(value: Any) -> bool:
+    return type(value) is int and value > 0
+
+
+def _valid_record_shape(record: Any) -> bool:
+    """Reject malformed structures before evaluating or indexing untrusted evidence."""
+    if not isinstance(record, dict):
+        return False
+    if any(not isinstance(record.get(key), dict) for key in
+           ("sequence", "source", "run", "runner", "execution", "downloads", "verification")):
+        return False
+    labels = record["runner"].get("labels")
+    steps = record["execution"].get("steps")
+    artifacts = record["downloads"].get("artifacts")
+    if not isinstance(labels, list) or any(not isinstance(label, str) for label in labels):
+        return False
+    if not isinstance(steps, list) or any(not isinstance(step, dict) or
+            not isinstance(step.get("name"), str) or not step["name"].strip() for step in steps):
+        return False
+    if not isinstance(artifacts, list) or any(not isinstance(artifact, dict) for artifact in artifacts):
+        return False
+    # These values are used as set members and ordering operands by the sequence evaluator.
+    if any(record["run"].get(key) is not None and type(record["run"].get(key)) is not int
+           for key in ("run_id", "job_id", "workflow_id", "run_number", "run_attempt")):
+        return False
+    if record["runner"].get("id") is not None and type(record["runner"]["id"]) is not int:
+        return False
+    if any(record[section].get(key) is not None and not isinstance(record[section][key], str)
+           for section, key in (("runner", "environment_fingerprint"), ("verification", "verifier_identity"))):
+        return False
+    return True
+
+
 def verify_run_record(record: dict[str, Any], expected_sha: str,
                       expected_repository: str, expected_branch: str,
-                      trusted_verifier: str, verifier_public_key: Path) -> dict[str, Any]:
+                      trusted_verifier: str, verifier_public_key: Path,
+                      evidence_mode: str = "LIVE") -> dict[str, Any]:
     """Verify one remote run, including actual downloaded bytes and signed review."""
     errors: list[str] = []
+    if not _valid_record_shape(record):
+        return {"status": "FAIL", "errors": ["malformed evidence record structure"]}
+    if evidence_mode not in EVIDENCE_MODES or record.get("evidence_mode") != evidence_mode:
+        errors.append("record evidence mode does not match requested LIVE/TEST scope")
     source = record.get("source") or {}
     run = record.get("run") or {}
     runner = record.get("runner") or {}
@@ -118,11 +168,11 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
     if source.get("branch") != expected_branch: errors.append("branch mismatch")
     if source.get("commit_sha") != expected_sha or run.get("head_sha") != expected_sha: errors.append("run source SHA mismatch")
     for field in ("run_id", "run_attempt", "run_number", "job_id", "workflow_id"):
-        if not isinstance(run.get(field), int) or run[field] <= 0: errors.append(f"positive {field} required")
+        if not _positive_integer(run.get(field)): errors.append(f"positive {field} required")
     if run.get("run_attempt") != 1: errors.append("each qualifying execution must be a fresh workflow run attempt 1")
     if run.get("status") != "completed" or run.get("conclusion") != "success": errors.append("remote workflow run is not completed successfully")
     if runner.get("name") != "lingo-legacy-g02": errors.append("canonical runner name mismatch")
-    if not isinstance(runner.get("id"), int) or runner.get("id", 0) <= 0: errors.append("canonical runner ID missing")
+    if not _positive_integer(runner.get("id")): errors.append("canonical runner ID missing")
     labels = runner.get("labels")
     if not isinstance(labels, list) or not REQUIRED_LABELS.issubset(set(labels)): errors.append("canonical runner labels missing")
     if not runner.get("group"): errors.append("runner group missing")
@@ -131,13 +181,17 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
     if not execution.get("steps") or not isinstance(execution.get("steps"), list): errors.append("executed step records missing")
     elif any(s.get("status") != "completed" or s.get("conclusion") != "success" for s in execution["steps"] if isinstance(s, dict)):
         errors.append("one or more execution steps did not complete successfully")
-    if execution.get("sentinel_exit_code") != 0: errors.append("sentinel exit code must be zero")
+    if type(execution.get("sentinel_exit_code")) is not int or execution.get("sentinel_exit_code") != 0: errors.append("sentinel exit code must be zero")
     if not execution.get("sentinel_output_reference"): errors.append("sentinel output source reference missing")
 
     log_path = downloads.get("logs_path")
     log_bytes = _read_bytes(log_path)
     if not log_bytes: errors.append("downloaded non-empty workflow logs are required")
-    elif downloads.get("logs_sha256") != sha256_bytes(log_bytes): errors.append("workflow log SHA-256 does not match downloaded bytes")
+    else:
+        if downloads.get("logs_sha256") != sha256_bytes(log_bytes):
+            errors.append("workflow log SHA-256 does not match downloaded bytes")
+        if not _nonempty_zip(log_bytes):
+            errors.append("workflow log archive is invalid or contains no nonempty file")
     if not downloads.get("logs_source_reference"): errors.append("workflow log source reference missing")
 
     artifact_records = downloads.get("artifacts")
@@ -148,13 +202,21 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
             path = artifact.get("path")
             raw = _read_bytes(path)
             if not raw: errors.append(f"artifact {i} is missing, empty, symlinked, or unreadable")
-            elif artifact.get("sha256") != sha256_bytes(raw): errors.append(f"artifact {i} SHA-256 does not match downloaded bytes")
+            else:
+                if artifact.get("sha256") != sha256_bytes(raw):
+                    errors.append(f"artifact {i} SHA-256 does not match downloaded bytes")
+                if not _nonempty_zip(raw):
+                    errors.append(f"artifact {i} archive is invalid or contains no nonempty file")
             if artifact.get("run_id") != run.get("run_id") or artifact.get("run_attempt") != run.get("run_attempt") or artifact.get("commit_sha") != expected_sha:
                 errors.append(f"artifact {i} run/attempt/commit correlation mismatch")
-            if not artifact.get("artifact_id") or not artifact.get("source_reference"): errors.append(f"artifact {i} identity/source reference missing")
+            if not _positive_integer(artifact.get("artifact_id")) or not artifact.get("source_reference"): errors.append(f"artifact {i} identity/source reference missing")
             artifact_index.append({"artifact_id": artifact.get("artifact_id"), "name": artifact.get("name"),
                                    "path": path, "sha256": artifact.get("sha256"),
                                    "source_reference": artifact.get("source_reference")})
+
+    artifact_ids = [a.get("artifact_id") for a in artifact_index]
+    if all(_positive_integer(aid) for aid in artifact_ids) and len(artifact_ids) != len(set(artifact_ids)):
+        errors.append("duplicate artifact identity")
 
     producer = verification.get("producer_identity")
     verifier = verification.get("verifier_identity")
@@ -167,6 +229,20 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
     else:
         ok, reason = verify_signed_manifest(manifest, signature, verifier_public_key, trusted_verifier)
         if not ok: errors.append(reason)
+        if manifest.get("schema_version") != VERIFICATION_SCHEMA_VERSION:
+            errors.append("signed verification manifest version is unsupported")
+        if manifest.get("evidence_mode") != evidence_mode:
+            errors.append("signed manifest LIVE/TEST mode mismatch")
+        if manifest.get("source") != source or manifest.get("sequence") != record["sequence"]:
+            errors.append("signed manifest source or sequence scope mismatch")
+        if manifest.get("execution") != execution:
+            errors.append("signed manifest execution step or sentinel evidence mismatch")
+        if manifest.get("run_window") != {key: run.get(key) for key in ("started_at_utc", "completed_at_utc")}:
+            errors.append("signed manifest execution time window mismatch")
+        verified_at = _utc(manifest.get("verified_at_utc"))
+        completed_at = _utc(run.get("completed_at_utc"))
+        if verified_at is None or completed_at is None or verified_at < completed_at:
+            errors.append("independent verification must follow execution completion")
         if (manifest.get("run_id") != run.get("run_id") or manifest.get("run_attempt") != run.get("run_attempt")
                 or manifest.get("run_number") != run.get("run_number") or manifest.get("workflow_id") != run.get("workflow_id")
                 or manifest.get("job_id") != run.get("job_id") or manifest.get("commit_sha") != expected_sha):
@@ -189,7 +265,8 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
             "commit_sha": source.get("commit_sha"), "runner_id": runner.get("id"),
             "runner_name": runner.get("name"), "environment_fingerprint": runner.get("environment_fingerprint"),
             "started_at_utc": run.get("started_at_utc"), "completed_at_utc": run.get("completed_at_utc"),
-            "status": "PASS" if not errors else "FAIL", "errors": errors,
+            "status": ("TEST_PASS" if evidence_mode == "TEST" else "PASS") if not errors else "FAIL",
+            "evidence_mode": evidence_mode, "errors": errors,
             "logs": {"path": log_path, "sha256": downloads.get("logs_sha256"), "source_reference": downloads.get("logs_source_reference")},
             "artifacts": artifact_index, "verifier_identity": verifier,
             "verification_manifest_reference": verification.get("manifest_reference")}
@@ -198,24 +275,33 @@ def verify_run_record(record: dict[str, Any], expected_sha: str,
 def evaluate_sequence(records: list[dict[str, Any]], expected_sha: str,
                       expected_repository: str, expected_branch: str,
                       trusted_verifier: str, verifier_public_key: Path,
-                      sequence_id: str) -> dict[str, Any]:
+                      sequence_id: str, evidence_mode: str = "LIVE") -> dict[str, Any]:
     """Accept exactly three consecutive, reproducible, independently verified runs."""
     errors: list[str] = []
     if not isinstance(records, list) or len(records) != 3:
         errors.append("exactly three run records are required")
         records = records if isinstance(records, list) else []
+    if evidence_mode not in EVIDENCE_MODES:
+        errors.append("requested evidence mode must be LIVE or TEST")
+    if any(not _valid_record_shape(r) for r in records):
+        return {"schema_version": SCHEMA_VERSION, "sequence_id": sequence_id,
+                "evidence_mode": evidence_mode, "status": "BLOCKED",
+                "production_release_authorized": False, "live_evidence_eligible": False,
+                "errors": errors + ["malformed evidence record structure"],
+                "runs": [], "evidence_index": []}
     results = [verify_run_record(r, expected_sha, expected_repository, expected_branch,
-                                 trusted_verifier, verifier_public_key) for r in records]
+                                 trusted_verifier, verifier_public_key, evidence_mode) for r in records]
     if len(results) != 3: errors.append("three complete run results are required")
     ids = [(r.get("run_id"), r.get("run_attempt"), r.get("job_id")) for r in results]
     if len(set(ids)) != len(ids): errors.append("duplicate run/attempt/job identity detected")
     if len({r.get("run_id") for r in results}) != len(results): errors.append("three distinct remote workflow run IDs required")
-    if any(r.get("status") != "PASS" for r in results): errors.append("every run must independently pass all evidence checks")
+    if len({r.get("job_id") for r in results}) != len(results): errors.append("three distinct remote job IDs required")
+    if any(r.get("status") != ("TEST_PASS" if evidence_mode == "TEST" else "PASS") for r in results): errors.append("every run must independently pass all evidence checks")
     if any(r.get("commit_sha") != expected_sha for r in results): errors.append("source SHA substitution detected")
     workflow_ids = {record.get("run", {}).get("workflow_id") for record in records}
     run_numbers = [record.get("run", {}).get("run_number") for record in records]
     if len(workflow_ids) != 1 or None in workflow_ids: errors.append("all three runs must belong to the same workflow")
-    if any(not isinstance(n, int) for n in run_numbers) or any(run_numbers[i] != run_numbers[i - 1] + 1 for i in range(1, len(run_numbers))):
+    if any(not _positive_integer(n) for n in run_numbers) or any(run_numbers[i] != run_numbers[i - 1] + 1 for i in range(1, len(run_numbers))):
         errors.append("workflow run numbers must be consecutive with no intervening run")
     fingerprints = {r.get("environment_fingerprint") for r in results}
     runner_ids = {r.get("runner_id") for r in results}
@@ -254,7 +340,9 @@ def evaluate_sequence(records: list[dict[str, Any]], expected_sha: str,
     return {"schema_version": SCHEMA_VERSION, "sequence_id": sequence_id,
             "repository": expected_repository, "branch": expected_branch,
             "expected_commit_sha": expected_sha, "required_successful_runs": 3,
-            "status": "PASS" if accepted else "BLOCKED", "production_release_authorized": False,
+            "status": ("TEST_PASS" if evidence_mode == "TEST" else "PASS") if accepted else "BLOCKED",
+            "evidence_mode": evidence_mode, "live_evidence_eligible": accepted and evidence_mode == "LIVE",
+            "production_release_authorized": False,
             "errors": errors, "runs": results, "evidence_index": evidence_index,
             "generated_at_utc": datetime.now(timezone.utc).isoformat()}
 
@@ -349,18 +437,20 @@ def main() -> int:
     parser.add_argument("--sequence-id", required=True)
     parser.add_argument("--trusted-verifier", required=True)
     parser.add_argument("--verifier-public-key", required=True, help="Out-of-band pinned verifier public key")
+    parser.add_argument("--evidence-mode", choices=sorted(EVIDENCE_MODES), default="LIVE")
     parser.add_argument("--report", required=True, help="Machine-readable report output path")
     args = parser.parse_args()
     try:
         records = json.loads(Path(args.sequence).read_text(encoding="utf-8"))
         if not isinstance(records, list): raise ValueError("sequence input must be a JSON array")
         report = evaluate_sequence(records, args.expected_sha, args.repository, args.branch,
-                                   args.trusted_verifier, Path(args.verifier_public_key), args.sequence_id)
+                                   args.trusted_verifier, Path(args.verifier_public_key), args.sequence_id, args.evidence_mode)
         output = Path(args.report)
         if output.is_symlink(): raise ValueError("report output must not be a symlink")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(json.dumps({"status": report["status"], "report": str(output),
+        print(json.dumps({"status": report["status"], "evidence_mode": report["evidence_mode"],
+                          "live_evidence_eligible": report["live_evidence_eligible"], "report": str(output),
                           "production_release_authorized": False, "errors": report["errors"]}, indent=2))
         return 0 if report["status"] == "PASS" else 1
     except (OSError, ValueError, json.JSONDecodeError) as exc:

@@ -16,11 +16,13 @@ BRANCH = "recovery/g02-unified-gate-clean-20261219"
 
 def make_signed_manifest(root: Path, run_id: int, attempt: int, job_id: int,
                          logs_hash: str, artifact_id: int, artifact_hash: str,
-                         verifier: str, key: Path):
+                         verifier: str, key: Path, source, sequence, run_window, execution):
     manifest = {
-        "schema_version": "lingo.g02-verification.v1",
+        "schema_version": "lingo.g02-verification.v2",
+        "evidence_mode": "TEST", "source": source, "sequence": sequence, "run_window": run_window,
+        "execution": execution,
         "verifier_identity": verifier,
-        "verified_at_utc": "2026-12-19T12:00:00Z",
+        "verified_at_utc": "2026-12-19T13:00:00Z",
         "status": "PASS", "run_id": run_id, "run_attempt": attempt,
         "job_id": job_id, "run_number": run_id - 99, "workflow_id": 44, "commit_sha": SHA, "logs_sha256": logs_hash,
         "runner": {"runner_id": 77, "name": "lingo-legacy-g02", "group": "lingo-g02",
@@ -50,25 +52,34 @@ class G02AcceptanceTests(unittest.TestCase):
 
     def tearDown(self): self.tmp.cleanup()
 
-    def record(self, run_id=100, attempt=1, job_id=200, start=0, previous=None):
+    def record(self, run_id=100, attempt=1, job_id=None, start=0, previous=None):
+        import copy
         import zipfile
+        job_id = run_id + 100 if job_id is None else job_id
         log = self.root / f"logs-{run_id}.zip"
         artifact = self.root / f"artifact-{run_id}.zip"
         for path, name in ((log, "runner.log"), (artifact, "evidence.json")):
             with zipfile.ZipFile(path, "w") as zf: zf.writestr(name, f"run={run_id};{name}")
         log_hash, artifact_hash = hashlib.sha256(log.read_bytes()).hexdigest(), hashlib.sha256(artifact.read_bytes()).hexdigest()
-        manifest, signature = make_signed_manifest(self.root, run_id, attempt, job_id, log_hash, run_id + 500, artifact_hash, "independent-auditor", self.private_key)
         t0 = datetime(2026, 12, 19, 12, 0, tzinfo=timezone.utc) + timedelta(minutes=start * 10)
         t1 = t0 + timedelta(minutes=2)
+        source = {"repository": REPO, "branch": BRANCH, "commit_sha": SHA}
+        sequence = {"sequence_id": "g02-seq-001", "position": start + 1, "previous_run_id": previous}
+        run_window = {"started_at_utc": t0.isoformat(), "completed_at_utc": t1.isoformat()}
+        execution = {"steps": [{"name": "sentinel", "status": "completed", "conclusion": "success"}],
+                     "sentinel_exit_code": 0, "sentinel_output_reference": f"run:{run_id}:sentinel"}
+        manifest, signature = make_signed_manifest(self.root, run_id, attempt, job_id, log_hash,
+            run_id + 500, artifact_hash, "independent-auditor", self.private_key, source.copy(),
+            sequence.copy(), run_window, copy.deepcopy(execution))
         return {
-            "sequence": {"sequence_id": "g02-seq-001", "position": start + 1, "previous_run_id": previous},
-            "source": {"repository": REPO, "branch": BRANCH, "commit_sha": SHA},
+            "evidence_mode": "TEST",
+            "sequence": sequence,
+            "source": source,
             "run": {"run_id": run_id, "run_attempt": attempt, "run_number": run_id - 99, "workflow_id": 44, "job_id": job_id, "head_sha": SHA,
                     "status": "completed", "conclusion": "success", "started_at_utc": t0.isoformat(), "completed_at_utc": t1.isoformat()},
             "runner": {"id": 77, "name": "lingo-legacy-g02", "group": "lingo-g02",
                        "labels": ["self-hosted", "linux", "x64", "lingo-g02"], "environment_fingerprint": "f" * 64},
-            "execution": {"steps": [{"name": "sentinel", "status": "completed", "conclusion": "success"}],
-                          "sentinel_exit_code": 0, "sentinel_output_reference": f"run:{run_id}:sentinel"},
+            "execution": execution,
             "downloads": {"logs_path": str(log), "logs_sha256": log_hash, "logs_source_reference": f"run:{run_id}:logs",
                           "artifacts": [{"artifact_id": run_id + 500, "name": "evidence.zip", "path": str(artifact),
                                          "sha256": artifact_hash, "run_id": run_id, "run_attempt": attempt,
@@ -83,13 +94,101 @@ class G02AcceptanceTests(unittest.TestCase):
                 self.record(102, start=2, previous=101)]
 
     def evaluate(self, records):
-        return g02.evaluate_sequence(records, SHA, REPO, BRANCH, "independent-auditor", self.public_key, "g02-seq-001")
+        return g02.evaluate_sequence(records, SHA, REPO, BRANCH, "independent-auditor", self.public_key, "g02-seq-001", "TEST")
 
-    def test_three_consecutive_independently_signed_runs_pass(self):
+    def test_three_consecutive_independently_signed_test_runs_pass_only_in_test_mode(self):
         report = self.evaluate(self.good_sequence())
-        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["status"], "TEST_PASS")
+        self.assertFalse(report["live_evidence_eligible"])
         self.assertFalse(report["production_release_authorized"])
         self.assertEqual(len(report["evidence_index"]), 3)
+
+    def test_test_records_cannot_qualify_for_live_evidence(self):
+        report = g02.evaluate_sequence(self.good_sequence(), SHA, REPO, BRANCH,
+             "independent-auditor", self.public_key, "g02-seq-001")
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertFalse(report["live_evidence_eligible"])
+
+    def test_relabeling_unsigned_mode_cannot_qualify_test_signature(self):
+        records = self.good_sequence()
+        for record in records:
+            record["evidence_mode"] = "LIVE"
+        report = g02.evaluate_sequence(records, SHA, REPO, BRANCH,
+             "independent-auditor", self.public_key, "g02-seq-001")
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("signed manifest LIVE/TEST mode mismatch", report["runs"][0]["errors"])
+
+    def test_missing_mode_blocks(self):
+        records = self.good_sequence(); del records[0]["evidence_mode"]
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_malformed_step_records_block(self):
+        records = self.good_sequence(); records[0]["execution"]["steps"] = ["not a step"]
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_nameless_step_blocks(self):
+        records = self.good_sequence(); del records[0]["execution"]["steps"][0]["name"]
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_non_object_record_blocks_without_exception(self):
+        records = self.good_sequence(); records[0] = None
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_malformed_labels_block_without_exception(self):
+        records = self.good_sequence(); records[0]["runner"]["labels"] = [{}]
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_boolean_identifier_is_not_integer(self):
+        records = self.good_sequence(); records[0]["run"]["job_id"] = True
+        self.assertEqual(self.evaluate(records)["status"], "BLOCKED")
+
+    def test_signed_source_cannot_be_rebound_to_another_branch(self):
+        records = self.good_sequence()
+        for r in records: r["source"]["branch"] = "different-branch"
+        report = g02.evaluate_sequence(records, SHA, REPO, "different-branch",
+            "independent-auditor", self.public_key, "g02-seq-001", "TEST")
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("signed manifest source or sequence scope mismatch", report["runs"][0]["errors"])
+
+    def test_signed_sequence_cannot_be_rebound(self):
+        records = self.good_sequence()
+        for r in records: r["sequence"]["sequence_id"] = "different-sequence"
+        report = g02.evaluate_sequence(records, SHA, REPO, BRANCH,
+             "independent-auditor", self.public_key, "different-sequence", "TEST")
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("signed manifest source or sequence scope mismatch", report["runs"][0]["errors"])
+
+    def test_unsigned_timestamp_change_blocks(self):
+        records = self.good_sequence()
+        records[0]["run"]["started_at_utc"] = "2026-12-19T11:59:00Z"
+        report = self.evaluate(records)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("signed manifest execution time window mismatch", report["runs"][0]["errors"])
+
+    def test_unsigned_step_substitution_blocks(self):
+        records = self.good_sequence()
+        records[0]["execution"]["steps"][0]["name"] = "different step"
+        report = self.evaluate(records)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("signed manifest execution step or sentinel evidence mismatch", report["runs"][0]["errors"])
+
+    def test_invalid_archives_block_even_when_signed_hash_matches(self):
+        records = self.good_sequence()
+        record = records[0]
+        path = Path(record["downloads"]["logs_path"])
+        path.write_bytes(b"not a ZIP")
+        digest = g02.sha256_bytes(path.read_bytes())
+        record["downloads"]["logs_sha256"] = digest
+        manifest = record["verification"]["manifest"]
+        manifest["logs_sha256"] = digest
+        data, signature = self.root / "resign.json", self.root / "resign.sig"
+        data.write_bytes(g02.canonical_json(manifest))
+        subprocess.run(["openssl", "dgst", "-sha256", "-sign", str(self.private_key),
+                         "-out", str(signature), str(data)], check=True)
+        record["verification"]["signature_base64"] = base64.b64encode(signature.read_bytes()).decode()
+        report = self.evaluate(records)
+        self.assertEqual(report["status"], "BLOCKED")
+        self.assertIn("workflow log archive is invalid or contains no nonempty file", report["runs"][0]["errors"])
 
     def test_missing_run_blocks(self):
         self.assertEqual(self.evaluate(self.good_sequence()[:2])["status"], "BLOCKED")
