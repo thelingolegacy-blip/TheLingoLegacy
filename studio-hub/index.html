@@ -12,13 +12,47 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:58px 0}.hero-art{min-height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sectionhead{align-items:start;flex-direction:column}.searchbar{max-width:none}}
 @media(max-width:580px){.wrap{width:min(100% - 24px,1240px)}.nav{height:66px}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 20px;background:#0c0b10;border-bottom:1px solid var(--line);flex-direction:column}.navlinks.open{display:flex}.menu{display:block}.hero{padding:50px 0 40px;min-height:auto}.hero h1{font-size:clamp(3.1rem,16vw,5rem)}.hero-art{min-height:230px}.hero-art:before{width:250px;height:250px}.hero-art:after{width:185px;height:185px}.grid{grid-template-columns:1fr}.tile{min-height:210px}.section{padding:34px 0 42px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Immersive gateway enhancement — uses existing LINGO brand assets. */
+.hero{grid-template-columns:1fr 1fr;min-height:620px;padding-top:76px}
+.hero-art{min-height:484px;isolation:isolate;background:radial-gradient(ellipse at 48% 42%,#461b29 0%,#1d111c 43%,#07080c 76%);border-color:#70434a}
+.hero-art:before{width:76%;height:auto;aspect-ratio:1;animation:orbit-glow 7s ease-in-out infinite}
+.hero-art:after{width:56%;height:auto;aspect-ratio:1;animation:orbit-plane 13s linear infinite}
+.hero-art .crest{padding:32px 16px;animation:crest-arrive 900ms cubic-bezier(.2,.8,.2,1) both}
+.crest-mark{width:142px;height:142px}
+.world-ribbon{position:absolute;inset:auto 12px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;z-index:3}
+.world-ribbon img{width:100%;height:48px;object-fit:contain;padding:6px;border:1px solid #a375484a;border-radius:9px;background:rgba(7,8,12,.78);animation:world-arrive 700ms ease-out both}
+.world-ribbon img:nth-child(2){animation-delay:80ms}.world-ribbon img:nth-child(3){animation-delay:160ms}.world-ribbon img:nth-child(4){animation-delay:240ms}
+.hero-light{position:absolute;inset:-35%;z-index:-1;opacity:.48;background:conic-gradient(from 0deg,transparent 0 25%,#9c163735 33%,transparent 47% 69%,#e8bd7538 78%,transparent 92%);animation:light-turn 22s linear infinite}
+.experience-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;align-items:center}
+.experience-control{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;background:#151119;color:#f7e1b8;border:1px solid #684a48;border-radius:10px;cursor:pointer;min-height:44px;font-size:.85rem;font-weight:750}
+.experience-control[aria-pressed=true]{border-color:#e8bd75;background:#32241c}
+.experience-control[disabled]{opacity:.55;cursor:default}
+.experience-control .indicator{width:8px;height:8px;border-radius:50%;background:#8c827e}
+.experience-control[aria-pressed=true] .indicator{background:#e8bd75;box-shadow:0 0 12px #e8bd75}
+.experience-status{width:100%;font-size:.8rem;color:#bcb3b4;min-height:1.3em;margin:0}
+.tile{min-height:292px;border-color:#52323e;padding:20px}
+.tile:has(.brand-art) .brand-art{height:112px;object-fit:contain;padding:12px 16px;background:radial-gradient(ellipse,#3c1f29 0%,#111017 72%);border:1px solid #684a484d;border-radius:12px}
+.tile .enter{padding-top:10px;border-top:1px solid #49313b8f}
+.tile:focus-visible{transform:none;border-color:var(--gold)}
+.search-status{color:var(--muted);font-size:.86rem;margin:0 0 16px;min-height:1.2em}
+@keyframes orbit-glow{0%,100%{transform:scale(.91);opacity:.65}50%{transform:scale(1.05);opacity:1}}
+@keyframes orbit-plane{from{transform:rotateX(68deg) rotateZ(-24deg)}to{transform:rotateX(68deg) rotateZ(336deg)}}
+@keyframes light-turn{to{transform:rotate(360deg)}}
+@keyframes crest-arrive{from{opacity:.4;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes world-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto}.hero-art{min-height:360px}}
+@media(max-width:580px){.hero{padding-top:46px}.hero-art{min-height:312px}.crest-mark{width:100px;height:100px}.crest strong{font-size:3.8rem}.crest small{font-size:.62rem;letter-spacing:.18em}.world-ribbon img{height:39px;padding:4px}.tile{min-height:240px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand" href="#home"><span class="mark">L</span><span>LINGOlegacy</span></a><nav class="navlinks" id="navlinks"><a href="#worlds">Explore worlds</a><a href="#games">Games</a><a href="#library">Stories</a><a href="#about">About</a></nav><button class="menu" id="menu" aria-expanded="false" aria-controls="navlinks">Menu</button></div></header>
 <main id="home" class="wrap">
-<section class="hero"><div><div class="eyebrow">The LINGO Studio Hub · Universe Gateway</div><h1>One legacy.<span>Many worlds.</span></h1><p class="lead">Welcome to the connected home of LINGOlegacy — original games, stories, creative studios, learning experiences and community projects, brought together through one front door.</p><div class="actions"><a class="btn primary" href="#worlds">Explore the universe</a><a class="btn" href="/studio-sites/play/">Open Play Lab</a></div></div><div class="hero-art" aria-label="LINGOlegacy crest artwork"><div class="crest"><img class="crest-mark" src="/assets/lingo-legacy-crimson-mark.svg" alt="LINGOlegacy crimson monogram"><strong>LINGO</strong><small>PEOPLE · PURPOSE · PLATFORMS</small></div></div></section>
-<section class="section" id="worlds"><div class="sectionhead"><div><div class="eyebrow">The ecosystem</div><h2>Choose your world.</h2></div><p>One connected directory for the flagship, games, stories, creative work and services. Destinations open their current preview experiences.</p></div><input class="searchbar" id="search" type="search" placeholder="Search LINGO worlds and platforms…" aria-label="Search LINGO destinations"><div class="grid" id="catalog">
+<section class="hero"><div><div class="eyebrow">The LINGO Studio Hub · Universe Gateway</div><h1>One legacy.<span>Many worlds.</span></h1><p class="lead">Welcome to the connected home of LINGOlegacy — original games, stories, creative studios, learning experiences and community projects, brought together through one front door.</p><div class="actions"><a class="btn primary" href="#worlds">Explore the universe</a><a class="btn" href="/studio-sites/play/">Open Play Lab</a></div><div class="experience-controls" role="group" aria-label="Experience settings"><button type="button" id="sound-toggle" class="experience-control" aria-pressed="false"><span aria-hidden="true" class="indicator"></span><span id="sound-label">Sound off</span></button><button type="button" id="motion-toggle" class="experience-control" aria-pressed="false"><span aria-hidden="true" class="indicator"></span><span id="motion-label">Pause motion</span></button><p class="experience-status" id="experience-status" role="status">Sound is optional. Motion can be paused.</p></div></div><div class="hero-art" aria-label="LINGOlegacy crest artwork"><div class="hero-light" aria-hidden="true"></div><div class="world-ribbon" aria-hidden="true"><img src="/studio-sites/assets/logos/lingoarcade.svg" alt="" width="110" height="48"><img src="/studio-sites/assets/logos/lingoslots.svg" alt="" width="110" height="48"><img src="/assets/logos/kottons-code-mark.svg" alt="" width="110" height="48"><img src="/studio-sites/assets/logos/doughboys-oasis.svg" alt="" width="110" height="48"></div><div class="crest"><img class="crest-mark" src="/assets/lingo-legacy-crimson-mark.svg" alt="LINGOlegacy crimson monogram"><strong>LINGO</strong><small>PEOPLE · PURPOSE · PLATFORMS</small></div></div></section>
+<section class="section" id="worlds"><div class="sectionhead"><div><div class="eyebrow">The ecosystem</div><h2>Choose your world.</h2></div><p>One connected directory for the flagship, games, stories, creative work and services. Destinations open their current preview experiences.</p></div><input class="searchbar" id="search" type="search" placeholder="Search LINGO worlds and platforms…" aria-label="Search LINGO destinations" aria-controls="catalog"><p id="search-status" class="search-status" role="status"></p><div class="grid" id="catalog">
 <a class="tile" data-search="lingo legacy flagship studio hub universe gateway" href="/studio-sites/"><div class="tiletop"><span class="glyph">⌂</span><span class="tag">Portal preview</span></div><h3>LINGOlegacy</h3><p>Explore the legacy portal and connected destination previews. Shared identity, account and wallet services are not yet connected.</p><span class="enter">Enter the universe ↗</span></a>
 <a class="tile" data-search="lingo arcade games tricias escape doughboys oasis crazy weasols jersey shore undead" href="/studio-sites/lingoarcade/"><div class="tiletop"><span class="glyph">🎮</span><span class="tag">Games</span></div><img class="brand-art" src="/studio-sites/assets/logos/lingoarcade.svg" alt="LINGOarcade logo"><h3>LINGOarcade</h3><p>Original adventures, arcade challenges and character-driven game worlds.</p><span class="enter">Explore the arcade ↗</span></a>
 <a class="tile" data-search="lingo slots thats my lingo spades uhno cashman" href="/studio-sites/lingoslots/"><div class="tiletop"><span class="glyph">♛</span><span class="tag">Free play</span></div><img class="brand-art" src="/studio-sites/assets/logos/lingoslots.svg" alt="LINGOslots logo"><h3>LINGOslots</h3><p>Virtual-credit game concepts and signature LINGO word-play experiences.</p><span class="enter">Explore LINGOslots ↗</span></a>
@@ -41,6 +75,24 @@
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');}));
-document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#catalog .tile').forEach(card=>{card.classList.toggle('hide',!!q&&!((card.dataset.search||'')+' '+card.innerText).toLowerCase().includes(q));});});
+
+const experienceStatus=document.getElementById('experience-status');
+const motionToggle=document.getElementById('motion-toggle'),motionLabel=document.getElementById('motion-label');
+const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+let userPaused=false;
+function applyMotion(){const paused=userPaused||motionQuery.matches;document.documentElement.classList.toggle('motion-paused',paused);motionToggle.setAttribute('aria-pressed',String(paused));motionToggle.disabled=motionQuery.matches;motionLabel.textContent=motionQuery.matches?'Motion reduced':paused?'Resume motion':'Pause motion';}
+applyMotion();motionToggle.addEventListener('click',()=>{userPaused=!userPaused;applyMotion();experienceStatus.textContent=userPaused?'Motion paused.':'Motion resumed.';});motionQuery.addEventListener?.('change',applyMotion);
+const soundToggle=document.getElementById('sound-toggle'),soundLabel=document.getElementById('sound-label');
+let audioContext=null,soundOn=false,voices=[];
+function stopCue(){voices.forEach(voice=>{try{voice.stop();}catch{}});voices=[];}
+function playCue(){if(!soundOn||!audioContext||audioContext.state!=='running')return;stopCue();const t=audioContext.currentTime;[220,329.63,440].forEach((hz,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain(); const start=t+i*.09;osc.type='sine';osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.055,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.42);osc.connect(gain);gain.connect(audioContext.destination);voices.push(osc);osc.onended=()=>{osc.disconnect();gain.disconnect();voices=voices.filter(v=>v!==osc)};osc.start(start);osc.stop(start+.45);});}
+function applySound(){soundToggle.setAttribute('aria-pressed',String(soundOn));soundLabel.textContent=soundOn?'Sound on':'Sound off';}
+soundToggle.addEventListener('click',async()=>{if(soundOn){soundOn=false;stopCue();applySound();experienceStatus.textContent='Sound off.';return;}try{const Context=window.AudioContext||window.webkitAudioContext;if(!Context)throw new Error('Unavailable');audioContext=audioContext||new Context();await audioContext.resume();soundOn=true;applySound();playCue();experienceStatus.textContent='Sound on. A short welcome tone plays on activation.';}catch{soundOn=false;applySound();experienceStatus.textContent='Sound is not available on this device.';}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCue();});
+window.addEventListener('pagehide',stopCue);
+const search=document.getElementById('search'),searchStatus=document.getElementById('search-status');
+function updateSearch(){const query=search.value.trim().toLowerCase();let visible=0;document.querySelectorAll('#catalog .tile').forEach(card=>{const match=!query||((card.dataset.search||'')+' '+card.innerText).toLowerCase().includes(query);card.classList.toggle('hide',!match);if(match)visible++;});searchStatus.textContent=visible?visible+' destination'+(visible===1?'':'s')+' available':'No matching worlds. Try a different search.';}
+search.addEventListener('input',updateSearch);updateSearch();
+
 </script>
 </body></html>
