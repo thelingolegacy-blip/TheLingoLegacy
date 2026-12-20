@@ -1,0 +1,173 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>That’s My Lingo • Neon Nights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:white;background:radial-gradient(ellipse at 50% 32%,#4a105c,#100922 54%,#050511 82%) fixed;font: bold 14px system-ui;text-align:center}main{max-width:740px;margin:auto;padding:10px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:6px}header{letter-spacing:1px}button,select{color:white;background:#211830;border:1px solid #705188;border-radius:14px;font:inherit;padding:8px;min-height:44px;cursor:pointer}button:disabled,select:disabled{opacity:.68}button:hover{border-color:gold}header b{color:#ffe69b;font:italic 900 24px Arial}small{display:block;letter-spacing:1.4px;font-size:10px;color:#dbcbea}section{position:relative;isolation:isolate;padding:12px 0 20px}section svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}h1{font:italic 1000 clamp(32px,8vw,62px)/.95 Arial;margin:8px 0;color:#fff7c8;-webkit-text-stroke:1px #f8c363;text-shadow:0 3px #be4708,0 5px #660027,0 0 20px #fc2786}h1 span{display:block;font-size:53%;letter-spacing:5px;color:white;-webkit-text-stroke:0;text-shadow:0 0 9px #00daff}section strong{display:inline-block;background:#29082c;padding:4px 14px;border:1px solid #ff66b2;border-radius:20px;letter-spacing:3px;font-size:10px;box-shadow:0 0 12px #fa2189}
+#cab{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#120821;border:3px solid #ffe6a4;padding:6px;border-radius:18px;box-shadow:inset 0 0 9px #ff248b,0 0 0 3px #992862,0 0 26px #ff1b946e} .reel{overflow:hidden;border-radius:9px} .tile{display:grid;place-items:center;background:radial-gradient(ellipse,#41276d,#160e34 80%);border:1px solid #59447b;aspect-ratio:1.13;position:relative}.tile svg{width:95%;height:95%;position:absolute;filter:drop-shadow(0 3px 1px #080112)}.win{box-shadow:inset 0 0 20px gold;border:2px solid #fff9a1}.roll .tile{animation:fall .13s linear infinite}@keyframes fall{from{transform:translateY(-45%);filter:blur(2px)}to{transform:translateY(45%);filter:blur(3px)}}@media(prefers-reduced-motion:reduce){.roll .tile{animation:none}}
+#msg{color:#ffd67d;min-height:46px;display:grid;place-items:center}.bar{background:#10091ce6;padding:10px;border:1px solid #584069;border-radius:18px}select{margin-top:5px}#spin{background:linear-gradient(#fff9bf,#ffc240 45%,#ed7c06);color:#411202;font:italic 1000 clamp(18px,5vw,30px) Arial;flex:1;min-height:60px;border:2px solid #fff7bd;box-shadow:0 4px #9c4200,0 0 20px #ffaf0050;border-radius:35px}footer{margin:13px 0}footer button,header button{font-size:12px}dialog{background:#17132a;color:white;border:1px solid #ffce73;border-radius:16px;width:min(92%,460px)}dialog::backdrop{background:#03030cd9}table{width:100%}td{padding:5px;border-bottom:1px solid #473958}#bank{color:#ffe684;font-size:18px}p{line-height:1.5} @media(max-height:740px){section{padding:3px 0 10px}.tile{aspect-ratio:1.25}}
+</style><main><header><b>TML</b><div><small>DEMO COINS</small><div id=bank>5,000</div></div><button id=sound>Sound off</button></header>
+<section><svg viewBox="0 0 800 145" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="lit" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#100f31"/><rect width="4" height="2" fill="#ffbe6a"/></pattern></defs><path d="M15 140L240 0L110 140M785 140L560 0L690 140" fill="#19ecff" opacity=".17"/><rect x="0" y="128" width="19" height="12" fill="url(#lit)" stroke="#493dcc"/><rect x="20" y="91" width="19" height="49" fill="url(#lit)" stroke="#e12484"/><rect x="40" y="124" width="19" height="16" fill="url(#lit)" stroke="#493dcc"/><rect x="60" y="87" width="19" height="53" fill="url(#lit)" stroke="#e12484"/><rect x="80" y="120" width="19" height="20" fill="url(#lit)" stroke="#493dcc"/><rect x="100" y="83" width="19" height="57" fill="url(#lit)" stroke="#e12484"/><rect x="120" y="116" width="19" height="24" fill="url(#lit)" stroke="#493dcc"/><rect x="140" y="79" width="19" height="61" fill="url(#lit)" stroke="#e12484"/><rect x="160" y="112" width="19" height="28" fill="url(#lit)" stroke="#493dcc"/><rect x="180" y="75" width="19" height="65" fill="url(#lit)" stroke="#e12484"/><rect x="200" y="108" width="19" height="32" fill="url(#lit)" stroke="#493dcc"/><rect x="220" y="71" width="19" height="69" fill="url(#lit)" stroke="#e12484"/><rect x="240" y="104" width="19" height="36" fill="url(#lit)" stroke="#493dcc"/><rect x="260" y="67" width="19" height="73" fill="url(#lit)" stroke="#e12484"/><rect x="280" y="100" width="19" height="40" fill="url(#lit)" stroke="#493dcc"/><rect x="300" y="63" width="19" height="77" fill="url(#lit)" stroke="#e12484"/><rect x="320" y="96" width="19" height="44" fill="url(#lit)" stroke="#493dcc"/><rect x="340" y="59" width="19" height="81" fill="url(#lit)" stroke="#e12484"/><rect x="360" y="92" width="19" height="48" fill="url(#lit)" stroke="#493dcc"/><rect x="380" y="125" width="19" height="15" fill="url(#lit)" stroke="#e12484"/><rect x="400" y="88" width="19" height="52" fill="url(#lit)" stroke="#493dcc"/><rect x="420" y="121" width="19" height="19" fill="url(#lit)" stroke="#e12484"/><rect x="440" y="84" width="19" height="56" fill="url(#lit)" stroke="#493dcc"/><rect x="460" y="117" width="19" height="23" fill="url(#lit)" stroke="#e12484"/><rect x="480" y="80" width="19" height="60" fill="url(#lit)" stroke="#493dcc"/><rect x="500" y="113" width="19" height="27" fill="url(#lit)" stroke="#e12484"/><rect x="520" y="76" width="19" height="64" fill="url(#lit)" stroke="#493dcc"/><rect x="540" y="109" width="19" height="31" fill="url(#lit)" stroke="#e12484"/><rect x="560" y="72" width="19" height="68" fill="url(#lit)" stroke="#493dcc"/><rect x="580" y="105" width="19" height="35" fill="url(#lit)" stroke="#e12484"/><rect x="600" y="68" width="19" height="72" fill="url(#lit)" stroke="#493dcc"/><rect x="620" y="101" width="19" height="39" fill="url(#lit)" stroke="#e12484"/><rect x="640" y="64" width="19" height="76" fill="url(#lit)" stroke="#493dcc"/><rect x="660" y="97" width="19" height="43" fill="url(#lit)" stroke="#e12484"/><rect x="680" y="60" width="19" height="80" fill="url(#lit)" stroke="#493dcc"/><rect x="700" y="93" width="19" height="47" fill="url(#lit)" stroke="#e12484"/><rect x="720" y="126" width="19" height="14" fill="url(#lit)" stroke="#493dcc"/><rect x="740" y="89" width="19" height="51" fill="url(#lit)" stroke="#e12484"/><rect x="760" y="122" width="19" height="18" fill="url(#lit)" stroke="#493dcc"/><rect x="780" y="85" width="19" height="55" fill="url(#lit)" stroke="#e12484"/><path d="M122 139L143 12L163 139M119 60H166M120 65H165" stroke="#55efff" stroke-width="4" fill="#25103c"/><g fill="none" stroke="#ff55c6" stroke-width="4"><circle cx="679" cy="80" r="54"/><path d="M625 80H733M679 26V134M641 42L717 118M641 118L717 42"/></g></svg>
+<h1><span>THAT’S MY</span>LINGO</h1><strong>NEON NIGHTS</strong></section>
+<div id=cab></div><div id=msg role=status>Your game. Your identity. Your Lingo.</div>
+<div class=bar><label><small>LINES</small><select id=lines><option>5<option>10<option selected>20</select></label><button id=spin>SPIN</button><label><small>COINS</small><select id=bet><option>100<option selected>200<option>500<option>1000</select></label></div>
+<footer><button id=rules>Rules</button><div><small>LAST WIN</small><span id=last>0</span></div><button id=historyBtn>History</button></footer><p id="receipt">Spin to see the balance calculation.</p><details><summary style="cursor:pointer;padding:14px">20 paths · Preview rules v1</summary><p>Rows run from 1 at the top to 3 at the bottom. Each path reads left to right.</p><div id="paths"></div><p>Approval pending. Expanding wilds, jackpots, eruptions, stores and sweepstakes are disabled. No purchases or redemption.</p></details><small>VIRTUAL ONLY · $0 VALUE · NO CASH PRIZES</small><p><a style="color:#ffc372" href="/thats-my-lingo/">Return to lobby</a></p></main><dialog id=panel><div id=info></div><form method=dialog><button>Close</button></form></dialog><script>
+const PAYLINES = Object.freeze([
+  Object.freeze([1,1,1,1,1]), Object.freeze([0,0,0,0,0]), Object.freeze([2,2,2,2,2]),
+  Object.freeze([0,1,2,1,0]), Object.freeze([2,1,0,1,2]), Object.freeze([0,0,1,2,2]),
+  Object.freeze([2,2,1,0,0]), Object.freeze([1,0,0,0,1]), Object.freeze([1,2,2,2,1]),
+  Object.freeze([0,1,1,1,0]), Object.freeze([2,1,1,1,2]), Object.freeze([1,0,1,2,1]),
+  Object.freeze([1,2,1,0,1]), Object.freeze([0,0,1,1,2]), Object.freeze([2,2,1,1,0]),
+  Object.freeze([0,1,0,1,0]), Object.freeze([2,1,2,1,2]), Object.freeze([1,0,1,0,1]),
+  Object.freeze([1,2,1,2,1]), Object.freeze([0,1,2,2,1])
+]);
+
+function calculateLineStakeAllocation(wagerUnits, activePaylines = 20) {
+  if (!Number.isSafeInteger(wagerUnits) || wagerUnits <= 0) throw new RangeError('wagerUnits must be a positive safe integer');
+  if (!Number.isSafeInteger(activePaylines) || activePaylines < 1 || activePaylines > PAYLINES.length) throw new RangeError('activePaylines must be an integer from 1 to 20');
+  const lineStakeUnits = Math.floor(wagerUnits / activePaylines);
+  const remainderUnits = wagerUnits % activePaylines;
+  if (remainderUnits !== 0) throw new RangeError('wagerUnits must divide evenly across active paylines; remainderUnits=' + remainderUnits);
+  if (!Number.isSafeInteger(lineStakeUnits) || lineStakeUnits <= 0) throw new RangeError('lineStakeUnits must be a positive safe integer');
+  return Object.freeze({ wagerUnits, activePaylines, lineStakeUnits, remainderUnits });
+}
+
+function generateGrid({ symbols, rows = 3, reels = 5, random = Math.random } = {}) {
+  if (!Array.isArray(symbols) || symbols.length === 0) throw new TypeError('symbols are required');
+  if (!Number.isSafeInteger(rows) || rows !== 3 || !Number.isSafeInteger(reels) || reels !== 5) throw new RangeError('preview grid must be 3 rows by 5 reels');
+  if (typeof random !== 'function') throw new TypeError('random must be a function');
+  const totalWeight = symbols.reduce((sum, symbol) => {
+    if (!Number.isSafeInteger(symbol.weight) || symbol.weight <= 0) throw new TypeError('symbol weights must be positive safe integers');
+    return sum + symbol.weight;
+  }, 0);
+  if (!Number.isSafeInteger(totalWeight) || totalWeight <= 0) throw new RangeError('total symbol weight is invalid');
+  const draw = () => {
+    const sample = random();
+    if (typeof sample !== 'number' || sample < 0 || sample >= 1) throw new RangeError('random sample must be in [0, 1)');
+    let roll = sample * totalWeight;
+    for (const symbol of symbols) {
+      roll -= symbol.weight;
+      if (roll < 0) return symbol.id;
+    }
+    return symbols[0].id;
+  };
+  return Array.from({ length: rows }, () => Array.from({ length: reels }, draw));
+}
+
+function resolveLine(grid, line, symbols, lineStakeUnits, paylineNumber) {
+  const values = line.map((row, col) => grid[row][col]);
+  if (values.every(value => value === 'WILD')) return null;
+  const candidates = symbols.filter(symbol => !symbol.wild && !symbol.scatter && !symbol.multiplier);
+  let best = null;
+  for (const candidate of candidates) {
+    let count = 0;
+    for (const value of values) {
+      if (value === candidate.id || value === 'WILD') count++;
+      else break;
+    }
+    if (count < 3) continue;
+    const multiplier = candidate.pays?.[count] ?? 0;
+    if (!Number.isSafeInteger(multiplier) || multiplier < 0) throw new TypeError('paytable multipliers must be non-negative safe integers');
+    if (multiplier > 0 && (!best || count > best.matchLength || (count === best.matchLength && multiplier > best.multiplier))) {
+      best = { symbol: candidate.id, matchLength: count, multiplier };
+    }
+  }
+  if (!best) return null;
+  const payoutUnits = lineStakeUnits * best.multiplier;
+  if (!Number.isSafeInteger(payoutUnits)) throw new RangeError('line payout overflow');
+  return {
+    payline: paylineNumber,
+    ...best,
+    payoutUnits,
+    cells: line.slice(0, best.matchLength).map((row, col) => row + '-' + col)
+  };
+}
+
+/** Preview-only Option 2 math. This module is not an authoritative RNG or wallet. */
+function evaluateSpin({ grid, symbols, wagerUnits, activePaylines = 20, featureMultiplier = 1 } = {}) {
+  const allocation = calculateLineStakeAllocation(wagerUnits, activePaylines);
+  if (!Array.isArray(grid) || grid.length !== 3 || grid.some(row => !Array.isArray(row) || row.length !== 5)) throw new TypeError('grid must be a 3x5 matrix');
+  if (!Array.isArray(symbols) || symbols.length === 0) throw new TypeError('symbols are required');
+  if (!Number.isSafeInteger(featureMultiplier) || featureMultiplier < 1) throw new RangeError('featureMultiplier must be a positive safe integer');
+  const wins = [];
+  for (let i = 0; i < allocation.activePaylines; i++) {
+    const win = resolveLine(grid, PAYLINES[i], symbols, allocation.lineStakeUnits, i + 1);
+    if (win) wins.push(win);
+  }
+  const basePayoutUnits = wins.reduce((sum, win) => {
+    const next = sum + win.payoutUnits;
+    if (!Number.isSafeInteger(next)) throw new RangeError('aggregate payout overflow');
+    return next;
+  }, 0);
+  const payoutUnits = basePayoutUnits * featureMultiplier;
+  if (!Number.isSafeInteger(payoutUnits)) throw new RangeError('feature-adjusted payout overflow');
+  const flat = grid.flat();
+  const scatterCount = flat.filter(symbol => symbol === 'SCATTER').length;
+  const multiplierRulesPending = flat.includes('MULT');
+  const hasMultiplier = false;
+  return {
+    ...allocation,
+    wins,
+    winningCells: wins.flatMap(win => win.cells),
+    basePayoutUnits,
+    featureMultiplier,
+    payoutUnits,
+    scatterCount,
+    scatterAwardUnits: 0,
+    scatterRulesPending: scatterCount >= 3,
+    multiplierRulesPending,
+    hasMultiplier
+  };
+}
+const config = {
+      rows: 3,
+      reels: 5,
+      bets: [100, 200, 500, 1000],
+      symbols: [
+        {id:'A', weight: 15, pays: {3: 3, 4: 8, 5: 18}},
+        {id:'K', weight: 14, pays: {3: 4, 4: 10, 5: 24}},
+        {id:'Q', weight: 13, pays: {3: 5, 4: 12, 5: 30}},
+        {id:'J', weight: 12, pays: {3: 6, 4: 16, 5: 42}},
+        {id:'10', weight: 11, pays: {3: 7, 4: 18, 5: 50}},
+        {id:'CHIP', weight: 8, pays: {3: 8, 4: 22, 5: 60}},
+        {id:'DICE', weight: 6, pays: {3: 10, 4: 30, 5: 80}},
+        {id:'WILD', weight: 5, wild: true},
+        {id:'SCATTER', weight: 4, scatter: true},
+        {id:'MULT', weight: 3, multiplier: 2}
+      ]
+    };
+    const el=id=>document.getElementById(id),spin=el('spin'),bet=el('bet'),lines=el('lines'),cab=el('cab'),msg=el('msg'),historyList=[];
+let balance=5000,audio,on=false;
+function ping(hz){if(!on)return;try{let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}catch{}}
+el('sound').onclick=()=>{try{audio??=new AudioContext();audio.resume();on=!on;el('sound').textContent=on?'Sound on':'Sound off';ping(660)}catch{el('sound').textContent='Unavailable'}};
+function icon(x){
+let c=({A:'#ff457f',K:'#ffb327',Q:'#bc6eff',J:'#30e6fd',10:'#48ffc1'})[x],art=c?'':({
+CHIP:'<circle cx="50" cy="45" r="37" fill="#c11860" stroke="#ffba44" stroke-width="5"/><circle cx="50" cy="45" r="30" fill="#680444" stroke="white" stroke-width="6" stroke-dasharray="11 8"/>',
+DICE:'<g transform="rotate(-18 50 45)"><rect x="18" y="13" width="64" height="64" rx="13" fill="#edfaff" stroke="#70baff" stroke-width="5"/>'+[29,61].flatMap(y=>[34,66].map(a=>'<circle cx="'+a+'" cy="'+y+'" r="6"/>')).join('')+'<circle cx="50" cy="45" r="6"/></g>',
+WILD:'<path d="M10 16L32 35L50 6L68 35L90 16L78 73H22Z" fill="#ef8c02" stroke="#fff5a5" stroke-width="5"/>',
+SCATTER:'<path d="M50 4L94 40L50 84L6 40Z" fill="#0576a6" stroke="#72ffff" stroke-width="5"/>',
+MULT:'<circle cx="50" cy="45" r="37" fill="#7912ae" stroke="#ff8aec" stroke-width="4"/>'
+})[x];
+return '<svg viewBox="0 0 100 90" role="img" aria-label="'+x+'">'+art+'<text x="50" y="'+(c?69:56)+'" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="'+(c?70:x==='SCATTER'?17:26)+'" fill="'+(c||'#fff4c4')+'" stroke="'+(c?'#fff7e1':'#330d41')+'" stroke-width="3" paint-order="stroke">'+({CHIP:'LL',DICE:'',MULT:'×',SCATTER:'SCATTER'}[x]??x)+'</text></svg>'}
+function reel(grid,i,hits=[]){return grid.map((row,j)=>'<div class="tile '+(hits.includes(j+'-'+i)?'win':'')+'">'+icon(row[i])+'</div>').join('')}
+let first=[['K','10','CHIP','A','J'],['DICE','A','WILD','Q','CHIP'],['Q','J','K','DICE','10']];
+cab.innerHTML=first[0].map((_,i)=>'<div class="reel">'+reel(first,i)+'</div>').join('');
+spin.onclick=()=>{
+if(spin.disabled)return;
+if(balance<100){balance=5000;el('bank').textContent='5,000';spin.textContent='SPIN';msg.textContent='Demo coins refreshed';return}
+let cost=+bet.value,n=+lines.value;
+if(!config.bets.includes(cost)||![5,10,20].includes(n)){msg.textContent='Invalid spin settings';return}
+if(cost>balance){msg.textContent='Choose a smaller coin amount';return}
+let grid=generateGrid(config),r=evaluateSpin({grid,symbols:config.symbols,wagerUnits:cost,activePaylines:n});
+spin.disabled=bet.disabled=lines.disabled=true;msg.textContent='Reels rolling…';
+Array.from(cab.children).forEach((col,i)=>{col.className='reel roll';setTimeout(()=>{
+col.className='reel';col.innerHTML=reel(grid,i,r.winningCells);ping(230+60*i);
+if(i!==4)return;
+balance+=r.payoutUnits-cost;el('bank').textContent=balance.toLocaleString();el('last').textContent=r.payoutUnits;
+historyList.unshift([n,balance+cost-r.payoutUnits,cost,r.payoutUnits,balance]);el('receipt').textContent=(balance+cost-r.payoutUnits)+' − '+cost+' + '+r.payoutUnits+' = '+balance+' • '+(r.wins.map(w=>'Line '+w.payline+' '+w.symbol+' × '+w.multiplier).join(', ')||'No line wins');historyList.length=Math.min(20,historyList.length);
+msg.textContent=r.wins.length?r.wins.length+' winning line(s) · '+r.payoutUnits+' demo coins':'No winning lines';
+if(r.wins.length)ping(880);
+spin.disabled=bet.disabled=lines.disabled=false;if(balance<100)spin.textContent='REFILL'
+},matchMedia('(prefers-reduced-motion: reduce)').matches?0:320+125*i)})};
+function show(title,headers,rows,note){el('info').innerHTML='<h2>'+title+'</h2><table><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table><p>'+note+'</p>';el('panel').showModal()}
+el('rules').onclick=()=>show('Line multipliers',['Symbol','3','4','5'],config.symbols.filter(s=>s.pays).map(s=>[s.id,...Object.values(s.pays)]),'First 5, 10 or 20 paths. Match from the left. Longest match wins per path, then highest multiplier. All-wild lines pay zero. Coins split evenly over active lines. WILD substitutes for regular symbols. SCATTER and × are inactive in this preview.');
+el('historyBtn').onclick=()=>show('Spin history',['Lines','Start','Cost','Won','Balance'],historyList,'Last 20 spins, newest first. Reloading resets this demo. Below 100, Refill resets to 5,000 without spinning.');
+
+el('paths').innerHTML=PAYLINES.map((p,i)=>'<p>Line '+(i+1)+' · '+p.map(x=>x+1).join(' → ')+'</p>').join('');</script></html>
