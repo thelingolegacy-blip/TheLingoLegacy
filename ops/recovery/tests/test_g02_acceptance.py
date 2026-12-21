@@ -37,6 +37,20 @@ def make_signed_manifest(root: Path, run_id: int, attempt: int, job_id: int,
     return manifest, base64.b64encode(sig_path.read_bytes()).decode()
 
 
+class ArchiveIntegrityTests(unittest.TestCase):
+    def test_corrupt_second_member_is_rejected(self):
+        import io
+        import zipfile
+
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("first", b"valid", compress_type=zipfile.ZIP_DEFLATED)
+            archive.writestr("second", b"original")
+        raw = buffer.getvalue()
+        self.assertTrue(g02._nonempty_zip(raw))
+        self.assertFalse(g02._nonempty_zip(raw.replace(b"original", b"tampered", 1)))
+
+
 class G02AcceptanceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
