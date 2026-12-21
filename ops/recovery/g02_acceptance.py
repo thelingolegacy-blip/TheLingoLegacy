@@ -20,6 +20,7 @@ import sys
 import urllib.error
 import urllib.request
 import zipfile
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -68,11 +69,29 @@ def _read_bytes(path_value: Any) -> bytes | None:
 
 
 def _nonempty_zip(raw: bytes) -> bool:
-    """Inspect archive structure without extracting untrusted contents."""
+    """Stream stored/deflated entries through ZIP CRC checks without extraction."""
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            return any(not entry.is_dir() and entry.file_size > 0 for entry in archive.infolist())
-    except (zipfile.BadZipFile, OSError, ValueError):
+            entries = archive.infolist()
+            if len(entries) > 10000 or sum(e.file_size for e in entries) > 256 * 1024 * 1024:
+                return False
+            seen = set()
+            nonempty = False
+            for entry in entries:
+                if entry.filename in seen or entry.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                    return False
+                seen.add(entry.filename)
+                if entry.is_dir() and entry.file_size:
+                    return False
+                count = 0
+                with archive.open(entry) as stream:
+                    while chunk := stream.read(65536):
+                        count += len(chunk)
+                if count != entry.file_size:
+                    return False
+                nonempty |= count > 0
+            return nonempty
+    except (zipfile.BadZipFile, OSError, ValueError, RuntimeError, EOFError, zlib.error):
         return False
 
 
