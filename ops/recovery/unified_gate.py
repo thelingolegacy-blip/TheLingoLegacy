@@ -94,10 +94,17 @@ def evaluate(
     job_status = job.get("status")
     conclusion = job.get("conclusion")
     sentinel_exit = job.get("sentinel_exit_code")
+    # No initialized step on a nonterminal job is unknown evidence, not a
+    # completed execution failure. A completed job with no steps still fails.
+    step_check = (
+        None if not isinstance(steps, list) else
+        None if not steps and job_status in (None, "unknown", "queued", "in_progress") else
+        executed
+    )
     add("C2_EXECUTION", [
         (True if job_status == "completed" else None if job_status in (None, "unknown", "queued", "in_progress") else False, "job completion not established"),
         (True if conclusion == "success" else None if conclusion is None else False, "job conclusion is not success"),
-        (executed if isinstance(steps, list) else None, "at least one successful executed step required"),
+        (step_check, "at least one successful executed step required"),
         (None if sentinel_exit is None else sentinel_exit == 0, "sentinel exit code must be observed as zero")
     ], [str(workflow.get("url") or "")])
 

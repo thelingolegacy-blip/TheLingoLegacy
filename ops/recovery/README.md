@@ -74,7 +74,7 @@ ops/recovery/g02_acceptance.py is the sequence-level acceptance authority. It is
 - Completed successful workflow and actual successful step records, including sentinel exit code 0 and a source reference for sentinel output.
 - Canonical runner ID, exact name lingo-legacy-g02, runner group, labels self-hosted, linux, x64, lingo-g02, and a 64-character environment fingerprint.
 - Actual downloaded, non-empty workflow-log ZIP and artifact ZIP bytes; SHA-256 is recomputed from those bytes. Each artifact is correlated to run ID, attempt, and exact commit SHA.
-- A signed canonical JSON verification manifest, independently produced by a trusted verifier whose identity differs from the evidence producer. The signature binds run, attempt, job, commit, runner identity, labels, environment fingerprint, sentinel result, log hash, and artifact ID/hash index.
+- A signed canonical JSON verification manifest, independently produced by a trusted verifier whose identity differs from the evidence producer. The v2 candidate signature binds LIVE/TEST mode, source repository/branch/SHA, sequence ID/position/predecessor, run/attempt/job, execution window, complete step/sentinel record, runner identity, labels, environment fingerprint, log hash, and artifact ID/hash index.
 - A shared sequence ID, positions 1–3, predecessor links, and strictly increasing non-overlapping UTC execution timestamps.
 
 The environment fingerprint must be generated from the canonical runner under the approved fingerprint procedure and independently attested in the signed manifest. A self-reported hash-shaped string is not proof. The verifier public key and expected verifier identity must be pinned out of band, not supplied by the evidence producer or pull request.
@@ -102,11 +102,13 @@ Reconcile returned run metadata and job records with runner-host telemetry befor
 
 The independent verifier signs canonical UTF-8 JSON using OpenSSL-compatible SHA-256 signing. The detached signature is base64-encoded in the run record. The manifest includes verifier identity, UTC verification time, status, run ID, attempt, job ID, exact commit SHA, canonical runner identity and fingerprint, sentinel result, log hash, and ordered artifact ID/hash index. The verifier public key and expected identity are protected configuration. The signing private key remains outside the repository and runner.
 
+The proposed v2 contract retains the prior schema file unchanged for historical records. New evidence must validate against `schema/g02-acceptance-v2.schema.json` and use a signed `lingo.g02-verification.v2` manifest. Missing mode or signatures from the previous format cannot qualify for live acceptance; do not relabel historical evidence. The verifier timestamp must not precede execution completion. TEST manifests use disposable keys and must never qualify for LIVE, even if the unsigned envelope is relabeled. No real verifier key is generated or configured by this source change.
+
 ### Sequence evaluation and machine-readable report
 
     python -m ops.recovery.g02_acceptance --sequence /secure/g02-evidence/three-runs.json --expected-sha FULL_SHA --repository thelingolegacy-blip/TheLingoLegacy --branch APPROVED_BRANCH --sequence-id UNIQUE_SEQUENCE_ID --trusted-verifier INDEPENDENT_VERIFIER --verifier-public-key /etc/lingo/trust/g02-verifier-public.pem --report /secure/g02-evidence/g02-acceptance-report.json
 
-The JSON report contains the three run outcomes, timestamps, runner identity, environment fingerprint, recomputed byte hashes, signed-manifest references, errors, and evidence index. Exit code 0 means the three-run evidence protocol passed; 1 means evidence failed acceptance; 2 means the input or invocation could not be evaluated. Even a PASS report sets production_release_authorized to false. Human independent acceptance and separate explicit release authorization remain mandatory.
+The JSON report contains the three run outcomes, timestamps, runner identity, environment fingerprint, recomputed byte hashes, signed-manifest references, errors, and evidence index. Default mode is LIVE; exit code 0 means the LIVE three-run evidence protocol passed. Explicit `--evidence-mode TEST` returns TEST_PASS for valid synthetic test data with live_evidence_eligible=false and a nonzero CLI exit code; blocked evidence also exits 1; invalid invocation exits 2. No TEST result may be used as LIVE evidence. Even a PASS report sets production_release_authorized to false. Human independent acceptance and separate explicit release authorization remain mandatory.
 
 Run the full recovery suite with:
 
