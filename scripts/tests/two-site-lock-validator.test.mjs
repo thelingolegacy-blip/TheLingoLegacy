@@ -45,7 +45,7 @@ test("rejects a Kotton's Code apex wildcard collision", () => {
   const f = fixture();
   try {
     f.write("kottons-code/wrangler.toml", 'routes = [{ pattern = "thelingolegacy.com/*" }]');
-    assert.throws(() => validateManifest(f.root), /forbidden apex wildcard/);
+    assert.throws(() => validateManifest(f.root), /forbidden apex or parent-domain wildcard/);
   } finally { f.cleanup(); }
 });
 
@@ -85,7 +85,7 @@ test("rejects tampered artifact bytes", () => {
     f.write(".forge/artifacts/report.json", "changed");
     const artifacts = [{ name: "report.json", path: ".forge/artifacts/report.json", sha256: "0".repeat(64), bytes: 7 }];
     const bundle = {
-      gate: "G02", status: "PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
+      gate: "G02", status: "LOCAL_DIAGNOSTIC_PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
       generated_at: new Date().toISOString(), artifacts,
       bundle_sha256: crypto.createHash("sha256").update(JSON.stringify(artifacts)).digest("hex")
     };

@@ -45,9 +45,9 @@ export function validateManifest(root = ROOT) {
   const requiredPaths = [CANONICAL_MANIFEST, GATE_POLICY, EVIDENCE_SCHEMA, G02_POLICY, core.current_worker_config];
   for (const item of requiredPaths) readText(root, item);
   const canonical = readText(root, CANONICAL_MANIFEST);
-  if (!/active_hold:\\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
+  if (!/active_hold:\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
   const gatePolicy = readText(root, GATE_POLICY);
-  if (!/id:\\s*G02[\\s\\S]*?status:\\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
+  if (!/id:\s*G02[\s\S]*?status:\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
   const evidenceSchema = readJson(root, EVIDENCE_SCHEMA);
   if (evidenceSchema.properties?.commit_sha?.pattern !== "^[0-9a-f]{40}$") fail("Canonical evidence schema must require a full lowercase commit SHA.");
   const g02Policy = readText(root, G02_POLICY);
@@ -121,20 +121,24 @@ function usage() {
   console.error("Usage: node scripts/validate-lingoforge-ci.mjs --manifest-only | --strict-artifacts");
   process.exitCode = 2;
 }
-try {
-  const mode = process.argv[2];
-  if (mode === "--manifest-only") {
-    const result = validateManifest();
-    console.log("[BOUNDARY][PASS] " + JSON.stringify(result));
-  } else if (mode === "--strict-artifacts") {
-    const result = validateManifest();
-    const evidence = validateEvidenceBundle();
-    console.log("[ARTIFACTS][INTEGRITY-PASS] " + JSON.stringify({ boundary: result, evidence }));
-    console.log("[G02][HOLD] Integrity verification is not runner admission, signature verification, or independent acceptance.");
-  } else {
-    usage();
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  try {
+    const mode = process.argv[2];
+    if (mode === "--manifest-only") {
+      const result = validateManifest();
+      console.log("[BOUNDARY][PASS] " + JSON.stringify(result));
+    } else if (mode === "--strict-artifacts") {
+      const result = validateManifest();
+      const evidence = validateEvidenceBundle();
+      console.log("[ARTIFACTS][INTEGRITY-PASS] " + JSON.stringify({ boundary: result, evidence }));
+      console.log("[G02][HOLD] Integrity verification is not runner admission, signature verification, or independent acceptance.");
+    } else {
+      usage();
+    }
+  } catch (error) {
+    console.error("[VALIDATION][FAIL] " + error.message);
+    process.exitCode = 1;
   }
-} catch (error) {
-  console.error("[VALIDATION][FAIL] " + error.message);
-  process.exitCode = 1;
 }
