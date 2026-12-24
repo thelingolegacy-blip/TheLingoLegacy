@@ -1,0 +1,8 @@
+{
+  "desired": true,
+  "inbound": "deny",
+  "outbound_https": true,
+  "dns": "approved resolvers only",
+  "ntp": "approved servers only",
+  "destination_enforcement": "pending"
+}
