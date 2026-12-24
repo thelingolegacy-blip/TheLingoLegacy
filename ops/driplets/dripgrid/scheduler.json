@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "max_concurrent_jobs": 1,
+  "priority": [
+    "G02"
+  ],
+  "require_approval": true
+}
