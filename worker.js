@@ -262,6 +262,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
+      if (/^\/(?:admin\/launch-readiness|api\/v1\/readiness)(?:\/|$)/i.test(url.pathname)) return json({ ok: false, code: 'READINESS_LOCKED', error: 'Administrative authorization is not configured.' }, 503, request, env);
       if (request.method === 'OPTIONS') return withSecurityHeaders(new Response(null, { status: 204 }), request, env);
       if (url.hostname === `www.${String(env.CANONICAL_DOMAIN || 'thelingolegacy.com').trim().toLowerCase()}`) {
         const canonical = new URL(request.url);
