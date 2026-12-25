@@ -61,4 +61,6 @@ test('public commerce and contact copy does not imply active sales or payment co
   assert.match(read('terms/index.html'), /No purchases, orders, reservations, subscriptions, paid credits, or payments are accepted/i);
   assert.match(read('privacy/index.html'), /Payment-card details are not collected/i);
   assert.match(read('loyalty-lane-apparel/index.html'), /Not for sale/i);
+  assert.match(read('static-site/loyalty-lane-apparel/index.html'), /Not for sale/i);
+  assert.equal(read('loyalty-lane-apparel/index.html'), read('static-site/loyalty-lane-apparel/index.html'), 'apparel preview and static backup must retain identical sales posture');
 });

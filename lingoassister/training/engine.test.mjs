@@ -13,7 +13,7 @@ const goodAssessment=()=>({
   learner:{id:"learner-1",certifiedSkillIds:[]},
   trainer:{id:"trainer-1",proficiencyLevel:"L6",certifiedSkillIds:[skill.id,"SKL-1002"]},
   reviewer:{id:"reviewer-1",independent:true},
-  tests:[{testId:"ADM-SKL-0407-01",passed:true,score:96,criticalFailure:false,evidence}]
+  tests:[{testId:"ADM-SKL-0407-01",passed:true,score:96,criticalFailure:false,evidence:evidence.map(item=>({...item}))}]
 });
 
 test("registry validates and requires distinct skill and level dimensions",()=>{

@@ -15,7 +15,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sentinel:
-    name: g02-aws-runner-sentinel (SECURITY DISABLED)
     # SECURITY HOLD: this public workflow must not run checkout-controlled code on persistent G02.
     if: ${{ false }}
     # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
