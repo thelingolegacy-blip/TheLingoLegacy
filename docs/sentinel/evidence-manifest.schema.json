@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/sentinel/evidence-manifest.schema.json",
+  "title": "LINGOforge Sentinel Execution Manifest v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "execution_id",
+    "job_id",
+    "runner_id",
+    "image_digest",
+    "commit_sha",
+    "environment",
+    "evidence_mode",
+    "started_at",
+    "completed_at",
+    "created_at",
+    "expires_at",
+    "initiated_by",
+    "target_resource",
+    "superseded"
+  ],
+  "properties": {
+    "execution_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runner_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "environment": {
+      "enum": [
+        "test",
+        "development",
+        "staging",
+        "production"
+      ]
+    },
+    "evidence_mode": {
+      "enum": [
+        "TEST",
+        "LIVE"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "initiated_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_resource": {
+      "type": "string",
+      "minLength": 1
+    },
+    "superseded": {
+      "type": "boolean"
+    }
+  }
+}

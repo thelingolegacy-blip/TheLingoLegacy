@@ -1,0 +1,91 @@
+name: LINGO Hosted Runner Admission Bootstrap
+
+on:
+  push:
+    branches:
+      - "ci/admission-smoke/**"
+    paths:
+      - ".github/workflows/hosted-runner-admission-bootstrap.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-hosted-admission-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  runner-admission:
+    name: GitHub-hosted runner initialization and admission
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Initialize execution context
+        id: init
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mkdir -p evidence
+          {
+            echo "workflow=LINGO Hosted Runner Admission Bootstrap"
+            echo "repository=$GITHUB_REPOSITORY"
+            echo "ref=$GITHUB_REF"
+            echo "sha=$GITHUB_SHA"
+            echo "run_id=$GITHUB_RUN_ID"
+            echo "run_attempt=$GITHUB_RUN_ATTEMPT"
+            echo "event=$GITHUB_EVENT_NAME"
+            echo "runner_name=$RUNNER_NAME"
+            echo "runner_os=$RUNNER_OS"
+            echo "runner_arch=$RUNNER_ARCH"
+            echo "workspace=$GITHUB_WORKSPACE"
+            echo "temp=$RUNNER_TEMP"
+            echo "started_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee evidence/admission.env
+          {
+            echo "## Runner admission"
+            echo "- Runner: $RUNNER_NAME ($RUNNER_OS / $RUNNER_ARCH)"
+            echo "- Source ref: $GITHUB_REF"
+            echo "- Source SHA: $GITHUB_SHA"
+            echo "- Run: $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify runner tools and shell execution
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          {
+            echo "kernel=$(uname -sr)"
+            echo "bash=$BASH_VERSION"
+            echo "git=$(git --version)"
+            echo "node=$(node --version)"
+            echo "npm=$(npm --version)"
+            echo "python=$(python3 --version)"
+            echo "disk=$(df -h "$GITHUB_WORKSPACE" | tail -n 1)"
+          } | tee evidence/toolchain.txt
+          test -n "$GITHUB_RUN_ID"
+          test "$RUNNER_OS" = "Linux"
+          test "$RUNNER_ARCH" = "X64"
+          test -x "$(command -v bash)"
+          printf 'runner_admission=PASS\n' | tee evidence/result.txt
+
+      - name: Verify evidence package and checksums
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sha256sum evidence/admission.env evidence/toolchain.txt evidence/result.txt | tee evidence/SHA256SUMS
+          sha256sum --check --strict evidence/SHA256SUMS
+          {
+            echo "## Admission result"
+            echo "runner_admission=PASS"
+            echo "evidence_files=3"
+            echo "checksums=PASS"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload runner admission evidence
+        uses: actions/upload-artifact@0b7f8abb1508181956e8e162db84b466c27e18f8
+        with:
+          name: lingo-hosted-runner-admission-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

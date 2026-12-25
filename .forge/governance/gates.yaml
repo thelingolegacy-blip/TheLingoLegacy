@@ -1,0 +1,41 @@
+apiVersion: forge.lingolegacy.io/v1alpha1
+kind: GatePolicy
+mode: PROTECTED_BUILD_AND_RECOVERY
+default_decision: BLOCK
+gates:
+  - id: G01
+    name: Source and Dependency Integrity
+    status: BASELINE_REVIEW_REQUIRED
+    requires: [exact_source_sha, dependency_inventory, lockfile_review, branch_policy_review]
+  - id: G02
+    name: CI Startup Recovery and Build Provenance
+    status: HOLD
+    requires:
+      - three_consecutive_clean_bootstrap_runs
+      - exact_commit_and_run_correlation
+      - canonical_g02_runner_assignment
+      - numeric_job_id_and_instantiated_steps
+      - successful_g02_sentinel
+      - retrievable_job_logs
+      - downloadable_artifact_and_sha256
+      - signed_provenance_independently_verified
+      - all_eight_department_evidence_bundles
+      - zero_unresolved_critical_or_high_findings
+      - independent_reviewer_acceptance
+    forbidden_transitions: [G02_TO_G03_WITHOUT_HUMAN_ACCEPTANCE]
+  - id: G03
+    name: Cross-Department Integration and QA
+    status: LOCKED
+    requires: [G02_ACCEPTED, integration_matrix, independent_qa_acceptance]
+  - id: G04
+    name: Security and Compliance Audit
+    status: LOCKED
+    requires: [threat_model, access_review, vulnerability_report, privacy_review]
+  - id: G05
+    name: Production Release Authorization
+    status: LOCKED
+    requires: [G03_ACCEPTED, G04_ACCEPTED, release_packet, rollback_proof, explicit_human_authorization]
+production:
+  deploy_allowed: false
+  require_environment_approval: true
+  require_explicit_human_authorization: true

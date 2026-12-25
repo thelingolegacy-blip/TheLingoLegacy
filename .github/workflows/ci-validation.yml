@@ -1,0 +1,129 @@
+name: LINGO Legacy CI Validation
+
+on:
+  push:
+    branches:
+      - 'ci/**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-validation:
+    name: Node.js engine and SAAAE tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) { console.error("Node.js 22 or newer is required"); process.exit(1); }'
+          npm --version
+
+      - name: Record source and runner identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${GITHUB_SHA}"
+          test -n "${RUNNER_NAME}"
+          test "${RUNNER_OS}" = "Linux"
+          test "${RUNNER_ARCH}" = "X64"
+          {
+            echo "commit=${GITHUB_SHA}"
+            echo "run_id=${GITHUB_RUN_ID}"
+            echo "run_attempt=${GITHUB_RUN_ATTEMPT}"
+            echo "runner_name=${RUNNER_NAME}"
+            echo "runner_os=${RUNNER_OS}"
+            echo "runner_arch=${RUNNER_ARCH}"
+            echo "node=$(node --version)"
+            echo "npm=$(npm --version)"
+          } | tee ci-runner-evidence.txt
+
+      - name: Validate package metadata
+        run: node -e "const p=require('./package.json'); if (!p.scripts || !p.scripts.test) process.exit(1); console.log(JSON.stringify({name:p.name, scripts:Object.keys(p.scripts)}, null, 2))"
+
+      - name: Run Node.js test suites
+        run: npm test
+
+      - name: Publish non-sensitive CI evidence in job summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f ci-runner-evidence.txt ]]; then
+            {
+              echo "### LINGO CI runner evidence"
+              cat ci-runner-evidence.txt
+            } >> "${GITHUB_STEP_SUMMARY}"
+          else
+            echo "CI runner evidence file was not created." >> "${GITHUB_STEP_SUMMARY}"
+          fi
+
+  python-recovery-validation:
+    name: Python recovery gate unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Record Python runtime
+        run: python3 --version
+
+      - name: Run recovery gate unit tests
+        run: python3 -m unittest discover -s ops/recovery/tests -p 'test_*.py' -v
+
+  workflow-safety:
+    name: CI workflow safety checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify CI contains no deployment or secret access
+        shell: bash
+        run: |
+          set -euo pipefail
+          workflow=".github/workflows/ci-validation.yml"
+          test -f "$workflow"
+          deploy_pattern='wrangler[[:space:]]+de''ploy|firebase[[:space:]]+de''ploy'
+          token_pattern='CLOUDFLARE_API''_TOKEN|FIREBASE''_TOKEN|secre''ts[.]'
+          ! grep -Eiq "$deploy_pattern|$token_pattern" "$workflow"
+          grep -q 'pull_request:' "$workflow"
+          grep -q 'permissions:' "$workflow"
+          grep -q 'contents: read' "$workflow"
+          echo "CI workflow safety checks passed."

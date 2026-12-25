@@ -1,0 +1,58 @@
+version: "1.0.0"
+status: proposed
+routing:
+  critical: incident-commander-and-security-on-call
+  high: service-owner-and-lingoforge-operator
+  medium: service-owner
+  low: telemetry-review-queue
+rules:
+  - id: SEN-ALERT-001
+    name: evidence-chain-gap
+    severity: critical
+    when: live_gate_requested AND required_evidence_missing
+    action: block_gate_and_preserve_lkg
+  - id: SEN-ALERT-002
+    name: untrusted-runner
+    severity: critical
+    when: runner_identity_missing OR runner_not_admitted OR image_digest_unpinned
+    action: quarantine_execution_and_block_release
+  - id: SEN-ALERT-003
+    name: telemetry-correlation-break
+    severity: high
+    when: child_event_missing_correlation OR parent_span_unresolvable
+    action: mark_operation_unverified_and_open_incident
+  - id: SEN-ALERT-004
+    name: digest-integrity-failure
+    severity: critical
+    when: artifact_digest_mismatch OR manifest_signature_invalid
+    action: quarantine_artifact_and_block_release
+  - id: SEN-ALERT-005
+    name: production-route-drift
+    severity: critical
+    when: observed_route_differs_from_approved_route_manifest
+    action: page_operator_preserve_lkg_no_automatic_route_mutation
+  - id: SEN-ALERT-006
+    name: liquidator-duplicate-or-replay
+    severity: critical
+    when: duplicate_effect_detected OR idempotency_contract_breached
+    action: pause_affected_queue_and_require_human_review
+  - id: SEN-ALERT-007
+    name: agent-scope-violation
+    severity: critical
+    when: agent_tool_or_data_scope_exceeds_admitted_policy
+    action: revoke_agent_session_quarantine_agent_and_escalate
+  - id: SEN-ALERT-008
+    name: sensitive-data-in-telemetry
+    severity: critical
+    when: forbidden_field_detected
+    action: quarantine_event_redact_at_source_and_open_security_incident
+  - id: SEN-ALERT-009
+    name: stale-heartbeat
+    severity: high
+    when: heartbeat_age_exceeds_component_slo
+    action: mark_component_degraded_and_notify_owner
+  - id: SEN-ALERT-010
+    name: database-schema-drift
+    severity: high
+    when: observed_schema_digest_differs_from_approved_migration_manifest
+    action: block_dependent_release_and_preserve_data

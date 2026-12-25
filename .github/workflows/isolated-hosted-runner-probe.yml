@@ -1,0 +1,71 @@
+name: Isolated Hosted Runner Probe
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/isolated-hosted-runner-probe.yml"
+      - "README.md"
+      - "docs/creative-experience-upgrade.md"
+      - "docs/architecture/**"
+
+permissions:
+  contents: none
+
+concurrency:
+  group: isolated-hosted-runner-probe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hosted-runner-probe:
+    name: Verify hosted runner can instantiate and execute
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Capture minimal runner evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${RUNNER_NAME:-}"
+          test "${RUNNER_OS:-}" = "Linux"
+          test "${RUNNER_ARCH:-}" = "X64"
+          {
+            echo "RUNNER_NAME=$RUNNER_NAME"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+            echo "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
+            echo "GITHUB_SHA=$GITHUB_SHA"
+            echo "UTC=$(date -u +%FT%TZ)"
+            echo "KERNEL=$(uname -a)"
+            echo "NODE=$(node --version)"
+            echo "NPM=$(npm --version)"
+            echo "GIT=$(git --version)"
+            echo "HOSTED_RUNNER_JOB_EXECUTED=true"
+          } | tee runner-evidence.txt
+          {
+            echo "## Isolated hosted-runner probe"
+            echo "- Runner: ${RUNNER_NAME}"
+            echo "- OS/architecture: ${RUNNER_OS}/${RUNNER_ARCH}"
+            echo "- Run: ${GITHUB_RUN_ID}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Result: **HOSTED_RUNNER_JOB_EXECUTED**"
+            echo "- Evidence: runner-evidence.txt artifact"
+            echo "- Scope: no checkout, secrets, production access, or deployment."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish evidence manifest without external artifact action
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

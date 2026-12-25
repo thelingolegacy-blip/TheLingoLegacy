@@ -1,0 +1,34 @@
+{
+  "application": {
+    "name": "LINGO SAAAE Production Privileged Executor",
+    "type": "self_hosted",
+    "domain": "<OWNER_APPROVED_PRODUCTION_HOSTNAME>",
+    "session_duration": "1h",
+    "auto_redirect_to_identity": true,
+    "allowed_idps": ["<APPROVED_CLOUDFLARE_IDENTITY_PROVIDER_ID>"],
+    "enable_binding_cookie": true,
+    "http_only_cookie_attribute": true,
+    "same_site_cookie_attribute": "strict",
+    "options_preflight_bypass": false
+  },
+  "policy": {
+    "name": "Allow named LINGO production operators — MFA required",
+    "decision": "allow",
+    "precedence": 1,
+    "include": [
+      { "email": { "email": "<OWNER_CONFIRMED_PRODUCTION_OPERATOR_EMAIL>" } }
+    ],
+    "exclude": [],
+    "require": [
+      { "auth_method": { "auth_method": "mfa" } }
+    ]
+  },
+  "non_negotiable": [
+    "Do not use Bypass.",
+    "Do not use Everyone or a broad email-domain include.",
+    "Confirm the exact production hostname before creating the application.",
+    "Require MFA and verify that the selected identity provider enforces it.",
+    "Production Access policy must not reuse staging D1 grants or Worker audience values.",
+    "Do not deploy this template without a reviewed production change record."
+  ]
+}

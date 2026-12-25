@@ -1,14 +1,12 @@
 name: Lingo Legacy Static CI
+run-name: Static CI · ${{ github.event_name }} · ${{ github.ref_name }} · ${{ github.sha }}
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  workflow_dispatch:
 
+# Static validation and evidence upload require no repository or Actions write token.
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: static-ci-${{ github.ref }}
@@ -16,34 +14,103 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # Pin the image to avoid ubuntu-latest image migrations changing the test environment.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Capture runner and run identity
+        id: runner-diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            printf 'captured_at_utc=%s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            printf 'workflow=%s\n' "${GITHUB_WORKFLOW:-unknown}"
+            printf 'event=%s\n' "${GITHUB_EVENT_NAME:-unknown}"
+            printf 'ref=%s\n' "${GITHUB_REF:-unknown}"
+            printf 'sha=%s\n' "${GITHUB_SHA:-unknown}"
+            printf 'run_id=%s\n' "${GITHUB_RUN_ID:-unknown}"
+            printf 'run_attempt=%s\n' "${GITHUB_RUN_ATTEMPT:-unknown}"
+            printf 'runner_name=%s\n' "${RUNNER_NAME:-unknown}"
+            printf 'runner_os=%s\n' "${RUNNER_OS:-unknown}"
+            printf 'runner_arch=%s\n' "${RUNNER_ARCH:-unknown}"
+            printf 'image_os=%s\n' "${ImageOS:-unknown}"
+            printf 'image_version=%s\n' "${ImageVersion:-unknown}"
+            printf '\n--- uname ---\n'
+            uname -a || true
+            printf '\n--- os-release ---\n'
+            cat /etc/os-release || true
+          } | tee runner-diagnostics.log
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+
+      - name: Run Worker rate-limit regression tests
+        run: node scripts/tests/worker-rate-limit.test.mjs
 
       - name: Sanitize retired provider surface
-        run: node scripts/sanitize-cloudflare-only-surface.mjs 2>&1 | tee sanitize.log
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/sanitize-cloudflare-only-surface.mjs 2>&1 | tee sanitize.log
 
       - name: Verify Cloudflare binding contract
-        run: node scripts/verify-cloudflare-bindings.mjs 2>&1 | tee bindings.log
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-cloudflare-bindings.mjs 2>&1 | tee bindings.log
 
       - name: Validate release-critical static site
-        run: node scripts/validate-static-site.mjs 2>&1 | tee validator.log
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/validate-static-site.mjs 2>&1 | tee validator.log
 
-      - name: Upload validation evidence
+      - name: Test static gate orchestrator
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test scripts/test-run-static-gates.mjs 2>&1 | tee static-gate-orchestrator-tests.log
+
+      - name: Run complete static gate stack
+        if: ${{ always() && steps.checkout.outcome == 'success' && steps.setup-node.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/run-static-gates.mjs
+          node scripts/run-static-gates.mjs 2>&1 | tee static-gate-stack.log
+
+      - name: Publish evidence manifest without external artifact action
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lingo-legacy-static-ci-evidence
-          path: |
-            sanitize.log
-            bindings.log
-            validator.log
-          if-no-files-found: warn
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

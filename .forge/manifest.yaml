@@ -1,0 +1,35 @@
+apiVersion: forge.lingolegacy.io/v1alpha1
+kind: ForgeControlPlane
+metadata:
+  name: lingo-forge
+  ecosystem: THE LINGO LEGACY
+  mode: PROTECTED_BUILD_AND_RECOVERY
+  active_hold: G02
+governance:
+  production_deployments: BLOCKED
+  require_inspectable_evidence: true
+  evidence_retention_days: 90
+  gate_sequence: [G01, G02, G03, G04, G05]
+  gates:
+    G01: {name: Source and Dependency Integrity, status: BASELINE_REVIEW_REQUIRED}
+    G02: {name: CI Startup Recovery and Build Provenance, status: HOLD}
+    G03: {name: Cross-Department Integration and QA, status: LOCKED}
+    G04: {name: Security and Compliance Audit, status: LOCKED}
+    G05: {name: Production Release Authorization, status: LOCKED}
+departments:
+  core: {owner_role: Core Platform Lead, required_evidence: [repo-inventory.json, build-graph.json, evidence-bundle.json]}
+  web: {owner_role: Web Engineering Lead, required_evidence: [playwright-report.json, preview-health.json, evidence-bundle.json]}
+  mobile: {owner_role: Mobile Engineering Lead, required_evidence: [flutter-test.json, firebase-config-check.json, evidence-bundle.json]}
+  games: {owner_role: Games Engineering Lead, required_evidence: [game-build-manifest.json, headless-test-results.xml, evidence-bundle.json]}
+  ai: {owner_role: AI Systems Lead, required_evidence: [eval-scorecard.json, agent-trace-audit.json, evidence-bundle.json]}
+  backend: {owner_role: Backend and Data Lead, required_evidence: [openapi-diff.json, migration-dryrun.json, api-test-report.json, evidence-bundle.json]}
+  cicd: {owner_role: Platform Reliability Lead, required_evidence: [ci-startup-diagnostic.json, sbom.cdx.json, provenance.intoto.jsonl, evidence-bundle.json]}
+  governance: {owner_role: Security and Governance Lead, required_evidence: [opa-policy-verdict.json, g02-clearance-certificate.json, evidence-bundle.json]}
+organizational_departments:
+  registry: docs/LINGO-FORGE/DEPARTMENTS.md
+  count: 15
+  note: Eight execution departments are evidence-producing units; the 15-department registry remains the wider organizational model.
+runner_policy:
+  g02_expected_name: lingo-legacy-g02
+  g02_required_labels: [self-hosted, linux, x64, lingo-g02]
+  hosted_baseline_is_g02_evidence: false

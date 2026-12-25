@@ -1,0 +1,193 @@
+version: "1.0.0"
+snapshot:
+  observed_at: "2026-12-16"
+  source: Cloudflare account API read-only inventory
+  account_label: THE LINGO LEGACY
+  script_count: 15
+  deployment_history_checked: true
+  mutation_performed: false
+  caveat: Cloudflare inventory is not the authoritative LINGOforge runtime registry and does not prove application health or acceptance.
+policy:
+  preserve_existing_routes: true
+  no_bulk_activation: true
+  trace_propagation_verified: false
+  runtime_acceptance: UNVERIFIED
+workers:
+  - name: asklingo-v2-staging
+    tags: [asklingo, staging, disabled, no-inference]
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    observability: UNSET
+    bindings: [d1:ASKLINGO_DB]
+    acceptance: UNVERIFIED
+  - name: lingo-ecosystem-atlas
+    tags: []
+    deployments_observed: 2
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes: [atlas.thelingolegacy.com/*]
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    acceptance: UNVERIFIED
+  - name: lingo-execution-staging
+    tags: [lingo, execution, staging, default-deny, saaae, no-production-release]
+    deployments_observed: 3
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    query_string_redaction: false
+    bindings: [d1:SAAAE_DB]
+    acceptance: UNVERIFIED
+  - name: lingo-flagship-root
+    tags: []
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: lingo-flagship-site-preview
+    tags: []
+    deployments_observed: 2
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: lingo-integration-config-404
+    tags: []
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes:
+      - www.thelingolegacy.com/integration-configurations/*
+      - thelingolegacy.com/integration-configurations/
+      - thelingolegacy.com/integration-configurations/*
+      - www.thelingolegacy.com/integration-configurations
+      - thelingolegacy.com/integration-configurations
+      - www.thelingolegacy.com/integration-configurations/
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: lingo-liquidator-runtime-staging
+    tags: []
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: lingo-resilience-gateway
+    tags: []
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes: [resilience.thelingolegacy.com/*]
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    acceptance: UNVERIFIED
+  - name: lingo-saaae-staging
+    tags: [lingo, staging, saaae, asklingo, default-deny]
+    deployments_observed: 3
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes: [saaae-staging.thelingolegacy.com/*]
+    observability: UNSET
+    bindings: [ai:AI, d1:SAAAE_DB, durable_object_namespace:SAAAE_SESSIONS]
+    acceptance: UNVERIFIED
+  - name: lingo-sentinel-staging
+    tags: [lingo, sentinel, staging, read-only, no-repair, no-production-access]
+    deployments_observed: 1
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    query_string_redaction: false
+    trace_persistence: false
+    acceptance: UNVERIFIED
+  - name: lingo-static-backup-proxy
+    tags: []
+    deployments_observed: 2
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes: [launch.thelingolegacy.com/*]
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: lingo-studio-control-center-staging
+    tags: [lingo, staging, read-only, studio-control-center]
+    deployments_observed: 8
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    acceptance: UNVERIFIED
+  - name: lingo-unified-control-tower-preview
+    tags: []
+    deployments_observed: 3
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    logs: ENABLED_PERSISTED
+    traces: DISABLED
+    acceptance: UNVERIFIED
+  - name: thelingolegacy-web
+    tags: []
+    deployments_observed: 3
+    latest_version_traffic_percent: 100
+    route_state: UNBOUND
+    observability: UNSET
+    acceptance: UNVERIFIED
+  - name: thelingolegacyv-5
+    tags: []
+    deployments_observed: 7
+    latest_version_traffic_percent: 100
+    route_state: BOUND
+    routes:
+      - thelingolegacy.com/*
+      - theriseofzavione.thelingolegacy.com/*
+      - thats-my-lingo.thelingolegacy.com/*
+      - sparkling-rain.thelingolegacy.com/*
+      - therealzavione.thelingolegacy.com/*
+      - lingo.thelingolegacy.com/*
+      - cyber.thelingolegacy.com/*
+      - solar.thelingolegacy.com/*
+      - drip.thelingolegacy.com/*
+      - site.thelingolegacy.com/*
+      - luxe.thelingolegacy.com/*
+      - web.thelingolegacy.com/*
+      - hub.thelingolegacy.com/*
+      - www.thelingolegacy.com/*
+      - v4.thelingolegacy.com/*
+      - v3.thelingolegacy.com/*
+      - ai.thelingolegacy.com/*
+      - blog.thelingolegacy.com/*
+      - thelingolegacy.com/
+    logs: ENABLED_PERSISTED
+    log_sampling_rate: 0.1
+    traces: DISABLED
+    trace_persistence: false
+    query_string_redaction: true
+    bindings: [assets:ASSETS, d1:Binding 1, plain_text:CANONICAL_DOMAIN, plain_text:PUBLIC_SITE_URL]
+    acceptance: UNVERIFIED
+findings:
+  - id: CF-SEN-001
+    severity: HIGH
+    finding: No listed Worker has tracing enabled in the observed settings; several have observability unset.
+    required_action: Review privacy-safe trace enablement and sampling in isolated staging after schema validation.
+  - id: CF-SEN-002
+    severity: HIGH
+    finding: lingo-sentinel-staging has tracing disabled, trace persistence disabled, and query-string redaction false.
+    required_action: Keep read-only and no-production-access boundaries; review redaction and trace policy before instrumentation.
+  - id: CF-SEN-003
+    severity: HIGH
+    finding: lingo-execution-staging has query-string redaction false.
+    required_action: Review sensitive-data exposure before collecting additional telemetry.
+  - id: CF-SEN-004
+    severity: MEDIUM
+    finding: Several deployed scripts have no route bindings; deployment existence does not establish product activation.
+    required_action: Correlate with LINGOforge runtime registry and approved route inventory.
+  - id: CF-SEN-005
+    severity: MEDIUM
+    finding: lingo-liquidator-runtime-staging is a deployed script with no route binding in this snapshot.
+    required_action: Verify its actual queue/event trigger configuration and LINGOforge worker identity; do not infer it is processing jobs.
+  - id: CF-SEN-006
+    severity: MEDIUM
+    finding: thelingolegacyv-5 owns the broad legacy route set including the apex and www patterns.
+    required_action: Preserve last-known-good routes; require a reviewed migration and rollback packet before any route change.

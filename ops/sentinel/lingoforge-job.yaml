@@ -1,0 +1,48 @@
+apiVersion: forge.lingolegacy.io/v1alpha1
+kind: ForgeJob
+metadata:
+  name: sentinel-evidence-validation
+  owner: LINGOforge
+  classification: INTERNAL
+spec:
+  executionAuthority: LINGOforge
+  mode: TEST
+  admission:
+    requireRegisteredWorker: true
+    requireIsolatedWorkspace: true
+    requirePinnedImageDigest: true
+    requireReadOnlySourceMount: true
+    denyProductionCredentials: true
+    denyProductionNetworkMutation: true
+  inputs:
+    - name: evidence-package
+      type: directory
+      required: true
+      description: Directory containing the nine literal Sentinel v1.0 artifacts.
+  steps:
+    - id: validate-manifest-and-artifact-chain
+      command: ["python3", "ops/sentinel/validate_evidence.py", "evidence/package", "--environment", "test"]
+      timeoutSeconds: 60
+    - id: unit-tests
+      command: ["python3", "-m", "unittest", "discover", "-s", "ops/sentinel", "-p", "test_*.py", "-v"]
+      timeoutSeconds: 60
+  outputs:
+    - evidence/package/execution-manifest.json
+    - evidence/package/runner-attestation.json
+    - evidence/package/container-image-attestation.json
+    - evidence/package/execution-timestamps.json
+    - evidence/package/raw-execution.log
+    - evidence/package/test-results.json
+    - evidence/package/sha256-manifest.txt
+    - evidence/package/acceptance-assertions.json
+    - evidence/package/independent-review.json
+  evidence:
+    requireExecutionId: true
+    requireWorkerIdentity: true
+    requireRawLogs: true
+    requireStepRecords: true
+    requireSha256: true
+    appendOnly: true
+  release:
+    productionPromotion: false
+    humanAuthorizationRequired: true

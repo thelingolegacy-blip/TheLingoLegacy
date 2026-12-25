@@ -1,0 +1,9 @@
+id: games
+name: Forge Games
+scope: GDevelop and other approved game engines, deterministic gameplay checks, packaging
+toolchain: [node-20+, approved-engine-cli]
+commands:
+  verify: forge games verify-bundle
+required_evidence: [game-build-manifest.json, headless-test-results.xml]
+release_gate: G02
+virtual_credits: non-redeemable-non-cashout

@@ -1,0 +1,8 @@
+id: core
+name: Forge Core
+scope: repository inventory, source control, shared schemas, dependency graph
+toolchain: [git, node-20+, forge-cli]
+commands:
+  inventory: forge core inventory --output .forge/artifacts/core/repo-inventory.json
+required_evidence: [repo-inventory.json, build-graph.json]
+release_gate: G02

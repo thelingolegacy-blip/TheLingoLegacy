@@ -1,0 +1,721 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "lingo-master-completion-2026-12-10",
+  "captured_at_utc": "2026-12-11T03:50:00Z",
+  "scope": "Evidence snapshot from connected GitHub repository inventory, default-branch files, open PR/issue search, and latest observed Actions runs for Core, Web and Enterprise. It is not a live API poll.",
+  "status_legend": {
+    "VERIFIED": "Directly supported by retrieved repository or provider evidence.",
+    "PARTIAL": "Some implementation exists; end-to-end behavior or acceptance is incomplete.",
+    "BLOCKED": "A dependency or observed failure prevents verification or advancement.",
+    "NOT_READY": "Repository documentation explicitly says the target is absent or not ready.",
+    "PLANNED": "Specification, architecture or proposal exists; implementation not demonstrated.",
+    "UNKNOWN": "Insufficient evidence. Do not infer completion."
+  },
+  "release_posture": {
+    "production": "PROTECTED HOLD",
+    "g02": "FAIL / UNVERIFIED",
+    "production_mutation": "NOT AUTHORIZED",
+    "merge": "Human review required",
+    "note": "This dashboard does not authorize merge, production deployment, DNS/route changes, secrets, payments, migrations, runner activation or release."
+  },
+  "canonical_repositories": [
+    {
+      "name": "TheLingoLegacy",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Canonical Core, portfolio registry, Worker and Flutter foundation",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md",
+        "AGENTS.md",
+        "worker.js",
+        "pubspec.yaml",
+        "vsm/README.md",
+        "ios/README.md",
+        "android/README.md",
+        "webos/README.md"
+      ],
+      "facts": [
+        "Core source repository exists and identifies itself as authoritative.",
+        "Worker runtime source, Flutter project manifest, application directories, workflows and local VSM source exist.",
+        "VSM source includes local control API, release registry, audit log, Ed25519 local owner acceptance, bot registry and local dashboard.",
+        "VSM README explicitly says Docker/Compose validation, live Forge bootstrap, Node test execution, browser QA and end-to-end acceptance have not been executed.",
+        "iOS directory is placeholder stubs and not a valid Xcode project.",
+        "Android scaffold exists but Android build, device QA and signed release are unverified.",
+        "No LG webOS app package or manifest exists.",
+        "Application Docker image is intentionally undefined; Kubernetes cluster/workload manifests do not exist."
+      ]
+    },
+    {
+      "name": "TheLingoLegacy-Web",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web",
+      "visibility": "private",
+      "branch": "main",
+      "role": "Next.js / React / TypeScript web application; OpenNext on Cloudflare Workers",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md",
+        "app/",
+        "components/",
+        "lib/",
+        "scripts/",
+        "wrangler.jsonc",
+        "package-lock.json"
+      ],
+      "facts": [
+        "Web source repository exists with Next.js App Router, React and TypeScript architecture.",
+        "README describes dynamic SSR and OpenNext Cloudflare Worker output.",
+        "Firebase remains the data/auth layer where already integrated; README does not prove every service path is operational.",
+        "Recent observed Actions runs terminate with startup_failure and no instantiated jobs or artifacts."
+      ]
+    },
+    {
+      "name": "Lingo-enterprise",
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise",
+      "visibility": "private",
+      "branch": "main",
+      "role": "Enterprise governance, integration proposals and evidence controls",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md",
+        "docs/repository-map.md",
+        "docs/migration-plan.md",
+        "docs/ci-cd.md",
+        "infra/",
+        "registry/"
+      ],
+      "facts": [
+        "Private enterprise repository exists.",
+        "README explicitly classifies it as a greenfield foundation and says production provisioning, credentials, migrations, DNS, payments and deployment are not authorized by the foundation commit.",
+        "Monorepo integration plan is proposal/documentation only; existing app repositories remain authoritative until approved migration."
+      ]
+    },
+    {
+      "name": "LINGO_LEGACY_HQ",
+      "url": "https://github.com/thelingolegacy-blip/LINGO_LEGACY_HQ",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Portfolio aggregator, shared operating contracts and templates",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "README defines HQ as ecosystem aggregator and architecture source of truth.",
+        "README requires child repositories to be classified ACTIVE, MERGE, REFERENCE or ARCHIVE.",
+        "Aggregator role does not prove every child project is implemented or deployed."
+      ]
+    },
+    {
+      "name": "LingoLegacy-MasterBlueprint",
+      "url": "https://github.com/thelingolegacy-blip/LingoLegacy-MasterBlueprint",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Master architecture blueprint",
+      "status": "UNKNOWN",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "Repository exists; retrieved README contains only its title. Implementation depth is not established."
+      ]
+    },
+    {
+      "name": "Kotton-code-engine",
+      "url": "https://github.com/thelingolegacy-blip/Kotton-code-engine",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Kotton's Code Studio OS",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "README defines a studio production lifecycle and stack boundary.",
+        "README explicitly says production deployment must be independently verified."
+      ]
+    },
+    {
+      "name": "kottens-code-engine",
+      "url": "https://github.com/thelingolegacy-blip/kottens-code-engine",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Narrative game universe",
+      "status": "UNKNOWN",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "README describes a cross-platform narrative game universe; deeper implementation was not audited."
+      ]
+    },
+    {
+      "name": "Loyaltylaneapparel",
+      "url": "https://github.com/thelingolegacy-blip/Loyaltylaneapparel",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Loyalty Lane Apparel commerce application",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "README defines the one-app commerce surface, catalog/cart/checkout handoff/rewards/Ask Lingo and analytics contracts.",
+        "Real catalog, inventory, checkout, payment and fulfillment operation are not proven by the README."
+      ]
+    },
+    {
+      "name": "Lingolegends",
+      "url": "https://github.com/thelingolegacy-blip/Lingolegends",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Legacy Legends",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists; implementation not inspected."
+      ]
+    },
+    {
+      "name": "Theriseofzavione",
+      "url": "https://github.com/thelingolegacy-blip/Theriseofzavione",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Rise of Zavione media property",
+      "status": "PARTIAL",
+      "evidence": [
+        "README.md"
+      ],
+      "facts": [
+        "Studio UI and media-site readiness items are documented.",
+        "README mentions a Vercel surface; reconcile against the canonical Cloudflare deployment path before treating it as production."
+      ]
+    },
+    {
+      "name": "Tricia-escape-",
+      "url": "https://github.com/thelingolegacy-blip/Tricia-escape-",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Tricias Escape",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists with reported zero repository size at inventory; no implementation evidence established."
+      ]
+    },
+    {
+      "name": "thelingolegacy-hub",
+      "url": "https://github.com/thelingolegacy-blip/thelingolegacy-hub",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Earlier hub / workspace",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists; classify against canonical HQ/Core/Web roles."
+      ]
+    },
+    {
+      "name": "thelingolegacy-hub-",
+      "url": "https://github.com/thelingolegacy-blip/thelingolegacy-hub-",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Additional hub repository",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists with reported zero repository size; classify or archive only after review."
+      ]
+    },
+    {
+      "name": "-the-lingo-legacy-hub",
+      "url": "https://github.com/thelingolegacy-blip/-the-lingo-legacy-hub",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Additional hub repository",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists; reconcile ownership and unique content."
+      ]
+    },
+    {
+      "name": "thelingolegacy-blip-REPO-",
+      "url": "https://github.com/thelingolegacy-blip/thelingolegacy-blip-REPO-",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Supporting repository",
+      "status": "UNKNOWN",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists; implementation not inspected."
+      ]
+    },
+    {
+      "name": "LingoLegacy-",
+      "url": "https://github.com/thelingolegacy-blip/LingoLegacy-",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Additional platform repository",
+      "status": "NOT_READY",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists with reported zero repository size."
+      ]
+    },
+    {
+      "name": "lingo_website",
+      "url": "https://github.com/thelingolegacy-blip/lingo_website",
+      "visibility": "public",
+      "branch": "main",
+      "role": "Website repository",
+      "status": "NOT_READY",
+      "evidence": [
+        "Repository inventory"
+      ],
+      "facts": [
+        "Repository exists with reported zero repository size."
+      ]
+    }
+  ],
+  "platform_status": [
+    {
+      "area": "GitHub source control",
+      "status": "VERIFIED",
+      "detail": "Core, Web and Enterprise repositories accessible; current branch and source files inspected."
+    },
+    {
+      "area": "GitHub Actions CI admission",
+      "status": "BLOCKED",
+      "detail": "Latest sampled Core, Web and Enterprise runs all ended startup_failure. Jobs API returned empty jobs; Artifacts API returned empty artifacts. No workflow steps executed."
+    },
+    {
+      "area": "G02 runner",
+      "status": "BLOCKED",
+      "detail": "FAIL / UNVERIFIED. Do not activate self-hosted runner or weaken quarantine. Requires runner identity, assigned job, executed steps, retrievable logs, artifact and independent correlation."
+    },
+    {
+      "area": "Repository branch protection",
+      "status": "UNKNOWN",
+      "detail": "Effective rulesets and branch-protection settings were not readable/verified in this audit. Owner-side verification remains required."
+    },
+    {
+      "area": "Cloudflare Workers",
+      "status": "PARTIAL",
+      "detail": "Live read-only account inventory retrieved: one THE LINGO LEGACY account, 15 Worker scripts, and 19 routes on thelingolegacyv-5. The last recorded 100% deployment maps to Worker version 137; latest uploaded version 378 is marked as a preview and is not in the deployment history. Exact GitHub source-commit correlation and full application acceptance remain unverified."
+    },
+    {
+      "area": "Firebase Auth / Firestore",
+      "status": "PARTIAL",
+      "detail": "Firebase project configuration and source boundaries exist; end-to-end staging auth/data integration remains blocked by open issue #761."
+    },
+    {
+      "area": "Supabase PostgreSQL",
+      "status": "BLOCKED",
+      "detail": "Staging integration is tracked by Core issue #761; successful authenticated application connection is not evidenced."
+    },
+    {
+      "area": "Stripe",
+      "status": "PARTIAL",
+      "detail": "Core architecture specifies test-first Stripe. No live payment activation or production checkout acceptance evidenced."
+    },
+    {
+      "area": "Local VSM dashboard",
+      "status": "PARTIAL",
+      "detail": "Dashboard HTML/CSS/JS and local control API exist. README says Docker, tests, browser QA and end-to-end operation have not yet been executed."
+    },
+    {
+      "area": "Flutter mobile",
+      "status": "PARTIAL",
+      "detail": "Root Flutter manifest exists. iOS is placeholder-only; Android scaffold is present but build and device acceptance are unverified."
+    },
+    {
+      "area": "LG webOS",
+      "status": "NOT_READY",
+      "detail": "No webOS package or appinfo.json exists."
+    },
+    {
+      "area": "Docker application image",
+      "status": "NOT_READY",
+      "detail": "Application image intentionally undefined pending runtime contract."
+    },
+    {
+      "area": "Kubernetes",
+      "status": "NOT_READY",
+      "detail": "No cluster or deployable workload manifests."
+    },
+    {
+      "area": "Production release",
+      "status": "BLOCKED",
+      "detail": "PROTECTED HOLD; separate explicit human release authorization and independent acceptance required."
+    }
+  ],
+  "product_portfolio": [
+    {
+      "division": "LINGOlane",
+      "products": [
+        "Loyalty Lane Apparel",
+        "Designs & Promotions",
+        "Laundry-Cycle"
+      ],
+      "status": "PARTIAL",
+      "next": "Audit each app source, commerce provider, inventory, fulfillment and mobile handoff."
+    },
+    {
+      "division": "LINGOslots",
+      "products": [
+        "That's My Lingo",
+        "Spades Is My Lingo",
+        "Uhno Lingo U-No",
+        "Lingo Lions Eruptions",
+        "Cashman Lingo Mania"
+      ],
+      "status": "PARTIAL",
+      "next": "Game-by-game source inventory, playable journey, fairness, virtual-credit and QA acceptance."
+    },
+    {
+      "division": "LINGOarcade",
+      "products": [
+        "Tricias Escape",
+        "Doughboys Oasis",
+        "Crazy Weasols",
+        "Silly in Philly",
+        "Jersey Shore: The Undead"
+      ],
+      "status": "PLANNED",
+      "next": "Verify standalone repositories and implementation before assigning completion."
+    },
+    {
+      "division": "LINGOlibrary",
+      "products": [
+        "KottonsCode",
+        "The Block I Grew Up On",
+        "Say It Again",
+        "Dice Shift Hotel",
+        "Legacy Legends"
+      ],
+      "status": "PARTIAL",
+      "next": "Audit content, publishing workflows, rights and product-specific acceptance."
+    },
+    {
+      "division": "LINGOmedia",
+      "products": [
+        "Rise of Zavione"
+      ],
+      "status": "PARTIAL",
+      "next": "Reconcile media source and hosting/deployment ownership."
+    },
+    {
+      "division": "LINGOworld",
+      "products": [
+        "askLINGO / LINGOai",
+        "LINGOboom",
+        "LINGOtravel",
+        "LINGOcampus",
+        "LINGOsupport",
+        "LINGOwifi",
+        "LINGOvoice",
+        "LINGOshield",
+        "LINGOlounge",
+        "LINGOdonations"
+      ],
+      "status": "PLANNED",
+      "next": "Create per-product source, API, data, auth, provider and acceptance records."
+    },
+    {
+      "division": "Platform services",
+      "products": [
+        "LINGO ID",
+        "LINGO Nexus",
+        "LINGO Rise",
+        "LINGOzap",
+        "LINGO Studios",
+        "Universal Legacy Wallet",
+        "LegacyXclub",
+        "LINGO Towers",
+        "Bridged Gap"
+      ],
+      "status": "PARTIAL",
+      "next": "Distinguish specifications and draft PRs from verified running services."
+    }
+  ],
+  "latest_actions_samples": [
+    {
+      "repo": "TheLingoLegacy",
+      "run_id": 48707960207,
+      "workflow": "LINGO Legacy CI Validation",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
+      "conclusion": "startup_failure",
+      "jobs": 0,
+      "artifacts": 0,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707960207"
+    },
+    {
+      "repo": "TheLingoLegacy-Web",
+      "run_id": 48698560067,
+      "workflow": "BuildFailed",
+      "commit": "c14770b82232baf22e7c00d449cb1d22f4c558e7",
+      "conclusion": "startup_failure",
+      "jobs": 0,
+      "artifacts": 0,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/actions/runs/48698560067"
+    },
+    {
+      "repo": "Lingo-enterprise",
+      "run_id": 48702958900,
+      "workflow": "BuildFailed",
+      "commit": "0fc85ab65461084602c7333d83a5f5c7db4fa78a",
+      "conclusion": "startup_failure",
+      "jobs": 0,
+      "artifacts": 0,
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise/actions/runs/48702958900"
+    }
+  ],
+  "active_control_issues": [
+    {
+      "repo": "TheLingoLegacy",
+      "number": 612,
+      "title": "Master execution work order — restore GitHub, reconcile and complete LINGO Legacy",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/612"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 704,
+      "title": "Master completion control — portfolio-wide execution, evidence, acceptance and release register",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/704"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 705,
+      "title": "Diagnose GitHub Actions startup_failure and restore evidence-backed CI execution",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/705"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 706,
+      "title": "Complete SAAAE staging enforcement, test execution and independent acceptance",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/706"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 710,
+      "title": "Remediate repository protection gaps across Core, Web and Enterprise",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/710"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 761,
+      "title": "Unblock Firebase Auth + Supabase staging integration",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/issues/761"
+    },
+    {
+      "repo": "Lingo-enterprise",
+      "number": 27,
+      "title": "LINGO Nexus unified foundation implementation and staging acceptance tracker",
+      "status": "OPEN",
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise/issues/27"
+    }
+  ],
+  "open_pr_samples": [
+    {
+      "repo": "TheLingoLegacy",
+      "number": 774,
+      "title": "Add LINGObundle local toolchain bootstrap",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/774"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 771,
+      "title": "CI: Isolated hosted runner admission smoke",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/771"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 768,
+      "title": "LINGOzap master engineering foundation and testnet MVP contracts",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/768"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 767,
+      "title": "Reconcile 14-node registry and fail-closed LLG contracts",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/767"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 766,
+      "title": "Portfolio brand cleanup",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/766"
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "number": 772,
+      "title": "LINGORise command center architecture",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/772"
+    },
+    {
+      "repo": "TheLingoLegacy-Web",
+      "number": 69,
+      "title": "LINGOzap responsive product preview",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/69"
+    },
+    {
+      "repo": "TheLingoLegacy-Web",
+      "number": 68,
+      "title": "SAAAE execution and Sentinel contracts",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/68"
+    },
+    {
+      "repo": "TheLingoLegacy-Web",
+      "number": 67,
+      "title": "Close current-main world and media route gaps",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/67"
+    },
+    {
+      "repo": "TheLingoLegacy-Web",
+      "number": 66,
+      "title": "Isolated LINGO Sentinel and default-deny execution staging pipeline",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy-Web/pull/66"
+    },
+    {
+      "repo": "Lingo-enterprise",
+      "number": 26,
+      "title": "LINGO Nexus unified foundation implementation pack",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise/pull/26"
+    },
+    {
+      "repo": "Lingo-enterprise",
+      "number": 25,
+      "title": "Verify runner and disposable Worker contracts",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise/pull/25"
+    },
+    {
+      "repo": "Lingo-enterprise",
+      "number": 23,
+      "title": "Verify source-bound evidence and independent acceptance",
+      "state": "OPEN",
+      "draft": true,
+      "url": "https://github.com/thelingolegacy-blip/Lingo-enterprise/pull/23"
+    }
+  ],
+  "evidence_gaps": [
+    "Complete paginated repository, branch, tag, release, deployment, workflow, environment and PR inventory.",
+    "Fetch full recursive file trees and classify source files, tests, generated output, secrets metadata and ownership per repository.",
+    "Collect Actions jobs, steps, logs, artifacts and checksums for any run that actually instantiates a job; sampled latest runs currently have none.",
+    "Verify effective branch protections/rulesets using owner-side administrative access.",
+    "Run VSM npm test, npm run check, Docker Compose validation and browser QA in an available isolated runtime.",
+    "Verify Cloudflare live Worker versions/routes/DNS against exact source commit and staging preview.",
+    "Verify Firebase and Supabase staging connectivity with secret-safe tests.",
+    "Audit each product repository and per-product end-to-end acceptance.",
+    "Build and test signed iOS and Android packages; implement separate LG webOS app if required.",
+    "PR #775 validation runs 48705944365 and 48705943126 ended startup_failure with zero jobs and zero artifacts; hosted job admission remains unresolved.",
+    "Reconcile Cloudflare Worker deployment/version inventory with exact GitHub source commit and independently verify DNS, preview, and application behavior."
+  ],
+  "completion_rule": "Only ACCEPTED when source SHA, executed workflow/run/job, step logs, artifact/checksum, test result, independent reviewer, rollback path and required owner authorization are linked. Missing evidence remains UNKNOWN/BLOCKED; no percentage completion is calculated from repository count or draft PR count.",
+  "followup_pr_validation_runs": [
+    {
+      "repo": "TheLingoLegacy",
+      "pr": 775,
+      "run_id": 48707960207,
+      "workflow": "LINGO Legacy CI Validation",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
+      "event": "pull_request",
+      "conclusion": "startup_failure",
+      "jobs": 0,
+      "artifacts": 0,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707960207",
+      "interpretation": "Exact PR head at capture. GitHub returned zero instantiated jobs and zero artifacts; no test or workflow step executed."
+    },
+    {
+      "repo": "TheLingoLegacy",
+      "pr": 775,
+      "run_id": 48707958787,
+      "workflow": "Crimson Smoke UI — static validation",
+      "commit": "7cedf9f7a9453c0a19a7e98feedc3330dd0a94aa",
+      "event": "pull_request",
+      "conclusion": "startup_failure",
+      "jobs": 0,
+      "artifacts": 0,
+      "url": "https://github.com/thelingolegacy-blip/TheLingoLegacy/actions/runs/48707958787",
+      "interpretation": "Exact PR head at capture. Pre-job startup failure; no static validation steps executed."
+    }
+  ],
+  "provider_observations": {
+    "captured_at_utc": "2026-12-11T03:34:14.429Z",
+    "cloudflare": {
+      "account": "THE LINGO LEGACY",
+      "account_id": "16cb6f247cd1b28fca864760c7269606",
+      "worker_scripts_observed": 15,
+      "canonical_worker": "thelingolegacyv-5",
+      "canonical_worker_routes": 19,
+      "last_recorded_100_percent_deployment": {
+        "version": 137,
+        "version_id": "2d161fa5-598f-4998-ada8-7ac4c72c3461",
+        "deployment_id": "ecd71a70-e476-4318-92a7-35249ced360b",
+        "created_at": "2026-10-25T16:21:58.131638Z"
+      },
+      "latest_uploaded_version": {
+        "version": 378,
+        "version_id": "cf7059ef-a9af-47f0-8f9f-49c5a3cad759",
+        "created_at": "2026-11-21T18:33:17.016235Z",
+        "preview": true,
+        "deployed": false
+      },
+      "mutation_performed": false
+    },
+    "supabase": {
+      "project_id": "zoksxavxmgnkrthselek",
+      "project_api_status": "ACTIVE_HEALTHY",
+      "database_version": "17.6.1.121",
+      "issue_checks": "unavailable",
+      "issue_check_reason": "Project reported hibernated by check service",
+      "read_only_schema_inventory": "connection timeout",
+      "mutation_performed": false
+    }
+  }
+}

@@ -1,13 +1,13 @@
-const CHECKOUT_TIERS = {
-  xp: { label: 'Digital XP Pack', priceEnv: 'STRIPE_PRICE_XP_PACK' },
-  key: { label: 'Mystery Key Pack', priceEnv: 'STRIPE_PRICE_MYSTERY_KEY_PACK' },
-  avalon: { label: 'Avalon House Badge Set', priceEnv: 'STRIPE_PRICE_AVALON_BADGE_SET' },
-};
+import { isRestrictedPublicPath } from './cloudflare/security/restricted-public-paths.mjs';
 
 const PHONE_RE = /^\+[1-9]\d{7,14}$/;
 const BEACON_ZONES = new Set(['full-entity-simulcast','outer-crown-all','nyc-crown-zone','delaware-crown-zone','new-jersey-crown-zone']);
 const RATE_WINDOW_MS = 60 * 60 * 1000;
 const RATE_LIMIT = 5;
+const MAX_BEACON_BODY_BYTES = 2048;
+// Bound per-isolate memory use. This is defense in depth, not a substitute for
+// a shared Cloudflare rate-limit rule across Worker isolates.
+const RATE_BUCKET_MAX = 10000;
 const rateBuckets = new Map();
 const RUNTIME_VERSION = '5.0.0-studio-platform';
 const RELEASE_GATES = Object.freeze({
@@ -24,10 +24,13 @@ const PLATFORM_MODULES = Object.freeze([
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
-  'x-frame-options': 'SAMEORIGIN',
+  'x-frame-options': 'DENY',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
-  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'strict-transport-security': 'max-age=63072000; includeSubDomains; preload',
+  'content-security-policy': "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests",
+  'cross-origin-opener-policy': 'same-origin',
+  'x-dns-prefetch-control': 'off',
 };
 
 function canonicalOrigin(env) {
@@ -67,36 +70,102 @@ function json(body, status = 200, request, env) {
 }
 
 function requestOrigin(request) { return new URL(request.url).origin; }
-async function parseJson(request) { try { return await request.json(); } catch { return {}; } }
-function safeEmail(value = '') { const email = String(value).trim().slice(0, 160); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : ''; }
 
+async function parseJson(request) {
+  const contentType = String(request.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
+    return { ok: false, status: 415, error: 'Content-Type must be application/json.' };
+  }
+  const contentLength = request.headers.get('content-length');
+  if (contentLength !== null) {
+    if (!/^\\d+$/.test(contentLength)) {
+      return { ok: false, status: 400, error: 'Invalid Content-Length.' };
+    }
+    if (Number(contentLength) > MAX_BEACON_BODY_BYTES) {
+      return { ok: false, status: 413, error: 'Request body is too large.' };
+    }
+  }
+  if (!request.body) return { ok: false, status: 400, error: 'A JSON request body is required.' };
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_BEACON_BODY_BYTES) {
+        await reader.cancel();
+        return { ok: false, status: 413, error: 'Request body is too large.' };
+      }
+      chunks.push(value);
+    }
+  } catch {
+    return { ok: false, status: 400, error: 'Request body could not be read.' };
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  let value;
+  try {
+    value = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return { ok: false, status: 400, error: 'Request body must contain valid JSON.' };
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return { ok: false, status: 400, error: 'JSON request body must be an object.' };
+  }
+  return { ok: true, value };
+}
 async function createCheckout(request, env) {
-  if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, request, env);
-  const secret = env.STRIPE_SECRET_KEY;
-  if (!secret) return json({ ok: false, error: 'Stripe checkout is not configured yet.' }, 503, request, env);
-  const body = await parseJson(request);
-  const tierKey = String(body.tier || '').trim();
-  const tier = CHECKOUT_TIERS[tierKey];
-  if (!tier) return json({ ok: false, error: 'Unknown checkout tier.' }, 400, request, env);
-  const price = env[tier.priceEnv];
-  if (!price) return json({ ok: false, error: `${tier.label} is not configured for checkout yet.` }, 503, request, env);
-  const origin = canonicalOrigin(env) || env.PUBLIC_SITE_URL || requestOrigin(request);
-  const params = new URLSearchParams({ mode: 'payment', success_url: `${origin}/drop/?checkout=success&tier=${encodeURIComponent(tierKey)}`, cancel_url: `${origin}/drop/?checkout=cancelled&tier=${encodeURIComponent(tierKey)}`, 'line_items[0][price]': price, 'line_items[0][quantity]': '1', 'metadata[tier]': tierKey, 'metadata[source]': 'lingo-legacy-drop', 'payment_intent_data[metadata][tier]': tierKey });
-  const customerEmail = safeEmail(body.email);
-  if (customerEmail) params.set('customer_email', customerEmail);
-  const response = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/x-www-form-urlencoded' }, body: params });
-  const result = await response.json();
-  if (!response.ok) return json({ ok: false, error: result.error?.message || 'Stripe checkout failed.' }, response.status, request, env);
-  return json({ ok: true, url: result.url }, 200, request, env);
+  // Payment processing is deliberately unavailable during the no-billing launch phase.
+  // Keep the endpoint fail-closed so stale clients cannot create a checkout session.
+  return json({
+    ok: false,
+    code: 'BILLING_DISABLED',
+    error: 'Checkout is disabled. No payments or purchases are accepted in this launch phase.',
+  }, 410, request, env);
 }
 
 function normalizePhone(value = '') { return String(value).replace(/[\s().-]/g, '').trim(); }
 function normalizeSource(value = '') { return String(value || 'beacon-alert-form').replace(/[^a-z0-9 _.-]/gi, '').slice(0, 80) || 'beacon-alert-form'; }
-function clientKey(request, phone) { const forwarded = request.headers.get('x-forwarded-for') || ''; const ip = forwarded.split(',')[0].trim() || 'unknown'; return `${ip}:${phone}`; }
-function isRateLimited(key) { const now = Date.now(); const bucket = rateBuckets.get(key); if (!bucket || now - bucket.startedAt > RATE_WINDOW_MS) { rateBuckets.set(key, { startedAt: now, count: 1 }); return false; } bucket.count += 1; return bucket.count > RATE_LIMIT; }
+function clientKey(request) {
+  // Cloudflare supplies this edge-derived address. Do not trust X-Forwarded-For:
+  // clients can spoof it to rotate rate-limit keys. Key by IP, not IP+phone, so
+  // callers cannot evade the per-isolate cap by changing phone numbers.
+  return String(request.headers.get('cf-connecting-ip') || '').trim().slice(0, 64) || 'unknown';
+}
+function isRateLimited(key) {
+  const now = Date.now();
+  const bucket = rateBuckets.get(key);
+  if (bucket && now - bucket.startedAt <= RATE_WINDOW_MS) {
+    bucket.count += 1;
+    return bucket.count > RATE_LIMIT;
+  }
+
+  // Expired keys are pruned only when needed. Never let attacker-controlled
+  // unique keys grow this in-memory map without bound.
+  if (rateBuckets.size >= RATE_BUCKET_MAX) {
+    for (const [existingKey, existingBucket] of rateBuckets) {
+      if (now - existingBucket.startedAt > RATE_WINDOW_MS) rateBuckets.delete(existingKey);
+      if (rateBuckets.size < RATE_BUCKET_MAX) break;
+    }
+  }
+  // Fail closed if the bounded local bucket is saturated.
+  if (rateBuckets.size >= RATE_BUCKET_MAX) return true;
+  rateBuckets.set(key, { startedAt: now, count: 1 });
+  return false;
+}
 function alertMessage(zone, source) { const zoneLabel = zone.split('-').map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(' '); return `Lingo Legacy Beacon Alerts active for ${zoneLabel}. Source: ${source || 'web'}. Reply STOP to opt out.`; }
 
 async function sendBeacon(payload, env) {
+  // Outbound paid providers remain off unless separately approved after a cost plan.
+  if (env.PAID_SERVICES_ENABLED !== 'true') return null;
   const webhookUrl = env.BEACON_ALERTS_WEBHOOK_URL;
   if (webhookUrl) { const headers = { 'Content-Type': 'application/json' }; if (env.BEACON_ALERTS_WEBHOOK_SECRET) headers.Authorization = `Bearer ${env.BEACON_ALERTS_WEBHOOK_SECRET}`; const response = await fetch(webhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) }); if (!response.ok) throw new Error(`Webhook returned ${response.status}`); return { provider: 'webhook' }; }
   const sid = env.TWILIO_ACCOUNT_SID; const token = env.TWILIO_AUTH_TOKEN; const from = env.TWILIO_FROM_NUMBER;
@@ -109,11 +178,17 @@ async function sendBeacon(payload, env) {
 
 async function beaconAlerts(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405, request, env);
-  const body = await parseJson(request); const phone = normalizePhone(body.phone); const zone = String(body.zone || '').trim(); const source = normalizeSource(body.source); const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
+  const parsed = await parseJson(request);
+  if (!parsed.ok) return json({ ok: false, error: parsed.error }, parsed.status, request, env);
+  const body = parsed.value;
+  const phone = normalizePhone(body.phone);
+  const zone = String(body.zone || '').trim();
+  const source = normalizeSource(body.source);
+  const consent = body.consent === true || body.consent === 'true' || body.consent === 'on';
   if (!PHONE_RE.test(phone)) return json({ ok: false, error: 'Enter a phone number in E.164 format.' }, 400, request, env);
   if (!BEACON_ZONES.has(zone)) return json({ ok: false, error: 'Unknown beacon alert zone.' }, 400, request, env);
   if (!consent) return json({ ok: false, error: 'Consent is required before starting text alerts.' }, 400, request, env);
-  if (isRateLimited(clientKey(request, phone))) return json({ ok: false, error: 'Too many beacon alert requests. Try again later.' }, 429, request, env);
+  if (isRateLimited(clientKey(request))) return json({ ok: false, error: 'Too many beacon alert requests. Try again later.' }, 429, request, env);
   const payload = { phone, zone, source, message: alertMessage(zone, source), consent: true, createdAt: new Date().toISOString() };
   const result = await sendBeacon(payload, env);
   if (!result) return json({ ok: true, staged: true, message: 'Beacon alert validated but no delivery provider is configured.' }, 202, request, env);
@@ -135,15 +210,16 @@ function runtimeManifest(request, env) {
     assets: 'worker-controlled',
     observability: true,
     integrations: {
-      stripe: Boolean(env.STRIPE_SECRET_KEY),
-      beacon_webhook: Boolean(env.BEACON_ALERTS_WEBHOOK_URL),
-      twilio: Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
+      stripe: false,
+      beacon_webhook: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.BEACON_ALERTS_WEBHOOK_URL),
+      twilio: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
       d1: Boolean(env.DB),
       kv: Boolean(env.STUDIO_KV),
       r2: Boolean(env.ASSET_BUCKET),
       firebase: Boolean(env.FIREBASE_PROJECT_ID),
     },
     safety: { real_money_gameplay: false, cash_out: false, harmful_bypass: false },
+    billing: { mode: 'DISABLED', checkout: false, subscriptions: false, paid_game_credits: false, cash_out: false },
     realtime: { websocket: Boolean(env.REALTIME_ENABLED), status: env.REALTIME_ENABLED ? 'ENABLED' : 'READY' },
   };
 }
@@ -162,7 +238,7 @@ function platformStatus(request, env) {
     production_mutation: 'FROZEN',
     lkg: 'PROTECTED',
     gates: RELEASE_GATES,
-    authorization: { production_promotion: false, activation: false, real_money_gameplay: false, cash_out: false },
+    authorization: { production_promotion: false, activation: false, real_money_gameplay: false, cash_out: false, billing: false },
     acceptance_predicate: 'P1..P9 all true required for G02 PASS',
     dynamic_contract: 'active',
   };
@@ -173,7 +249,7 @@ async function renderDynamicHtml(request, env, response) {
   if (!contentType.includes('text/html') || request.method !== 'GET') return response;
   const html = await response.text();
   const runtime = JSON.stringify({ version: RUNTIME_VERSION, canonical: String(env.CANONICAL_DOMAIN || 'thelingolegacy.com') }).replace(/</g, '\\u003c');
-  const injection = `<meta name="lingo-runtime" content="${RUNTIME_VERSION}"><meta name="lingo-dynamic" content="true"><link rel="stylesheet" href="/assets/studio-ui-runtime.css"><script defer src="/assets/studio-ui-runtime.js"></script><script>window.__LINGO_RUNTIME__=${runtime};</script>`;
+  const injection = `<meta name="lingo-runtime" content="${RUNTIME_VERSION}"><meta name="lingo-dynamic" content="true"><link rel="stylesheet" href="/assets/lingo-design-tokens.css"><link rel="stylesheet" href="/assets/studio-ui-runtime.css"><script defer src="/assets/studio-ui-runtime.js"></script><script>window.__LINGO_RUNTIME__=${runtime};</script>`;
   const rendered = html.includes('</head>') ? html.replace('</head>', `${injection}</head>`) : `${injection}${html}`;
   const headers = new Headers(response.headers);
   headers.set('content-type', 'text/html; charset=utf-8');
@@ -185,6 +261,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
+      if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
       if (request.method === 'OPTIONS') return withSecurityHeaders(new Response(null, { status: 204 }), request, env);
       if (url.hostname === `www.${String(env.CANONICAL_DOMAIN || 'thelingolegacy.com').trim().toLowerCase()}`) {
         const canonical = new URL(request.url);
@@ -196,7 +273,7 @@ export default {
       if (url.pathname === '/api/v1/platform/status') return json(platformStatus(request, env), 200, request, env);
       if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: RELEASE_GATES, fail_closed: true, mutation_freeze: true, lkg: 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);
       if (url.pathname === '/api/v1/platform/modules') return json({ ok: true, modules: PLATFORM_MODULES, generated_at: new Date().toISOString() }, 200, request, env);
-      if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: true, live_ops: true, ask_lingo: true, analytics: true } }, 200, request, env);
+      if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: false, live_ops: false, ask_lingo: false, analytics: false, staging_preview: true } }, 200, request, env);
       if (url.pathname === '/api/create-checkout-session') return await createCheckout(request, env);
       if (url.pathname === '/api/beacon-text-alerts') return await beaconAlerts(request, env);
       if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'API route not found.' }, 404, request, env);

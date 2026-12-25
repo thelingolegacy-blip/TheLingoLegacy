@@ -1,5 +1,5 @@
 {
   "projects": {
-    "default": "lingo-legacy-production"
+    "default": "lingo-legacy-staging"
   }
 }

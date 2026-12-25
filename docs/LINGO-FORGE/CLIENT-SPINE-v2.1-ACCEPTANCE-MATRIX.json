@@ -1,0 +1,661 @@
+{
+  "schema_version": "1.0.0",
+  "candidate": "LINGOforge Client Spine v2.1",
+  "disposition": "DESIGN_BASELINE_NOT_ACCEPTED",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "baseline_commit": "6ea9848f3d6141e6ffd698302d7c9ce6039d73da",
+  "authority": {
+    "control_plane": "canonical .forge/manifest.yaml",
+    "execution": "LINGOforge",
+    "source_control": "GitHub",
+    "github_hosted_runners_trusted": false,
+    "appdeploy_allowed": false,
+    "production_deployments": "BLOCKED",
+    "active_hold": "G02",
+    "gates": {
+      "G01": "BASELINE_REVIEW_REQUIRED",
+      "G02": "HOLD",
+      "G03": "LOCKED",
+      "G04": "LOCKED",
+      "G05": "LOCKED"
+    }
+  },
+  "lifecycle": [
+    "PRESERVED",
+    "CANDIDATE",
+    "BUILT",
+    "EVIDENCE_GENERATED",
+    "INDEPENDENTLY_VERIFIED",
+    "ACCEPTED",
+    "RELEASE_AUTHORIZED",
+    "DEPLOYED",
+    "POSTCHECKED",
+    "CLOSED"
+  ],
+  "terminal_or_blocking_states": [
+    "BLOCKED",
+    "FAILED",
+    "UNKNOWN",
+    "QUARANTINED"
+  ],
+  "departments": [
+    {
+      "id": "LF-01",
+      "name": "Executive Governance & Portfolio Office",
+      "class": "oversight",
+      "required": [
+        "scope_decision",
+        "risk_register",
+        "human_authorization_record"
+      ]
+    },
+    {
+      "id": "LF-02",
+      "name": "Product Strategy & Experience Design",
+      "class": "support",
+      "required": [
+        "prd",
+        "journeys",
+        "acceptance_criteria",
+        "accessibility_criteria"
+      ]
+    },
+    {
+      "id": "LF-03",
+      "name": "Core Platform & Developer Experience",
+      "class": "execution",
+      "evidence": [
+        "repo-inventory.json",
+        "build-graph.json",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-04",
+      "name": "Web Applications & Experience",
+      "class": "execution",
+      "evidence": [
+        "playwright-report.json",
+        "preview-health.json",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-05",
+      "name": "Mobile Applications",
+      "class": "execution",
+      "evidence": [
+        "flutter-test.json",
+        "firebase-config-check.json",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-06",
+      "name": "Games & Interactive Experiences",
+      "class": "execution",
+      "evidence": [
+        "game-build-manifest.json",
+        "headless-test-results.xml",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-07",
+      "name": "AI, Agents & Automation",
+      "class": "execution",
+      "evidence": [
+        "eval-scorecard.json",
+        "agent-trace-audit.json",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-08",
+      "name": "Backend, APIs & Data",
+      "class": "execution",
+      "evidence": [
+        "openapi-diff.json",
+        "migration-dryrun.json",
+        "api-test-report.json",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-09",
+      "name": "Infrastructure, Cloud & CI/CD",
+      "class": "execution",
+      "evidence": [
+        "worker-admission.json",
+        "runtime-image.json",
+        "execution-log-index.json",
+        "sbom.cdx.json",
+        "provenance.intoto.jsonl",
+        "evidence-bundle.json"
+      ]
+    },
+    {
+      "id": "LF-10",
+      "name": "Security, Identity, Privacy & Trust",
+      "class": "review",
+      "required": [
+        "threat-model.json",
+        "saaae-results.json",
+        "privacy-review.json",
+        "security-acceptance.json"
+      ]
+    },
+    {
+      "id": "LF-11",
+      "name": "Quality Engineering & Independent Acceptance",
+      "class": "independent_acceptance",
+      "required": [
+        "test-plan.json",
+        "test-results.json",
+        "failure-injection-report.json",
+        "acceptance-decision.json"
+      ]
+    },
+    {
+      "id": "LF-12",
+      "name": "Release, Reliability & Operations",
+      "class": "execution",
+      "evidence": [
+        "release-packet.json",
+        "post-deploy-probes.json",
+        "rollback-compatibility.json",
+        "incident-runbook.json"
+      ]
+    },
+    {
+      "id": "LF-13",
+      "name": "Documentation, Enablement & Developer Relations",
+      "class": "support",
+      "required": [
+        "operator-runbook.md",
+        "developer-guide.md",
+        "docs-validation.json"
+      ]
+    },
+    {
+      "id": "LF-14",
+      "name": "Creative Production & Media Pipeline",
+      "class": "support",
+      "required": [
+        "asset-inventory.json",
+        "asset-license-review.json",
+        "asset-digests.json"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "LF-15",
+      "name": "Finance, Procurement & Vendor Controls",
+      "class": "oversight",
+      "required": [
+        "cost-estimate.json",
+        "vendor-review.json",
+        "spend-approval.json"
+      ],
+      "conditional": true
+    }
+  ],
+  "evidence_record_required_fields": [
+    "schema_version",
+    "evidence_id",
+    "work_item_id",
+    "candidate_id",
+    "department_id",
+    "owner_role",
+    "repository_id",
+    "repository",
+    "commit_sha",
+    "environment_id",
+    "execution_id",
+    "worker_id",
+    "runtime_image_digest",
+    "toolchain",
+    "started_at",
+    "finished_at",
+    "command",
+    "exit_code",
+    "status",
+    "artifacts",
+    "provenance_ref",
+    "reviewer_identity",
+    "decision",
+    "approval_ref",
+    "retention_class",
+    "limitations"
+  ],
+  "statuses": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "SKIPPED",
+    "UNKNOWN"
+  ],
+  "scripts": [
+    {
+      "id": "evidence:generate",
+      "file": "packages/forge-cli/bin/forge.mjs evidence-generate",
+      "mutates": "new immutable unsigned manifest only",
+      "trusted": false,
+      "implementation_status": "SOURCE_IMPLEMENTED_TESTS_NOT_EXECUTED"
+    },
+    {
+      "id": "evidence:verify",
+      "file": "packages/forge-cli/bin/forge.mjs evidence-verify",
+      "mutates": "separate verification report only",
+      "trusted": false,
+      "implementation_status": "SOURCE_IMPLEMENTED_TESTS_NOT_EXECUTED"
+    },
+    {
+      "id": "governance:validate",
+      "file": "scripts/validate-lingoforge-ci.mjs",
+      "mutates": "none",
+      "trusted": false
+    },
+    {
+      "id": "verify:pipeline",
+      "file": "packages/forge-cli/bin/forge.mjs pipeline-verify",
+      "mutates": "none",
+      "trusted": false,
+      "implementation_status": "READ_ONLY_PRECHECK_IMPLEMENTED_ALWAYS_BLOCKED_PENDING_TRUSTED_CONTROLS"
+    },
+    {
+      "id": "build:spine",
+      "file": "scripts/build-client-spine.sh",
+      "mutates": "non-production artifacts only",
+      "trusted": "LINGOforge admitted worker required"
+    },
+    {
+      "id": "release:request",
+      "file": "scripts/request-forge-release.sh",
+      "mutates": "release request record only",
+      "trusted": "LINGOforge API required"
+    },
+    {
+      "id": "deploy:spine",
+      "file": "scripts/deploy-client-spine.sh",
+      "mutates": "authorized executor only",
+      "trusted": "LINGOforge executor and scoped human approval required"
+    },
+    {
+      "id": "lock:engage",
+      "file": "scripts/engage-emergency-lock.sh",
+      "mutates": "remote emergency control only",
+      "trusted": "LINGOforge executor and emergency approval required"
+    },
+    {
+      "id": "rollback:spine",
+      "file": "scripts/rollback-client-spine.sh",
+      "mutates": "scoped Worker rollback only",
+      "trusted": "LINGOforge executor and rollback approval required"
+    },
+    {
+      "id": "recover:d1",
+      "file": "scripts/recover-d1.sh",
+      "mutates": "D1 restoration only",
+      "trusted": "separate D1 approval and rehearsal required"
+    }
+  ],
+  "failure_injection_tests": [
+    [
+      "EVD-001",
+      "artifact modified after evidence generation",
+      "verification fails; no evidence rewrite"
+    ],
+    [
+      "EVD-002",
+      "malformed digest or byte size",
+      "verification fails"
+    ],
+    [
+      "EVD-003",
+      "missing artifact or duplicate path",
+      "verification fails"
+    ],
+    [
+      "EVD-004",
+      "absolute path or traversal",
+      "input rejected; no outside file read"
+    ],
+    [
+      "EVD-005",
+      "symlink or path race",
+      "input rejected or stable file identity verified"
+    ],
+    [
+      "EVD-006",
+      "repository/commit/candidate mismatch",
+      "provenance fails"
+    ],
+    [
+      "EVD-007",
+      "missing LINGOforge execution provenance",
+      "G02/G03 remain blocked"
+    ],
+    [
+      "EVD-008",
+      "unsigned checksum manifest represented as signed",
+      "schema/policy rejection"
+    ],
+    [
+      "PIPE-001",
+      "required stage exits nonzero in JSON mode",
+      "overall nonzero; stage failure preserved"
+    ],
+    [
+      "PIPE-002",
+      "required stage skipped or unknown",
+      "overall blocked; never success"
+    ],
+    [
+      "REL-001",
+      "wrong account/environment/resource",
+      "release rejected; no provider mutation"
+    ],
+    [
+      "REL-002",
+      "missing/expired/replayed approval",
+      "release rejected; no provider mutation"
+    ],
+    [
+      "REL-003",
+      "candidate artifact set differs from approval",
+      "release rejected"
+    ],
+    [
+      "REL-004",
+      "Flutter build fails",
+      "no deployment request or provider mutation"
+    ],
+    [
+      "REL-005",
+      "serving version unavailable",
+      "release not postchecked; incident state retained"
+    ],
+    [
+      "REL-006",
+      "post-deploy probe fails",
+      "release failed; no success certificate"
+    ],
+    [
+      "G05-001",
+      "lock binding absent or invalid",
+      "payment/settlement request denied"
+    ],
+    [
+      "G05-002",
+      "remote lock readback unavailable",
+      "LOCK_STATE_UNKNOWN; rollback blocked"
+    ],
+    [
+      "G05-003",
+      "payment-deny probe fails",
+      "emergency control not verified; stop"
+    ],
+    [
+      "RBK-001",
+      "rollback version unavailable",
+      "no rollback mutation"
+    ],
+    [
+      "RBK-002",
+      "rollback target incompatible with lock/schema",
+      "no rollback mutation"
+    ],
+    [
+      "RBK-003",
+      "Worker rollback command fails",
+      "FAILED/UNKNOWN; never ROLLBACK COMPLETE"
+    ],
+    [
+      "D1-001",
+      "malformed or out-of-window timestamp",
+      "reject before restore"
+    ],
+    [
+      "D1-002",
+      "wrong database/account/environment",
+      "reject before restore"
+    ],
+    [
+      "D1-003",
+      "backup absent or integrity unverified",
+      "D1 unchanged"
+    ],
+    [
+      "D1-004",
+      "approval absent or wrong scope",
+      "D1 unchanged"
+    ],
+    [
+      "APP-001",
+      "unauthenticated operator endpoint",
+      "401/403; no data disclosed"
+    ],
+    [
+      "APP-002",
+      "cross-tenant read/write attempt",
+      "deny; audit event"
+    ],
+    [
+      "APP-003",
+      "CORS origin outside allowlist",
+      "deny"
+    ],
+    [
+      "APP-004",
+      "queue response includes unnecessary PII",
+      "test fails"
+    ],
+    [
+      "APP-005",
+      "idempotency replay",
+      "no duplicate side effect"
+    ],
+    [
+      "DATA-001",
+      "migration fails",
+      "no promotion; preserve pre-migration state"
+    ],
+    [
+      "DATA-002",
+      "restore rehearsal fails",
+      "no D1 restore authorization"
+    ],
+    [
+      "DATA-003",
+      "audit continuity broken",
+      "acceptance blocked"
+    ]
+  ],
+  "gates": {
+    "G01": {
+      "required": [
+        "canonical_manifest_schema",
+        "repository_dependency_identity",
+        "tenant_route_configuration_validation"
+      ],
+      "current": "BASELINE_REVIEW_REQUIRED"
+    },
+    "G02": {
+      "required": [
+        "admitted_worker_provenance",
+        "immutable_artifacts",
+        "independent_digest_verification",
+        "evidence_acceptance"
+      ],
+      "current": "HOLD"
+    },
+    "G03": {
+      "required": [
+        "isolated_lingoforge_execution",
+        "pinned_runtime",
+        "integration_tests",
+        "inspectable_execution_records"
+      ],
+      "current": "LOCKED"
+    },
+    "G04": {
+      "required": [
+        "security_compliance_review",
+        "independent_acceptance",
+        "controlled_build",
+        "release_packet",
+        "verified_target"
+      ],
+      "current": "LOCKED"
+    },
+    "G05": {
+      "required": [
+        "separate_human_production_authorization",
+        "remote_payment_settlement_control",
+        "independent_control_readback"
+      ],
+      "current": "LOCKED"
+    }
+  },
+  "prohibited_actions": [
+    "production_deployment",
+    "payment_unlock",
+    "automatic_d1_restore",
+    "direct_local_wrangler_deploy",
+    "github_hosted_runner_as_trusted_evidence",
+    "appdeploy_execution",
+    "canonical_manifest_rewrite",
+    "gate_state_self_promotion",
+    "restore_canceled_work"
+  ],
+  "acceptance_rule": "All applicable deliverables and negative tests must be executed by admitted LINGOforge workers, independently reviewed, and bound to the exact candidate. This matrix does not itself grant gate acceptance or release authorization.",
+  "implementation_progress": {
+    "status": "PARTIAL_SOURCE_IMPLEMENTATION",
+    "implemented": [
+      "packages/forge-cli/lib/client-spine-evidence.mjs",
+      "packages/forge-cli/schemas/client-spine-evidence.schema.json",
+      "packages/forge-cli/test/client-spine-evidence.test.mjs",
+      "packages/forge-cli/bin/forge.mjs evidence-generate",
+      "packages/forge-cli/bin/forge.mjs evidence-verify",
+      "packages/forge-cli/CLIENT-SPINE-EVIDENCE.md",
+      "packages/forge-cli/lib/client-spine-pipeline.mjs",
+      "packages/forge-cli/test/client-spine-pipeline.test.mjs",
+      "packages/forge-cli/bin/forge.mjs pipeline-verify",
+      "packages/forge-cli/schemas/client-spine-pipeline-report.schema.json",
+      "packages/forge-cli/test/client-spine-evidence-hardening.test.mjs",
+      "packages/forge-cli/test/client-spine-cli-hardening.test.mjs"
+    ],
+    "tests_authored": 21,
+    "tests_executed_in_admitted_lingoforge_worker": false,
+    "trusted_execution_provenance": false,
+    "independent_acceptance": false,
+    "gate_clearance": false,
+    "remaining": [
+      "semantic canonical YAML manifest/schema validation",
+      "canonical manifest semantic validation",
+      "LINGOforge worker admission and build executor",
+      "release request and authorized deployment executor",
+      "remote emergency lock and readback",
+      "Worker rollback executor",
+      "separate D1 recovery executor",
+      "Worker/Flutter application remediation",
+      "full 15-department evidence population",
+      "independent security and QA review",
+      "full JSON Schema runtime enforcement for pipeline reports",
+      "admitted LINGOforge worker runtime and test execution"
+    ],
+    "execution_diagnostics": {
+      "latest_github_actions_jobs": 6,
+      "latest_github_actions_conclusion": "FAILURE_BEFORE_RUNNER_ALLOCATION",
+      "runner_id": 0,
+      "runner_name": "",
+      "job_steps": [],
+      "tests_executed": false,
+      "trust_note": "GitHub-hosted jobs did not execute tests and are not accepted as LINGOforge trust evidence.",
+      "observed_at": "2026-12-16",
+      "pr_number": 851,
+      "pr_state": "CLOSED_MERGED",
+      "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+      "pr_head_checks": {
+        "total": 7,
+        "failed": 6,
+        "in_progress": 1
+      },
+      "merge_commit_checks": {
+        "total": 3,
+        "failed": 3
+      },
+      "test_cases_authored": 21,
+      "test_suites": 4,
+      "admitted_worker_test_execution": false,
+      "note": "GitHub Actions startup failures with runner_id=0 and no steps are not test results. These observations are a dated snapshot and require refresh before acceptance.",
+      "remediation_pr_854": {
+        "head_sha": "b6f59624ddfc9624935765f4ff5c13500b8a6b44",
+        "observed_at": "2026-12-16",
+        "workflow_runs": [
+          {
+            "name": "Crimson Smoke UI — static validation",
+            "run_id": 49744518336,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "validate",
+                "job_id": 153240816287,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Legacy CI Validation",
+            "run_id": 49744518349,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Python recovery gate unit tests",
+                "job_id": 153240816775,
+                "steps": []
+              },
+              {
+                "name": "Node.js engine and SAAAE tests",
+                "job_id": 153240817077,
+                "steps": []
+              },
+              {
+                "name": "CI workflow safety checks",
+                "job_id": 153240817129,
+                "steps": []
+              }
+            ]
+          },
+          {
+            "name": "LINGO Forge - Bootstrap Baseline (Non-G02)",
+            "run_id": 49744518328,
+            "conclusion": "failure",
+            "jobs": [
+              {
+                "name": "Repository and Toolchain Baseline (Not G02)",
+                "job_id": 153240816950,
+                "steps": []
+              }
+            ]
+          }
+        ],
+        "interpretation": "All five inspected jobs reported empty step lists. These are workflow/job failures with no reported executed steps, not test assertion results or trusted LINGOforge evidence.",
+        "tests_executed": false,
+        "trusted_execution": false,
+        "gate_clearance": false
+      }
+    }
+  },
+  "post_merge_reconciliation": {
+    "historical_pr": 851,
+    "state": "CLOSED_MERGED",
+    "merge_commit": "e38e3858e4cc875d8f957475a30a0d2c2669f0e6",
+    "remediation_branch": "lingoforge/post-merge-client-spine-remediation",
+    "review_vehicle": "Draft follow-on PR; preserve historical PR #851",
+    "independent_review": "NOT_OBSERVED_IN_INSPECTION_SNAPSHOT",
+    "gate_clearance": false,
+    "production_authorized": false
+  }
+}

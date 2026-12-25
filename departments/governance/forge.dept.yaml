@@ -1,0 +1,8 @@
+id: governance
+name: Forge Governance
+scope: OPA policy, security evidence, approvals, provenance and release controls
+toolchain: [opa-1.x, conftest, gitleaks]
+commands:
+  policy: opa eval --fail-defined -d .forge/governance/policy.rego data.forge.governance.g02.violations
+required_evidence: [opa-policy-verdict.json, g02-clearance-certificate.json]
+release_policy: fail-closed; independent-acceptance; human-authorization-required

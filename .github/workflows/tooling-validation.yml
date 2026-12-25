@@ -1,0 +1,106 @@
+name: LINGO Developer Tooling Validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingo-developer-tooling-validation
+  cancel-in-progress: false
+
+jobs:
+  validate-tools:
+    name: Validate CLI installations (no production access)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+
+      - name: Install and smoke-test Steadybit CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global --prefix "$RUNNER_TEMP/steadybit-prefix" steadybit
+          export PATH="$RUNNER_TEMP/steadybit-prefix/bin:$PATH"
+          command -v steadybit
+          steadybit --help
+          echo "STEADYBIT_CLI_SMOKE=PASS" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify preinstalled Python 3.12
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+
+      - name: Install and smoke-test Xonsh in an isolated virtual environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/xonsh-venv"
+          "$RUNNER_TEMP/xonsh-venv/bin/python" -m pip install --disable-pip-version-check "xonsh==0.24.2"
+          "$RUNNER_TEMP/xonsh-venv/bin/xonsh" --version
+          "$RUNNER_TEMP/xonsh-venv/bin/xonsh" --no-rc -c 'print("XONSH_SMOKE=PASS")'
+          echo "XONSH_SMOKE=PASS (isolated venv; login shell unchanged)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install and smoke-test Bybit KaaS CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$RUNNER_TEMP/kaas-install.sh"
+          curl --fail --silent --show-error --location \
+            https://raw.githubusercontent.com/bybit-exchange/kaas/main/install.sh \
+            --output "$installer"
+          sh "$installer"
+          export PATH="$HOME/.kaas:$HOME/.local/bin:$PATH"
+          if ! command -v kaas >/dev/null 2>&1; then
+            echo "KaaS installer completed but kaas was not found on PATH" >&2
+            exit 1
+          fi
+          kaas --help
+          echo "KAAS_CLI_SMOKE=PASS (server not started; no LLM key required)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record aflare action test as deferred
+        shell: bash
+        run: |
+          echo "AFLARE_CLI_SMOKE=DEFERRED_EXTERNAL_ACTION_POLICY" >> "$GITHUB_STEP_SUMMARY"
+          echo "No unverified third-party installer was substituted." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify aflare command
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v aflare
+          aflare --help
+          echo "AFLARE_ACTION_AND_CLI_SMOKE=PASS (no workflow executed)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record scope
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Safety scope"
+            echo "- Manual dispatch only"
+            echo "- Read-only repository permission"
+            echo "- No secrets or production credentials requested"
+            echo "- KaaS server not started"
+            echo "- aflare workflow execution not requested"
+            echo "- This job validates tool installation only; it does not certify G02 runner readiness"
+          } >> "$GITHUB_STEP_SUMMARY"

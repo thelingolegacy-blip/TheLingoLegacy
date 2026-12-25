@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="LINGOSLOTS DELUXE 2027 — an original five-letter word puzzle with a premium five-reel interface. Free practice points only.">
+  <title>LINGOSLOTS DELUXE 2027 | THE LINGO LEGACY</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="LINGOSLOTS DELUXE 2027 home">
+        <span class="wordmark-main">LINGO</span><span class="wordmark-sub">SLOTS</span>
+        <span class="edition">DELUXE 2027</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#play">Play</a>
+        <a href="#how-to-play">How to play</a>
+        <a href="#features">Features</a>
+      </nav>
+      <span class="mode-pill"><span class="status-dot"></span> FREE PLAY</span>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE LINGO LEGACY PRESENTS</p>
+          <h1>Every letter.<br><span>Every move.</span><br>One legacy.</h1>
+          <p class="hero-description">A five-reel word challenge. Spin your letters, shape your guess, and solve the hidden word before your attempts run out.</p>
+          <a class="primary-link" href="#play">ENTER THE GAME <span aria-hidden="true">↓</span></a>
+          <p class="disclosure">Original LINGO LEGACY experience. Not affiliated with or endorsed by any television game show.</p>
+        </div>
+        <div class="hero-display" aria-hidden="true">
+          <div class="display-frame">
+            <div class="display-label">THE WORD IS YOURS TO FIND</div>
+            <div class="hero-reels"><span>L</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+            <div class="display-line"><i></i><b>WORD POWER ACTIVATED</b><i></i></div>
+          </div>
+          <div class="display-glow"></div>
+        </div>
+      </section>
+
+      <section class="game-section" id="play" aria-labelledby="game-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE MAIN EVENT</p><h2 id="game-title">THE WORD REELS</h2></div>
+          <div class="score-panel"><span>LEGACY POINTS</span><strong id="score">0000</strong></div>
+        </div>
+        <div class="machine">
+          <div class="machine-top"><span>LINGOSLOTS DELUXE</span><span id="round-label">ROUND 01</span></div>
+          <div class="machine-content">
+            <div class="machine-instructions" id="game-status" role="status" aria-live="polite">Spin the reels or type a five-letter word to begin.</div>
+            <div class="attempts" id="attempts" aria-label="Six attempts available">
+              <span class="attempt-dot active"></span><span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span><span class="attempt-dot"></span>
+            </div>
+            <div class="guess-board" id="guess-board" aria-label="Previous guesses"></div>
+            <form id="guess-form" autocomplete="off">
+              <fieldset class="reel-fieldset">
+                <legend class="sr-only">Enter a five-letter word</legend>
+                <div class="input-reels" id="input-reels">
+                  <input class="letter-reel" aria-label="Letter 1" maxlength="1" inputmode="text" autocapitalize="characters" required>
+                  <input class="letter-reel" aria-label="Letter 2" maxlength="1" inputmode="text" autocapitalize="characters" required>
+                  <input class="letter-reel" aria-label="Letter 3" maxlength="1" inputmode="text" autocapitalize="characters" required>
+                  <input class="letter-reel" aria-label="Letter 4" maxlength="1" inputmode="text" autocapitalize="characters" required>
+                  <input class="letter-reel" aria-label="Letter 5" maxlength="1" inputmode="text" autocapitalize="characters" required>
+                </div>
+              </fieldset>
+              <div class="game-actions">
+                <button class="secondary-button" type="button" id="spin-button">↻ SPIN LETTERS</button>
+                <button class="secondary-button" type="button" id="clear-button">CLEAR</button>
+                <button class="primary-button" type="submit" id="submit-button">SUBMIT WORD <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+            <div class="legend" aria-label="Letter feedback legend">
+              <span><i class="legend-box correct"></i> Exact position</span>
+              <span><i class="legend-box present"></i> In the word</span>
+              <span><i class="legend-box absent"></i> Not in word</span>
+            </div>
+          </div>
+          <div class="machine-bottom"><span>SKILL • WORDPLAY • PROGRESSION</span><span>NO WAGERING • NO CASH VALUE</span></div>
+        </div>
+        <div class="result-panel" id="result-panel" hidden>
+          <div><p class="eyebrow" id="result-eyebrow">ROUND COMPLETE</p><h3 id="result-title">WORD SOLVED</h3><p id="result-copy"></p></div>
+          <button class="primary-button" type="button" id="next-round">PLAY NEXT ROUND →</button>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-to-play">
+        <div class="section-heading"><div><p class="eyebrow">THE PLAYBOOK</p><h2>HOW TO PLAY</h2></div><p class="section-intro">Six attempts. Five letters. One hidden word.</p></div>
+        <div class="steps">
+          <article><span>01</span><h3>SPIN OR TYPE</h3><p>Generate a starting letter set or enter your own five-letter guess.</p></article>
+          <article><span>02</span><h3>READ THE CLUES</h3><p>Green means the letter is in the right place. Gold means it belongs somewhere else.</p></article>
+          <article><span>03</span><h3>SOLVE THE WORD</h3><p>Use the clues to find the hidden word within six attempts and earn skill points.</p></article>
+        </div>
+      </section>
+
+      <section class="features-section" id="features">
+        <div class="section-heading"><div><p class="eyebrow">THE DELUXE EXPERIENCE</p><h2>BUILT FOR WORD POWER</h2></div></div>
+        <div class="feature-grid">
+          <article><span class="feature-index">A</span><h3>LETTER LOCK</h3><p>Future mode: preserve a confirmed letter while refining the remaining positions.</p><span class="feature-state">PLANNED MODE</span></article>
+          <article><span class="feature-index">B</span><h3>MYSTERY REVEAL</h3><p>Future mode: earn a clue after reaching a defined puzzle milestone.</p><span class="feature-state">PLANNED MODE</span></article>
+          <article><span class="feature-index">C</span><h3>LEGACY VAULT</h3><p>Future mode: complete a sequence of word challenges to unlock cosmetic achievements.</p><span class="feature-state">PLANNED MODE</span></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><a class="footer-brand" href="#top">THE LINGO LEGACY</a><span>One Legacy. Many Worlds.</span><span>Free practice points only · No cash value</span></footer>
+  </div>
+</body>
+</html>
