@@ -19,7 +19,6 @@ jobs:
     # SECURITY HOLD: this public workflow must not run checkout-controlled code on persistent G02.
     if: ${{ false }}
     # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
-    if: false
     name: g02-aws-runner-sentinel
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 10
