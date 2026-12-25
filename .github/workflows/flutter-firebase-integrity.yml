@@ -5,12 +5,15 @@ on:
   push:
     paths:
       - 'lib/**'
+      - 'test/**'
       - 'android/**'
       - 'ios/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - '.firebaserc'
       - 'firebase.json'
+      - 'studio-sites/games/oasis-platform/flutter/**'
+      - 'scripts/install-verified-gradle-wrapper.sh'
       - '.github/workflows/flutter-firebase-integrity.yml'
 
 permissions:
@@ -55,22 +58,100 @@ jobs:
           node scripts/verify-flutter-firebase.mjs
 
       - name: Flutter dependencies
-        run: flutter pub get
+        run: flutter pub get --enforce-lockfile
 
       - name: Flutter analyze
-        run: flutter analyze
+        run: flutter analyze --fatal-infos lib test
 
       - name: Flutter unit and widget tests
         run: flutter test
 
-      - name: Flutter web build
-        run: flutter build web --release
-
-      - name: Flutter Android debug build
-        run: flutter build apk --debug
-
-      - name: Firebase hosting configuration check
+      - name: Flutter web build (isolated shell)
         shell: bash
         run: |
           set -euo pipefail
-          node -e "const f=require('./firebase.json'); if(!f.hosting) process.exit(1); console.log('Firebase Hosting configuration present.')"
+          target="$RUNNER_TEMP/root-flutter-web"
+          flutter create --platforms=web --no-pub --project-name lingo_legacy --org com.thelingolegacy "$target"
+          cp pubspec.yaml pubspec.lock "$target/"
+          cp -R lib/. "$target/lib/"
+          cd "$target"
+          flutter pub get --enforce-lockfile
+          flutter build web --release --no-wasm-dry-run
+          test -s build/web/index.html
+
+      - name: Flutter Android debug build (verified wrapper, preaccepted SDK)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          test -d "$sdk/platforms/android-36"
+          test -f "$sdk/licenses/android-sdk-license"
+          template="$RUNNER_TEMP/root-android-wrapper"
+          flutter create --platforms=android --no-pub --project-name lingo_legacy --org com.thelingolegacy "$template"
+          cp "$template/android/gradlew" "$template/android/gradlew.bat" android/
+          chmod +x android/gradlew
+          bash scripts/install-verified-gradle-wrapper.sh android
+          flutter build apk --debug --no-pub
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+
+      - name: Firebase Hosting quarantine check
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e "const f=require('./firebase.json'); if('hosting' in f) process.exit(1); console.log('Firebase Hosting intentionally disabled; no deployment.')"
+
+  oasis-flutter:
+    name: Oasis Flutter offline verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify pinned Flutter SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/oasis-flutter-sdk"
+          test "$(git -C "$RUNNER_TEMP/oasis-flutter-sdk" rev-parse HEAD)" = "493b58a7f990b9f69491a0116208c713946ece77"
+          "$RUNNER_TEMP/oasis-flutter-sdk/bin/flutter" config --no-analytics
+          echo "$RUNNER_TEMP/oasis-flutter-sdk/bin" >> "$GITHUB_PATH"
+      - name: Resolve locked dependencies, analyze and test
+        working-directory: studio-sites/games/oasis-platform/flutter
+        shell: bash
+        run: |
+          set -euo pipefail
+          flutter pub get --enforce-lockfile
+          dart format --output=none --set-exit-if-changed lib test
+          flutter analyze --fatal-infos
+          flutter test --reporter expanded
+      - name: Temporary web and Android compile shell
+        shell: bash
+        run: |
+          set -euo pipefail
+          target="$RUNNER_TEMP/oasis-compile"
+          flutter create --platforms=web,android --no-pub --project-name doughboys_oasis --org com.thelingolegacy "$target"
+          cp studio-sites/games/oasis-platform/flutter/pubspec.yaml "$target/"
+          cp studio-sites/games/oasis-platform/flutter/pubspec.lock "$target/"
+          cp studio-sites/games/oasis-platform/flutter/lib/main.dart "$target/lib/"
+          cd "$target"
+          flutter pub get --enforce-lockfile
+          flutter build web --release --no-wasm-dry-run
+          test -s build/web/index.html
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          test -d "$sdk/platforms/android-36"
+          test -f "$sdk/licenses/android-sdk-license"
+          bash "$GITHUB_WORKSPACE/scripts/install-verified-gradle-wrapper.sh" android
+          flutter build apk --debug --no-pub
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+      - name: No deployment confirmation
+        if: always()
+        run: echo "Oasis local/demo source validation only; no Firebase publication, G02 acceptance, or release."
