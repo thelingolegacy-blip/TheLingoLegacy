@@ -1,0 +1,52 @@
+version: "1.0.0"
+status: template-no-live-runtime-claims
+workers:
+  - runtime_id: REQUIRED_FROM_LINGOFORGE
+    name: REQUIRED_CANONICAL_NAME
+    product_id: REQUIRED_PRODUCT_ID
+    environment: REQUIRED_ENVIRONMENT
+    source_repository: REQUIRED_REPOSITORY
+    source_commit: REQUIRED_IMMUTABLE_SHA
+    artifact_digest: REQUIRED_SHA256
+    runtime_image_digest: REQUIRED_PINNED_IMAGE_SHA256
+    worker_group: REQUIRED_LINGOFORGE_GROUP
+    permissions: least-privilege-scope
+    routes: []
+    bindings: []
+    health_check_ref: REQUIRED
+    telemetry_contract: "1.0.0"
+    evidence_manifest_refs: []
+    admission_state: DISCOVERED
+    production_authorization_ref: null
+liquidators:
+  - runtime_id: REQUIRED_FROM_LINGOFORGE
+    name: REQUIRED_CANONICAL_NAME
+    product_id: REQUIRED_PRODUCT_ID
+    queue_id: REQUIRED_QUEUE_ID
+    idempotency_key_contract: REQUIRED
+    retry_policy_ref: REQUIRED
+    dead_letter_policy_ref: REQUIRED
+    reconciliation_contract_ref: REQUIRED
+    max_concurrency: REQUIRED_APPROVED_LIMIT
+    execution_identity: REQUIRED
+    environment: REQUIRED_ENVIRONMENT
+    evidence_manifest_refs: []
+    admission_state: DISCOVERED
+    production_authorization_ref: null
+agents:
+  - agent_id: REQUIRED_FROM_LINGOFORGE
+    name: REQUIRED_CANONICAL_NAME
+    product_id: REQUIRED_PRODUCT_ID
+    model_or_runtime_ref: REQUIRED
+    tool_allowlist: []
+    data_access_scope: []
+    human_escalation_policy: REQUIRED
+    prompt_or_policy_digest: REQUIRED_SHA256
+    training_assignment_refs: []
+    admission_test_refs: []
+    handshake_mode: TEST
+    live_handshake_evidence_ref: null
+    qualification_state: DRAFT
+    permissions: deny-by-default
+    evidence_manifest_refs: []
+    production_authorization_ref: null

@@ -1,0 +1,18 @@
+{
+  "host": "lingoforge-linux-x64-01",
+  "provider_id": 633504430,
+  "vcpu": 1,
+  "memory_mib": 2048,
+  "roles_active": [],
+  "roles_planned": [
+    "FORGE",
+    "RAZOR",
+    "ELIZA",
+    "TRACE",
+    "SONIC",
+    "ARCADE",
+    "VISION",
+    "VAULT",
+    "SOVEREIGN"
+  ]
+}

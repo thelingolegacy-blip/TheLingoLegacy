@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lingo-tv-community-hub-staging",
+  "main": "src/tv-community-hub/staging-worker.mjs",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "LINGO_ENVIRONMENT": "staging",
+    "LINGO_RELEASE_LOCKED": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "LINGO_TV_DB",
+      "database_name": "My-binding",
+      "database_id": "7c252847-9582-4a27-90aa-f3a169ccaa49"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

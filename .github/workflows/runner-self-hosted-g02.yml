@@ -2,8 +2,6 @@ name: G02 Self-Hosted Runner Sentinel
 
 on:
   workflow_dispatch:
-  push:
-    branches: [infra/g02-runner-recovery-clean-2026-10-09]
 
 permissions:
   contents: read
@@ -13,6 +11,8 @@ jobs:
   runner-sentinel:
     # SECURITY HOLD: do not execute public-repository code on the persistent G02 host.
     if: ${{ false }}
+    # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
+    if: false
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 10
     steps:
@@ -40,7 +40,7 @@ jobs:
           GITHUB_SHA_VALUE: ${{ github.sha }}
         run: |
           set -euo pipefail
-          trap 'rc=$?; printf "G02_FORENSIC_EXIT_STATUS=%s\\n" "$rc"; exit "$rc"' EXIT
+          trap 'rc=$?; printf "G02_FORENSIC_EXIT_STATUS=%s\n" "$rc"; exit "$rc"' EXIT
 
           test "$RUNNER_NAME" = "lingo-legacy-g02"
           test "$RUNNER_OS" = "Linux"
@@ -111,11 +111,18 @@ jobs:
             free -h || true
           } | tee g02-evidence/host-diagnostics.txt
 
-      - name: Upload G02 execution evidence artifact
+      - name: Publish evidence manifest without external artifact action
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: g02-execution-evidence-${{ github.run_id }}
-          path: g02-evidence/
-          if-no-files-found: error
-          retention-days: 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

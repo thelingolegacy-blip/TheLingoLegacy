@@ -163,8 +163,8 @@
           <article class="premium-ad-card"><span class="tag">Surveys</span><h3>Feedback funnels</h3><p>Collect interest in mobile app, TV app, paid subscription, merch drop, game modes, and platform preference before scaling spend.</p><button class="button" type="button" data-premium-survey>Generate Survey Prompt</button></article>
         </div>
         <div class="premium-money-grid">
-          <article class="premium-money-card"><span class="tag">Future payments · disabled</span><h3>Founder packs and subscriptions</h3><p>No checkout is configured in this free preview. Payment lanes remain design-only until products, pricing, fulfillment, taxes, legal terms, and account approvals are complete.</p><span class="button primary" aria-disabled="true">Stripe Lane · disabled</span></article>
-          <article class="premium-money-card"><span class="tag">Future payments · disabled</span><h3>Square integration concept</h3><p>Square is a design placeholder only. No invoices, subscriptions, point-of-sale charges, or payment processing are enabled in this free preview.</p><button class="button" type="button" data-premium-square>Preview Square Lane</button></article>
+          <article class="premium-money-card"><span class="tag">Future payments · disabled</span><h3>Founder packs and subscriptions</h3><p>No checkout is configured in this free preview. Payment lanes remain design-only until products, pricing, fulfillment, taxes, legal terms, and account approvals are complete.</p><span class="button primary" aria-disabled="true">Payment processing · disabled</span></article>
+          <article class="premium-money-card"><span class="tag">Future payments · disabled</span><h3>Future payment-provider concept</h3><p>Payment-provider integrations are not connected. No invoices, subscriptions, charges, or payment processing are enabled in this preview.</p><button class="button" type="button" data-premium-provider>Preview payment concept</button></article>
           <article class="premium-money-card"><span class="tag">Guardrails</span><h3>Monetize without overrun</h3><p>Start with organic and manual posts, then enable paid boosts only after hosting and provider spend caps, ad budgets, refund policy, and support flow are ready.</p><a class="button" href="/trust-compliance/">Open Guardrails</a></article>
         </div>
       </div>`;
@@ -176,7 +176,7 @@
     dock.querySelectorAll('[data-premium-burst]').forEach((button) => button.addEventListener('click', () => burst('Premium motion burst active')));
     dock.querySelectorAll('[data-premium-sound]').forEach((button) => button.addEventListener('click', () => { playTone('reward'); toast('Premium sound cue active'); }));
     dock.querySelector('[data-premium-survey]')?.addEventListener('click', () => toast('Survey prompt: Which platform should launch first: mobile, TV, web, or games?'));
-    dock.querySelector('[data-premium-square]')?.addEventListener('click', () => toast('Square integration preview only. No Square account or payment processing is connected.'));
+    dock.querySelector('[data-premium-provider]')?.addEventListener('click', () => toast('Payment-provider concept only. No provider account or payment processing is connected.'));
   }
 
   function init() {

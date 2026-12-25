@@ -1,0 +1,106 @@
+name: Firebase and Flutter staging validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "firebase.json"
+      - ".firebaserc"
+      - "scripts/**"
+      - "android/**"
+      - "ios/**"
+      - "macos/**"
+      - "firestore.rules"
+      - "firestore.indexes.json"
+      - ".github/workflows/firebase-flutter-validation.yml"
+      - ".github/workflows/ios-build-preparation.yml"
+  push:
+    branches:
+      - "feat/firebase-staging-foundation-mainline-20261201"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-flutter-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter-validation:
+    name: Flutter dependency, format, analyze, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact private-repository commit without third-party actions
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 | tr -d '\n')"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          unset auth GITHUB_TOKEN
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Install Flutter stable from the official SDK repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" config --no-analytics
+          "$RUNNER_TEMP/flutter-sdk/bin/flutter" --version
+          "$RUNNER_TEMP/flutter-sdk/bin/dart" --version
+          actual_sdk_sha="$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)"
+          test "$actual_sdk_sha" = "493b58a7f990b9f69491a0116208c713946ece77"
+          echo "Flutter SDK source: 493b58a7f990b9f69491a0116208c713946ece77"
+          git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD
+
+      - name: Record toolchain
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Check Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze Flutter application
+        run: flutter analyze --no-fatal-infos lib test
+
+      - name: Run Flutter tests
+        run: flutter test --reporter expanded
+
+      - name: Preserve Android minimum SDK compatibility
+        shell: bash
+        run: grep -Eq 'minSdk[[:space:]]*=[[:space:]]*21' android/app/build.gradle.kts
+
+      - name: Verify staging-only Firebase compile-time contract
+        run: node scripts/verify-flutter-firebase.mjs
+
+      - name: Record Flutter staging validation summary
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Flutter source validation completed without building or uploading a duplicate APK."
+            echo "The reusable mobile workflow owns Android APK/AAB and iOS compile lanes."
+            echo "No production deployment or store submission was performed."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  mobile-builds:
+    name: Parallel iOS and Android compile lanes
+    uses: ./.github/workflows/ios-build-preparation.yml
+    permissions:
+      contents: read

@@ -1,0 +1,31 @@
+name = "lingo-saaae-staging"
+main = "cloudflare/workers/lingo-saaae-staging.js"
+compatibility_date = "2026-11-30"
+usage_model = "standard"
+workers_dev = false
+preview_urls = false
+logpush = false
+
+routes = [
+  { pattern = "saaae-staging.thelingolegacy.com/*", zone_name = "thelingolegacy.com" }
+]
+
+[[d1_databases]]
+binding = "SAAAE_DB"
+database_name = "asklingo-v2-staging-isolated-20261130"
+database_id = "4c71de27-8d07-442b-9e44-530455b9b46a"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "SAAAE_SESSIONS"
+class_name = "SAAAEControlSession"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SAAAEControlSession"]
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false

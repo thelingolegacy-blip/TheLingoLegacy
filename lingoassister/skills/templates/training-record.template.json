@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "training_id": "TRN-SKL-####-learner-reference-YYYYMMDD",
+  "learnerId": "",
+  "skillId": "SKL-####",
+  "skillVersion": "1.0.0",
+  "trainerId": "",
+  "learningPlanId": "",
+  "environment": "TEST",
+  "startedAt": "",
+  "completedAt": null,
+  "exercises": [],
+  "assessmentId": null,
+  "qualificationStatus": "IN_TRAINING",
+  "certificationId": null,
+  "remediation": [],
+  "reassessmentTriggers": []
+}

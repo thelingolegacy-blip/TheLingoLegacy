@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "candidate": "LINGOforge Client Spine v2.1",
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "status": "BLOCKED_PENDING_OWNER_APPROVED_RESOURCE_ADMISSION",
+  "authority": {
+    "execution": "LINGOforge admitted workers only",
+    "source_control": "GitHub",
+    "appdeploy_allowed": false,
+    "production_deployments": "BLOCKED",
+    "active_hold": "G02",
+    "gates": {
+      "G01": "BASELINE_REVIEW_REQUIRED",
+      "G02": "HOLD",
+      "G03": "LOCKED",
+      "G04": "LOCKED",
+      "G05": "LOCKED"
+    }
+  },
+  "policy": {
+    "no_inferred_identifiers": true,
+    "no_reuse_of_asklingo_staging_without_explicit_approval": true,
+    "no_production_resources": true,
+    "no_secret_values_in_repository": true,
+    "require_owner_approval_and_independent_readback": true
+  },
+  "resources": {
+    "canonical_backend_repository": {
+      "value": null,
+      "status": "NOT_APPROVED",
+      "required": [
+        "repository_full_name",
+        "owner_team",
+        "package_path",
+        "source_custodian",
+        "approval_record"
+      ]
+    },
+    "staging_worker": {
+      "value": "lingo-execution-staging",
+      "status": "OBSERVED_NOT_ADMITTED_FOR_CLIENT_SPINE",
+      "observed_at": "2026-12-16T07:29:46.859Z",
+      "deployed": true,
+      "workers_dev_enabled": true,
+      "logs": "enabled",
+      "traces": "disabled",
+      "previews": "disabled",
+      "deployment_id": "375d648b-21af-48f8-aa47-33ee6b1bd9fb",
+      "active_version_id": "c0603908-29da-47c6-9f8d-638f76b22ff0",
+      "bindings": [
+        {
+          "name": "SAAAE_DB",
+          "resource_type": "d1",
+          "resource_name": "asklingo-v2-staging-isolated-20261130",
+          "resource_id": "4c71de27-8d07-442b-9e44-530455b9b46a"
+        }
+      ],
+      "disposition": "EXCLUDED_FROM_CLIENT_SPINE_ADMISSION_PENDING_OWNER_APPROVED_DEDICATED_DATABASE_AND_TRACE_ENABLEMENT",
+      "reason": "Worker is bound to an existing ASK LINGO/SAAAE-related D1 resource. Its existence and workers.dev exposure do not prove Client Spine authorization or isolation.",
+      "required": [
+        "owner approval for Client Spine role",
+        "dedicated D1 database and migration ownership",
+        "trace enablement and readback",
+        "worker identity/admission policy",
+        "source-to-deployment correspondence",
+        "independent resource and isolation review"
+      ]
+    },
+    "staging_d1": {
+      "value": null,
+      "status": "NOT_ADMITTED",
+      "observed_candidates": [
+        {
+          "name": "asklingo-v2-staging-isolated-20261130",
+          "id": "4c71de27-8d07-442b-9e44-530455b9b46a",
+          "role": "ASK LINGO/SAAAE-related staging; bound to lingo-execution-staging; excluded"
+        },
+        {
+          "name": "asklingo-v2-staging-20261122",
+          "id": "e041e690-2a45-4c82-8b46-6e012d739972",
+          "role": "ASK LINGO staging; excluded"
+        }
+      ],
+      "required": [
+        "dedicated database identity",
+        "owner-approved migration custody",
+        "backup and restore policy",
+        "isolated non-production binding",
+        "independent readback"
+      ]
+    },
+    "staging_r2": {
+      "value": null,
+      "status": "NOT_AVAILABLE_R2_NOT_ENABLED",
+      "observed_error": "Cloudflare GET /accounts/{account_id}/r2/buckets returned HTTP 403, code 10042: Please enable R2 through the Cloudflare Dashboard.",
+      "required": [
+        "explicit account-level R2 enablement approval",
+        "approved bucket name and policy",
+        "retention and immutability controls",
+        "independent readback"
+      ]
+    },
+    "durable_objects": {
+      "value": [],
+      "status": "NOT_ASSESSED",
+      "required": [
+        "namespace_name",
+        "namespace_id",
+        "binding_name",
+        "migration_or_compatibility_plan",
+        "approval_record"
+      ]
+    },
+    "identity": {
+      "issuer": null,
+      "audience": null,
+      "jwks_source": null,
+      "required_claims": [],
+      "status": "NOT_CONFIGURED",
+      "required_approvals": [
+        "identity_owner",
+        "security_owner"
+      ]
+    },
+    "admitted_execution_worker": {
+      "worker_id": null,
+      "worker_class": null,
+      "runtime_image_digest": null,
+      "admission_policy_version": null,
+      "credential_scope": null,
+      "status": "NOT_ADMITTED",
+      "required": [
+        "isolated_host_pool",
+        "pinned_image_digest",
+        "worker_identity",
+        "admission_record",
+        "revocation_test",
+        "log_sink",
+        "artifact_store",
+        "approval_record"
+      ]
+    },
+    "observability": {
+      "trace_backend": null,
+      "log_backend": null,
+      "retention_days": null,
+      "redaction_policy": null,
+      "status": "NOT_CONFIGURED",
+      "required": [
+        "owner_approved_backend",
+        "access_policy",
+        "retention_approval",
+        "redaction_tests"
+      ]
+    },
+    "artifact_storage": {
+      "provider": null,
+      "bucket_or_namespace": null,
+      "immutability_mode": null,
+      "signing_key_reference": null,
+      "trust_root_reference": null,
+      "status": "NOT_CONFIGURED",
+      "required": [
+        "immutable_storage",
+        "protected_signing",
+        "key_custody",
+        "independent_verifier",
+        "retention_policy"
+      ]
+    }
+  },
+  "prohibited_reuse": [
+    {
+      "name": "asklingo-v2-staging",
+      "role": "ASK LINGO staging scaffold",
+      "status": "EXCLUDED_UNLESS_EXPLICITLY_APPROVED"
+    },
+    {
+      "name": "lingo-saaae-staging",
+      "role": "SAAAE governance service",
+      "status": "EXCLUDED"
+    },
+    {
+      "name": "lingo-execution-staging",
+      "role": "Existing staging Worker with SAAAE_DB binding to ASK LINGO isolated D1",
+      "status": "EXCLUDED_FROM_CLIENT_SPINE_ADMISSION_UNLESS_OWNER_APPROVES_NEW_ISOLATED_CONFIGURATION"
+    }
+  ],
+  "admission_sequence": [
+    "APPROVE_SOURCE_CUSTODY",
+    "APPROVE_DEDICATED_NONPRODUCTION_ACCOUNT_AND_ENVIRONMENT",
+    "REJECT_EXISTING_WORKERS_WITH_CROSS-PRODUCT_OR_SAAAE_BINDINGS_UNLESS_EXPLICITLY_APPROVED_AND_ISOLATED",
+    "REGISTER_WORKER_D1_R2_AND_OPTIONAL_DO_NAMESPACES",
+    "APPROVE_IDENTITY_ISSUER_AUDIENCE_AND_CLAIMS",
+    "ADMIT_ISOLATED_LINGOFORGE_EXECUTION_WORKER",
+    "VERIFY_LOGGING_TRACING_AND_IMMUTABLE_ARTIFACT_STORAGE",
+    "INDEPENDENTLY_READ_BACK_ALL_RESOURCE_IDENTITIES",
+    "AUTHORIZE_IMPLEMENTATION_ONLY"
+  ],
+  "evidence_requirements": [
+    "owner approval with named accountable role and timestamp",
+    "exact provider resource IDs and environment labels",
+    "source ownership and deployment correspondence",
+    "least-privilege identity and binding map",
+    "non-production isolation evidence",
+    "logging and tracing readback",
+    "backup and migration custody",
+    "independent resource identity verification"
+  ],
+  "gate_clearance": false,
+  "production_authorized": false
+}

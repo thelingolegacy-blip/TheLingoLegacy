@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thelingolegacy.com/schemas/live-target-registry-v1.schema.json",
+  "title": "LINGO Live Target Cage Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_version",
+    "targets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "lingo.target-registry.v1"
+    },
+    "registry_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "provider",
+          "resource_type",
+          "environment",
+          "identity_status",
+          "operation_policy"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+          },
+          "provider": {
+            "enum": [
+              "firebase",
+              "google_cloud",
+              "cloudflare",
+              "github",
+              "apple",
+              "google_play",
+              "payment_provider",
+              "other"
+            ]
+          },
+          "account_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "database_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resource_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "enum": [
+              "development",
+              "test",
+              "staging",
+              "production",
+              "unknown"
+            ]
+          },
+          "identity_status": {
+            "enum": [
+              "verified",
+              "configured_only",
+              "unverified",
+              "mismatch",
+              "retired"
+            ]
+          },
+          "identity_evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "provider_observed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expected_identity_digest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "actual_identity_digest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "operation_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "default_effect",
+              "allowed_operation_classes",
+              "requires_pre_state",
+              "requires_postcondition"
+            ],
+            "properties": {
+              "default_effect": {
+                "const": "DENY"
+              },
+              "allowed_operation_classes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "denied_operation_classes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "requires_pre_state": {
+                "type": "boolean"
+              },
+              "requires_postcondition": {
+                "type": "boolean"
+              },
+              "approval_risk_threshold": {
+                "enum": [
+                  "R0",
+                  "R1",
+                  "R2",
+                  "R3",
+                  "R4"
+                ]
+              },
+              "max_scope": {
+                "type": "string"
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

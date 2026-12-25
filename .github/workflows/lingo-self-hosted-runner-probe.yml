@@ -1,0 +1,71 @@
+name: LINGO Self-Hosted Runner Probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: none
+
+concurrency:
+  group: lingo-self-hosted-runner-probe
+  cancel-in-progress: false
+
+jobs:
+  runner-probe:
+    name: Verify dedicated LINGO runner execution
+    # PROTECTED HOLD: prevent G02 runner allocation until hosted CI recovery and independent G02 acceptance.
+    if: false
+    runs-on: [self-hosted, linux, x64, lingo-g02]
+    timeout-minutes: 5
+    steps:
+      - name: Capture minimal runner evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${RUNNER_NAME:-}"
+          test "${RUNNER_OS:-}" = "Linux"
+          test "${RUNNER_ARCH:-}" = "X64"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_ARCH=$RUNNER_ARCH"
+          echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+          echo "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          uname -a
+          node --version
+          npm --version
+          git --version
+          evidence_dir="$RUNNER_TEMP/lingo-g02-evidence"
+          mkdir -p "$evidence_dir"
+          {
+            echo "LINGO_G02_RUNNER_JOB_EXECUTED=true"
+            echo "RUNNER_NAME=$RUNNER_NAME"
+            echo "RUNNER_OS=$RUNNER_OS"
+            echo "RUNNER_ARCH=$RUNNER_ARCH"
+            echo "GITHUB_RUN_ID=$GITHUB_RUN_ID"
+            echo "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT"
+            echo "GITHUB_JOB=$GITHUB_JOB"
+            echo "GITHUB_SHA=$GITHUB_SHA"
+            echo "HOSTNAME=$(hostname)"
+            echo "KERNEL=$(uname -srmo)"
+            echo "NODE=$(node --version)"
+            echo "NPM=$(npm --version)"
+            echo "GIT=$(git --version)"
+            echo "UTC=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } | tee "$evidence_dir/runner-evidence.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          sha256sum "$evidence_dir/runner-evidence.txt" | tee "$evidence_dir/SHA256SUMS"
+      - name: Publish evidence manifest without external artifact action
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence manifest"
+            for f in runner-evidence.txt g02-sentinel-evidence.txt; do
+              if [ -f "$f" ]; then sha256sum "$f"; fi
+            done
+            for d in evidence g02-evidence g02-staging-evidence "$RUNNER_TEMP/lingo-g02-evidence"; do
+              if [ -d "$d" ]; then find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum; fi
+            done
+            echo "Evidence remains subject to independent verification."
+          } >> "$GITHUB_STEP_SUMMARY"

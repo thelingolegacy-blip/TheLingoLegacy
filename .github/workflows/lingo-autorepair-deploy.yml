@@ -13,7 +13,6 @@ on:
 permissions:
   contents: read
   actions: read
-  deployments: write
 
 concurrency:
   group: lingo-legacy-full-stack-production
@@ -24,6 +23,8 @@ env:
 
 jobs:
   runner-gate:
+    # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
+    if: false
     # G02 is the authoritative runner boundary. Do not substitute a GitHub-hosted runner.
     # SECURITY HOLD: public-repository code must not execute on persistent G02.
     if: ${{ false }}
@@ -36,11 +37,41 @@ jobs:
         id: assert
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
+          API_URL: ${{ github.api_url }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          EXPECTED_JOB_NAME: "runner-gate"
           RUNNER_NAME: ${{ runner.name }}
           RUNNER_OS_VALUE: ${{ runner.os }}
           GITHUB_SHA_VALUE: ${{ github.sha }}
         run: |
           set -euo pipefail
+          jobs_response="$(mktemp)"
+          trap 'rm -f "$jobs_response"' EXIT
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "$API_URL/repos/$REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" \
+            -o "$jobs_response"
+          RUNNER_ID="$(python3 - "$jobs_response" "$RUN_ID" "$EXPECTED_JOB_NAME" <<'PY'
+          import json, sys
+          path, run_id, expected_name = sys.argv[1:]
+          data = json.load(open(path, encoding="utf-8"))
+          matches = [
+              job for job in data.get("jobs", [])
+              if str(job.get("run_id")) == run_id and job.get("name") == expected_name
+          ]
+          if len(matches) != 1:
+              raise SystemExit(f"Expected exactly one provider job named {expected_name!r}; found {len(matches)}")
+          runner_id = matches[0].get("runner_id")
+          if not isinstance(runner_id, int) or runner_id <= 0:
+              raise SystemExit("GitHub Jobs API did not return a positive runner_id")
+          print(runner_id)
+          PY
+          )"
+          test -n "$RUNNER_ID" && test "$RUNNER_ID" != "0"
           test "$RUNNER_NAME" = "lingo-legacy-g02"
           test "$RUNNER_OS_VALUE" = "Linux"
           test "${{ runner.arch }}" = "X64"
@@ -56,12 +87,22 @@ jobs:
     if: needs.runner-gate.outputs.runner_context_gate == 'PASS'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Run canonical deterministic auto-repair artifact
         run: node scripts/lingo-autorepair.mjs
       - name: Run repository production gates
@@ -92,11 +133,20 @@ jobs:
           else
             echo 'FLUTTER_SURFACE=NOT_PRESENT — no Flutter source fabricated.'
           fi
-      - name: Upload repair evidence
-        uses: actions/upload-artifact@v4
-        with:
-          name: lingo-full-stack-auto-repair-${{ github.run_id }}
-          path: release/evidence/lingo-autorepair-report.json
+      - name: Publish preview or repair evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo "Evidence files and checksums"
+            for d in dist release/evidence; do
+              if [ -d "$d" ]; then
+                find "$d" -type f -print0 | sort -z | xargs -0 -r sha256sum
+              fi
+            done
+            echo "Production deployment remains separately gated."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-cloudflare:
     needs: [runner-gate, repair]
@@ -107,12 +157,22 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify preinstalled Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          node -e 'const major = Number(process.versions.node.split(".")[0]); if (major < 22) process.exit(1);'
+          npm --version
       - name: Verify Cloudflare credentials without exposing them
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -139,9 +199,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout exact workflow commit without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
       - name: Verify Firebase remains contract-only
         shell: bash
         run: |

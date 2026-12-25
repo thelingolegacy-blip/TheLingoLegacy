@@ -60,6 +60,23 @@ class UnifiedGateTests(unittest.TestCase):
         result = MODULE.evaluate(e, SHA)
         self.assertEqual(next(g for g in result["gates"] if g["gate"] == "C2_EXECUTION")["status"], "BLOCKED")
 
+    def test_completed_job_without_steps_fails_execution(self):
+        e = valid_evidence()
+        e["job"]["steps"] = []
+        result = MODULE.evaluate(e, SHA, authorization_verified=True)
+        self.assertEqual(next(g for g in result["gates"] if g["gate"] == "C2_EXECUTION")["status"], "FAIL")
+        self.assertFalse(result["release_authorized"])
+
+    def test_queued_job_without_steps_never_authorizes_release(self):
+        e = valid_evidence()
+        e["job"]["status"] = "queued"
+        e["job"]["conclusion"] = None
+        e["job"]["steps"] = []
+        e["job"]["sentinel_exit_code"] = None
+        result = MODULE.evaluate(e, SHA, authorization_verified=True)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["release_authorized"])
+
     def test_blocked_independent_check_does_not_become_failure(self):
         e = valid_evidence()
         e["verification"]["checks"][0]["status"] = "BLOCKED"

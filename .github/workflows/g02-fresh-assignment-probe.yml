@@ -2,8 +2,6 @@ name: G02 Fresh Assignment Probe
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -12,6 +10,8 @@ jobs:
   assignment-probe:
     # SECURITY HOLD: keep the runner dormant until a private trusted control plane is established.
     if: ${{ false }}
+    # PROTECTED HOLD: keep this disabled until separate G02 release acceptance.
+    if: false
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 5
     steps:

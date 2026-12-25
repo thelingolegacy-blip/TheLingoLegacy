@@ -1,0 +1,80 @@
+name: LINGO Forge - Bootstrap Baseline (Non-G02)
+
+on:
+  push:
+    branches: [main, "recovery/**", "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-bootstrap-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bootstrap-baseline:
+    name: Repository and Toolchain Baseline (Not G02)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source without third-party actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Inspect toolchain and repository baseline
+        id: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .forge/artifacts/cicd
+          node --version
+          npm --version
+          git rev-parse HEAD
+          test -f .forge/manifest.yaml
+          test -f .forge/governance/gates.yaml
+          node --check packages/forge-cli/bin/forge.mjs
+          node packages/forge-cli/bin/forge.mjs status
+          node --test packages/forge-cli/test/forge.test.mjs
+
+      - name: Emit and publish baseline diagnostic
+        if: always()
+        shell: bash
+        env:
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p .forge/artifacts/cicd
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = {
+            schema_version: "1.0.0",
+            classification: "HOSTED_BOOTSTRAP_BASELINE_ONLY",
+            counts_as_g02_evidence: false,
+            generated_at: new Date().toISOString(),
+            repository: process.env.GITHUB_REPOSITORY,
+            workflow: process.env.GITHUB_WORKFLOW,
+            run_id: Number(process.env.GITHUB_RUN_ID),
+            run_attempt: Number(process.env.GITHUB_RUN_ATTEMPT),
+            ref: process.env.GITHUB_REF,
+            commit_sha: process.env.GITHUB_SHA,
+            runner: { os: process.env.RUNNER_OS, arch: process.env.RUNNER_ARCH, name: process.env.RUNNER_NAME },
+            status: process.env.BASELINE_OUTCOME === "success" ? "PASS" : "FAIL"
+          };
+          fs.writeFileSync(".forge/artifacts/cicd/ci-startup-diagnostic.json", JSON.stringify(report, null, 2) + "\n");
+          process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+          NODE
+          {
+            echo "## Forge hosted bootstrap diagnostic"
+            cat .forge/artifacts/cicd/ci-startup-diagnostic.json
+            echo "- External actions: none"
+            echo "- Artifact upload: unavailable while external actions are prohibited; diagnostic is preserved in job logs and summary."
+            echo "- G02 evidence: explicitly excluded."
+          } >> "${GITHUB_STEP_SUMMARY}"

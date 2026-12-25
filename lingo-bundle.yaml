@@ -1,0 +1,75 @@
+schema_version: 1
+bundle:
+  name: LINGObundle
+  purpose: local-first engineering toolchain bootstrap
+  source_repository: https://github.com/thelingolegacy-blip/TheLingoLegacy
+  source_branch: main
+  bootstrap_branch: feat/lingobundle-toolchain-bootstrap
+  mode: read_only_diagnostics
+tools:
+  git:
+    command: git
+    required: true
+    role: source_checkout_and_provenance
+  sqlite:
+    command: sqlite3
+    required: false
+    role: local_evidence_and_development_data
+  flutter:
+    command: flutter
+    required: false
+    role: mobile_build_analyze_test
+  dart:
+    command: dart
+    required: false
+    role: dart_sdk
+  wrangler:
+    command: wrangler
+    required: false
+    role: cloudflare_worker_local_validation
+  supabase:
+    command: supabase
+    required: false
+    role: optional_local_database_stack
+    config_expected: supabase/config.toml
+  firebase:
+    command: firebase
+    required: false
+    role: firebase_emulators_and_project_validation
+  containers:
+    alternatives:
+      - docker
+      - podman
+    required: false
+    role: local_container_runtime
+repository_contract:
+  node_engine: ">=20"
+  node_test_command: npm test
+  flutter_manifest: pubspec.yaml
+  firebase_config: firebase.json
+  firebase_project_alias: lingo-legacy-staging
+  cloudflare_config: wrangler.jsonc
+  cloudflare_worker: thelingolegacyv-5
+  supabase_config: supabase/config.toml
+  supabase_config_status: not_present_at_bootstrap
+safety:
+  install_software: false
+  read_secret_values: false
+  authenticate_to_providers: false
+  create_or_modify_remote_resources: false
+  run_remote_migrations: false
+  deploy: false
+  mutate_dns: false
+  publish_container_images: false
+  bypass_g02: false
+  production_release_requires_independent_acceptance: true
+release:
+  posture: protected_hold
+  g02: FAIL_UNVERIFIED
+  sequence:
+    - Preserve
+    - Repair
+    - Verify
+    - Accept
+    - Authorize
+    - Release

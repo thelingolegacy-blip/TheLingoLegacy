@@ -1,0 +1,77 @@
+version: "1.0.0"
+status: proposed
+defaults:
+  fail_closed: true
+  require_utc_timestamps: true
+  require_explicit_evidence_mode: true
+  production_gate_modes: [LIVE]
+  forbidden_correlation_keys:
+    - email
+    - phone
+    - password
+    - access_token
+    - refresh_token
+    - payment_card
+    - raw_user_input
+correlation:
+  root:
+    key: correlation_id
+    generated_at: trusted_ingress
+    immutable_for_operation: true
+  trace:
+    keys: [trace_id, span_id, parent_span_id]
+    propagation: W3C_TRACE_CONTEXT
+  causal:
+    keys: [causation_id, operation_id, execution_id]
+    require_parent_for_async_handoff: true
+  deployment:
+    keys: [deployment_id, artifact_digest, source_commit]
+    require_immutable_digest: true
+  identity:
+    key: principal_ref
+    mode: pseudonymous
+    prohibit_direct_identifiers: true
+  joins:
+    - from: ingress.request
+      to: api.request
+      on: [correlation_id, trace_id]
+    - from: api.request
+      to: worker.invocation
+      on: [correlation_id, causation_id, trace_id]
+    - from: worker.invocation
+      to: queue.message
+      on: [correlation_id, operation_id, causation_id]
+    - from: queue.message
+      to: liquidator.execution
+      on: [correlation_id, operation_id, execution_id]
+    - from: liquidator.execution
+      to: agent.task
+      on: [correlation_id, execution_id, causation_id]
+    - from: service.operation
+      to: datastore.operation
+      on: [correlation_id, trace_id, operation_id]
+    - from: deployment.started
+      to: deployment.verified
+      on: [deployment_id, artifact_digest, source_commit]
+acceptance:
+  require_complete_chain: true
+  require_raw_logs: true
+  require_step_evidence: true
+  require_worker_identity: true
+  require_sha256: true
+  require_independent_reviewer: true
+  reject_if:
+    - evidence_mode_not_live_for_live_gate
+    - missing_required_ids
+    - timestamp_order_invalid
+    - digest_mismatch
+    - missing_raw_logs
+    - missing_executed_steps
+    - unassigned_or_unknown_runner
+    - reviewer_not_independent
+    - contradictory_outcomes
+  states:
+    pass: all_required_predicates_true
+    fail: any_required_predicate_false
+    unknown: evidence_missing_or_unavailable
+    blocked: prerequisite_gate_not_accepted
