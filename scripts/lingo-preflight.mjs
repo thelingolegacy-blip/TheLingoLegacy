@@ -39,19 +39,15 @@ try {
 } catch (error) {
   fail('firebase-json', error.message);
 }
-const firebaseIgnore = new Set(firebase.hosting?.ignore || []);
-for (const pattern of ['**/firebase-functions/**', '**/*.rules', '**/tsconfig.json', '**/catalog-seed.json', '**/.env*', '**/service-account*.json', '**/firebase-adminsdk*.json']) {
-  if (firebaseIgnore.has(pattern)) pass(`firebase-exclusion:${pattern}`, 'present');
-  else fail(`firebase-exclusion:${pattern}`, 'required Firebase Hosting exclusion missing');
-}
+if (Object.hasOwn(firebase, 'hosting')) fail('firebase-hosting-quarantine', 'Firebase Hosting must remain disabled until a separately reviewed output directory and deployment authorization exist');
+else pass('firebase-hosting-quarantine', 'No Firebase Hosting target is configured');
 
 const source = fs.existsSync('lib/firebase_options.dart') ? read('lib/firebase_options.dart') : '';
-const firebasePlaceholders = ['YOUR_WEB_API_KEY', 'YOUR_WEB_APP_ID', 'YOUR_MESSAGING_SENDER_ID', 'YOUR_ANDROID_API_KEY', 'YOUR_ANDROID_APP_ID', 'YOUR_IOS_API_KEY', 'YOUR_IOS_APP_ID', 'YOUR_MACOS_API_KEY', 'YOUR_MACOS_APP_ID'];
-const unresolved = firebasePlaceholders.filter((value) => source.includes(value));
+const unresolved = !source || source.includes('String.fromEnvironment') || /YOUR_[A-Z_]+/.test(source);
 checks.push({
   id: 'firebase-production-credentials',
-  status: unresolved.length ? 'BLOCKED' : 'PASS',
-  detail: unresolved.length ? `Production Firebase config is incomplete: ${unresolved.join(', ')}. Do not deploy the app.` : 'No known placeholder credentials remain.'
+  status: 'BLOCKED',
+  detail: unresolved ? 'Runtime Firebase configuration is not established by static source checks. Do not deploy.' : 'Production credentials and authenticated behavior require independent runtime verification.'
 });
 
 const workflowDir = '.github/workflows';
@@ -77,8 +73,8 @@ const result = {
   status: failures.length ? 'FAIL' : 'PASS',
   checks,
   failures,
-  releaseStatus: unresolved.length ? 'BLOCKED' : 'READY_FOR_SEPARATE_REVIEW',
-  releaseNote: unresolved.length ? 'Firebase is still a separate release blocker.' : 'Static preflight does not authorize production deployment.',
+  releaseStatus: 'BLOCKED',
+  releaseNote: 'Production release requires independent acceptance and explicit authorization; static preflight never releases production.',
   disclaimer: 'Local/static checks only; no cloud account, runner, deployment, live endpoint, or production health is verified.'
 };
 console.log(JSON.stringify(result, null, 2));

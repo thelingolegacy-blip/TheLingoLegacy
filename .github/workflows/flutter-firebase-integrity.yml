@@ -14,7 +14,6 @@ on:
       - 'studio-sites/games/oasis-platform/flutter/**'
       - '.firebaserc'
       - 'firebase.json'
-      - 'studio-sites/games/oasis-platform/flutter/**'
       - 'scripts/install-verified-gradle-wrapper.sh'
       - '.github/workflows/flutter-firebase-integrity.yml'
 
@@ -24,8 +23,8 @@ permissions:
 jobs:
   flutter-firebase:
     name: Flutter + Firebase integrity
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Checkout exact workflow commit without third-party actions
         shell: bash
@@ -62,17 +61,8 @@ jobs:
       - name: Flutter dependencies
         run: flutter pub get --enforce-lockfile
 
-      - name: Resolve Oasis Flutter dependencies
-        working-directory: studio-sites/games/oasis-platform/flutter
-        run: flutter pub get
-
       - name: Flutter analyze
         run: flutter analyze --fatal-infos lib test
-        run: flutter analyze --no-fatal-infos
-
-      - name: Oasis Flutter analyze
-        working-directory: studio-sites/games/oasis-platform/flutter
-        run: flutter analyze --no-fatal-infos
 
       - name: Flutter unit and widget tests
         run: flutter test

@@ -3,7 +3,7 @@ name: LINGO Local Preflight Contract
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, repair/enterprise-admission-20261225]
 
 permissions:
   contents: read
@@ -14,14 +14,23 @@ concurrency:
 
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Checkout trusted source
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      - name: Checkout exact commit without external actions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Verify Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          test "$(node -p 'process.versions.node.split(".")[0]')" = "22"
       - name: Run dependency-free local preflight
         run: node scripts/lingo-preflight.mjs

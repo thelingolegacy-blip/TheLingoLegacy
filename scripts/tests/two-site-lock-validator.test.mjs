@@ -45,7 +45,7 @@ test("rejects a Kotton's Code apex wildcard collision", () => {
   const f = fixture();
   try {
     f.write("kottons-code/wrangler.toml", 'routes = [{ pattern = "thelingolegacy.com/*" }]');
-    assert.throws(() => validateManifest(f.root), /forbidden apex wildcard/);
+    assert.throws(() => validateManifest(f.root), /forbidden apex or parent-domain wildcard/);
   } finally { f.cleanup(); }
 });
 
@@ -85,11 +85,41 @@ test("rejects tampered artifact bytes", () => {
     f.write(".forge/artifacts/report.json", "changed");
     const artifacts = [{ name: "report.json", path: ".forge/artifacts/report.json", sha256: "0".repeat(64), bytes: 7 }];
     const bundle = {
-      gate: "G02", status: "PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
+      gate: "G02", status: "LOCAL_DIAGNOSTIC_PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified",
       generated_at: new Date().toISOString(), artifacts,
       bundle_sha256: crypto.createHash("sha256").update(JSON.stringify(artifacts)).digest("hex")
     };
     f.write(".forge/artifacts/evidence-bundle.json", JSON.stringify(bundle));
     assert.throws(() => validateEvidenceBundle(f.root), /SHA-256 mismatch/);
+  } finally { f.cleanup(); }
+});
+
+test("rejects a changed or ambiguous manifest hold", () => {
+  const f = fixture();
+  try {
+    f.write(".forge/manifest.yaml", "active_hold: G03\n");
+    assert.throws(() => validateManifest(f.root), /must preserve active_hold G02/);
+    f.write(".forge/manifest.yaml", "active_hold: G02\nactive_hold: G03\n");
+    assert.throws(() => validateManifest(f.root), /must preserve active_hold G02/);
+  } finally { f.cleanup(); }
+});
+
+test("rejects a G02 policy that is not HOLD even if a later gate is HOLD", () => {
+  const f = fixture();
+  try {
+    f.write(".forge/governance/gates.yaml", "gates:\n  - id: G02\n    status: PASS\n  - id: G03\n    status: HOLD\n");
+    assert.throws(() => validateManifest(f.root), /G02 policy must remain HOLD/);
+    f.write(".forge/governance/gates.yaml", "gates:\n  - id: G02\n    status: HOLD\n    status: PASS\n");
+    assert.throws(() => validateManifest(f.root), /G02 policy must remain HOLD/);
+  } finally { f.cleanup(); }
+});
+
+test("rejects local diagnostic evidence falsely claiming G02 PASS", () => {
+  const f = fixture();
+  try {
+    f.write(".forge/artifacts/evidence-bundle.json", JSON.stringify({
+      gate: "G02", status: "PASS", site_boundary_mode: "TWO_SITE_LOCK", runner_mode: "local-verified"
+    }));
+    assert.throws(() => validateEvidenceBundle(f.root), /must never label G02 as PASS/);
   } finally { f.cleanup(); }
 });

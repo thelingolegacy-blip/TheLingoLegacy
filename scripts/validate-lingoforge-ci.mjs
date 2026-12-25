@@ -45,9 +45,25 @@ export function validateManifest(root = ROOT) {
   const requiredPaths = [CANONICAL_MANIFEST, GATE_POLICY, EVIDENCE_SCHEMA, G02_POLICY, core.current_worker_config];
   for (const item of requiredPaths) readText(root, item);
   const canonical = readText(root, CANONICAL_MANIFEST);
-  if (!/active_hold:\\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
+  const activeHolds = [...canonical.matchAll(/^[ \t]*active_hold:[ \t]*([^\r\n]*)$/gm)];
+  if (activeHolds.length !== 1 || !/^G02(?:[ \t]+#.*)?$/.test(activeHolds[0][1].trim())) fail("Canonical Forge manifest must preserve active_hold G02.");
   const gatePolicy = readText(root, GATE_POLICY);
-  if (!/id:\\s*G02[\\s\\S]*?status:\\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
+  // Inspect only the G02 list item, never borrow HOLD from a later gate.
+  const gateLines = gatePolicy.split(/\r?\n/);
+  const gateHeaders = gateLines.flatMap((line, index) => {
+    const match = line.match(/^( *)-[ \t]+id:[ \t]*G02[ \t]*(?:#.*)?$/);
+    return match ? [{ index, indent: match[1].length }] : [];
+  });
+  if (gateHeaders.length !== 1) fail("Canonical G02 policy must remain HOLD.");
+  const { index, indent } = gateHeaders[0];
+  const statuses = [];
+  for (const line of gateLines.slice(index + 1)) {
+    if (!line.trim() || line.trimStart().startsWith("#")) continue;
+    if (line.match(/^ */)[0].length <= indent) break;
+    const status = line.match(new RegExp("^ {" + (indent + 2) + "}status:[ \\t]*(.*)$"));
+    if (status) statuses.push(status[1].trim());
+  }
+  if (statuses.length !== 1 || !/^HOLD(?:[ \t]+#.*)?$/.test(statuses[0])) fail("Canonical G02 policy must remain HOLD.");
   const evidenceSchema = readJson(root, EVIDENCE_SCHEMA);
   if (evidenceSchema.properties?.commit_sha?.pattern !== "^[0-9a-f]{40}$") fail("Canonical evidence schema must require a full lowercase commit SHA.");
   const g02Policy = readText(root, G02_POLICY);
@@ -121,20 +137,22 @@ function usage() {
   console.error("Usage: node scripts/validate-lingoforge-ci.mjs --manifest-only | --strict-artifacts");
   process.exitCode = 2;
 }
-try {
-  const mode = process.argv[2];
-  if (mode === "--manifest-only") {
-    const result = validateManifest();
-    console.log("[BOUNDARY][PASS] " + JSON.stringify(result));
-  } else if (mode === "--strict-artifacts") {
-    const result = validateManifest();
-    const evidence = validateEvidenceBundle();
-    console.log("[ARTIFACTS][INTEGRITY-PASS] " + JSON.stringify({ boundary: result, evidence }));
-    console.log("[G02][HOLD] Integrity verification is not runner admission, signature verification, or independent acceptance.");
-  } else {
-    usage();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const mode = process.argv[2];
+    if (mode === "--manifest-only") {
+      const result = validateManifest();
+      console.log("[BOUNDARY][PASS] " + JSON.stringify(result));
+    } else if (mode === "--strict-artifacts") {
+      const result = validateManifest();
+      const evidence = validateEvidenceBundle();
+      console.log("[ARTIFACTS][INTEGRITY-PASS] " + JSON.stringify({ boundary: result, evidence }));
+      console.log("[G02][HOLD] Integrity verification is not runner admission, signature verification, or independent acceptance.");
+    } else {
+      usage();
+    }
+  } catch (error) {
+    console.error("[VALIDATION][FAIL] " + error.message);
+    process.exitCode = 1;
   }
-} catch (error) {
-  console.error("[VALIDATION][FAIL] " + error.message);
-  process.exitCode = 1;
 }

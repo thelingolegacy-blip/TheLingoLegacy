@@ -10,6 +10,15 @@ const realmTitles = realmCards.map(match => match[1]);
 const formerHousePattern = new RegExp('Ava' + 'lon', 'i');
 const forbiddenRoutes = /href="\/(?:studio|terms|studio-sites|thats-my-lingo|casino|kottons-code|library|loyalty-lane-cycles|studio\/lingo-ai)[^"]*"/;
 
+test('wildcard homepage contains exactly one complete HTML document', () => {
+  const home = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  assert.equal((home.match(/<!doctype\s+html\s*>/gi) || []).length, 1);
+  assert.equal((home.match(/<html(?:\s[^>]*)?>/gi) || []).length, 1);
+  assert.equal((home.match(/<\/html\s*>/gi) || []).length, 1);
+  assert.equal((home.match(/<body(?:\s[^>]*)?>/gi) || []).length, 1);
+  assert.equal((home.match(/<\/body\s*>/gi) || []).length, 1);
+});
+
 test('wildcard homepage uses the canonical portfolio and route-safety rules', () => {
   const home = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const cards = [...home.matchAll(/<article class="realm-card"[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<\/article>/g)].map(match => match[1]);
