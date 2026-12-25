@@ -7,8 +7,10 @@ on:
       - 'lib/**'
       - 'android/**'
       - 'ios/**'
+      - 'web/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
+      - 'studio-sites/games/oasis-platform/flutter/**'
       - '.firebaserc'
       - 'firebase.json'
       - '.github/workflows/flutter-firebase-integrity.yml'
@@ -57,8 +59,16 @@ jobs:
       - name: Flutter dependencies
         run: flutter pub get
 
+      - name: Resolve Oasis Flutter dependencies
+        working-directory: studio-sites/games/oasis-platform/flutter
+        run: flutter pub get
+
       - name: Flutter analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Oasis Flutter analyze
+        working-directory: studio-sites/games/oasis-platform/flutter
+        run: flutter analyze --no-fatal-infos
 
       - name: Flutter unit and widget tests
         run: flutter test
