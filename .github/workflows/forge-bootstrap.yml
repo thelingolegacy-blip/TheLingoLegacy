@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           git init --quiet
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          git fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
           git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
