@@ -26,10 +26,12 @@ jobs:
     # PROTECTED HOLD: prevent all runner allocation pending separate G02 acceptance.
     if: false
     # G02 is the authoritative runner boundary. Do not substitute a GitHub-hosted runner.
+    # SECURITY HOLD: public-repository code must not execute on persistent G02.
+    if: ${{ false }}
     runs-on: [self-hosted, linux, x64, lingo-g02]
     timeout-minutes: 10
     outputs:
-      runner_gate: ${{ steps.assert.outputs.runner_gate }}
+      runner_context_gate: ${{ steps.assert.outputs.runner_context_gate }}
     steps:
       - name: Prove executable GitHub runner
         id: assert
@@ -74,13 +76,15 @@ jobs:
           test "$RUNNER_OS_VALUE" = "Linux"
           test "${{ runner.arch }}" = "X64"
           test -n "$GITHUB_SHA_VALUE"
-          echo "runner_gate=PASS" >> "$GITHUB_OUTPUT"
-          echo "G02_RUNNER_ASSIGNMENT=PASS"
-          echo "RUNNER_GATE=PASS runner_id=$RUNNER_ID runner_name=$RUNNER_NAME runner_os=$RUNNER_OS_VALUE github_sha=$GITHUB_SHA_VALUE"
+          echo "runner_context_gate=PASS" >> "$GITHUB_OUTPUT"
+          echo "G02_RUNNER_CONTEXT_MATCH=PASS"
+          echo "G02_RUNNER_ID_CAPTURE=NOT_PERFORMED"
+          echo "G02_RUNNER_ID_VERIFICATION=INDEPENDENT_JOBS_API_REQUIRED"
+          echo "RUNNER_CONTEXT_GATE=PASS runner_name=$RUNNER_NAME runner_os=$RUNNER_OS_VALUE github_sha=$GITHUB_SHA_VALUE"
 
   repair:
     needs: runner-gate
-    if: needs.runner-gate.outputs.runner_gate == 'PASS'
+    if: needs.runner-gate.outputs.runner_context_gate == 'PASS'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact workflow commit without third-party actions
@@ -145,7 +149,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-cloudflare:
-    needs: repair
+    needs: [runner-gate, repair]
     # HARD HOLD: manual input is not acceptance evidence. Keep deployment disabled until independent P/E/V/A acceptance and staging isolation are implemented and verified.
     # HARD HOLD: a manual deploy=true input is not release authorization.
     # Keep Cloudflare production deployment disabled until independent acceptance and staging isolation pass.
