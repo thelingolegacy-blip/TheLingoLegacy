@@ -1,0 +1,1610 @@
+{
+  "work_order": "LL-LIQUID-2027-001",
+  "issue": 911,
+  "production_authorized": false,
+  "additional_spend_usd": 0,
+  "two_site_lock": true,
+  "owner_roles_proposed": true,
+  "tasks": [
+    {
+      "id": "001",
+      "title": "master registry",
+      "sprint": 1,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver master registry; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "002",
+      "title": "brand hierarchy",
+      "sprint": 1,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver brand hierarchy; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "003",
+      "title": "ownership",
+      "sprint": 1,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver ownership; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "004",
+      "title": "scope control",
+      "sprint": 1,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver scope control; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "005",
+      "title": "approval register",
+      "sprint": 1,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver approval register; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "006",
+      "title": "Liquidators logo",
+      "sprint": 2,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Liquidators logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "007",
+      "title": "Puddle logo",
+      "sprint": 2,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Puddle logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "008",
+      "title": "Splash logo",
+      "sprint": 2,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Splash logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "009",
+      "title": "Liquid logo",
+      "sprint": 2,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Liquid logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "010",
+      "title": "Wet logo",
+      "sprint": 2,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Wet logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "011",
+      "title": "Slippery logo",
+      "sprint": 3,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Slippery logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "012",
+      "title": "Drip logo",
+      "sprint": 3,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Drip logo; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "013",
+      "title": "DRIPLET emblem",
+      "sprint": 3,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPLET emblem; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "014",
+      "title": "typography",
+      "sprint": 3,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver typography; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "015",
+      "title": "color system",
+      "sprint": 3,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver color system; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "016",
+      "title": "motion standards",
+      "sprint": 4,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver motion standards; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "017",
+      "title": "3D models",
+      "sprint": 4,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver 3D models; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "018",
+      "title": "backgrounds",
+      "sprint": 4,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver backgrounds; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "019",
+      "title": "promotional templates",
+      "sprint": 4,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver promotional templates; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "020",
+      "title": "brand manual",
+      "sprint": 4,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver brand manual; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "021",
+      "title": "Make It Drip",
+      "sprint": 5,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Make It Drip; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "022",
+      "title": "Slippery When Wet",
+      "sprint": 5,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Slippery When Wet; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "023",
+      "title": "Liquid Gold",
+      "sprint": 5,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Liquid Gold; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "024",
+      "title": "Wet After Dark",
+      "sprint": 5,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Wet After Dark; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "025",
+      "title": "Splash Season",
+      "sprint": 5,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Splash Season; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "026",
+      "title": "sonic logos",
+      "sprint": 6,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver sonic logos; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "027",
+      "title": "engine integration",
+      "sprint": 6,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver engine integration; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "028",
+      "title": "mixing",
+      "sprint": 6,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver mixing; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "029",
+      "title": "mastering",
+      "sprint": 6,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver mastering; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "030",
+      "title": "licensing registry",
+      "sprint": 6,
+      "owner_role": "Sonic Boom",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver licensing registry; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "031",
+      "title": "master trailer",
+      "sprint": 7,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver master trailer; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "032",
+      "title": "storyboards",
+      "sprint": 7,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver storyboards; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "033",
+      "title": "camera direction",
+      "sprint": 7,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver camera direction; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "034",
+      "title": "animation",
+      "sprint": 7,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver animation; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "035",
+      "title": "voice-over",
+      "sprint": 7,
+      "owner_role": "LINGO Studios",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver voice-over; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "036",
+      "title": "social flyers",
+      "sprint": 8,
+      "owner_role": "LINGO Rise",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver social flyers; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "037",
+      "title": "campaign calendar",
+      "sprint": 8,
+      "owner_role": "LINGO Rise",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver campaign calendar; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "038",
+      "title": "promotional copy",
+      "sprint": 8,
+      "owner_role": "LINGO Rise",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver promotional copy; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "039",
+      "title": "audience segmentation",
+      "sprint": 8,
+      "owner_role": "LINGO Rise",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver audience segmentation; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "040",
+      "title": "distribution strategy",
+      "sprint": 8,
+      "owner_role": "LINGO Rise",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver distribution strategy; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "041",
+      "title": "gateway integration",
+      "sprint": 9,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver gateway integration; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "042",
+      "title": "shared components",
+      "sprint": 9,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver shared components; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "043",
+      "title": "mobile interface",
+      "sprint": 9,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver mobile interface; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "044",
+      "title": "LG webOS interface",
+      "sprint": 9,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver LG webOS interface; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "045",
+      "title": "accessibility",
+      "sprint": 9,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver accessibility; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "046",
+      "title": "security",
+      "sprint": 10,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver security; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "047",
+      "title": "performance",
+      "sprint": 10,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver performance; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "048",
+      "title": "creative review",
+      "sprint": 10,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver creative review; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "049",
+      "title": "defect register",
+      "sprint": 10,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver defect register; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "050",
+      "title": "remediation checkpoint",
+      "sprint": 10,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver remediation checkpoint; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "051",
+      "title": "DRIPLET inventory",
+      "sprint": 11,
+      "owner_role": "THE LIQUIDATORS",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPLET inventory; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "052",
+      "title": "host verification",
+      "sprint": 11,
+      "owner_role": "THE LIQUIDATORS",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver host verification; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "053",
+      "title": "runner enrollment",
+      "sprint": 11,
+      "owner_role": "THE LIQUIDATORS",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver runner enrollment; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "054",
+      "title": "network validation",
+      "sprint": 11,
+      "owner_role": "THE LIQUIDATORS",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver network validation; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "055",
+      "title": "DRIPSHIELD",
+      "sprint": 11,
+      "owner_role": "THE LIQUIDATORS",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPSHIELD; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "056",
+      "title": "DRIPCORE",
+      "sprint": 12,
+      "owner_role": "LINGOcloud",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPCORE; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "057",
+      "title": "DRIPSTREAM",
+      "sprint": 12,
+      "owner_role": "LINGOcloud",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPSTREAM; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "058",
+      "title": "DRIPGRID",
+      "sprint": 12,
+      "owner_role": "LINGOcloud",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver DRIPGRID; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "059",
+      "title": "monitoring",
+      "sprint": 12,
+      "owner_role": "LINGOcloud",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver monitoring; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "060",
+      "title": "service configuration",
+      "sprint": 12,
+      "owner_role": "LINGOcloud",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver service configuration; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "061",
+      "title": "MR. LINGO",
+      "sprint": 13,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver MR. LINGO; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "062",
+      "title": "ELIZA permissions",
+      "sprint": 13,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver ELIZA permissions; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "063",
+      "title": "Razor verification",
+      "sprint": 13,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Razor verification; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "064",
+      "title": "audit logs",
+      "sprint": 13,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver audit logs; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "065",
+      "title": "agent failure recovery",
+      "sprint": 13,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver agent failure recovery; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "066",
+      "title": "authentication",
+      "sprint": 14,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver authentication; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "067",
+      "title": "authorization",
+      "sprint": 14,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver authorization; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "068",
+      "title": "media storage",
+      "sprint": 14,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver media storage; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "069",
+      "title": "synchronization",
+      "sprint": 14,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver synchronization; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "070",
+      "title": "API validation",
+      "sprint": 14,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver API validation; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "071",
+      "title": "asset compression",
+      "sprint": 15,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver asset compression; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "072",
+      "title": "caching",
+      "sprint": 15,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver caching; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "073",
+      "title": "audio latency",
+      "sprint": 15,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver audio latency; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "074",
+      "title": "rendering performance",
+      "sprint": 15,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver rendering performance; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "075",
+      "title": "resource consumption",
+      "sprint": 15,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver resource consumption; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "076",
+      "title": "iOS",
+      "sprint": 16,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver iOS; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "077",
+      "title": "Android",
+      "sprint": 16,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver Android; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "078",
+      "title": "browsers",
+      "sprint": 16,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver browsers; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "079",
+      "title": "LG webOS",
+      "sprint": 16,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver LG webOS; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "080",
+      "title": "responsive layouts",
+      "sprint": 16,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver responsive layouts; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "081",
+      "title": "regression",
+      "sprint": 17,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver regression; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "082",
+      "title": "security",
+      "sprint": 17,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver security; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "083",
+      "title": "integration",
+      "sprint": 17,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver integration; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "084",
+      "title": "failure recovery",
+      "sprint": 17,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver failure recovery; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "085",
+      "title": "independent evidence",
+      "sprint": 17,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver independent evidence; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "086",
+      "title": "G02 acceptance",
+      "sprint": 18,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver G02 acceptance; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "087",
+      "title": "G03 review",
+      "sprint": 18,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver G03 review; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "088",
+      "title": "G04 review",
+      "sprint": 18,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver G04 review; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "089",
+      "title": "G05 authorization",
+      "sprint": 18,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver G05 authorization; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "090",
+      "title": "release candidate",
+      "sprint": 18,
+      "owner_role": "LINGOtrace",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver release candidate; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "091",
+      "title": "approved merges",
+      "sprint": 19,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver approved merges; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "092",
+      "title": "staging deployment",
+      "sprint": 19,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver staging deployment; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "093",
+      "title": "configuration synchronization",
+      "sprint": 19,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver configuration synchronization; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "094",
+      "title": "smoke tests",
+      "sprint": 19,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver smoke tests; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "095",
+      "title": "rollback verification",
+      "sprint": 19,
+      "owner_role": "LINGOforge",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver rollback verification; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "096",
+      "title": "authorized production promotion",
+      "sprint": 20,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver authorized production promotion; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "097",
+      "title": "approved activations",
+      "sprint": 20,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver approved activations; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "098",
+      "title": "post-release monitoring",
+      "sprint": 20,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver post-release monitoring; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "099",
+      "title": "final audit",
+      "sprint": 20,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver final audit; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    },
+    {
+      "id": "100",
+      "title": "executive closure",
+      "sprint": 20,
+      "owner_role": "Executive",
+      "status": "OPEN",
+      "evidence": [],
+      "acceptance": "Deliver executive closure; review and enhance; record reproducible verification and independent approval where applicable before closure.",
+      "stages": {
+        "build": false,
+        "review": false,
+        "enhance": false,
+        "verify": false,
+        "close": false
+      }
+    }
+  ]
+}
