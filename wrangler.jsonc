@@ -32,6 +32,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
+      "/admin/launch-readiness*",
+      "/api/v1/readiness*",
       "/integration-configurations*",
       "/integration-ids-register*",
       "/integration-links-register*",

@@ -78,7 +78,7 @@ async function parseJson(request) {
   }
   const contentLength = request.headers.get('content-length');
   if (contentLength !== null) {
-    if (!/^\\d+$/.test(contentLength)) {
+    if (!/^\d+$/.test(contentLength)) {
       return { ok: false, status: 400, error: 'Invalid Content-Length.' };
     }
     if (Number(contentLength) > MAX_BEACON_BODY_BYTES) {
@@ -191,7 +191,7 @@ async function beaconAlerts(request, env) {
   if (isRateLimited(clientKey(request))) return json({ ok: false, error: 'Too many beacon alert requests. Try again later.' }, 429, request, env);
   const payload = { phone, zone, source, message: alertMessage(zone, source), consent: true, createdAt: new Date().toISOString() };
   const result = await sendBeacon(payload, env);
-  if (!result) return json({ ok: true, staged: true, message: 'Beacon alert validated but no delivery provider is configured.' }, 202, request, env);
+  if (!result) return json({ ok: true, staged: false, persisted: false, delivered: false, message: 'Beacon alert validated only; no registration or delivery occurred.' }, 202, request, env);
   return json({ ok: true, provider: result.provider, message: 'Beacon text alerts started.' }, 200, request, env);
 }
 
@@ -220,7 +220,7 @@ function runtimeManifest(request, env) {
     },
     safety: { real_money_gameplay: false, cash_out: false, harmful_bypass: false },
     billing: { mode: 'DISABLED', checkout: false, subscriptions: false, paid_game_credits: false, cash_out: false },
-    realtime: { websocket: Boolean(env.REALTIME_ENABLED), status: env.REALTIME_ENABLED ? 'ENABLED' : 'READY' },
+    realtime: { websocket: env.REALTIME_ENABLED === 'true', status: env.REALTIME_ENABLED === 'true' ? 'CONFIGURED' : 'DISABLED' },
   };
 }
 
@@ -262,6 +262,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (isRestrictedPublicPath(request.url)) return json({ ok: false, error: 'Not found.' }, 404, request, env);
+      if (/^\/(?:admin\/launch-readiness|api\/v1\/readiness)(?:\/|$)/i.test(url.pathname)) return json({ ok: false, code: 'READINESS_LOCKED', error: 'Administrative authorization is not configured.' }, 503, request, env);
       if (request.method === 'OPTIONS') return withSecurityHeaders(new Response(null, { status: 204 }), request, env);
       if (url.hostname === `www.${String(env.CANONICAL_DOMAIN || 'thelingolegacy.com').trim().toLowerCase()}`) {
         const canonical = new URL(request.url);
