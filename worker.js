@@ -10,6 +10,13 @@ const MAX_BEACON_BODY_BYTES = 2048;
 const RATE_BUCKET_MAX = 10000;
 const rateBuckets = new Map();
 const RUNTIME_VERSION = '5.0.0-studio-platform';
+// Production is protected: a configuration flag alone is never release authority.
+const PAID_OUTBOUND_AUTHORIZED = false;
+function isExplicitlyEnabled(value) { return value === true || value === 'true'; }
+function paidOutboundEnabled(env) {
+  // Preserve the existing literal-string eligibility check; never widen paid access.
+  return PAID_OUTBOUND_AUTHORIZED && env.PAID_SERVICES_ENABLED === 'true';
+}
 const RELEASE_GATES = Object.freeze({
   G00_SOURCE_AUTHORITY: 'PASS', G01_REPOSITORY: 'PASS', G02_RUNNER: 'FAIL / UNVERIFIED',
   G03_CI_EXECUTION: 'BLOCKED', G04_CERTIFICATION: 'BLOCKED', G05_RELEASE_CANDIDATE: 'BLOCKED',
@@ -165,7 +172,7 @@ function alertMessage(zone, source) { const zoneLabel = zone.split('-').map((par
 
 async function sendBeacon(payload, env) {
   // Outbound paid providers remain off unless separately approved after a cost plan.
-  if (env.PAID_SERVICES_ENABLED !== 'true') return null;
+  if (!paidOutboundEnabled(env)) return null;
   const webhookUrl = env.BEACON_ALERTS_WEBHOOK_URL;
   if (webhookUrl) { const headers = { 'Content-Type': 'application/json' }; if (env.BEACON_ALERTS_WEBHOOK_SECRET) headers.Authorization = `Bearer ${env.BEACON_ALERTS_WEBHOOK_SECRET}`; const response = await fetch(webhookUrl, { method: 'POST', headers, body: JSON.stringify(payload) }); if (!response.ok) throw new Error(`Webhook returned ${response.status}`); return { provider: 'webhook' }; }
   const sid = env.TWILIO_ACCOUNT_SID; const token = env.TWILIO_AUTH_TOKEN; const from = env.TWILIO_FROM_NUMBER;
@@ -191,12 +198,13 @@ async function beaconAlerts(request, env) {
   if (isRateLimited(clientKey(request))) return json({ ok: false, error: 'Too many beacon alert requests. Try again later.' }, 429, request, env);
   const payload = { phone, zone, source, message: alertMessage(zone, source), consent: true, createdAt: new Date().toISOString() };
   const result = await sendBeacon(payload, env);
-  if (!result) return json({ ok: true, staged: true, message: 'Beacon alert validated but no delivery provider is configured.' }, 202, request, env);
+  if (!result) return json({ ok: true, staged: true, message: 'Beacon alert validated; delivery is disabled while production is protected. No text alert was started.' }, 202, request, env);
   return json({ ok: true, provider: result.provider, message: 'Beacon text alerts started.' }, 200, request, env);
 }
 
 function runtimeManifest(request, env) {
   const url = new URL(request.url);
+  const realtimeConfigured = isExplicitlyEnabled(env.REALTIME_ENABLED);
   return {
     ok: true,
     runtime: 'cloudflare-worker',
@@ -211,8 +219,8 @@ function runtimeManifest(request, env) {
     observability: true,
     integrations: {
       stripe: false,
-      beacon_webhook: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.BEACON_ALERTS_WEBHOOK_URL),
-      twilio: env.PAID_SERVICES_ENABLED === 'true' && Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
+      beacon_webhook: paidOutboundEnabled(env) && Boolean(env.BEACON_ALERTS_WEBHOOK_URL),
+      twilio: paidOutboundEnabled(env) && Boolean(env.TWILIO_ACCOUNT_SID && env.TWILIO_AUTH_TOKEN && env.TWILIO_FROM_NUMBER),
       d1: Boolean(env.DB),
       kv: Boolean(env.STUDIO_KV),
       r2: Boolean(env.ASSET_BUCKET),
@@ -220,7 +228,8 @@ function runtimeManifest(request, env) {
     },
     safety: { real_money_gameplay: false, cash_out: false, harmful_bypass: false },
     billing: { mode: 'DISABLED', checkout: false, subscriptions: false, paid_game_credits: false, cash_out: false },
-    realtime: { websocket: Boolean(env.REALTIME_ENABLED), status: env.REALTIME_ENABLED ? 'ENABLED' : 'READY' },
+    // A true flag is only a configuration request. No realtime handler is admitted.
+    realtime: { configured: realtimeConfigured, websocket: false, status: realtimeConfigured ? 'RELEASE-LOCKED' : 'DISABLED' },
   };
 }
 

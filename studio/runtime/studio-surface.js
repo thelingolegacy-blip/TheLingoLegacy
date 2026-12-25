@@ -38,7 +38,40 @@
     };
   }
 
+  function isProtectedDiscovery(){
+    return document.body?.dataset.studioMode==="protected-discovery" ||
+      document.body?.classList?.contains("lingo-flagship") ||
+      (surface==="legacy-hq" && window.location?.pathname==="/");
+  }
+
+  function protectedDiagnostics(){
+    // Always preserve the existing flagship navigation, even if its markup
+    // is missing. Never inject links to held studio, games, AI or child routes.
+    // Do not read browser storage or convert a missing runtime into READY.
+    const data=document.body?.dataset;
+    if(surface!=="legacy-hq" || data?.studioMode!=="protected-discovery" ||
+       Runtime.mode!=="protected-discovery" || Runtime.productionAccepted!==false ||
+       data?.studioState!=="READY"){
+      state("ERROR");
+      delete document.documentElement.dataset.studioReady;
+    }
+    window.LingoStudioSurface={
+      version:"1.0.0",
+      surface,
+      runtimeVersion:Runtime.version||null,
+      reducedMotion:!!Runtime.reducedMotion,
+      state:document.body?.dataset.studioState||"ERROR",
+      audioPreference:"off",
+      mode:"protected-discovery",
+      productionAccepted:false
+    };
+  }
+
   function init(){
+    if(isProtectedDiscovery()){
+      protectedDiagnostics();
+      return;
+    }
     nav();
     diagnostics();
     if(!document.body?.dataset.studioState) state("READY");

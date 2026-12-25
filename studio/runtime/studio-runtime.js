@@ -77,7 +77,37 @@
     });
   }
 
+  const runtimeInfo={version:"1.0.0",reducedMotion:reduced};
+
+  function isProtectedDiscovery(){
+    const data=document.body?.dataset;
+    return data?.studioMode==="protected-discovery" ||
+      document.body?.classList?.contains("lingo-flagship") ||
+      (data?.lingoSurface==="legacy-hq" && window.location?.pathname==="/");
+  }
+
+  function initProtectedDiscovery(){
+    // The flagship discovery surface is release-locked. Do not add a boot
+    // overlay, audio controls, media requests, or storage on this surface.
+    // READY here describes client initialization only, never release acceptance.
+    const data=document.body?.dataset;
+    runtimeInfo.mode="protected-discovery";
+    runtimeInfo.productionAccepted=false;
+    if(data?.lingoSurface!=="legacy-hq" || data.studioMode!=="protected-discovery"){
+      setState("ERROR");
+      delete document.documentElement.dataset.studioReady;
+      return;
+    }
+    if(reduced) document.documentElement.dataset.reducedMotion="true";
+    setState("READY");
+    document.documentElement.dataset.studioReady="true";
+  }
+
   function init(){
+    if(isProtectedDiscovery()){
+      initProtectedDiscovery();
+      return;
+    }
     setState("LOADING");
     try {
       ensureBoot();
@@ -94,8 +124,7 @@
     }
   }
 
+  window.LingoStudioRuntime=runtimeInfo;
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
-
-  window.LingoStudioRuntime={version:"1.0.0",reducedMotion:reduced};
 })();
