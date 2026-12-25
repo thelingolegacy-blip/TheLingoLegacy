@@ -301,6 +301,11 @@ export function validateManifest(root = ROOT) {
     parseCanonicalPolicyYaml(readText(root, GATE_POLICY), GATE_POLICY)
   );
   const evidenceSchema = readCanonicalJson(root, EVIDENCE_SCHEMA);
+  const canonical = readText(root, CANONICAL_MANIFEST);
+  if (!/active_hold:\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
+  const gatePolicy = readText(root, GATE_POLICY);
+  if (!/id:\s*G02[\s\S]*?status:\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
+  const evidenceSchema = readJson(root, EVIDENCE_SCHEMA);
   if (evidenceSchema.properties?.commit_sha?.pattern !== "^[0-9a-f]{40}$") fail("Canonical evidence schema must require a full lowercase commit SHA.");
   if (!sameStringSet(evidenceSchema.properties?.department?.enum, DEPARTMENT_IDS)) fail("Canonical evidence schema must retain all eight department IDs.");
   const g02Policy = readText(root, G02_POLICY);
@@ -377,6 +382,9 @@ function usage() {
   process.exitCode = 2;
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
   try {
     const mode = process.argv[2];
     if (mode === "--manifest-only") {

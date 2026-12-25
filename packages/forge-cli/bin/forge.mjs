@@ -66,7 +66,7 @@ function validateSchema(value, schema, location = "$") {
   const errors = [];
   const type = schema.type;
   const actual = Array.isArray(value) ? "array" : value === null ? "null" : typeof value;
-  if (type && type !== actual) return [`${location}: expected ${type}, received ${actual}`];
+  if (type && (type === "integer" ? !Number.isInteger(value) : type !== actual)) return [`${location}: expected ${type}, received ${actual}`];
   if (schema.const !== undefined && value !== schema.const) errors.push(`${location}: must equal ${schema.const}`);
   if (schema.enum && !schema.enum.includes(value)) errors.push(`${location}: value is not in enum`);
   if (typeof value === "string") {
@@ -150,7 +150,14 @@ function verify(artifactsDir, gate) {
             if (process.env.GITHUB_REPOSITORY && data.repository !== process.env.GITHUB_REPOSITORY) invalid.push(`${dept}/${filename}: repository identity mismatch`);
             if (process.env.GITHUB_SHA && data.commit_sha !== process.env.GITHUB_SHA) invalid.push(`${dept}/${filename}: commit SHA does not match workflow candidate`);
             if (data.status !== "PASS") invalid.push(`${dept}/${filename}: evidence status is not PASS`);
-            for (const artifact of data.artifacts || []) {
+            const listed = new Set();
+            for (const artifact of Array.isArray(data.artifacts) ? data.artifacts : []) {
+              if (!artifact || typeof artifact.name !== "string") {
+                invalid.push(`${dept}/${filename}: invalid artifact entry`);
+                continue;
+              }
+              if (listed.has(artifact.name)) invalid.push(`${dept}/${filename}: duplicate artifact: ${artifact.name}`);
+              listed.add(artifact.name);
               if (path.basename(artifact.name) !== artifact.name) {
                 invalid.push(`${dept}/${filename}: artifact name must be a plain filename: ${artifact.name}`);
                 continue;
@@ -158,12 +165,16 @@ function verify(artifactsDir, gate) {
               const artifactRelative = path.relative(ROOT, path.join(deptDir, artifact.name));
               try {
                 const artifactPath = resolveInsideRoot(artifactRelative, "file");
+                if (fs.statSync(artifactPath).size !== artifact.size_bytes) invalid.push(`${dept}/${filename}: byte count mismatch: ${artifact.name}`);
                 if (sha256(artifactPath) !== artifact.sha256) {
                   invalid.push(`${dept}/${filename}: checksum mismatch: ${artifact.name}`);
                 }
               } catch (error) {
                 invalid.push(`${dept}/${filename}: referenced artifact missing or unsafe (${artifact.name}): ${error.message}`);
               }
+            }
+            for (const required of REQUIRED[dept].filter(name => name !== "evidence-bundle.json")) {
+              if (!listed.has(required)) invalid.push(`${dept}/${filename}: required artifact not listed: ${required}`);
             }
           }
         } catch (error) {
