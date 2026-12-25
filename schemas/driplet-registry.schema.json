@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "division",
+    "platform",
+    "instances",
+    "production",
+    "g02"
+  ],
+  "properties": {
+    "division": {
+      "const": "THE LIQUIDATORS"
+    },
+    "platform": {
+      "const": "LINGOcloud"
+    },
+    "instances": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "provider_active_runtime_unverified"
+            ]
+          }
+        }
+      }
+    },
+    "production": {
+      "const": "PROTECTED HOLD"
+    },
+    "g02": {
+      "const": "BLOCKED"
+    }
+  }
+}

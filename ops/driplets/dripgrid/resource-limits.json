@@ -1,0 +1,6 @@
+{
+  "proposed": true,
+  "max_job_memory_mib": 1024,
+  "max_concurrent_jobs": 1,
+  "additional_spend_usd": 0
+}

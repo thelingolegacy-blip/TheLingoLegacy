@@ -1,0 +1,6 @@
+{
+  "desired_inbound_rules": [],
+  "public_ssh": false,
+  "provider_enforcement": "unverified",
+  "require_recovery_console": true
+}
