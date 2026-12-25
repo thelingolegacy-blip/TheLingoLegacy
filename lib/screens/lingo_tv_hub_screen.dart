@@ -48,7 +48,7 @@ class _LingoTvHubScreenState extends State<LingoTvHubScreen>
     super.initState();
     _api = widget.api ??
         LingoApiClient(
-          tokenProvider: () => FirebaseAuth.instance.currentUser?.getIdToken(),
+          tokenProvider: () async => FirebaseAuth.instance.currentUser?.getIdToken(),
         );
     _tabs = TabController(length: 2, vsync: this);
     _loadTv();
