@@ -1,0 +1,61 @@
+{
+  "workOrder": "LL-FORGE-RNG-001",
+  "commit": null,
+  "cleanTrackedTree": null,
+  "repository": null,
+  "runId": null,
+  "runAttempt": null,
+  "ref": null,
+  "workflow": null,
+  "runner": null,
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "utc": "2026-12-26T02:21:20.845Z",
+  "sourceFiles": [
+    {
+      "path": "packages/lingo-rng/src/index.mjs",
+      "sha256": "2be478d9731a6b1f8410a2f7df2acaa072e2081f28eb8e060457fd8cbce7442a"
+    },
+    {
+      "path": "packages/lingo-rng/src/internal.mjs",
+      "sha256": "19b22d3f6d5a67892a206f500d1ba6cef79801e50e896fb8a861cce42307a2aa"
+    },
+    {
+      "path": "packages/lingo-rng/tests/rng.test.mjs",
+      "sha256": "3cf1fb04dcef7599bb61e520e65ba367ce614664ab146ce729e23547b968ea2e"
+    },
+    {
+      "path": "packages/lingo-rng/scripts/evidence.mjs",
+      "sha256": "365e14ce5a2570e273347b6b3828023eec241d5d8fc42b75f726b3a5135bcdfb"
+    },
+    {
+      "path": "packages/lingo-rng/platform-contract.json",
+      "sha256": "a1304479f0a6b7e372e0c83d0eee53934f5c8037b46f53a9a400122c882cf0d1"
+    },
+    {
+      "path": "packages/lingo-rng/parity-vectors.json",
+      "sha256": "4e5feed7aa5f1e1775b1deea2523ab0786688ea3a8a514ef3c56a594e7c927d7"
+    },
+    {
+      "path": "src/server/slot-engine.mjs",
+      "sha256": "be63c4395adae6cda96a7ec9f5f6a5f2e7cf7485ec2cf856c01d45651d4de039"
+    },
+    {
+      "path": "scripts/tests/server-slot-engine.test.mjs",
+      "sha256": "73be4ed913d3962c3d063d314065d06dfd5420cf0b07c9e6f079d80f1343b2fd"
+    },
+    {
+      "path": "scripts/tests/lingo-rng.test.mjs",
+      "sha256": "aad8e1f86340026074a7b70817ba61ffcf1a0d4813066261a948271ecdcaf97a"
+    },
+    {
+      "path": "packages/lingo-rng/package.json",
+      "sha256": "8ca915296ca06167a2464cfeb2aac9a86449939cda2ca2067a237a71754d426e"
+    },
+    {
+      "path": ".github/workflows/lingo-rng-ci.yml",
+      "sha256": "3a71f82d49b58d532a7c358d887a98efae1f75dc4791281408e4316d6e62b9d4"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-import { randomBytes } from 'node:crypto';
+import { webcrypto } from 'node:crypto';
+import { sampleBelow, compileWeighted } from '../../packages/lingo-rng/src/internal.mjs';
+const readServerUint32 = () => webcrypto.getRandomValues(new Uint32Array(1))[0];
 
 export const DEFAULT_SYMBOLS = Object.freeze(['LEGACY_LION','OBSIDIAN_BAR','SEVEN','DIAMOND','WILD']);
 export const PAYLINES = Object.freeze([
@@ -22,15 +24,8 @@ export const DEFAULT_VOLATILITY_TABLES = Object.freeze({
   medium:Object.freeze({LEGACY_LION:5,OBSIDIAN_BAR:15,SEVEN:25,DIAMOND:35,WILD:5}),
   high:Object.freeze({LEGACY_LION:5,OBSIDIAN_BAR:15,SEVEN:25,DIAMOND:35,WILD:5})
 });
-export function secureRandomInt(max, readUint32 = () => randomBytes(4).readUInt32BE(0)) {
-  if (!Number.isSafeInteger(max) || max < 1 || max > 0x1_0000_0000) throw new RangeError('max must be an integer from 1 to 2^32');
-  if (typeof readUint32 !== 'function') throw new TypeError('readUint32 must be a function');
-  const range=0x1_0000_0000, limit=range-(range%max);
-  for (;;) {
-    const value=readUint32();
-    if (!Number.isInteger(value) || value < 0 || value >= range) throw new TypeError('random source must return an unsigned 32-bit integer');
-    if (value < limit) return value % max;
-  }
+export function secureRandomInt(max, readUint32 = readServerUint32) {
+  return sampleBelow(max, readUint32);
 }
 export function validateIdempotencyKey(value) {
   return typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$/.test(value);
@@ -77,8 +72,8 @@ export function evaluateFiveReelSpin({
     const row=paytable?.[symbol];
     if (!row || [3,4,5].some(n=>!Number.isSafeInteger(row[n])||row[n]<0)) throw new TypeError('invalid paytable');
   }
-  const total=Object.values(weights).reduce((a,b)=>a+b,0);
-  const draw=()=>{const n=readUint32?secureRandomInt(total,readUint32):secureRandomInt(total);let x=n;for(const s of DEFAULT_SYMBOLS){x-=weights[s];if(x<0)return s;}throw new Error('weight selection failed');};
+  const pick = compileWeighted(DEFAULT_SYMBOLS.map(value => ({value, weight: weights[value]})));
+  const draw = () => pick(readUint32 === undefined ? readServerUint32 : readUint32);
   const matrix=Array.from({length:3},()=>Array.from({length:5},draw));
   const wins=[];
   for(let i=0;i<allocation.activePaylines;i++){

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "economy": "VIRTUAL_NON_REDEEMABLE_ONLY",
+  "authoritativeOutcome": "trusted server only",
+  "requestFields": ["sessionId", "idempotencyKey", "gameId", "action"],
+  "responseFields": ["outcomeId", "rulesVersion", "outcome", "virtualCreditsDelta"],
+  "clientProhibitedFields": ["entropy", "seed", "weights", "payout", "creditsDelta"],
+  "targets": {
+    "node": "local executable tests",
+    "cloudflare-worker": "Web Crypto API contract; runtime unverified",
+    "web": "Web Crypto API contract; browser unverified",
+    "ios": "server response contract; physical device unverified",
+    "android": "server response contract; physical device unverified",
+    "lg-webos": "server response contract; physical device unverified"
+  },
+  "requiredBeforeActivation": ["authenticated session", "server-owned versioned rules", "atomic idempotent virtual credit transaction", "authorization and rate limits", "durable tamper-evident audit", "independent device parity and review"]
+}

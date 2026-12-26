@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "rounds": 100000,
+  "virtualUnitsStaked": 2000000,
+  "virtualUnitsReturned": 2251112,
+  "winningSpins": 77744,
+  "scope": "invariant screening only; no payout calibration or fairness certification"
+}
