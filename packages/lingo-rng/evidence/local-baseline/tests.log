@@ -1,0 +1,33 @@
+✔ full uint32 domain including maximum (1.732288ms)
+✔ rejection tail then valid sample (0.372329ms)
+✔ exhaustion and invalid source fail closed (0.889655ms)
+✔ invalid ranges fail closed (0.471077ms)
+✔ inclusive signed, singleton and high-safe bounds (38.128867ms)
+✔ missing Web Crypto propagates failure (no fallback) (0.573971ms)
+✔ weighted boundaries and zero weights (3.021071ms)
+✔ weighted validation and immutable validated weights (0.695754ms)
+✔ shuffle preserves deck and input; pick membership; invalid lists (23.983521ms)
+✔ portable parity vectors match JS reference (9.156122ms)
+✔ entropy-provider errors propagate (0.413831ms)
+✔ secureRandomInt rejects biased tail before modulo reduction (2.021532ms)
+✔ secureRandomInt validates bounds and source (0.740671ms)
+✔ defines twenty unique five-reel paylines within the three-row matrix (0.900821ms)
+✔ creates a 3x5 matrix and integer payout values (1.663325ms)
+✔ evaluates contiguous left-to-right match lengths 3, 4 and 5 (1.643295ms)
+✔ each of the twenty configured paylines can win independently (2.718828ms)
+✔ WILD substitutes for target symbols (0.405899ms)
+✔ volatility tables define positive integer weights for every symbol (0.253671ms)
+✔ rejects invalid wager, volatility, paytable and payout overflow (2.956805ms)
+✔ allocates total-spin wager evenly and rejects a non-divisible stake with explicit remainder (0.865458ms)
+✔ supports variable active paylines and allocates using the active count (1.603165ms)
+✔ applies feature multiplier once to the aggregate of winning-line payouts (0.440731ms)
+✔ rejects invalid active-payline counts and feature multipliers (0.632348ms)
+✔ validates bounded idempotency keys (0.286479ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 285.11182

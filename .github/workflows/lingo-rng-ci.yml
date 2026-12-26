@@ -1,0 +1,45 @@
+name: LINGOrng baseline (not G02 clearance)
+on:
+  push:
+    branches: [feature/lingo-rng-enterprise]
+    paths: ['packages/lingo-rng/**', 'src/server/slot-engine.mjs', 'scripts/tests/*rng*', 'scripts/tests/server-slot-engine.test.mjs', '.github/workflows/lingo-rng-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['packages/lingo-rng/**', 'src/server/slot-engine.mjs', 'scripts/tests/*rng*', 'scripts/tests/server-slot-engine.test.mjs', '.github/workflows/lingo-rng-ci.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lingo-rng-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    # Public hosted baseline; do not dispatch to protected G02 runner.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+      - name: Check Node 22 runtime
+        run: node -e 'if (process.versions.node.split(".")[0] !== "22") process.exit(1); console.log(process.version)'
+      - name: Assert hold and run module evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'active_hold: G02' .forge/manifest.yaml
+          grep -q 'production_deployments: BLOCKED' .forge/manifest.yaml
+          node packages/lingo-rng/scripts/evidence.mjs "${RUNNER_TEMP}/lingo-rng-evidence"
+      - name: Retain candidate evidence (not clearance)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lingo-rng-baseline-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lingo-rng-evidence/
+          if-no-files-found: error
+          retention-days: 90

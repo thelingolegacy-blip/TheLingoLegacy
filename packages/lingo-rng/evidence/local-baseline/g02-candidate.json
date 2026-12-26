@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "moduleBaseline": "PASS",
+  "production": "PROTECTED HOLD",
+  "review": "NOT PERFORMED",
+  "canonicalRunnerEvidence": false,
+  "predicates": {
+    "P1": "UNVERIFIED",
+    "P2": "UNVERIFIED",
+    "P3": "UNVERIFIED",
+    "P4": "UNVERIFIED",
+    "P5": "UNVERIFIED",
+    "P6": "UNVERIFIED",
+    "P7": "UNVERIFIED",
+    "P8": "UNVERIFIED",
+    "P9": "UNVERIFIED",
+    "P10": "UNVERIFIED",
+    "P11": "UNVERIFIED",
+    "P12": "UNVERIFIED"
+  },
+  "limitations": [
+    "No independent review",
+    "No canonical runner evidence",
+    "No device parity",
+    "No atomic ledger or deployed service"
+  ]
+}
