@@ -51,3 +51,25 @@ No remote state is written by this tool. For an unused local preview, archive or
 ## Verification
 
 Python 3.12.16, local synthetic filesystem: 16/16 self-tests, all-profile initialization and status (9 configured, 0 admitted). These are local workstation configuration tests only. Provider admission, CI, actual host isolation, OS service setup, production release, and independent review remain unverified.
+
+## Local workforce dispatch (owner-authorized readiness exercise)
+
+The source-level specialist design is preserved from [closed, unmerged PR #820](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/820). The dispatcher uses its 14 role IDs, its Q0–Q6 queue lanes, a proposed ELIZA coordination role, all nine DRIPLET profiles and 26 A–Z domains plus a SONIC-specific check. Leona, Lindsay, London and Dusse are preserved as named legacy profiles, without inventing permissions, assignments, deployed agent identities, or credentials.
+
+`ops/driplets/workforce.py` implements an allowlisted, sequential, read-only source-evidence dispatcher. It does not execute source code, contact providers, install agents or run privileged jobs. Local dispatch concurrency is one; no claim of background/persistent or separately isolated agents. Every receipt distinguishes source-check results from deployment and runtime acceptance. An exact source SHA and a capture manifest with Git blob hashes are mandatory. A trusted operator creates the capture from repository file readbacks; the capture manifest is not an independently signed attestation.
+
+```bash
+python3 ops/driplets/workforce.py self-test
+python3 ops/driplets/workforce.py plan
+python3 ops/driplets/workforce.py run --snapshot /absolute/private/source-snapshot --sha <exact-40-character-sha> --receipt /absolute/private/new-receipt.json
+```
+
+The snapshot directory contains `manifest.json` with repository, source_sha, capture_method "GitHub file readback at exact ref", and files with id, path and blob_sha; each captured UTF-8 file is stored as its allowlisted task ID plus `.txt`. A missing or mismatched blob, missing expected source marker or identified defect is reported and prevents a zero exit status. The run creates a new receipt only; no overwrite. Never store credentials or private payloads in the source capture. This is read-only source inspection, not a full application test or release certificate.
+
+Actual local evidence (Python 3.12.16, Node 24.24.0):
+- Workstation self-tests: 16/16. Workforce dispatcher self-tests: 12/12.
+- 27 actual work orders dispatched across 9 profiles and 14 specialist role identifiers: 27/27 Git blob readbacks verified; 26 source checks passed, 1 defect (duplicate validator declaration); no blocked source readbacks. Overall real run exit 1, intentionally not PASS.
+- Baseline main `68282059798c1fc5b90017edcbcd87106a2f4424`; Node --check confirmed duplicate evidenceSchema declaration (exit 1). Existing recovery commit `f802ea90dfe2edd1e117a9ccdabe1409c4a77312` exact blob readback Node --check passed (exit 0); repair not integrated into main.
+- Main configuration lacks D1 binding declaration; CLI explicitly reports runtime not verified; Worker has disabled billing source. Provider checks/actual execution remain separate.
+- The source receipt contains actual role assignments, queue, source SHA, path, Git blob hash, SHA256 and findings; it does not contain source contents, secrets or provider credentials.
+- No remote compute/agent activation, CI invocation, financial operation or production change. SentinelX reports zero connected hosts; FORGE remains provider-active/runtime-unverified. Independent review and G02 admission cannot be synthesized by these checks.
