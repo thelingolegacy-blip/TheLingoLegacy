@@ -1,0 +1,22 @@
+{
+  "pack_id": "corridor-phl-ac-2026-template",
+  "version": "1.0.0",
+  "offline_ready": false,
+  "voice_anchor": {
+    "name": "Mr.LINGO",
+    "style": "natural_male_smooth",
+    "default_speed": 1.25
+  },
+  "layers": {},
+  "files": [],
+  "airspace": {
+    "source": null,
+    "effective_at": null,
+    "expires_at": null
+  },
+  "rules": {
+    "discard_raw_camera_frames": true,
+    "airspace_advisory_only": true,
+    "transport_mode": "user_confirmed"
+  }
+}

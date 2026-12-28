@@ -1,0 +1,24 @@
+LL-AI-AMBIENT-001 local evidence (not independent)
+Node v24.24.0; Node syntax check passed; in-memory SQLite only.
+✔ provider route denies paid and absent adapters; BYOK requires consent (1.279954ms)
+✔ paired signed wake: expiry, tampering, replay and privacy enforcement (15.318653ms)
+✔ offline integrity, stale advisory, checkpoint and platform fallback (4.189201ms)
+✔ exports reject missing audio and incorrect timestamps (1.490921ms)
+✔ edge job authorization, hash storage, origin, TTL, outbox, consumer, cleanup (24.793879ms)
+✔ oversize, rate limit, and outbox retry (25.904993ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.109785
+dbb1bc8dcf376af4fe1e8d4448f104bb5c65f49d17d7effe54a3caf502e3612e  src/ai/ambient/edge.mjs
+2bcd61e4fba741f3c91edc1b5ffb26fcb0308cb0a5e93fe74934829d1fd3737f  src/ai/ambient/local-client.mjs
+898cd5ae5b59f6f0dd8a8171270e0abab65f7f103d2c46a63a21adf45509ba34  src/ai/ambient/mesh.mjs
+e581266db05aa35d9e8ac272ed2ab28b0c5e851d9f751a06b1c7b2340542ce30  src/ai/ambient/staging/0001_ambient_jobs.sql
+6822a7067fa352e4c89702d8ffd2847803a6caaa422f88726c1522172d925f11  src/ai/ambient/staging/lingopack.example.json
+3a82564fab58bdc685167839e37424f2e315ee6732a880daad7a46559feaa19f  config/platform/ambient-screens.json
+7f47d3034e6f827ad4ceb156783da2635fc0e1fa398fea49e8b19915a6e97fc7  scripts/ambient/ambient-mesh.test.mjs
+2c9521b12cb42cf64c7ca34749ec8217c993e59b0178b3694d7b42b14480b503  docs/AMBIENT-MESH-HELD.md
