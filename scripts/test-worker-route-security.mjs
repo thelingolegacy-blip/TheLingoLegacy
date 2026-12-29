@@ -160,3 +160,23 @@ test('Worker preserves customer-facing readiness requests', async () => {
   assert.equal(await response.text(), 'public readiness page');
   assert.deepEqual(requestedAssets, ['/integrations-readiness/']);
 });
+
+
+test('administrative readiness paths fail closed before asset lookup, including equivalent paths', async () => {
+  const assets = [];
+  const env = { CANONICAL_DOMAIN: 'thelingolegacy.com', ASSETS: { fetch: async (request) => {
+    assets.push(new URL(request.url).pathname);
+    return new Response('unexpected asset', { status: 200 });
+  } } };
+  for (const path of [
+    '/admin/launch-readiness', '/admin/launch-readiness/assets/app.js',
+    '/admin/%6caunch-readiness', '/%61dmin/launch-readiness',
+    '/admin//launch-readiness', '/ADMIN/LAUNCH-READINESS/',
+    '/api/v1/readiness', '/api/v1/%72eadiness', '/api//v1/readiness/',
+  ]) {
+    const response = await worker.fetch(new Request('https://thelingolegacy.com' + path), env);
+    assert.equal(response.status, 503, path);
+    assert.equal((await response.json()).code, 'READINESS_LOCKED', path);
+  }
+  assert.deepEqual(assets, []);
+});
