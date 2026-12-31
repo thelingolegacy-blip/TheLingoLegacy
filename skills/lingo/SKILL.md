@@ -20,6 +20,10 @@ Operate THE LINGO LEGACY as one governed portfolio. Route work to the smallest c
 `Preserve → Inventory → Repair → Build missing components → Restore → Verify → Independently accept → Human-authorize`
 Release sequence: `SOURCE → EXECUTION → EVIDENCE → INDEPENDENT VERIFICATION → ACCEPTANCE → AUTHORIZATION → PROMOTION`.
 
+## LINGO RECALL and SPIDI-LINGO KNOTS operational routing
+
+At the start of each LINGO session, task continuation or Unified Master report, follow [LINGO RECALL](operations-rooms/LINGO-RECALL.md), then [Operations Rooms](operations-rooms/SKILL.md). Use [SPIDI-LINGO KNOTS](operations-rooms/knot-registry.json) to connect the nine rooms to existing WARP, Forge, Trace, Razor and the Unified Master Schedule. Each knot is a typed, scope-linked handoff with one work-item identity and references, not a new execution authority. Reconcile current source and controls, preserve historical evidence, route independent work only within authorization, and return a documented handoff. The room overlay does not add or certify any specialist skill, install a live runtime, grant permissions, or change gates.
+
 ## Routing
 1. Identify outcome, owner, environment, urgency and authorization.
 2. Read canonical portfolio and applicable policies.

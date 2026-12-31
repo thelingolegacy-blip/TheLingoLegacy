@@ -1,0 +1,18 @@
+{
+  "record_id": "",
+  "room_id": "",
+  "record_type": "",
+  "work_item_id": "",
+  "recorded_at_utc": "",
+  "owner_role": "",
+  "candidate_sha": null,
+  "environment": null,
+  "source_refs": [],
+  "asserted_result": "NOT_RUN",
+  "independent_review_ref": null,
+  "human_authorization_ref": null,
+  "evidence_refs": [],
+  "next_action": "",
+  "sensitivity": "INTERNAL",
+  "supersedes": null
+}
