@@ -12,6 +12,8 @@ This folder is an isolated, non-production scaffold for the next implementation 
 ## Important integration gaps
 The Firebase function is a callable function, while the Worker proxy expects a trusted HTTP API adapter. Do not set `OASIS_BACKEND_URL` directly to a Firebase callable endpoint without implementing and testing the protocol adapter and Firebase token verification. Until that adapter exists, keep the Worker private routes disabled.
 
+The isolated Firebase Functions package targets Node.js 22. Use an engine-strict locked install, then `npm run lint` and `npm test`. The Firebase Admin and Functions SDK versions are pinned; the database compatibility and types overrides keep transitive packages within the supported Node.js 22 runtime. Review and remove/update these pins only after a clean engine-strict install and dependency audit. The callable-boundary tests reject unauthorized and malformed requests before database access; transaction and Firestore emulator acceptance remain required.
+
 Before deployment: install pinned dependencies, run TypeScript/Flutter checks, test Firestore rules and purchase concurrency with emulators, verify OSM tile policy and attribution, add platform-specific foreground location permission declarations, configure rate limits and allowed origins, scan secrets/dependencies, and complete security/privacy/legal/device review. No production deploy, real payments, cash-out or wagering is enabled.
 
 
