@@ -380,8 +380,6 @@ function usage() {
   console.error("Usage: node scripts/validate-lingoforge-ci.mjs --manifest-only | --strict-artifacts");
   process.exitCode = 2;
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   try {
