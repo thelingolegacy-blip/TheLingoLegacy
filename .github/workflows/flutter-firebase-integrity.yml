@@ -12,6 +12,7 @@ on:
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - 'studio-sites/games/oasis-platform/flutter/**'
+      - 'studio-sites/games/oasis-platform/firebase-functions/**'
       - '.firebaserc'
       - 'firebase.json'
       - 'scripts/install-verified-gradle-wrapper.sh'
@@ -156,3 +157,47 @@ jobs:
       - name: No deployment confirmation
         if: always()
         run: echo "Oasis local/demo source validation only; no Firebase publication, G02 acceptance, or release."
+
+
+  oasis-firebase-functions:
+    name: Oasis Firebase Functions offline verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --no-tags --depth=1 origin "${GITHUB_SHA}"
+          git -c advice.detachedHead=false checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      - name: Install checksum-pinned Node.js 22
+        shell: bash
+        run: |
+          set -euo pipefail
+          node_dist="node-v22.24.0-linux-x64"
+          archive="$RUNNER_TEMP/$node_dist.tar.xz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 \
+            "https://nodejs.org/dist/v22.24.0/$node_dist.tar.xz" --output "$archive"
+          printf '%s  %s\n' 'd97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2' "$archive" | sha256sum --check
+          tar -xJf "$archive" -C "$RUNNER_TEMP"
+          test "$("$RUNNER_TEMP/$node_dist/bin/node" --version)" = 'v22.24.0'
+          echo "$RUNNER_TEMP/$node_dist/bin" >> "$GITHUB_PATH"
+
+      - name: Verify locked dependencies, lint and callable boundaries
+        working-directory: studio-sites/games/oasis-platform/firebase-functions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = 'v22.24.0'
+          npm ci --ignore-scripts --engine-strict --strict-ssl=true --no-audit --no-fund
+          npm run lint
+          npm test
+          npm audit --ignore-scripts --strict-ssl=true --audit-level=moderate
+
+      - name: No deployment confirmation
+        if: always()
+        run: echo "Offline Firebase Functions source validation only; no publication, credential access, G02 acceptance, or release."
