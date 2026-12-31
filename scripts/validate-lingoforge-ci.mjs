@@ -305,7 +305,6 @@ export function validateManifest(root = ROOT) {
   if (!/active_hold:\s*G02/.test(canonical)) fail("Canonical Forge manifest must preserve active_hold G02.");
   const gatePolicy = readText(root, GATE_POLICY);
   if (!/id:\s*G02[\s\S]*?status:\s*HOLD/.test(gatePolicy)) fail("Canonical G02 policy must remain HOLD.");
-  const evidenceSchema = readJson(root, EVIDENCE_SCHEMA);
   if (evidenceSchema.properties?.commit_sha?.pattern !== "^[0-9a-f]{40}$") fail("Canonical evidence schema must require a full lowercase commit SHA.");
   if (!sameStringSet(evidenceSchema.properties?.department?.enum, DEPARTMENT_IDS)) fail("Canonical evidence schema must retain all eight department IDs.");
   const g02Policy = readText(root, G02_POLICY);
