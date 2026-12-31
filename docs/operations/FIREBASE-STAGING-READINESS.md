@@ -7,7 +7,7 @@
 
 ## Verified repository state
 
-- `.firebaserc` defaults to `lingo-legacy-staging`.
+- `.firebaserc` leaves CLI projects unbound; no implicit project selection.
 - `lib/firebase_options.dart` pins the client project ID to `lingo-legacy-staging`; platform API keys and app IDs are injected at build time.
 - `lib/firebase/firebase_configuration.dart` defaults the expected environment to staging and rejects Firebase options whose project ID does not match the expected project.
 - `lib/main.dart` initializes Firebase only when options are usable; initialization failure leaves the application in offline preview mode.

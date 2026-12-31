@@ -15,7 +15,7 @@ class FakeRegistry:
     def get_execution(self, execution_id):
         return dict(self.manifest) if execution_id == self.manifest["execution_id"] else None
     def get_job(self, job_id):
-        return {"execution_id": self.manifest["execution_id"]} if job_id == self.manifest["job_id"] else None
+        return {"execution_id": self.manifest["execution_id"]} if job_id == str(self.manifest["job_id"]) else None
     def is_execution_id_unique(self, execution_id): return True
     def is_job_id_unique(self, job_id): return True
     def is_superseded(self, execution_id): return False
@@ -46,12 +46,12 @@ class EvidencePackageTests(unittest.TestCase):
         }
         payloads = {
             "execution-manifest.json": self.manifest,
-            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "runner_id": 3001, "authenticated": True},
-            "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
-            "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
-            "test-results.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
-            "acceptance-assertions.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "assertions": [{"id": "A-001", "result": "PASS", "test_ids": ["T-001"]}]},
-            "independent-review.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "reviewer_id": "independent-reviewer", "independent": True, "decision": "ACCEPT", "signature": "test-signature"}
+            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "runner_id": 3001, "authenticated": True},
+            "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
+            "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
+            "test-results.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
+            "acceptance-assertions.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "assertions": [{"id": "A-001", "result": "PASS", "test_ids": ["T-001"]}]},
+            "independent-review.json": {"execution_id": "lf-exec-000001", "job_id": self.manifest["job_id"], "environment": "test", "reviewer_id": "independent-reviewer", "independent": True, "decision": "ACCEPT", "signature": "test-signature"}
         }
         for name, value in payloads.items():
             (self.root / name).write_text(json.dumps(value), encoding="utf-8")
@@ -122,6 +122,21 @@ class EvidencePackageTests(unittest.TestCase):
         result = self.validate()
         self.assertEqual(result["decision"], "REJECTED")
         self.assertTrue(any("job_id must be a positive provider-issued numeric ID" in item for item in result["errors"]))
+
+    def test_mismatched_numeric_artifact_job_id_rejected_even_with_matching_checksums(self):
+        artifact = self.root / "runner-attestation.json"
+        data = json.loads(artifact.read_text())
+        data["job_id"] = self.manifest["job_id"] + 1
+        artifact.write_text(json.dumps(data), encoding="utf-8")
+        # Test-only fixture: recompute checksums so identity validation, not a hash mismatch,
+        # must reject the artifact. No production evidence is produced or modified.
+        hashed = [name for name in FILES if name != "sha256-manifest.txt"]
+        lines = [f"{hashlib.sha256((self.root / name).read_bytes()).hexdigest()}  {name}" for name in hashed]
+        (self.root / "sha256-manifest.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        result = self.validate()
+        self.assertEqual(result["decision"], "REJECTED")
+        self.assertIn("runner-attestation.json identity mismatch: job_id", result["errors"])
+        self.assertFalse(result["deployment_authorized"])
 
     def test_duplicate_execution_id_is_rejected(self):
         class DuplicateRegistry(FakeRegistry):

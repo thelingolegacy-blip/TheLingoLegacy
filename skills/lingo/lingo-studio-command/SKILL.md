@@ -1,6 +1,6 @@
 ---
 name: lingo-studio-command
-description: "Use for studio-campus planning, stage and department operations, production readiness, equipment and rights control, tool selection, scheduling and budget governance."
+description: "Invoke for studio-campus planning, stage and department operations, production readiness, equipment and rights control, tool selection, scheduling and budget governance."
 ---
 
 # LINGO Studio Command

@@ -4,7 +4,7 @@ Status: SOURCE CONTRACT PREPARED — APP REGISTRATION AND RUNTIME BUILD NOT VERI
 
 ## Isolation contract
 
-- Firebase CLI default project: `lingo-legacy-staging` in `.firebaserc`.
+- Firebase CLI projects are unbound in `.firebaserc`; staging is pinned in Flutter source.
 - Flutter platform options are hard-bound to `lingo-legacy-staging`.
 - Production project IDs and credentials must never be injected into this workflow.
 - Firebase app identifiers are supplied at build time with Dart defines; no API keys or app IDs are committed to Git.

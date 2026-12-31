@@ -82,7 +82,7 @@ Supabase CLI is an optional capability. No Supabase project configuration was fo
 
 - Root Flutter package: `pubspec.yaml`; SDK constraint `>=3.0.0 <4.0.0`.
 - Firebase CLI configuration: `firebase.json`; Firestore emulator port `8080`.
-- Firebase default project alias: `lingo-legacy-staging`.
+- Firebase CLI projects are unbound; Flutter runtime configuration is pinned to `lingo-legacy-staging`.
 - Cloudflare Worker config: `wrangler.jsonc`; production worker name `thelingolegacyv-5`.
 - Node engine: `>=20`; test command: `npm test`.
 - Supabase CLI config: not present at repository root at bootstrap time.

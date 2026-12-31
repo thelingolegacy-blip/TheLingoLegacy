@@ -12,13 +12,13 @@ const verifierSource = fs.readFileSync(
   'utf8',
 );
 
-function fixture({ gradleName = 'build.gradle.kts', projectId = 'lingo-legacy-staging', minSdk = 'minSdk = 21' } = {}) {
+function fixture({ gradleName = 'build.gradle.kts', projects = {}, minSdk = 'minSdk = 21' } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lingo-firebase-contract-'));
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(root, 'lib/firebase'), { recursive: true });
   fs.mkdirSync(path.join(root, 'android/app'), { recursive: true });
   fs.writeFileSync(path.join(root, 'scripts/verify.mjs'), verifierSource);
-  fs.writeFileSync(path.join(root, '.firebaserc'), JSON.stringify({ projects: { default: projectId } }));
+  fs.writeFileSync(path.join(root, '.firebaserc'), JSON.stringify({ projects }));
   const defines = [
     'LINGO_FIREBASE_MESSAGING_SENDER_ID',
     'LINGO_FIREBASE_WEB_API_KEY',
@@ -79,9 +79,9 @@ test('staging Firebase contract supports legacy Groovy Gradle filenames', (t) =>
 });
 
 test('wrong Firebase project is rejected', (t) => {
-  const root = fixture({ projectId: 'lingo-legacy-production' });
+  const root = fixture({ projects: { default: 'lingo-legacy-production' } });
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  assert.match(runVerifierFailure(root), /Firebase project mismatch/);
+  assert.match(runVerifierFailure(root), /Firebase CLI projects must remain unbound/);
 });
 
 test('strict runtime verification rejects missing staging build configuration', (t) => {
@@ -97,4 +97,19 @@ test('minimum Android SDK regression is rejected', (t) => {
   const root = fixture({ minSdk: 'minSdk = 19' });
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   assert.match(runVerifierFailure(root), /minimum SDK must remain explicitly set to 21/);
+});
+
+
+test('even a staging CLI default is rejected while Hosting remains quarantined', (t) => {
+  const root = fixture({ projects: { default: 'lingo-legacy-staging' } });
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  assert.match(runVerifierFailure(root), /Firebase CLI projects must remain unbound/);
+});
+
+test('wrong compile-time staging project is rejected independently of CLI isolation', (t) => {
+  const root = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const file = path.join(root, 'lib/firebase_options.dart');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('lingo-legacy-staging', 'other-project'));
+  assert.match(runVerifierFailure(root), /not pinned to the staging project/);
 });

@@ -2,10 +2,10 @@ import fs from 'node:fs';
 
 const expectedProjectId = 'lingo-legacy-staging';
 const firebaseRc = JSON.parse(fs.readFileSync('.firebaserc', 'utf8'));
-const projectId = firebaseRc?.projects?.default;
+const projects = firebaseRc?.projects;
 
-if (projectId !== expectedProjectId) {
-  throw new Error(`Firebase project mismatch: expected ${expectedProjectId}, got ${projectId || 'missing'}`);
+if (!projects || typeof projects !== 'object' || Array.isArray(projects) || Object.keys(projects).length !== 0) {
+  throw new Error('Firebase CLI projects must remain unbound; staging is pinned in Flutter source only.');
 }
 
 const optionsSource = fs.readFileSync('lib/firebase_options.dart', 'utf8');

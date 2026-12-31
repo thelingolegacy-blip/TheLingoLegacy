@@ -13,7 +13,7 @@ Firebase Authentication is the sole identity provider. Supabase PostgreSQL is th
 - `firestore.indexes.json` is an explicit empty manifest.
 - `lib/firebase_options.dart` selects the literal project ID `lingo-legacy-staging` and requires Web/Android/iOS API key and app ID values plus a messaging sender ID through build-time `--dart-define` values. These values are absent from the checked-in source; no live project/app registration was verified.
 - `lib/firebase/firebase_configuration.dart` rejects incomplete options and any project ID other than `lingo-legacy-staging`, preserving the offline-preview fallback.
-- `.firebaserc` maps the CLI default to `lingo-legacy-staging`; this is source configuration, not proof of remote project ownership, app registration, access, or deployed configuration.
+- `.firebaserc` leaves CLI projects unbound; Flutter source pins `lingo-legacy-staging`; this is source configuration, not proof of remote project ownership, app registration, access, or deployed configuration.
 - `firebase.json` still declares Firestore rules/indexes and a local emulator port. The current rules deny all reads and writes. This is retained legacy scaffolding, not a selected application database.
 
 ## Flutter integration sequence

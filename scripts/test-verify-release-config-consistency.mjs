@@ -50,8 +50,6 @@ const rootFiles = {
   '.github/workflows/production-promotion.yml': 'runs-on: [self-hosted, linux, x64, lingo-g02]\nif: ${{ false }}',
   '.github/workflows/lingo-autorepair-deploy.yml': 'runs-on: [self-hosted, linux, x64, lingo-g02]\nrunner_context_gate: ${{ steps.assert.outputs.runner_context_gate }}\nG02_RUNNER_ID_CAPTURE=NOT_PERFORMED\nG02_RUNNER_ID_VERIFICATION=INDEPENDENT_JOBS_API_REQUIRED\ndeploy-cloudflare:\n  needs: [runner-gate, repair]\nif: ${{ false }}',
   '.github/workflows/g02-sentinel.yml': 'runs-on: [self-hosted, linux, x64, lingo-g02]\\nG02_RUNNER_CONTEXT_MATCH=PASS G02_SENTINEL_STEP_EXECUTION=OBSERVED G02_ACCEPTANCE=NOT_EVALUATED G02_RUNNER_ID_CAPTURE=NOT_PERFORMED G02_RUNNER_ID_VERIFICATION=INDEPENDENT_JOBS_API_REQUIRED',
-  '.github/workflows/lingo-autorepair-deploy.yml': 'runs-on: [self-hosted, linux, x64, lingo-g02]\nif: ${{ false }}',
-  '.github/workflows/g02-sentinel.yml': 'runs-on: [self-hosted, linux, x64, lingo-g02]',
   'SYSTEM-ACTIVATION-AUTHORITY.md': 'SUPERSEDED HISTORICAL RECORD — NOT AN ACTIVE AUTHORIZATION',
   '.github/workflows/docker-image.yml': 'docker build --file ops/github-runner/Dockerfile ops/github-runner',
   'docker/README.md': 'application image intentionally not defined; does not publish an image',

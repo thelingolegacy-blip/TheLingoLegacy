@@ -123,3 +123,28 @@ test('a failed validator does not suppress later checks and makes the stack fail
   assert.equal(report.checks.find((check) => check.id === 'validate-static-site').conclusion, 'PASS');
   assert.ok(fs.existsSync(path.join(root, 'static-gate-validate-static-site.log')));
 });
+
+// Scope this fixture to script parsing; unrelated registry errors remain intentional.
+for (const [name, markup, syntaxFails] of [
+  ['valid inline ESM', '<script type="module">import x from "./x.mjs"; export {x};</script>', false],
+  ['invalid inline ESM', '<script type=module>export const = ;</script>', true],
+  ['import in classic script', '<script>import x from "./x.mjs";</script>', true],
+  ['valid classic script', '<script>const x = 1;</script>', false],
+  ['module never executed', '<script type="module">throw new Error("must not run");</script>', false],
+]) {
+  test(`static page syntax validation: ${name}`, (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lingo-static-module-'));
+    t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+    fs.mkdirSync(path.join(root, 'config/release'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'config/release/lingo-legacy-v1.0.0-rc.json'), JSON.stringify({
+      schemaVersion: 1, releaseName: 'LINGO_LEGACY_v1.0.0_RC',
+      includedSurfaces: ['/'], verifiedGates: [], pendingHardLocks: [], rollbackReferences: [],
+    }));
+    fs.writeFileSync(path.join(root, 'index.html'), '<title>Test</title><meta name="description" content="fixture">' + markup);
+    const validator = fileURLToPath(new URL('./validate-static-site.mjs', import.meta.url));
+    const run = spawnSync(process.execPath, [validator, root], { encoding: 'utf8' });
+    assert.ok(!run.error, run.error?.message);
+    const report = JSON.parse(run.stdout);
+    assert.equal(report.errors.some((error) => error.startsWith('index.html script ')), syntaxFails);
+  });
+}

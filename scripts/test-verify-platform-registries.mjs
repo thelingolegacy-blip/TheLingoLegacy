@@ -60,3 +60,13 @@ test('unknown world engine reference fails closed', (t) => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /references unknown engine missing-engine/);
 });
+
+
+test('malformed world entry returns a controlled validation failure', (t) => {
+  const root = makeRoot({ worlds: [null] });
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const result = runValidator(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /entries must be objects/);
+  assert.doesNotMatch(result.stderr, /TypeError/);
+});

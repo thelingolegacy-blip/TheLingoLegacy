@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { spawnSync } from 'node:child_process';
 
 const root = process.argv[2] || process.cwd();
 const allHtmlFiles = [];
@@ -118,9 +119,18 @@ for (const file of releaseHtmlFiles) {
   const text = fs.readFileSync(file,'utf8');
   const ids = new Set([...text.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]));
   let i=0;
-  for (const m of text.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
-    i++; const code = m[1].trim(); if (!code) continue;
-    try { new vm.Script(code, {filename:`${relative}#script${i}`}); } catch(e) { errors.push(`${relative} script ${i}: ${e.message}`); }
+  for (const m of text.matchAll(/<script\b(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    i++; const code = m[2].trim(); if (!code) continue;
+    try {
+      if (/\btype\s*=\s*(?:"module"|'module'|module(?=\s|$))/i.test(m[1])) {
+        // Parse ESM without executing imports or script code.
+        const check = spawnSync(process.execPath, ['--check', '--input-type=module'], { input: code, encoding: 'utf8' });
+        if (check.error) throw check.error;
+        if (check.status !== 0) throw new Error(check.stderr?.trim() || 'module syntax check failed');
+      } else {
+        new vm.Script(code, {filename:`${relative}#script${i}`});
+      }
+    } catch(e) { errors.push(`${relative} script ${i}: ${e.message}`); }
   }
   for (const m of text.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
     const raw = m[1]; if (raw.includes('${')) continue;
