@@ -13,7 +13,8 @@
     {"path":"/store/","surface":"nextjs-storefront","source":"nextjs-lingolegacy"},
     {"path":"/ai/","surface":"askLINGO","source":"TheLingoLegacy"},
     {"path":"/lingoarcade/","surface":"lingoarcade","source":"TheLingoLegacy"},
-    {"path":"/thats-my-lingo/","surface":"thats-my-lingo","source":"THATS-MY-LINGO"}
+    {"path":"/thats-my-lingo/","surface":"thats-my-lingo","source":"THATS-MY-LINGO"},
+    {"path":"/lingolanezone/","surface":"lingolanezone","source":"TheLingoLegacy"}
   ],
   "fallback":"shared-studio-shell",
   "productionMutation":"disabled-until-verified",

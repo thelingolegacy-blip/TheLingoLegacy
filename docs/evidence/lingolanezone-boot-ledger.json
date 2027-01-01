@@ -1,0 +1,739 @@
+{
+  "environment": "local-preview",
+  "production": false,
+  "deployed": false,
+  "start": "2027-01-01T22:55:30.070Z",
+  "finish": "2027-01-01T22:55:30.102Z",
+  "durationMs": 32,
+  "result": "PASS",
+  "url": "http://127.0.0.1:4177/lingolanezone/",
+  "canonLoads": [
+    {
+      "name": "readme",
+      "path": "README.md",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "governance",
+      "path": "docs/AGENT-LEADERSHIP-GOVERNANCE.md",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "designSystem",
+      "path": "studio-sites/DESIGN-SYSTEM-AND-ASSET-BLUEPRINT.md",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "brand",
+      "path": "docs/UNIFIED-BRAND-FRAMEWORK.md",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "routes",
+      "path": "studio/routes.json",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "surfaces",
+      "path": "studio/surface-contracts.json",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "gatesApi",
+      "path": "/api/v1/platform/gates",
+      "result": "PASS",
+      "evidence": "runtime API, read-only"
+    },
+    {
+      "name": "razor",
+      "path": "docs/lingocloud/driplets/registry.json",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "dripgrid",
+      "path": "ops/driplets/dripgrid/inventory.json",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "lingotrace",
+      "path": "skills/lingo/SKILL.md",
+      "result": "PASS",
+      "evidence": "canon file present"
+    },
+    {
+      "name": "portfolio",
+      "path": "static-site/portfolio.json",
+      "result": "PASS",
+      "evidence": "canon file present"
+    }
+  ],
+  "loads": [
+    {
+      "id": "registry",
+      "result": "PASS",
+      "durationMs": 4,
+      "evidence": "registry snapshot"
+    },
+    {
+      "id": "logistics",
+      "result": "PASS",
+      "durationMs": 4,
+      "evidence": "shortest path welcome→wallet"
+    },
+    {
+      "id": "civic",
+      "result": "PASS",
+      "durationMs": 4,
+      "evidence": "civic health"
+    },
+    {
+      "id": "wallet",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "wallet reconcile and cash-out block"
+    },
+    {
+      "id": "lighthouse",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component lighthouse"
+    },
+    {
+      "id": "billboards",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component billboards"
+    },
+    {
+      "id": "sculptures",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component sculptures"
+    },
+    {
+      "id": "tunnels",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component tunnels"
+    },
+    {
+      "id": "storage",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component storage"
+    },
+    {
+      "id": "news",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component news"
+    },
+    {
+      "id": "bridge",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component bridge"
+    },
+    {
+      "id": "welcome",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component welcome"
+    },
+    {
+      "id": "mall",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component mall"
+    },
+    {
+      "id": "transit",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component transit"
+    },
+    {
+      "id": "fleet",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component fleet"
+    },
+    {
+      "id": "security",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component security"
+    },
+    {
+      "id": "residential",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component residential"
+    },
+    {
+      "id": "commercial",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component commercial"
+    },
+    {
+      "id": "community",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component community"
+    },
+    {
+      "id": "wallet",
+      "result": "PASS",
+      "durationMs": 5,
+      "evidence": "registry component wallet"
+    }
+  ],
+  "checks": [
+    {
+      "path": "/lingolanezone/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/lingolanezone/registry.js",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/lingolanezone/wallet.js",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/lingolanezone/city.js",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/lingolanezone/logistics.js",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/lingolanezone/civic.js",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "lighthouse": {
+    "health": "PASS",
+    "sla": {
+      "samples": 3,
+      "met": 3,
+      "missed": 0,
+      "ratio": 1,
+      "limitMs": 500
+    },
+    "gates": "FAIL / UNVERIFIED"
+  },
+  "protectedGuards": [
+    {
+      "id": "g02",
+      "class": "protected",
+      "state": "FAIL / UNVERIFIED",
+      "change": "untouched"
+    },
+    {
+      "id": "change-freeze",
+      "class": "protected",
+      "state": "ACTIVE",
+      "change": "untouched"
+    },
+    {
+      "id": "fail-closed",
+      "class": "protected",
+      "state": "ACTIVE",
+      "change": "untouched"
+    },
+    {
+      "id": "production-deploy",
+      "class": "protected",
+      "state": "BLOCKED",
+      "change": "untouched"
+    },
+    {
+      "id": "checkout",
+      "class": "protected",
+      "state": "DISABLED",
+      "change": "untouched"
+    },
+    {
+      "id": "gate-mutation",
+      "class": "protected",
+      "state": "READ ONLY",
+      "change": "untouched"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "exec-1",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "README.md",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-2",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "docs/AGENT-LEADERSHIP-GOVERNANCE.md",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-3",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "studio-sites/DESIGN-SYSTEM-AND-ASSET-BLUEPRINT.md",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-4",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "docs/UNIFIED-BRAND-FRAMEWORK.md",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-5",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "studio/routes.json",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-6",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "studio/surface-contracts.json",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-7",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "gatesApi /api/v1/platform/gates",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-8",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "docs/lingocloud/driplets/registry.json",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-9",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "ops/driplets/dripgrid/inventory.json",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-10",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "skills/lingo/SKILL.md",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-11",
+      "kind": "canon-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.073Z",
+      "durationMs": 3,
+      "result": "PASS",
+      "evidence": "static-site/portfolio.json",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-12",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.074Z",
+      "durationMs": 4,
+      "result": "PASS",
+      "evidence": "registry snapshot",
+      "checkpoint": null,
+      "district": "registry"
+    },
+    {
+      "id": "exec-13",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.074Z",
+      "durationMs": 4,
+      "result": "PASS",
+      "evidence": "shortest path welcome→wallet",
+      "checkpoint": null,
+      "district": "logistics"
+    },
+    {
+      "id": "exec-14",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.074Z",
+      "durationMs": 4,
+      "result": "PASS",
+      "evidence": "civic health",
+      "checkpoint": null,
+      "district": "civic"
+    },
+    {
+      "id": "exec-15",
+      "kind": "wallet-issue",
+      "actor": "wallet-sim",
+      "start": "2027-01-01T22:55:30.075Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 0,
+      "result": "PASS",
+      "evidence": "ltx-000001",
+      "checkpoint": null,
+      "district": "wallet"
+    },
+    {
+      "id": "exec-16",
+      "kind": "wallet-block",
+      "actor": "wallet-sim",
+      "start": "2027-01-01T22:55:30.075Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 0,
+      "result": "DENY",
+      "evidence": "unauthorized-cash-out",
+      "checkpoint": null,
+      "district": "wallet"
+    },
+    {
+      "id": "exec-17",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "wallet reconcile and cash-out block",
+      "checkpoint": null,
+      "district": "wallet"
+    },
+    {
+      "id": "exec-18",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component lighthouse",
+      "checkpoint": null,
+      "district": "lighthouse"
+    },
+    {
+      "id": "exec-19",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component billboards",
+      "checkpoint": null,
+      "district": "billboards"
+    },
+    {
+      "id": "exec-20",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component sculptures",
+      "checkpoint": null,
+      "district": "sculptures"
+    },
+    {
+      "id": "exec-21",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component tunnels",
+      "checkpoint": null,
+      "district": "tunnels"
+    },
+    {
+      "id": "exec-22",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component storage",
+      "checkpoint": null,
+      "district": "storage"
+    },
+    {
+      "id": "exec-23",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component news",
+      "checkpoint": null,
+      "district": "news"
+    },
+    {
+      "id": "exec-24",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component bridge",
+      "checkpoint": null,
+      "district": "bridge"
+    },
+    {
+      "id": "exec-25",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component welcome",
+      "checkpoint": null,
+      "district": "welcome"
+    },
+    {
+      "id": "exec-26",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component mall",
+      "checkpoint": null,
+      "district": "mall"
+    },
+    {
+      "id": "exec-27",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component transit",
+      "checkpoint": null,
+      "district": "transit"
+    },
+    {
+      "id": "exec-28",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component fleet",
+      "checkpoint": null,
+      "district": "fleet"
+    },
+    {
+      "id": "exec-29",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component security",
+      "checkpoint": null,
+      "district": "security"
+    },
+    {
+      "id": "exec-30",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component residential",
+      "checkpoint": null,
+      "district": "residential"
+    },
+    {
+      "id": "exec-31",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component commercial",
+      "checkpoint": null,
+      "district": "commercial"
+    },
+    {
+      "id": "exec-32",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component community",
+      "checkpoint": null,
+      "district": "community"
+    },
+    {
+      "id": "exec-33",
+      "kind": "component-load",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.075Z",
+      "durationMs": 5,
+      "result": "PASS",
+      "evidence": "registry component wallet",
+      "checkpoint": null,
+      "district": "wallet"
+    },
+    {
+      "id": "exec-34",
+      "kind": "checkpoint-pass",
+      "actor": "veh-bus-1",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.470Z",
+      "durationMs": 400,
+      "result": "PASS",
+      "evidence": "bus passed cp-welcome",
+      "checkpoint": "cp-welcome",
+      "district": "transit"
+    },
+    {
+      "id": "exec-35",
+      "kind": "checkpoint-pass",
+      "actor": "veh-bus-1",
+      "start": "2027-01-01T22:55:31.070Z",
+      "finish": "2027-01-01T22:55:31.470Z",
+      "durationMs": 400,
+      "result": "PASS",
+      "evidence": "bus passed cp-bus",
+      "checkpoint": "cp-bus",
+      "district": "transit"
+    },
+    {
+      "id": "exec-36",
+      "kind": "checkpoint-pass",
+      "actor": "veh-bus-1",
+      "start": "2027-01-01T22:55:32.070Z",
+      "finish": "2027-01-01T22:55:32.470Z",
+      "durationMs": 400,
+      "result": "PASS",
+      "evidence": "bus passed cp-mall",
+      "checkpoint": "cp-mall",
+      "district": "transit"
+    },
+    {
+      "id": "exec-37",
+      "kind": "lighthouse-health",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.076Z",
+      "durationMs": 6,
+      "result": "PASS",
+      "evidence": "{\"registry\":true,\"logistics\":true,\"sla\":1,\"wallet\":true}",
+      "checkpoint": null,
+      "district": "lighthouse"
+    },
+    {
+      "id": "exec-38",
+      "kind": "boot-smoke",
+      "actor": "boot",
+      "start": "2027-01-01T22:55:30.070Z",
+      "finish": "2027-01-01T22:55:30.102Z",
+      "durationMs": 32,
+      "result": "PASS",
+      "evidence": "[{\"path\":\"/lingolanezone/\",\"status\":200,\"ok\":true},{\"path\":\"/lingolanezone/registry.js\",\"status\":200,\"ok\":true},{\"path\":\"/lingolanezone/wallet.js\",\"status\":200,\"ok\":true},{\"path\":\"/lingolanezone/city.js\",\"status\":200,\"ok\":true},{\"path\":\"/lingolanezone/logistics.js\",\"status\":200,\"ok\":true},{\"path\":\"/lingolanezone/civic.js\",\"status\":200,\"ok\":true}]",
+      "checkpoint": null,
+      "district": "welcome"
+    }
+  ]
+}

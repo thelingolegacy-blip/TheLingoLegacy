@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LingoLaneZone preview city. Production remains gated. Checkout is off.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LingoLaneZone — LINGO City preview</title>
+  <link rel="stylesheet" href="/studio/runtime/studio-surface.css">
+  <link rel="stylesheet" href="/lingolanezone/city.css">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .beam, .vehicle { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <script defer src="/studio/runtime/studio-runtime.js"></script>
+  <script defer src="/studio/runtime/studio-surface.js"></script>
+  <script defer src="/lingolanezone/registry.js"></script>
+  <script defer src="/lingolanezone/logistics.js"></script>
+  <script defer src="/lingolanezone/civic.js"></script>
+  <script defer src="/lingolanezone/wallet.js"></script>
+  <script defer src="/lingolanezone/core.js"></script>
+  <script defer src="/lingolanezone/city.js"></script>
+</head>
+<body data-lingo-surface="lingolanezone" data-studio-state="BOOT">
+  <a class="skip" href="#main">Skip to city content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#welcome">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="4" fill="#14131a" stroke="#f7c95f"/>
+          <path d="M10 22 V10 H14 V18 H22 V22 Z" fill="#f7c95f"/>
+        </svg>
+        <span>THE LINGO LEGACY</span>
+      </a>
+      <div class="controls">
+        <button type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
+        <button type="button" id="sound-toggle" aria-pressed="false">Sound off</button>
+        <span class="badge">Preview · production gated</span>
+      </div>
+    </div>
+    <nav class="wrap nav-panel" aria-label="City districts">
+      <details id="district-menu" open>
+        <summary>Districts</summary>
+        <ul class="nav-list" id="district-nav"></ul>
+      </details>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+    <section id="welcome" class="panel" aria-labelledby="welcome-title">
+      <p class="badge">LINGO Welcome Center</p>
+      <h1 id="welcome-title">Welcome to LingoLaneZone</h1>
+      <p>This city is the operations layer of LINGO. Production stays gated, G02 stays locked, and checkout stays off.</p>
+    </section>
+    <section id="stage" class="panel" hidden></section>
+  </main>
+  <footer class="wrap">
+    <p>LingoLaneZone is a non-production operations preview. G-gates stay read-only. Checkout, payroll, and production mutation stay off.</p>
+    <p><a href="/">Return to The Lingo Legacy</a></p>
+  </footer>
+</body>
+</html>
