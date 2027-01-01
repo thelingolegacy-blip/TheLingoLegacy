@@ -79,6 +79,21 @@
       el.classList.add("studio-motion");
       if(reduced) el.dataset.motionDisabled="true";
     });
+    if(document.querySelector("[data-motion-toggle]")) return;
+    const control=document.createElement("button");
+    control.type="button";
+    control.className="studio-motion-control";
+    control.dataset.motionToggle="";
+    control.setAttribute("aria-pressed", reduced ? "true" : "false");
+    control.textContent=reduced ? "Motion paused" : "Pause motion";
+    if(reduced) document.documentElement.dataset.motionPaused="true";
+    control.addEventListener("click",()=>{
+      const paused=document.documentElement.dataset.motionPaused!=="true";
+      document.documentElement.dataset.motionPaused=paused?"true":"false";
+      control.setAttribute("aria-pressed", String(paused));
+      control.textContent=paused?"Resume motion":"Pause motion";
+    });
+    document.body?.append(control);
   }
 
   function init(){
