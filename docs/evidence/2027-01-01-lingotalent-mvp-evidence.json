@@ -2,6 +2,7 @@
   "repository": "thelingolegacy-blip/TheLingoLegacy",
   "branch": "cursor/lingotalent-mvp-1752",
   "home_card_branch": "cursor/lingotalent-home-card-1752",
+  "source_sha": "73a8358fe410c2ae1ff2e057d8bff9605db57366",
   "home_card_sha": "0a3e80dc2dbd10afc4bc977adffbdd145488408e",
   "environment": "local-preview",
   "preview_url": "http://127.0.0.1:8788/lingotalent/",

@@ -16,11 +16,10 @@ Uses the portfolio register terms: TESTED-PASS, TESTED-FAIL, BLOCKED / UNKNOWN. 
 
 | Item | Value |
 |---|---|
-| MVP base before visual/a11y commit | `fd5ba97f7d47ee52aab05ae0db29c1186cbe21be` |
+| MVP functional commit | `fd5ba97f7d47ee52aab05ae0db29c1186cbe21be` |
+| Visual, accessibility, and evidence commit | `73a8358fe410c2ae1ff2e057d8bff9605db57366` |
 | Home-card commit | `0a3e80dc2dbd10afc4bc977adffbdd145488408e` |
 | PRs | [#938](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/938), stacked [#939](https://github.com/thelingolegacy-blip/TheLingoLegacy/pull/939) |
-
-The visual, accessibility, and mobile commit SHA is recorded in the pull request after push.
 
 ## Local checks
 
