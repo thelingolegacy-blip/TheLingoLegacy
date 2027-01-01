@@ -67,7 +67,7 @@
   };
 
   const ensureMotionControl = () => {
-    if (document.querySelector(".ll-motion-toggle")) return;
+    if (document.querySelector("[data-motion-toggle], .ll-motion-toggle")) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ll-motion-toggle";
