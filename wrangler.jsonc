@@ -44,10 +44,25 @@
       "/ops*",
       "/config/ops*",
       "/docs/ops*",
-      "/docs/superpowers*"
+      "/docs/superpowers*",
+      "/api/lingotalent*"
     ]
   },
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lingotalent",
+      "database_id": "00000000-0000-4000-8000-00000000d1d1",
+      "migrations_dir": "migrations/lingotalent"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ASSET_BUCKET",
+      "bucket_name": "lingotalent-media"
+    }
   ]
 }

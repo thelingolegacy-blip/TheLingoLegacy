@@ -42,7 +42,7 @@ test('wildcard homepage uses the canonical portfolio and route-safety rules', ()
   assert.doesNotMatch(home, /LINGOarena|LINGOreads|Duolingo|Kotton’s Code/);
 });
 
-test('directory exposes exactly the eight canonical public portfolios', () => {
+test('directory exposes the eight canonical public portfolios plus LINGOtalent', () => {
   assert.deepEqual(realmTitles, [
     'LINGOlegacy',
     'LINGOlane',
@@ -52,6 +52,7 @@ test('directory exposes exactly the eight canonical public portfolios', () => {
     'LINGOmedia',
     'LINGOworld',
     'LegacyXclub',
+    'LINGOtalent',
   ]);
   assert.doesNotMatch(realmTitles.join(' '), /[⭐★✦]/);
   assert.match(html, /href="https:\/\/thelingolegacy\.com\/"/);
@@ -113,8 +114,15 @@ test('Dusse is recorded as a separate independent brand, not a ninth public port
   assert.match(section, /route is not verified/);
   assert.match(section, /does not imply incorporation, nonprofit or charitable status/);
   assert.doesNotMatch(html, formerHousePattern);
-  assert.equal(realmTitles.length, 8);
+  assert.equal(realmTitles.length, 9);
   assert.ok(!realmTitles.includes('THE PRESTIGIOUS HOUSE OF D’USSE'));
+});
+
+test('LINGOtalent is listed under Community as a gated preview destination', () => {
+  assert.match(html, /data-category="Community"[^>]*data-search="[^"]*lingotalent/);
+  assert.match(html, /<h3>LINGOtalent<\/h3>/);
+  assert.match(html, /href="\/lingotalent\/"/);
+  assert.match(html, /LINGO ID public login stays gated/);
 });
 
 test('House of D’USSE naming is canonical across active public and payload surfaces', () => {

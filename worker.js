@@ -1,4 +1,6 @@
 import { isRestrictedPublicPath } from './cloudflare/security/restricted-public-paths.mjs';
+import { handleLingotalentRequest } from './src/lingotalent/handler.mjs';
+import { createD1Adapter, createR2Media } from './src/lingotalent/sql-store.mjs';
 
 const PHONE_RE = /^\+[1-9]\d{7,14}$/;
 const BEACON_ZONES = new Set(['full-entity-simulcast','outer-crown-all','nyc-crown-zone','delaware-crown-zone','new-jersey-crown-zone']);
@@ -19,7 +21,8 @@ const RELEASE_GATES = Object.freeze({
 const PLATFORM_MODULES = Object.freeze([
   'flagship','loyalty-lane-world','designs-promotions','loyalty-lane-apparel','laundry-cycle',
   'lingoslots','thats-my-lingo','rewards','missions','xp-engine','universal-legacy-wallet',
-  'lingo-id','asklingo','commerce','legacy-club','media','studio','docs','blog','contact','governance'
+  'lingo-id','asklingo','commerce','legacy-club','media','studio','docs','blog','contact','governance',
+  'lingotalent'
 ]);
 
 const SECURITY_HEADERS = {
@@ -276,6 +279,20 @@ export default {
       if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: false, live_ops: false, ask_lingo: false, analytics: false, staging_preview: true } }, 200, request, env);
       if (url.pathname === '/api/create-checkout-session') return await createCheckout(request, env);
       if (url.pathname === '/api/beacon-text-alerts') return await beaconAlerts(request, env);
+      if (url.pathname.startsWith('/api/lingotalent')) {
+        if (!env.DB) {
+          return json({ ok: false, code: 'D1_UNBOUND', error: 'LINGOtalent D1 binding DB is not configured.' }, 503, request, env);
+        }
+        const media = env.ASSET_BUCKET ? createR2Media(env.ASSET_BUCKET) : {
+          async put() { throw new Error('R2_UNBOUND'); },
+          async get() { return null; },
+        };
+        const response = await handleLingotalentRequest(request, env, {
+          store: createD1Adapter(env.DB),
+          media,
+        });
+        return withSecurityHeaders(response, request, env);
+      }
       if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'API route not found.' }, 404, request, env);
       const assetResponse = await env.ASSETS.fetch(request);
       return withSecurityHeaders(await renderDynamicHtml(request, env, assetResponse), request, env);

@@ -1,0 +1,29 @@
+{
+  "repository": "thelingolegacy-blip/TheLingoLegacy",
+  "branch": "cursor/lingotalent-mvp-1752",
+  "home_card_branch": "cursor/lingotalent-home-card-1752",
+  "source_sha": "ddb509ef91315dd2f932deb112b5dd7a6bd8dae4",
+  "visual_sha": "73a8358fe410c2ae1ff2e057d8bff9605db57366",
+  "home_card_sha": "0a3e80dc2dbd10afc4bc977adffbdd145488408e",
+  "environment": "local-preview",
+  "preview_url": "http://127.0.0.1:8788/lingotalent/",
+  "sample_data": true,
+  "production_changed": false,
+  "g02": "BLOCKED",
+  "independently_verified": false,
+  "checks": {
+    "lingotalent_unit_and_surface": "TESTED-PASS",
+    "npm_test": "TESTED-FAIL",
+    "npm_test_failure": "pre-existing scripts/tests/two-site-lock-validator.test.mjs",
+    "axe_wcag2aa": "TESTED-PASS",
+    "keyboard_skip_link": "TESTED-PASS",
+    "viewports": ["375x812", "390x844", "412x915", "768x1024", "1280x800"],
+    "production_deploy": "NOT RUN"
+  },
+  "artifact_sha256": {
+    "lingotalent-before-a11y-report.json": "a719b36f6be54e6d245a7381aeecd1ed2d032a950175ebedc905fd596ffb9fd1",
+    "lingotalent-after-a11y-report.json": "42c150fe156c10189e5e039f1d3508fa9a6f6566faed24487423858bc6036d64",
+    "lingotalent-flow-results.json": "95d07fc7f067c846d989f3615aad85591d3ce9df8cddb2d7b07027419c4ed901"
+  },
+  "notes": "Local preview evidence only. Not G02, not acceptance, not a deploy authorization."
+}

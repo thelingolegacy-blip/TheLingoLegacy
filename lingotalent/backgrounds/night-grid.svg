@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Original LINGOtalent night grid background</title>
+  <rect width="1200" height="800" fill="#08080c"/>
+  <g stroke="#a58ae8" stroke-opacity=".18">
+    <path d="M0 160 H1200 M0 320 H1200 M0 480 H1200 M0 640 H1200"/>
+    <path d="M200 0 V800 M400 0 V800 M600 0 V800 M800 0 V800 M1000 0 V800"/>
+  </g>
+  <circle cx="600" cy="400" r="120" fill="#6b2dff" opacity=".12"/>
+</svg>
