@@ -79,7 +79,7 @@
       el.classList.add("studio-motion");
       if(reduced) el.dataset.motionDisabled="true";
     });
-    if(document.querySelector("[data-motion-toggle]")) return;
+    if(document.querySelector("[data-motion-toggle], .ll-motion-toggle")) return;
     const control=document.createElement("button");
     control.type="button";
     control.className="studio-motion-control";
