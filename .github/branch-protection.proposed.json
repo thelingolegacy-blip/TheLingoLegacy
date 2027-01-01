@@ -13,7 +13,6 @@
       "Node.js engine and SAAAE tests",
       "Python recovery gate unit tests",
       "CI workflow safety checks",
-      "integrity-and-build",
       "Crimson Smoke UI validate",
       "Canonical World Directory validate"
     ]

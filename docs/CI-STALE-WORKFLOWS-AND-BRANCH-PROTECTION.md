@@ -151,11 +151,10 @@ Apply this in **Settings → Branches** or a ruleset. Do not treat this document
   - `Node.js engine and SAAAE tests`
   - `Python recovery gate unit tests`
   - `CI workflow safety checks`
-  - `integrity-and-build`
   - `Crimson Smoke UI validate`
   - `Canonical World Directory validate`
 
-Do not require `integrity-and-build` until this proposal's workflow change is on `main`, because that job previously ran only on pushes to `main`. Do not require the older names `validate`, `Crimson Smoke UI — static validation`, or `Canonical World Directory`. Those names either collide with other jobs or do not report on every pull request. Path-filtered Flutter checks can stay optional. A required check that does not start will block every merge.
+Do not require `integrity-and-build` yet. That job currently fails on `main` because the flagship home page is missing the studio runtime links. Those links are on the flagship home pull request. Requiring the check before that page lands would block every pull request. Do not require the older names `validate`, `Crimson Smoke UI — static validation`, or `Canonical World Directory`. Those names either collide with other jobs or do not report on every pull request. Path-filtered Flutter checks can stay optional. A required check that does not start will block every merge.
 
 G02 runner jobs must stay fail-closed. Do not make a self-hosted G02 job a required check until the runner is registered and the acceptance contract is independently cleared. A required check that can never start would freeze merges without proving G02.
 

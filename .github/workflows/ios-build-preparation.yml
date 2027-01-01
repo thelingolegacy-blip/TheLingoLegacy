@@ -62,9 +62,9 @@ jobs:
           rm -rf ios
           mkdir -p ios
           cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
-          perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
+          perl -0pi -e 's/PRODUCT_BUNDLE_IDENTIFIER = [^;]+;/PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;/g' ios/Runner.xcodeproj/project.pbxproj
           test -s ios/Runner.xcodeproj/project.pbxproj
-          grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;' ios/Runner.xcodeproj/project.pbxproj
+          grep -Eq 'PRODUCT_BUNDLE_IDENTIFIER = "?com\.thelingolegacy\.app"?;' ios/Runner.xcodeproj/project.pbxproj
           test -s ios/Runner/Info.plist
           xcodebuild -list -project ios/Runner.xcodeproj
 
