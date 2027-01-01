@@ -24,7 +24,8 @@
   }
 
   function ensureAudioControl(){
-    if(document.querySelector("[data-studio-audio]")) return;
+    if(document.body?.classList.contains("lingo-flagship")) return;
+    if(document.querySelector("[data-studio-audio], .ll-audio-toggle")) return;
     const control=document.createElement("button");
     control.type="button";
     control.className="studio-audio-control";
@@ -51,18 +52,21 @@
   }
 
   function setupAudio(){
+    if(document.body?.classList.contains("lingo-flagship")) return;
     const audio=document.querySelectorAll("audio");
-    const stored=localStorage.getItem(KEY);
-    const muted=stored!=="on";
+    let stored=null;
+    try { stored=window.localStorage.getItem(KEY); } catch { /* Storage may be blocked. */ }
+    let muted=stored!=="on";
     audio.forEach(a=>{a.muted=muted;a.addEventListener("error",()=>{a.dataset.audioState="error";});});
     const control=document.querySelector("[data-studio-audio]");
     if(control){
       control.setAttribute("aria-pressed",muted?"false":"true");
       control.textContent=muted?"Sound Off":"Sound On";
       control.onclick=()=>{
-        const next=!Array.from(audio).some(a=>!a.muted);
+        const next=!muted;
+        muted=next;
         audio.forEach(a=>a.muted=next);
-        localStorage.setItem(KEY,next?"off":"on");
+        try { window.localStorage.setItem(KEY,next?"off":"on"); } catch { /* Session-only preference. */ }
         control.setAttribute("aria-pressed",next?"false":"true");
         control.textContent=next?"Sound Off":"Sound On";
       };
@@ -91,6 +95,7 @@
       const label=document.querySelector(".studio-state");
       if(label) label.textContent="Studio runtime error";
       window.LingoStudioRuntimeError=String(error&&error.message||error);
+      document.querySelector(".studio-boot")?.remove();
     }
   }
 
