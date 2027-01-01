@@ -34,3 +34,9 @@ test('That’s My Lingo has a return path to the flagship and world directory', 
   assert.match(html, /href="\/"[^>]*>Legacy Home</);
   assert.match(html, /href="\/worlds\/"[^>]*>Worlds</);
 });
+
+test('That’s My Lingo sound toggle follows the shared opt-in preference', () => {
+  assert.match(html, /localStorage\.getItem\('lingo-studio-audio'\)==='on'/);
+  assert.match(html, /localStorage\.setItem\('lingo-studio-audio',game\.sound\?'on':'off'\)/);
+  assert.match(html, /setAttribute\('aria-pressed',String\(game\.sound\)\)/);
+});

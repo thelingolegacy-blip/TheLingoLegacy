@@ -30,7 +30,12 @@
     el._premiumTimer = win.setTimeout(() => el.classList.remove('show'), 1800);
   }
 
+  function soundEnabled() {
+    try { return win.localStorage.getItem('lingo-studio-audio') === 'on'; } catch { return false; }
+  }
+
   function playTone(kind = 'tap') {
+    if (!soundEnabled()) return;
     const AudioContext = win.AudioContext || win.webkitAudioContext;
     if (!AudioContext) return;
     const ctx = new AudioContext();

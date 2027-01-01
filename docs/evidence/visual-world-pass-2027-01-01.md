@@ -19,6 +19,7 @@ A private hosted preview was requested. This run has no publish-app tool, so no 
 | VW-05 | Screenshots | PASS | Before and after desktop and mobile screenshots were captured for the 12 pages. After-image SHA-256 values are listed below. | Screenshots do not prove sound playback or animation timing. | Keep the artifact files with the run. |
 | VW-06 | Surface integrity and world-directory tests | PASS | `node studio/runtime/surface-integrity.js` passed. World-directory canon tests passed 13/13. Worker route security tests passed 13/13 locally without the rejected Node flag. | Local checks are not GitHub Actions evidence. | Correlate the pull-request check runs to the head SHA. |
 | VW-07 | Production | HOLD | No Cloudflare production deploy, DNS change, or merge was performed. | Local preview is not production. | Owner review only. |
+| VW-08 | That’s My Lingo shared sound toggle | PASS | Local Chrome check on `http://127.0.0.1:8765/`: after sound was enabled on `/library/`, That’s My Lingo loaded with `Sound: On` and `aria-pressed="true"`. One click set the label to `Sound: Off`, `aria-pressed="false"`, and `lingo-studio-audio=off`. A later Reset Demo click and a hover produced 0 oscillator starts while the label said Off. Turning sound back on restored click tones. Default load stayed silent. | This local check is not a GitHub Actions result and does not cover every browser. | Re-run the same toggle path on the pull-request head. |
 
 ## Source commits
 
