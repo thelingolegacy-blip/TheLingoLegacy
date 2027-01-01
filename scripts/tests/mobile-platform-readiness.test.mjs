@@ -119,3 +119,16 @@ test('iOS and LG webOS are not represented as complete platforms', () => {
   assert.ok(!exists('../../ios/Runner/Info.plist'));
   assert.ok(!exists('../../webos/appinfo.json'));
 });
+
+test('iOS Podfile strips the Xcode 16 BoringSSL-GRPC -G flag', () => {
+  const podfile = read('../../ios/Podfile');
+  const workflow = read('../../.github/workflows/ios-build-preparation.yml');
+  assert.ok(podfile.includes("target.name == 'BoringSSL-GRPC'"));
+  assert.ok(podfile.includes("-GCC_WARN_INHIBIT_ALL_WARNINGS"));
+  assert.ok(podfile.includes("flag == '-G'"));
+  assert.ok(podfile.includes("OTHER_CFLAGS"));
+  assert.ok(podfile.includes("OTHER_CXXFLAGS"));
+  assert.ok(workflow.includes('cp ios/Podfile "$RUNNER_TEMP/lingo-ios-Podfile"'));
+  assert.ok(workflow.includes('cp "$RUNNER_TEMP/lingo-ios-Podfile" ios/Podfile'));
+  assert.ok(workflow.includes('BoringSSL-GRPC is present and the unsupported -G flag is absent.'));
+});
