@@ -106,10 +106,17 @@ h1 span { display: block; color: var(--kc-leaf); }
 .kc-gate[data-open="true"] { display: grid; }
 .kc-gate-card { width: min(440px, 100%); background: #fff; border-radius: 28px; padding: 22px; }
 .kc-gate-card input { width: 100%; min-height: 52px; border-radius: 14px; border: 2px solid #c9d7e6; padding: 10px 12px; font-size: 1.1rem; }
+.kc-gate-card input:focus-visible { outline: var(--kc-focus); outline-offset: 3px; }
 @keyframes kc-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @media (max-width: 860px) {
-  .kc-hero, .kc-cols-3, .kc-cols-2, .kc-friends { grid-template-columns: 1fr; }
-  .kc-stage { min-height: 360px; }
+  .kc-hero, .kc-cols-3, .kc-cols-2 { grid-template-columns: 1fr; }
+  .kc-stage { min-height: 0; overflow: visible; }
+  .kc-friends {
+    position: static;
+    grid-template-columns: 1fr;
+    padding: 18px 16px 20px;
+  }
+  .kc-friend img { width: 72px; height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

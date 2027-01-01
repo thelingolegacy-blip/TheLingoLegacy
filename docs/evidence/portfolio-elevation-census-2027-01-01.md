@@ -22,7 +22,7 @@ All of these returned HTTP 200, axe 0, console 0, and no overflow:
 
 `/`, `/studio-hub/`, `/worlds/`, `/thats-my-lingo/`, `/kottons-code/`, `/library/`, `/lingoarcade/`, `/studio-sites/`, `/studio-sites/lingoarcade/`, `/studio-sites/lingoslots/`, `/studio-sites/play/`, `/studio-sites/dashboard/`, `/loyalty-lane-apparel/`, `/loyalty-lane-cycles/`, `/spades-is-my-lingo/`, `/casino/`, `/live-casino-studio/`, `/auto-racing-universe/`, `/multiplayer-rap-arena/`, `/living-universe/`, `/universe/`, `/media/`, `/lingo-ai/`, `/privacy/`, `/terms/`, `/contact/`, `/trust-compliance/`, `/admin-command-center/`, `/economy-command-center/`, `/studio-production/`, `/app/`, `/lane/`, `/games/`, `/tools/production-center/`.
 
-KottonsCode remains the bright adult-guided kids world. Independent child privacy review is still required before any data feature. This is not a COPPA claim.
+KottonsCode remains the bright adult-guided kids world. The privacy page, contact, and terms now wait for the parent or educator check. Independent child privacy review is still required before any data feature. This is not a COPPA claim.
 
 ## Engines
 
@@ -39,7 +39,7 @@ KottonsCode remains the bright adult-guided kids world. Independent child privac
 
 | Check | Result |
 |---|---|
-| `npm test` | PASS — 329 node tests plus Python suites |
+| `npm test` | PASS — 330 node tests plus Python suites |
 | `node scripts/run-static-gates.mjs` | PASS — 38/38 |
 | `node scripts/validate-lingoforge-ci.mjs --manifest-only` | PASS on this stacked branch; duplicate `evidenceSchema` is already absent here because the branch sits on #934/#935 |
 | Production deploy | NOT RUN |

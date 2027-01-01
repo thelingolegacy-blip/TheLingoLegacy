@@ -9,12 +9,12 @@ export const KOTTONS_ALLOWED_PATHS = Object.freeze([
   "/kottons-code/app-wireframes/",
   "/kottons-code/episodes/sunny-key/",
   "/kottons-code/episodes/blue-clue-trail/",
-  "/privacy/",
 ]);
 
 export const KOTTONS_PARENT_GATED_PATHS = Object.freeze([
   "/contact/",
   "/terms/",
+  "/privacy/",
 ]);
 
 export const KOTTONS_BLOCKED_PREFIXES = Object.freeze([

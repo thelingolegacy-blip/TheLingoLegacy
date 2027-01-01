@@ -11,6 +11,10 @@ Continuation on `cursor/portfolio-elevation-8b20`. Production was not changed.
 | 2027-01-01T23:03:08Z | 2027-01-01T23:03:47Z | Browser rescore of public routes | several remaining axe/overflow/clutter failures |
 | 2027-01-01T23:03:50Z | 2027-01-01T23:04:19Z | `flutter pub get`; `dart format --set-exit-if-changed lib test`; `flutter analyze lib test`; `flutter test` | FORMAT PASS; ANALYZE PASS; 38 tests PASS |
 | 2027-01-01T23:05:08Z | 2027-01-01T23:05:59Z | Rescore after remaining page repairs; static gates; npm test | measured routes axe 0 / console 0 / overflow clear; static gates 38/38; npm test 329 PASS |
+| 2027-01-01T23:07:50Z | 2027-01-01T23:08:32Z | Merge `origin/cursor/visuals-sound-assets-d56b` into this branch | conflicts resolved by keeping the adult-guided KottonsCode pages; Studio Sandbox Guard concurrency fix kept |
+| 2027-01-01T23:08:40Z | 2027-01-01T23:08:55Z | Repair KottonsCode review findings: parent-gate `/privacy/`, middle-click, focus trap, mobile friend cards | allowlist tests PASS |
+| 2027-01-01T23:08:56Z | 2027-01-01T23:09:20Z | `npm test` and `node scripts/run-static-gates.mjs` | npm test 330 PASS; static gates 38/38 PASS |
+| 2027-01-01T23:09:40Z | 2027-01-01T23:10:02Z | Headless Chrome check of `/kottons-code/` at 375/390/412/768/1440; `node scripts/validate-lingoforge-ci.mjs --manifest-only` | axe 0; console 0; no overflow; privacy and middle-click contact open the parent check; Shift+Tab stays in the dialog; adult answer opens `/privacy/`; Forge validator PASS, G02 not cleared |
 
 ## Root causes fixed
 

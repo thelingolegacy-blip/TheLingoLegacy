@@ -9,7 +9,7 @@ KottonsCode is the adult-guided kids story and learning world. This note records
 - No chat, DMs, or user-generated content.
 - No ads, coins, purchases, or checkout.
 - No links into LINGOtalent, casino, slots, or other 16+ areas.
-- Outside links and contact wait for a parent or educator check.
+- Outside links, contact, terms, and the site privacy page wait for a parent or educator check. The privacy page is gated because it includes contact and email destinations outside the kids world.
 - Sound stays off until a grown-up opts in.
 - Motion respects reduced-motion and a pause control.
 - Progress stays in the current browser session only.

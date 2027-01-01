@@ -16,14 +16,15 @@ function walk(dir, files = []) {
   return files;
 }
 
-test("kids allowlist permits KottonsCode routes and privacy", () => {
+test("kids allowlist permits KottonsCode routes", () => {
   assert.equal(classifyKottonsHref("/kottons-code/").decision, "allow");
   assert.equal(classifyKottonsHref("/kottons-code/games/").decision, "allow");
-  assert.equal(classifyKottonsHref("/privacy/").decision, "allow");
 });
 
-test("kids allowlist parent-gates contact and blocks mature worlds", () => {
+test("kids allowlist parent-gates contact, privacy, and blocks mature worlds", () => {
   assert.equal(classifyKottonsHref("/contact/").decision, "parent-gate");
+  assert.equal(classifyKottonsHref("/privacy/").decision, "parent-gate");
+  assert.equal(classifyKottonsHref("mailto:hello@thelingolegacy.com").decision, "parent-gate");
   assert.equal(classifyKottonsHref("/lingotalent/").decision, "block");
   assert.equal(classifyKottonsHref("/thats-my-lingo/").decision, "block");
   assert.equal(classifyKottonsHref("/casino/").decision, "block");
@@ -47,4 +48,18 @@ test("KottonsCode pages stay adult-guided and omit blocked destinations", () => 
   assert.match(home, /Independent child privacy and safety review is required/);
   assert.match(home, /data-lingo-surface="kottonscode"/);
   assert.match(home, /studio\/runtime\/studio-runtime\.js/);
+});
+
+test("KottonsCode runtime keeps parent-gate, focus trap, and middle-click guards", () => {
+  const runtime = readFileSync(path.join(root, "assets/kottons/kottons-world.js"), "utf8");
+  const css = readFileSync(path.join(root, "assets/kottons/kottons-world.css"), "utf8");
+  assert.match(runtime, /PARENT_GATED = new Set\(\["\/contact\/", "\/terms\/", "\/privacy\/"\]\)/);
+  assert.match(runtime, /addEventListener\("auxclick"/);
+  assert.match(runtime, /setAttribute\("inert"/);
+  assert.match(runtime, /event\.key === "Escape"/);
+  assert.match(css, /\.kc-friends \{\s*position: static;/);
+  assert.equal(
+    readFileSync(path.join(root, "assets/kottons/kottons-world.js"), "utf8"),
+    readFileSync(path.join(root, "static-site/assets/kottons/kottons-world.js"), "utf8"),
+  );
 });
