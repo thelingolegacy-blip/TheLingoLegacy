@@ -51,8 +51,6 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  // LINGOtalent bindings. Owner must create D1 + R2 and replace the placeholder
-  // database_id before any deploy. Production promotion remains blocked.
   "d1_databases": [
     {
       "binding": "DB",

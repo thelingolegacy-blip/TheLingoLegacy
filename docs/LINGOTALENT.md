@@ -15,7 +15,7 @@ This document describes the MVP. It is not production activation. G02 stays bloc
 | Media | Cloudflare R2 binding `ASSET_BUCKET` |
 | Identity | Existing LINGO ID / Firebase ID-token pattern in `src/auth/firebase-id-token.mjs` |
 
-The Worker already reports `d1: Boolean(env.DB)` and `r2: Boolean(env.ASSET_BUCKET)`. LINGOtalent uses those same binding names. The owner must create the D1 database and R2 bucket, then replace the placeholder IDs in `wrangler.jsonc` before any deploy.
+The Worker already reports `d1: Boolean(env.DB)` and `r2: Boolean(env.ASSET_BUCKET)`. LINGOtalent uses those same binding names. `wrangler.jsonc` currently carries a placeholder D1 `database_id` (`00000000-0000-4000-8000-00000000d1d1`) and R2 bucket name `lingotalent-media`. The owner must create the real D1 database and R2 bucket, then replace those placeholders before any deploy. `wrangler.jsonc` stays strict JSON because repository preflight parsers do not accept comments.
 
 Public LINGO ID login remains gated. The MVP does not invent a separate sign-in. Until LINGO ID public login is independently accepted:
 
