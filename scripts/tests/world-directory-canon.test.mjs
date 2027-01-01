@@ -22,7 +22,8 @@ test('wildcard homepage contains exactly one complete HTML document', () => {
 test('wildcard homepage uses the canonical portfolio and route-safety rules', () => {
   const home = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const cards = [...home.matchAll(/<article class="realm-card"[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<\/article>/g)].map(match => match[1]);
-  assert.deepEqual(cards, ['LINGOlegacy','LINGOlane','LINGOslots','LINGOarcade','LINGOlibrary','LINGOmedia','LINGOworld','LegacyXclub']);
+  assert.deepEqual(cards, ['LINGOlegacy','LINGOlane','LINGOslots','LINGOarcade','LINGOlibrary','LINGOmedia','LINGOworld','LegacyXclub','LINGOtalent']);
+  assert.match(home, /world-btn world-btn--talent" href="\/lingotalent\/">Enter LINGOtalent/);
   assert.doesNotMatch(home, /href="\/(?:studio\/(?!runtime)|terms|casino|loyalty-lane-cycles|lingoarcade\/|lane\/)/);
   assert.match(home, /href="https:\/\/thelingolegacy\.com\/"/);
   assert.doesNotMatch(home, /href="\/"/);
