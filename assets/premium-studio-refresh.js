@@ -129,8 +129,8 @@
       </div>
       <div class="grid cols-3">
         <article class="card"><span class="tag">UX</span><h3>Studio-grade controls</h3><p>Primary actions now share lift, shimmer, pressed feedback, and soft focus states instead of hard outline boxes.</p></article>
-        <article class="card"><span class="tag">Motion</span><h3>Premium animation pass</h3><p>Ambient aurora, depth float, pointer ripples, and visual bursts keep the interface alive without blocking content.</p><button class="button" type="button" data-premium-burst>Test Motion Burst</button></article>
-        <article class="card"><span class="tag">Sound</span><h3>Opt-in audio cues</h3><p>Buttons and feature triggers use browser-safe tones only after user interaction.</p><button class="button primary" type="button" data-premium-sound>Test Premium Sound</button></article>
+        <article class="card"><span class="tag">Motion</span><h3>Premium animation pass</h3><p>Ambient aurora, depth float, pointer ripples, and visual bursts keep the interface alive without blocking content.</p></article>
+        <article class="card"><span class="tag">Sound</span><h3>Opt-in audio cues</h3><p>Buttons and feature triggers use browser-safe tones only after user interaction.</p></article>
       </div>
       <div class="premium-promo-runway" aria-label="All-day promotion schedule">
         <div class="section-head">
@@ -158,8 +158,8 @@
           <article class="premium-platform-card"><span class="tag">Games</span><h3>Casino, racing, rap arena</h3><p>Rotate gameplay banners for That’s My Lingo, casino mini-game, auto racing universe, and multiplayer rap arena.</p><a class="button" href="/auto-racing-universe/">Promote Games</a></article>
         </div>
         <div class="premium-ad-grid">
-          <article class="premium-ad-card"><span class="tag">Banner pack</span><h3>All-day banner ads</h3><p>Hero banner: “Play The Lingo Legacy today.” Store banner: “Install, play, earn virtual rewards.” Trust banner: “Entertainment-only. No cash value.”</p><button class="button" type="button" data-premium-burst>Preview Banner Burst</button></article>
-          <article class="premium-ad-card"><span class="tag">30-second ad</span><h3>Video script 01</h3><p>0-5s: logo gate. 5-12s: game floor. 12-20s: racing, rap, rewards. 20-27s: app and TV QR. 27-30s: “Play now at The Lingo Legacy.”</p><button class="button" type="button" data-premium-sound>Preview Ad Sound</button></article>
+          <article class="premium-ad-card"><span class="tag">Banner pack</span><h3>All-day banner ads</h3><p>Hero banner: “Play The Lingo Legacy today.” Store banner: “Install, play, earn virtual rewards.” Trust banner: “Entertainment-only. No cash value.”</p></article>
+          <article class="premium-ad-card"><span class="tag">30-second ad</span><h3>Video script 01</h3><p>0-5s: logo gate. 5-12s: game floor. 12-20s: racing, rap, rewards. 20-27s: app and TV QR. 27-30s: “Play now at The Lingo Legacy.”</p></article>
           <article class="premium-ad-card"><span class="tag">Surveys</span><h3>Feedback funnels</h3><p>Collect interest in mobile app, TV app, paid subscription, merch drop, game modes, and platform preference before scaling spend.</p><button class="button" type="button" data-premium-survey>Generate Survey Prompt</button></article>
         </div>
         <div class="premium-money-grid">
@@ -168,10 +168,10 @@
           <article class="premium-money-card"><span class="tag">Guardrails</span><h3>Monetize without overrun</h3><p>Start with organic and manual posts, then enable paid boosts only after hosting and provider spend caps, ad budgets, refund policy, and support flow are ready.</p><a class="button" href="/trust-compliance/">Open Guardrails</a></article>
         </div>
       </div>`;
-    if (footer) {
+    if (main) {
+      main.append(dock);
+    } else if (footer) {
       footer.parentNode.insertBefore(dock, footer);
-    } else {
-      main.insertAdjacentElement('afterend', dock);
     }
     dock.querySelectorAll('[data-premium-burst]').forEach((button) => button.addEventListener('click', () => burst('Premium motion burst active')));
     dock.querySelectorAll('[data-premium-sound]').forEach((button) => button.addEventListener('click', () => { playTone('reward'); toast('Premium sound cue active'); }));

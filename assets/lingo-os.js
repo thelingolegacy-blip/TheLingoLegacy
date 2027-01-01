@@ -68,6 +68,7 @@
 
   const hud = doc.createElement('div');
   hud.id = 'hud-layer';
+  hud.setAttribute('role', 'region');
   hud.setAttribute('aria-label', 'The Lingo Legacy OS HUD');
 
   const cinematic = doc.createElement('div');
