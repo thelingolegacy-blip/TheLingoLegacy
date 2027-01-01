@@ -9,10 +9,12 @@ import { computeTalentScore } from './ratings.mjs';
 import { containsSexualContent, inferContentRating } from './policy.mjs';
 
 const schema = readFileSync(new URL('../../migrations/lingotalent/0001_init.sql', import.meta.url), 'utf8');
+const visualSchema = readFileSync(new URL('../../migrations/lingotalent/0003_profile_visuals.sql', import.meta.url), 'utf8');
 
 async function setup(envOverrides = {}) {
   const db = new DatabaseSync(':memory:');
   db.exec(schema);
+  db.exec(visualSchema);
   const store = createSqliteAdapter(db);
   await seedSampleData(store);
   const env = {
@@ -217,13 +219,21 @@ test('profile customization stores theme and keeps sound opt-in', async () => {
       availability: 'open',
       discoverable: true,
       theme_id: 'goldline',
-      background_id: 'gold-atelier',
-      sound_id: 'legacy-chime',
+      background_id: 'aurora-stage',
+      accent_id: 'cue',
+      frame_id: 'crimson-ring',
+      badge_id: 'open-for-hire',
+      sound_id: 'house-lights',
       sound_opt_in: false,
     },
   });
   assert.equal(updated.status, 200);
   assert.equal(updated.payload.profile.theme_id, 'goldline');
+  assert.equal(updated.payload.profile.background_id, 'aurora-stage');
+  assert.equal(updated.payload.profile.background_kind, 'animated');
+  assert.equal(updated.payload.profile.accent_id, 'cue');
+  assert.equal(updated.payload.profile.frame_id, 'crimson-ring');
+  assert.equal(updated.payload.profile.badge_id, 'open-for-hire');
   assert.equal(updated.payload.profile.sound_opt_in, false);
 });
 

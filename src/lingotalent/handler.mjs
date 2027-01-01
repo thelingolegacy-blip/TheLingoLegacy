@@ -1,6 +1,9 @@
 import { readRuntimeFlags } from './flags.mjs';
 import {
+  ACCENT_LIBRARY,
   BACKGROUND_LIBRARY,
+  BADGE_LIBRARY,
+  FRAME_LIBRARY,
   REPORT_REASONS,
   SOUND_LIBRARY,
   THEME_LIBRARY,
@@ -176,7 +179,11 @@ async function profilePayload(store, account, viewer) {
     discoverable: Boolean(profile.discoverable),
     theme_id: profile.theme_id,
     background_id: profile.background_id,
+    background_kind: profile.background_kind || 'image',
     background_media_key: profile.background_media_key,
+    accent_id: profile.accent_id || 'crimson',
+    frame_id: profile.frame_id || 'gold-line',
+    badge_id: profile.badge_id || 'none',
     sound_id: profile.sound_id,
     sound_opt_in: Boolean(profile.sound_opt_in),
     sample: Boolean(profile.sample || account.sample),
@@ -250,7 +257,17 @@ export function createLingotalentHandler({ store, media, env }) {
     }
 
     if (request.method === 'GET' && path === '/api/lingotalent/library') {
-      return json({ ok: true, sounds: SOUND_LIBRARY, themes: THEME_LIBRARY, backgrounds: BACKGROUND_LIBRARY, sound_autoplay: false });
+      return json({
+        ok: true,
+        sounds: SOUND_LIBRARY,
+        themes: THEME_LIBRARY,
+        backgrounds: BACKGROUND_LIBRARY,
+        accents: ACCENT_LIBRARY,
+        frames: FRAME_LIBRARY,
+        badges: BADGE_LIBRARY,
+        sound_autoplay: false,
+        ui_sound_default: false,
+      });
     }
 
     if (request.method === 'POST' && path === '/api/lingotalent/preview/session') {
@@ -482,16 +499,31 @@ export function createLingotalentHandler({ store, media, env }) {
       const skills = Array.isArray(parsed.value.skills) ? parsed.value.skills.map((item) => String(item).slice(0, 40)).slice(0, 12) : [];
       const credits = Array.isArray(parsed.value.credits) ? parsed.value.credits.map((item) => String(item).slice(0, 80)).slice(0, 12) : [];
       const themeId = THEME_LIBRARY.some((theme) => theme.id === parsed.value.theme_id) ? parsed.value.theme_id : 'obsidian';
-      const backgroundId = BACKGROUND_LIBRARY.some((item) => item.id === parsed.value.background_id) ? parsed.value.background_id : 'crimson-veil';
+      const background = BACKGROUND_LIBRARY.find((item) => item.id === parsed.value.background_id) || BACKGROUND_LIBRARY[0];
       const soundId = SOUND_LIBRARY.some((sound) => sound.id === parsed.value.sound_id) ? parsed.value.sound_id : null;
       const soundOptIn = parsed.value.sound_opt_in === true ? 1 : 0;
       const discoverable = parsed.value.discoverable === true ? 1 : 0;
+      const accentId = ACCENT_LIBRARY.some((item) => item.id === parsed.value.accent_id) ? parsed.value.accent_id : 'crimson';
+      const frameId = FRAME_LIBRARY.some((item) => item.id === parsed.value.frame_id) ? parsed.value.frame_id : 'gold-line';
+      const badgeId = BADGE_LIBRARY.some((item) => item.id === parsed.value.badge_id) ? parsed.value.badge_id : 'none';
+      let mediaKey = parsed.value.background_media_key || null;
+      if (background.kind === 'upload') {
+        if (!mediaKey) return json({ ok: false, error: 'Upload a background image before saving that theme.' }, 400);
+        const owned = await store.first(
+          'SELECT media_key FROM lingotalent_media WHERE media_key = ? AND owner_id = ?',
+          [mediaKey, viewer.account_id],
+        );
+        if (!owned) return json({ ok: false, error: 'Background upload was not found for this account.' }, 403);
+      } else {
+        mediaKey = null;
+      }
       await store.run(
         `UPDATE lingotalent_profiles SET headline = ?, bio = ?, skills_json = ?, credits_json = ?, availability = ?,
-          discoverable = ?, theme_id = ?, background_id = ?, background_media_key = ?, sound_id = ?, sound_opt_in = ?, updated_at = ?
+          discoverable = ?, theme_id = ?, background_id = ?, background_kind = ?, background_media_key = ?,
+          accent_id = ?, frame_id = ?, badge_id = ?, sound_id = ?, sound_opt_in = ?, updated_at = ?
          WHERE account_id = ?`,
         [headline, bio, JSON.stringify(skills), JSON.stringify(credits), String(parsed.value.availability || 'open').slice(0, 24),
-          discoverable, themeId, backgroundId, parsed.value.background_media_key || null, soundId, soundOptIn, Date.now(), viewer.account_id],
+          discoverable, themeId, background.id, background.kind, mediaKey, accentId, frameId, badgeId, soundId, soundOptIn, Date.now(), viewer.account_id],
       );
       return json({ ok: true, profile: await profilePayload(store, viewer, viewer) });
     }

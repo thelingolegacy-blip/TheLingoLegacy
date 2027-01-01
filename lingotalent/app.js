@@ -4,7 +4,52 @@ const state = {
   view: 'feed',
   library: null,
   audio: null,
+  uiSound: localStorage.getItem('lingotalent.uiSound') === 'on',
+  motionPaused: localStorage.getItem('lingotalent.motion') === 'paused',
 };
+
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true"><use href="/lingotalent/icons.svg#lt-${name}"></use></svg>`;
+}
+
+function motionAllowed() {
+  return !state.motionPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function applyChrome() {
+  document.body.classList.toggle('motion-paused', state.motionPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const soundBtn = $('[data-sound-toggle]');
+  const motionBtn = $('[data-motion-toggle]');
+  if (soundBtn) {
+    soundBtn.setAttribute('aria-pressed', String(state.uiSound));
+    soundBtn.querySelector('span').textContent = state.uiSound ? 'Sound on' : 'Sound off';
+  }
+  if (motionBtn) {
+    motionBtn.setAttribute('aria-pressed', String(state.motionPaused));
+    motionBtn.querySelector('span').textContent = state.motionPaused ? 'Resume motion' : 'Pause motion';
+  }
+}
+
+function playUiSound(kind) {
+  if (!state.uiSound) return;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+  const ctx = state.audio && state.audio.state !== 'closed' ? state.audio : new AudioCtx();
+  state.audio = ctx;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  const tones = { click: 520, like: 660, follow: 440, rate: 587, send: 392 };
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(tones[kind] || 500, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.05, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+  osc.start(now);
+  osc.stop(now + 0.18);
+}
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -50,12 +95,30 @@ function escapeHtml(value) {
 }
 
 function backgroundUrl(profile) {
+  if (profile.background_kind === 'upload' && profile.background_media_key) {
+    return `/api/lingotalent/media/${encodeURIComponent(profile.background_media_key)}`;
+  }
   const map = {
     'crimson-veil': '/lingotalent/backgrounds/crimson-veil.svg',
     'gold-atelier': '/lingotalent/backgrounds/gold-atelier.svg',
     'night-grid': '/lingotalent/backgrounds/night-grid.svg',
   };
-  return map[profile.background_id] || map['crimson-veil'];
+  return map[profile.background_id] || '';
+}
+
+function profileHeroClass(profile) {
+  return [
+    'profile-hero',
+    `theme-${profile.theme_id || 'obsidian'}`,
+    `bg-${profile.background_id || 'crimson-veil'}`,
+    `frame-${profile.frame_id || 'gold-line'}`,
+    `accent-${profile.accent_id || 'crimson'}`,
+  ].join(' ');
+}
+
+function profileHeroStyle(profile) {
+  const url = backgroundUrl(profile);
+  return url ? `background-image:url('${url}')` : '';
 }
 
 function playLibrarySound(soundId) {
@@ -77,6 +140,18 @@ function playLibrarySound(soundId) {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(220, now);
     osc.frequency.exponentialRampToValueAtTime(174, now + 0.6);
+  } else if (soundId === 'house-lights') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(196, now);
+    osc.frequency.exponentialRampToValueAtTime(330, now + 0.5);
+  } else if (soundId === 'cue-bell') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(784, now);
+    osc.frequency.exponentialRampToValueAtTime(988, now + 0.12);
+  } else if (soundId === 'warm-room') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(110, now);
+    osc.frequency.linearRampToValueAtTime(130, now + 0.7);
   } else {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(392, now);
@@ -160,7 +235,7 @@ async function renderFeed(panel) {
         <select name="content_rating"><option value="general">General</option><option value="mature">Mature theme / language</option></select>
       </label>
       <label>Image or video<input name="media" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"></label>
-      <button class="talent-btn" type="submit">Post</button>
+      <button class="talent-btn" type="submit">${icon('send')} Post</button>
     </form>
     <div class="grid">${feed.posts.map(postCard).join('') || '<p class="muted">No posts in this view.</p>'}</div>`;
   $('[data-compose]', panel).addEventListener('submit', async (event) => {
@@ -179,9 +254,12 @@ async function renderFeed(panel) {
       media_type = uploaded.media_type;
     }
     await api('/api/lingotalent/posts', { method: 'POST', body: { body: form.body.value, content_rating: form.content_rating.value, media_key, media_type } });
+    playUiSound('send');
     await renderFeed(panel);
   });
   $$('[data-like]', panel).forEach((btn) => btn.addEventListener('click', async () => {
+    btn.classList.add('is-on');
+    playUiSound('like');
     await api(`/api/lingotalent/posts/${btn.dataset.like}/like`, { method: 'POST', body: {} });
     await renderFeed(panel);
   }));
@@ -197,22 +275,23 @@ async function renderFeed(panel) {
 }
 
 function postCard(post) {
+  const mediaLabel = `Post media from ${post.author?.display_name || 'a LINGOtalent member'}`;
   const media = post.media_key
     ? (String(post.media_type || '').startsWith('video')
-      ? `<video controls src="/api/lingotalent/media/${encodeURIComponent(post.media_key)}"></video>`
-      : `<img alt="" src="/api/lingotalent/media/${encodeURIComponent(post.media_key)}">`)
+      ? `<video controls aria-label="${escapeHtml(mediaLabel)}" src="/api/lingotalent/media/${encodeURIComponent(post.media_key)}"></video>`
+      : `<img alt="${escapeHtml(mediaLabel)}" src="/api/lingotalent/media/${encodeURIComponent(post.media_key)}">`)
     : '';
   return `<article class="card post">
     <div class="row"><strong>${escapeHtml(post.author?.display_name)}</strong><span class="muted">@${escapeHtml(post.author?.handle)}</span>
     ${post.sample ? '<span class="pill">SAMPLE</span>' : ''}<span class="pill">${escapeHtml(post.content_rating)}</span></div>
     <p>${escapeHtml(post.body)}</p>${media}
     <div class="row">
-      <button class="ghost" type="button" data-like="${post.post_id}">Like · ${post.like_count}</button>
-      <button class="ghost" type="button" data-report="${post.post_id}" data-reason="sexual_content">Report sexual content</button>
-      <button class="ghost" type="button" data-report="${post.post_id}" data-reason="harassment">Report</button>
+      <button class="ghost like-btn${post.liked ? ' is-on' : ''}" type="button" data-like="${post.post_id}">${icon('like')} Like · ${post.like_count}</button>
+      <button class="ghost" type="button" data-report="${post.post_id}" data-reason="sexual_content">${icon('report')} Report sexual content</button>
+      <button class="ghost" type="button" data-report="${post.post_id}" data-reason="harassment">${icon('report')} Report</button>
     </div>
     <div class="stack">${(post.replies || []).map((reply) => `<p class="muted"><strong>@${escapeHtml(reply.author?.handle)}</strong> ${escapeHtml(reply.body)}</p>`).join('')}</div>
-    <form class="row" data-reply-form="${post.post_id}"><input name="body" required maxlength="280" placeholder="Reply"><button class="ghost" type="submit">Reply</button></form>
+    <form class="row" data-reply-form="${post.post_id}"><input name="body" required maxlength="280" placeholder="Reply"><button class="ghost" type="submit">${icon('reply')} Reply</button></form>
   </article>`;
 }
 
@@ -235,7 +314,7 @@ async function renderScoreboard(panel) {
       <form class="row" data-compare>
         <input name="a" placeholder="handle a" value="mira.voss">
         <input name="b" placeholder="handle b" value="andre.cole">
-        <button class="talent-btn" type="submit">Compare</button>
+        <button class="talent-btn" type="submit">${icon('compare')} Compare</button>
       </form>
     </div>
     <div class="grid">${data.scoreboard.map((row) => `<article class="card">
@@ -244,7 +323,7 @@ async function renderScoreboard(panel) {
       <p class="score">${row.weighted_score}</p>
       <p class="muted">${row.rating_count} ratings · raw ${row.raw_average}</p>
       <ul class="why">${row.why.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-      <form class="row" data-rate="${escapeHtml(row.handle)}"><input name="score" type="number" min="1" max="10" required placeholder="1-10"><button class="ghost" type="submit">Rate</button></form>
+      <form class="row" data-rate="${escapeHtml(row.handle)}"><input name="score" type="number" min="1" max="10" required placeholder="1-10"><button class="ghost rate-btn" type="submit">${icon('rate')} Rate</button></form>
     </article>`).join('')}</div>`;
   const compareOut = document.createElement('div');
   compareOut.className = 'compare';
@@ -258,6 +337,8 @@ async function renderScoreboard(panel) {
   });
   $$('[data-rate]', panel).forEach((form) => form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    form.querySelector('button')?.classList.add('is-on');
+    playUiSound('rate');
     await api('/api/lingotalent/ratings', { method: 'POST', body: { handle: form.dataset.rate, score: Number(form.score.value) } });
     await renderScoreboard(panel);
   }));
@@ -283,8 +364,8 @@ async function renderOpportunities(panel) {
       <p>${escapeHtml(item.body)}</p>
       ${item.public_url ? `<p><a href="${escapeHtml(item.public_url)}" rel="noopener noreferrer">Public opening link</a></p>` : ''}
       <div class="row">
-        <button class="talent-btn" type="button" data-apply="${item.opportunity_id}">Apply free</button>
-        <button class="ghost" type="button" data-fake="${item.opportunity_id}">Report fake casting</button>
+        <button class="talent-btn" type="button" data-apply="${item.opportunity_id}">${icon('apply')} Apply free</button>
+        <button class="ghost" type="button" data-fake="${item.opportunity_id}">${icon('report')} Report fake casting</button>
       </div>
     </article>`).join('')}</div>`;
   $$('[data-apply]', panel).forEach((btn) => btn.addEventListener('click', async () => {
@@ -304,13 +385,14 @@ async function renderMessages(panel) {
       <p class="muted">DMs always use real account identity. Anonymous mode is not in this MVP.</p>
       <label>To handle<input name="handle" required placeholder="mira.voss"></label>
       <label>Message<textarea name="body" required maxlength="500"></textarea></label>
-      <button class="talent-btn" type="submit">Send</button>
+      <button class="talent-btn" type="submit">${icon('send')} Send</button>
     </form>
     <div class="grid">${data.threads.map((thread) => `<article class="card"><h3>@${escapeHtml(thread.with?.handle)}</h3>${thread.messages.map((message) => `<p>${escapeHtml(message.body)}</p>`).join('')}</article>`).join('') || '<p class="muted">No messages yet.</p>'}</div>`;
   $('[data-dm]', panel).addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     await api('/api/lingotalent/messages', { method: 'POST', body: { handle: form.handle.value, body: form.body.value } });
+    playUiSound('send');
     await renderMessages(panel);
   });
 }
@@ -322,8 +404,9 @@ async function renderProfile(panel) {
   const profile = data.profile;
   const mine = profile.account.handle === state.me.account.handle;
   panel.innerHTML = `
-    <section class="profile-hero theme-${escapeHtml(profile.theme_id)}" style="background-image:url('${backgroundUrl(profile)}')">
+    <section class="${profileHeroClass(profile)}" style="${profileHeroStyle(profile)}">
       <span class="pill">${profile.sample ? 'SAMPLE portfolio' : 'Portfolio'}</span>
+      ${profile.badge_id && profile.badge_id !== 'none' ? `<span class="pill">${icon('badge')} ${escapeHtml(profile.badge_id.replace(/-/g, ' '))}</span>` : ''}
       <h2>${escapeHtml(profile.account.display_name)}</h2>
       <p>@${escapeHtml(profile.account.handle)} · ${escapeHtml(profile.headline)}</p>
     </section>
@@ -334,8 +417,8 @@ async function renderProfile(panel) {
       <p>Availability: ${escapeHtml(profile.availability)}</p>
       ${profile.score ? `<p class="score">${profile.score.weighted_score}</p><ul class="why">${profile.score.why.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
       <div class="row">
-        <button class="ghost" type="button" data-follow="${escapeHtml(profile.account.handle)}">Follow</button>
-        ${profile.sound_id ? `<button class="ghost" type="button" data-play-sound="${escapeHtml(profile.sound_id)}">Play profile sound</button>` : ''}
+        <button class="ghost follow-btn" type="button" data-follow="${escapeHtml(profile.account.handle)}">${icon('follow')} Follow</button>
+        ${profile.sound_id ? `<button class="ghost" type="button" data-play-sound="${escapeHtml(profile.sound_id)}">${icon('play')} Play profile sound</button>` : ''}
       </div>
       <p class="muted">Profile sound never autoplays. Playback starts only after you press play.</p>
     </article>
@@ -343,7 +426,9 @@ async function renderProfile(panel) {
   $('[data-follow]', panel)?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     await api('/api/lingotalent/follow', { method: 'POST', body: { handle: profile.account.handle } });
-    button.textContent = 'Following';
+    button.classList.add('is-on');
+    button.innerHTML = `${icon('follow')} Following`;
+    playUiSound('follow');
   });
   $('[data-play-sound]', panel)?.addEventListener('click', (event) => {
     if (!profile.sound_opt_in && mine) {
@@ -354,6 +439,16 @@ async function renderProfile(panel) {
   $('[data-customize]', panel)?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
+    let background_media_key = profile.background_media_key || null;
+    const upload = form.background_upload.files[0];
+    if (upload) {
+      const uploaded = await fetch('/api/lingotalent/media', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${state.token}`, 'content-type': upload.type },
+        body: upload,
+      }).then((response) => response.json());
+      background_media_key = uploaded.media_key;
+    }
     await api('/api/lingotalent/profile', {
       method: 'PUT',
       body: {
@@ -365,10 +460,15 @@ async function renderProfile(panel) {
         discoverable: form.discoverable.checked,
         theme_id: form.theme_id.value,
         background_id: form.background_id.value,
+        background_media_key,
+        accent_id: form.accent_id.value,
+        frame_id: form.frame_id.value,
+        badge_id: form.badge_id.value,
         sound_id: form.sound_id.value,
         sound_opt_in: form.sound_opt_in.checked,
       },
     });
+    playUiSound('click');
     await renderProfile(panel);
   });
 }
@@ -383,7 +483,12 @@ function customizeForm(profile) {
     <label>Credits<input name="credits" value="${escapeHtml((profile.credits || []).join(', '))}"></label>
     <label>Availability<input name="availability" value="${escapeHtml(profile.availability)}"></label>
     <label>Theme<select name="theme_id">${lib.themes.map((theme) => `<option value="${theme.id}" ${theme.id === profile.theme_id ? 'selected' : ''}>${theme.name}</option>`).join('')}</select></label>
-    <label>Background<select name="background_id">${lib.backgrounds.map((item) => `<option value="${item.id}" ${item.id === profile.background_id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
+    <label>Background<select name="background_id">${lib.backgrounds.map((item) => `<option value="${item.id}" ${item.id === profile.background_id ? 'selected' : ''}>${item.name} · ${item.kind}</option>`).join('')}</select></label>
+    <label>Upload background image<input name="background_upload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+    <label>Accent color<select name="accent_id">${lib.accents.map((item) => `<option value="${item.id}" ${item.id === profile.accent_id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
+    <div class="swatch-row" aria-hidden="true">${lib.accents.map((item) => `<span class="swatch" style="background:${item.value}"></span>`).join('')}</div>
+    <label>Frame<select name="frame_id">${lib.frames.map((item) => `<option value="${item.id}" ${item.id === profile.frame_id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
+    <label>Badge<select name="badge_id">${lib.badges.map((item) => `<option value="${item.id}" ${item.id === profile.badge_id ? 'selected' : ''}>${item.name}</option>`).join('')}</select></label>
     <label>Profile sound<select name="sound_id"><option value="">None</option>${lib.sounds.map((sound) => `<option value="${sound.id}" ${sound.id === profile.sound_id ? 'selected' : ''}>${sound.name}</option>`).join('')}</select></label>
     <label><input name="sound_opt_in" type="checkbox" ${profile.sound_opt_in ? 'checked' : ''}> Opt in to profile sound</label>
     <label><input name="discoverable" type="checkbox" ${profile.discoverable ? 'checked' : ''}> Opt in to discovery</label>
@@ -407,3 +512,15 @@ async function renderModeration(panel) {
 
 $$('[data-enter]').forEach((btn) => btn.addEventListener('click', enterApp));
 $$('[data-view]').forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
+$('[data-sound-toggle]')?.addEventListener('click', () => {
+  state.uiSound = !state.uiSound;
+  localStorage.setItem('lingotalent.uiSound', state.uiSound ? 'on' : 'off');
+  applyChrome();
+  playUiSound('click');
+});
+$('[data-motion-toggle]')?.addEventListener('click', () => {
+  state.motionPaused = !state.motionPaused;
+  localStorage.setItem('lingotalent.motion', state.motionPaused ? 'paused' : 'on');
+  applyChrome();
+});
+applyChrome();

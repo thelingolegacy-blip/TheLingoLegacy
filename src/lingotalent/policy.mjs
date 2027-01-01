@@ -33,6 +33,9 @@ export const SOUND_LIBRARY = Object.freeze([
   { id: 'legacy-chime', name: 'Legacy chime', license: 'original-lingo', description: 'Soft original two-note chime.' },
   { id: 'studio-pulse', name: 'Studio pulse', license: 'original-lingo', description: 'Low original pulse for portfolio pages.' },
   { id: 'night-reel', name: 'Night reel', license: 'original-lingo', description: 'Quiet original motif for evening profiles.' },
+  { id: 'house-lights', name: 'House lights', license: 'original-lingo', description: 'Warm original rise for a stage entrance.' },
+  { id: 'cue-bell', name: 'Cue bell', license: 'original-lingo', description: 'Short original cue for a ready profile.' },
+  { id: 'warm-room', name: 'Warm room', license: 'original-lingo', description: 'Low original room tone, played only on request.' },
 ]);
 
 export const THEME_LIBRARY = Object.freeze([
@@ -40,12 +43,42 @@ export const THEME_LIBRARY = Object.freeze([
   { id: 'crimson', name: 'Crimson house' },
   { id: 'goldline', name: 'Gold line' },
   { id: 'royal', name: 'Royal night' },
+  { id: 'cue', name: 'Cue teal' },
 ]);
 
 export const BACKGROUND_LIBRARY = Object.freeze([
-  { id: 'crimson-veil', name: 'Crimson veil', src: '/lingotalent/backgrounds/crimson-veil.svg' },
-  { id: 'gold-atelier', name: 'Gold atelier', src: '/lingotalent/backgrounds/gold-atelier.svg' },
-  { id: 'night-grid', name: 'Night grid', src: '/lingotalent/backgrounds/night-grid.svg' },
+  { id: 'crimson-veil', name: 'Crimson veil', kind: 'image', src: '/lingotalent/backgrounds/crimson-veil.svg' },
+  { id: 'gold-atelier', name: 'Gold atelier', kind: 'image', src: '/lingotalent/backgrounds/gold-atelier.svg' },
+  { id: 'night-grid', name: 'Night grid', kind: 'image', src: '/lingotalent/backgrounds/night-grid.svg' },
+  { id: 'wine-gradient', name: 'Wine gradient', kind: 'gradient' },
+  { id: 'amber-gradient', name: 'Amber gradient', kind: 'gradient' },
+  { id: 'cue-gradient', name: 'Cue gradient', kind: 'gradient' },
+  { id: 'aurora-stage', name: 'Aurora stage', kind: 'animated' },
+  { id: 'pulse-grid', name: 'Pulse grid', kind: 'animated' },
+  { id: 'velvet-drift', name: 'Velvet drift', kind: 'animated' },
+  { id: 'custom-upload', name: 'Uploaded image', kind: 'upload' },
+]);
+
+export const ACCENT_LIBRARY = Object.freeze([
+  { id: 'crimson', name: 'Crimson', value: '#e21b3c' },
+  { id: 'gold', name: 'Gold', value: '#e8bd75' },
+  { id: 'ivory', name: 'Ivory', value: '#f7f5f2' },
+  { id: 'cue', name: 'Cue teal', value: '#3ad0c4' },
+  { id: 'royal', name: 'Royal', value: '#a58ae8' },
+]);
+
+export const FRAME_LIBRARY = Object.freeze([
+  { id: 'none', name: 'No frame' },
+  { id: 'gold-line', name: 'Gold line' },
+  { id: 'crimson-ring', name: 'Crimson ring' },
+  { id: 'ivory-plate', name: 'Ivory plate' },
+]);
+
+export const BADGE_LIBRARY = Object.freeze([
+  { id: 'none', name: 'No badge' },
+  { id: 'open-for-hire', name: 'Open for hire' },
+  { id: 'verified-craft', name: 'Verified craft' },
+  { id: 'sample-preview', name: 'Sample preview' },
 ]);
 
 export function containsSexualContent(text) {

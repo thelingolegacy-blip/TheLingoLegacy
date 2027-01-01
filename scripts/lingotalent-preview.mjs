@@ -19,6 +19,11 @@ mkdirSync(dataDir, { recursive: true });
 
 const db = new DatabaseSync(join(dataDir, 'preview.sqlite'));
 db.exec(readFileSync(join(root, 'migrations/lingotalent/0001_init.sql'), 'utf8'));
+try {
+  db.exec(readFileSync(join(root, 'migrations/lingotalent/0003_profile_visuals.sql'), 'utf8'));
+} catch (error) {
+  if (!String(error.message || error).includes('duplicate column')) throw error;
+}
 const store = createSqliteAdapter(db);
 await seedSampleData(store);
 

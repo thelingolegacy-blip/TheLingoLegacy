@@ -23,7 +23,7 @@ const SAMPLE_ACCOUNTS = [
       availability: 'open',
       discoverable: 1,
       theme_id: 'crimson',
-      background_id: 'crimson-veil',
+      background_id: 'aurora-stage',
       sound_id: 'legacy-chime',
       sound_opt_in: 0,
     },
@@ -159,6 +159,13 @@ export async function seedSampleData(store, now = Date.now()) {
       [account.account_id, profile.headline, profile.bio, JSON.stringify(profile.skills), JSON.stringify(profile.credits), profile.availability, profile.discoverable, profile.theme_id, profile.background_id, profile.sound_id, profile.sound_opt_in, now],
     );
   }
+
+  await store.run(
+    `UPDATE lingotalent_profiles SET background_kind = 'animated', accent_id = 'crimson', frame_id = 'gold-line', badge_id = 'open-for-hire' WHERE account_id = 'sample_mira'`,
+  );
+  await store.run(
+    `UPDATE lingotalent_profiles SET background_id = 'amber-gradient', background_kind = 'gradient', accent_id = 'gold', frame_id = 'ivory-plate', badge_id = 'verified-craft' WHERE account_id = 'sample_andre'`,
+  );
 
   await store.run(
     `INSERT INTO lingotalent_posts (post_id, author_id, body, content_rating, sample, created_at)

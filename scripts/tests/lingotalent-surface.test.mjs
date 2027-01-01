@@ -28,6 +28,20 @@ test('profile sound is opt-in and never autoplays', () => {
   assert.doesNotMatch(js, /\.autoplay\s*=\s*true/);
 });
 
+test('visual identity includes icons, motion pause, and opt-in UI sound', () => {
+  assert.equal(existsSync(new URL('../../lingotalent/icons.svg', import.meta.url)), true);
+  assert.match(html, /data-sound-toggle/);
+  assert.match(html, /data-motion-toggle/);
+  assert.match(html, /icons\.svg#lt-feed/);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /motion-paused/);
+  assert.match(js, /uiSound/);
+  assert.match(js, /if \(!state\.uiSound\) return/);
+  assert.match(html, /alt="LINGOtalent"/);
+  assert.match(js, /alt="\$\{escapeHtml\(mediaLabel\)\}"/);
+  assert.match(css, /icon-btn span \{ display: inline; \}/);
+});
+
 test('worlds directory lists LINGOtalent under Community', () => {
   assert.match(worlds, /data-category="Community"[^>]*data-search="[^"]*lingotalent/);
   assert.match(worlds, /<h3>LINGOtalent<\/h3>/);

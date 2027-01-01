@@ -63,7 +63,7 @@ Moderators can action or dismiss reports, hide posts, and add blocklist terms.
 
 ## Profile customization
 
-Talent portfolios can store skills, credits, reel/media, and availability. Customization includes a theme, a background from the original in-repo library, and a profile sound from the original LINGO library. Sound is opt-in and never autoplays. Playback starts only after the visitor presses play. Browser-generated tones are used; no third-party audio files are required.
+Talent portfolios can store skills, credits, reel/media, and availability. The visual kit includes gradient, animated, and uploaded backgrounds; accent colors; frames; badges; and profile sounds from the original LINGO library. Uploaded backgrounds go through the R2 media path. Sound is opt-in and never autoplays. Interface sounds stay off until the visitor turns Sound on. Motion respects `prefers-reduced-motion` and a Pause motion control. The icon set is original SVG on a 24px grid with a consistent stroke. No star glyphs are used.
 
 ## Sample data
 
@@ -89,7 +89,7 @@ Sample handles:
 
 1. Keep the production hold. Do not deploy from this change.
 2. Create a D1 database and R2 bucket for LINGOtalent. Put the real IDs in `wrangler.jsonc`. Do not commit secrets.
-3. Apply `migrations/lingotalent/0001_init.sql` to that D1 database after a separately authorized staging review.
+3. Apply `migrations/lingotalent/0001_init.sql` and `migrations/lingotalent/0003_profile_visuals.sql` to that D1 database after a separately authorized staging review.
 4. Keep LINGO ID public login gated until callback, session, and protected-route checks pass.
 5. Set `FIREBASE_PROJECT_ID` only in managed Worker secrets/vars, never in the repo.
 6. Leave `LINGOTALENT_PREVIEW_IDENTITY` off in production.
@@ -102,3 +102,5 @@ node scripts/lingotalent-preview.mjs
 ```
 
 Then open `http://127.0.0.1:8788/lingotalent/`. Use a SAMPLE handle on the gated preview path.
+
+Local evidence for this MVP is recorded in `docs/evidence/2027-01-01-lingotalent-mvp-register.md`. That register is not G02 evidence and does not authorize production.
