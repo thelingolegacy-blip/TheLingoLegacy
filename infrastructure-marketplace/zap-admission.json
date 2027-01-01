@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "product": "LINGOzap",
+  "mode": "simulation",
+  "productionHold": true,
+  "additionalSpendLimit": 0,
+  "flags": {
+    "liveMoney": false,
+    "deposits": false,
+    "withdrawals": false,
+    "lending": false,
+    "mainnet": false
+  },
+  "requiredEvidence": [
+    "canonical-source",
+    "identity",
+    "double-entry-reconciliation",
+    "idempotency",
+    "authorization",
+    "recovery",
+    "independent-security-review",
+    "legal-review"
+  ],
+  "handoffs": [
+    "engineering",
+    "security",
+    "finance",
+    "legal"
+  ],
+  "status": "unverified"
+}

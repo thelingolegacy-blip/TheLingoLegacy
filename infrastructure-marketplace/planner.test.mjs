@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {plan} from './planner.mjs';
+const catalog=()=>JSON.parse(readFileSync(new URL('./catalog.json',import.meta.url),'utf8'));
+test('all services plan without execution',()=>{const c=catalog();for(const s of c.services){const p=plan(c,s.id);assert.equal(p.order.at(-1).id,s.id);assert.equal(p.executionAllowed,false);assert.equal(p.additionalSpend,0);}});
+test('dependency order',()=>assert.deepEqual(plan(catalog(),'lingospace').order.map(x=>x.id),['driplet','dripshield','lingospace']));
+test('unknown target denied',()=>assert.throws(()=>plan(catalog(),'missing')));
+test('cycle denied',()=>{const c=catalog();c.services.find(s=>s.id==='driplet').dependencies=['lingospace'];assert.throws(()=>plan(c,'lingospace'),/cycle/);});
+test('production hold enforced',()=>{const c=catalog();c.productionHold=false;assert.throws(()=>plan(c,'lingospace'));});
+test('spend denied',()=>{const c=catalog();c.additionalSpendLimit=1;assert.throws(()=>plan(c,'lingospace'));});
+test('activation denied',()=>{const c=catalog();c.services[0].activationAllowed=true;assert.throws(()=>plan(c,'lingospace'));});

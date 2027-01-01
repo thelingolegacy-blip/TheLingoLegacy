@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "productionHold": true,
+  "additionalSpendLimit": 0,
+  "workstreams": [
+    {
+      "id": "identity",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "web",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "enterprise",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "kottons-code",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "kids-world",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "creative-studio",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "city",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "transit",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "commercial",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "residential",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "community",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "mall",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "food-courts",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "lighthouse",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "billboards",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "sculptures",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "tunnels",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "pipelines",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "bridge",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "welcome-center",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "news",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "storage",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "waste",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "maintenance",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "razor",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "dispatch",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "checkpoint",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "liquidators",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "driplets",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "spidi",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    },
+    {
+      "id": "lingozap",
+      "status": "unverified",
+      "releaseAllowed": false,
+      "evidence": []
+    }
+  ],
+  "required": [
+    "canon",
+    "implementation",
+    "integration",
+    "startup",
+    "security",
+    "accessibility",
+    "performance",
+    "recovery",
+    "independent-review"
+  ],
+  "financialMode": "simulation",
+  "childSafety": "isolated"
+}

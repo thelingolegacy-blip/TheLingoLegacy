@@ -1,0 +1,16 @@
+name: Marketplace private validation
+on:
+  push:
+    branches: [vercel-agent/marketplace-expansion-tracker]
+    paths: ['infrastructure-marketplace/**', '.github/workflows/marketplace-private-validation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: [self-hosted, linux, x64, lingo-marketplace]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node infrastructure-marketplace/validate-all.mjs

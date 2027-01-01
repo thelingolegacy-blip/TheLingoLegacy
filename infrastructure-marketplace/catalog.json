@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "mode": "planning",
+  "productionHold": true,
+  "additionalSpendLimit": 0,
+  "services": [
+    {
+      "id": "lingospace",
+      "name": "LINGOspace",
+      "dependencies": [
+        "driplet",
+        "dripshield"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "driplet",
+      "name": "DRIPLET",
+      "dependencies": [],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "dripstream",
+      "name": "DRIPSTREAM",
+      "dependencies": [
+        "driplet"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "dripshield",
+      "name": "DRIPSHIELD",
+      "dependencies": [],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "lingocloud",
+      "name": "LINGOcloud",
+      "dependencies": [
+        "dripshield"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "lingoforge",
+      "name": "LINGOforge",
+      "dependencies": [
+        "dripshield"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "lingo-ai",
+      "name": "LINGO AI",
+      "dependencies": [
+        "lingoforge"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    },
+    {
+      "id": "liquidators",
+      "name": "THE LIQUIDATORS",
+      "dependencies": [
+        "dripshield"
+      ],
+      "status": "unverified",
+      "activationAllowed": false
+    }
+  ],
+  "lifecycle": [
+    "discover",
+    "verify",
+    "download",
+    "register",
+    "install",
+    "configure",
+    "ignite",
+    "activate",
+    "enable",
+    "execute",
+    "test",
+    "monitor",
+    "enhance",
+    "update",
+    "repair",
+    "recover",
+    "rollback",
+    "retire"
+  ]
+}
