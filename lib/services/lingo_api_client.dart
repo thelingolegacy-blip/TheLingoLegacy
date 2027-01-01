@@ -28,13 +28,14 @@ class LingoApiClient {
     AccessTokenProvider? tokenProvider,
     http.Client? client,
     Duration requestTimeout = const Duration(seconds: 15),
-  })  : baseUri = baseUri ??
-            (const String.fromEnvironment('LINGO_API_BASE_URL').isEmpty
-                ? Uri()
-                : Uri.parse(const String.fromEnvironment('LINGO_API_BASE_URL'))),
-        tokenProvider = tokenProvider ?? (() async => null),
-        _client = client ?? http.Client(),
-        _requestTimeout = requestTimeout;
+  }) : baseUri =
+           baseUri ??
+           (const String.fromEnvironment('LINGO_API_BASE_URL').isEmpty
+               ? Uri()
+               : Uri.parse(const String.fromEnvironment('LINGO_API_BASE_URL'))),
+       tokenProvider = tokenProvider ?? (() async => null),
+       _client = client ?? http.Client(),
+       _requestTimeout = requestTimeout;
 
   final Uri baseUri;
   final AccessTokenProvider tokenProvider;
@@ -71,7 +72,9 @@ class LingoApiClient {
       throw const LingoApiException('A valid submission ID is required.');
     }
     if (!RegExp(r'^[a-f0-9]{32}$').hasMatch(idempotencyKey)) {
-      throw const LingoApiException('A valid vote idempotency key is required.');
+      throw const LingoApiException(
+        'A valid vote idempotency key is required.',
+      );
     }
     await _send(
       'POST',
@@ -83,7 +86,11 @@ class LingoApiClient {
   }
 
   Future<String> requestRealtimeTicket() async {
-    final response = await _send('POST', '/api/realtime/ticket', body: const {});
+    final response = await _send(
+      'POST',
+      '/api/realtime/ticket',
+      body: const {},
+    );
     final ticket = _decodeObject(response.body)['ticket'];
     if (ticket is! String ||
         ticket.length < 16 ||
@@ -122,10 +129,7 @@ class LingoApiClient {
     }
 
     final basePath = baseUri.path.replaceFirst(RegExp(r'/$'), '');
-    final uri = baseUri.replace(
-      path: '$basePath$path',
-      queryParameters: query,
-    );
+    final uri = baseUri.replace(path: '$basePath$path', queryParameters: query);
     final headers = <String, String>{
       'Accept': 'application/json',
       'Authorization': 'Bearer $token',

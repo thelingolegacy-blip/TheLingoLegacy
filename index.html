@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Cloudflare Pages isolated preview: serve the repository-root static website; production deployments remain disabled. -->
+<!-- Flagship home candidate. Production deployments remain disabled until separately authorized. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,12 +17,16 @@
 <meta name="twitter:description" content="Explore the connected worlds of The Lingo Legacy.">
 <link rel="icon" href="/assets/lingo-legacy-crimson-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/flagship-home.css">
+<link rel="stylesheet" href="/studio/runtime/studio-runtime.css">
+<link rel="stylesheet" href="/studio/runtime/studio-surface.css">
 <link rel="stylesheet" href="/assets/crimson-smoke.css">
 <script defer src="/assets/flagship-home.js"></script>
+<script defer src="/studio/runtime/studio-runtime.js"></script>
+<script defer src="/studio/runtime/studio-surface.js"></script>
 <script defer src="/assets/crimson-smoke.js"></script>
 <title>The Lingo Legacy — One Legacy. Many Worlds.</title>
 </head>
-<body class="lingo-flagship">
+<body class="lingo-flagship" data-lingo-surface="legacy-hq" data-studio-state="BOOT">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav container" aria-label="Primary navigation">
@@ -34,6 +38,7 @@
       <a href="#realms">Realms</a><a href="#engines">Engines</a><a href="/worlds/">Explore</a><a href="/contact/">Contact</a>
     </div>
     <div class="nav-actions">
+      <button class="button motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause motion</button>
       <a class="button primary" href="#realms">Enter the ecosystem</a>
       <details class="nav-menu">
         <summary aria-label="Open navigation menu">Menu</summary>
@@ -71,7 +76,7 @@
   <section class="section" id="realms" aria-labelledby="realms-title">
     <div class="section-head">
       <div><span class="eyebrow">The portfolio</span><h2 id="realms-title">Explore the realms</h2></div>
-      <p>Each realm has its own voice and purpose. Shared infrastructure connects the experience without erasing the identity of each world.</p>
+      <p>Each realm keeps its own landing-page button, color and motion. Every destination below opens a working preview. Payments, cash-out and real-money play stay disabled.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter destinations">
       <button class="filter" type="button" data-realm-filter="all" aria-pressed="true">All realms</button>
@@ -86,52 +91,58 @@
     <p data-result-count aria-live="polite" style="margin:12px 0;color:var(--muted);font-size:.72rem"></p>
     <div class="realm-grid">
       <article class="realm-card" data-realm-card data-category="Platform" data-search="lingolegacy flagship identity account gateway master headquarters">
-        <div class="card-top"><span class="realm-glyph">LL</span><span class="status preview">Gateway</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/lingo-legacy-crimson-mark.svg" alt=""><span class="status preview">Gateway</span></div>
         <h3>LINGOlegacy</h3><p>The flagship identity and front door connecting the LINGO portfolio.</p>
         <ul class="realm-subproducts"><li>Master discovery hub</li><li>Identity and community foundation</li><li>Portfolio navigation</li></ul>
-        <div class="card-links"><a class="card-link" href="/worlds/">Explore the world directory ↗</a></div>
+        <div class="card-links"><a class="world-btn world-btn--legacy" href="/worlds/">Explore the world directory</a></div>
       </article>
       <article class="realm-card" data-realm-card data-category="Commerce" data-search="lingolane loyalty lane apparel clothing laundry cycle designs promotions">
-        <div class="card-top"><span class="realm-glyph">LL</span><span class="status preview">Preview · source-only</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/logo-square.svg" alt=""><span class="status preview">Preview · collection</span></div>
         <h3>LINGOlane</h3><p>Style, everyday services and neighborhood connection through the Loyalty Lane world.</p>
         <ul class="realm-subproducts"><li>Loyalty Lane Apparel</li><li>Loyalty Lane Cycle</li><li>Designs & Promotions</li></ul>
-        <div class="card-links"><a class="card-link" href="/lane/">Open Lane source preview ↗</a><span class="card-link disabled" aria-disabled="true">Apparel storefront: inventory/privacy review pending</span><span class="card-link disabled" aria-disabled="true">Cycle route: not yet verified</span></div>
+        <div class="card-links"><a class="world-btn world-btn--lane" href="/loyalty-lane-apparel/">Collection ↓</a><span class="card-note">Preview only. No orders or payments.</span></div>
       </article>
       <article class="realm-card" data-realm-card data-category="Games" data-search="lingoslots thats my lingo spades uhno u-no lions eruptions cashman">
-        <div class="card-top"><span class="realm-glyph">777</span><span class="status planned">Blocked · public-surface QA</span></div>
+        <div class="card-top"><img class="realm-logo realm-logo--wide" src="/studio-sites/assets/logos/lingoslots.svg" alt="LINGOslots"><span class="status preview">Demo play</span></div>
         <h3>LINGOslots</h3><p>Arcade-style game experiences, card play and original entertainment concepts.</p>
         <ul class="realm-subproducts"><li>That’s My Lingo</li><li>Spades Is My Lingo · Uhno Lingo U-No</li><li>Lingo Lions Eruptions · Cashman Lingo Mania</li></ul>
-        <div class="card-links"><span class="card-link disabled" aria-disabled="true">Game routes pending public-surface verification</span></div>
+        <div class="card-links">
+          <a class="world-btn world-btn--slots" href="/studio-sites/lingoslots/">Play the demo ↓</a>
+          <a class="world-btn world-btn--tml" href="/thats-my-lingo/">Spin Now</a>
+        </div>
       </article>
       <article class="realm-card" data-realm-card data-category="Games" data-search="lingoarcade tricias escape doughboys oasis crazy weasols silly in philly jersey shore undead">
-        <div class="card-top"><span class="realm-glyph">▶</span><span class="status planned">Planned · route QA pending</span></div>
+        <div class="card-top"><img class="realm-logo realm-logo--wide" src="/studio-sites/assets/logos/lingoarcade.svg" alt="LINGOarcade"><span class="status preview">Playable worlds</span></div>
         <h3>LINGOarcade</h3><p>Original worlds built around adventure, action, competition and shared play.</p>
         <ul class="realm-subproducts"><li>Tricias Escape · Doughboys Oasis</li><li>Crazy Weasols · Silly in Philly</li><li>Jersey Shore: The Undead</li></ul>
-        <div class="card-links"><span class="card-link disabled" aria-disabled="true">Arcade destinations pending route and privacy QA</span></div>
+        <div class="card-links"><a class="world-btn world-btn--arcade" href="/studio-sites/lingoarcade/">Explore the worlds ↗</a></div>
       </article>
       <article class="realm-card" data-realm-card data-category="Creative" data-search="lingolibrary kottons code kottonscode the block i grew up on say it again dice shift hotel legacy legends">
-        <div class="card-top"><span class="realm-glyph">▤</span><span class="status planned">Blocked · privacy review</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/logos/kottons-code-icon.svg" alt=""><span class="status preview">Stories</span></div>
         <h3>LINGOlibrary</h3><p>Stories, books and knowledge for every generation.</p>
         <ul class="realm-subproducts"><li>KottonsCode</li><li>The Block I Grew Up On · Say It Again</li><li>Dice Shift Hotel · Legacy Legends</li></ul>
-        <div class="card-links"><span class="card-link disabled" aria-disabled="true">Library destinations pending privacy review</span></div>
+        <div class="card-links">
+          <a class="world-btn world-btn--library" href="/library/">Explore destinations ↗</a>
+          <a class="world-btn world-btn--kotton" href="/kottons-code/">Let’s Explore!</a>
+        </div>
       </article>
       <article class="realm-card" data-realm-card data-category="Creative" data-search="lingomedia rise of zavione film music video production">
-        <div class="card-top"><span class="realm-glyph">♫</span><span class="status preview">Preview · source-only</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/logo-main.svg" alt=""><span class="status preview">Media preview</span></div>
         <h3>LINGOmedia</h3><p>Music, film, video and original creative production.</p>
         <ul class="realm-subproducts"><li>Rise of Zavione · Part I</li><li>Rise of Zavione · Part II</li><li>Creator production workflows</li></ul>
-        <div class="card-links"><a class="card-link" href="/media/">Open media source preview ↗</a></div>
+        <div class="card-links"><a class="world-btn world-btn--media" href="/media/">Open the media lane</a></div>
       </article>
       <article class="realm-card" data-realm-card data-category="Platform" data-search="lingoworld lingoai asklingo lingoboom lingotravel lingocampus support wifi voice shield lounge donations workforce hr payroll organizers promoters managers residential property homes hotels hospitality roads transportation infrastructure street lighting water distribution flow wastewater drainage sewer flow">
-        <div class="card-top"><span class="realm-glyph">⌘</span><span class="status preview">World directory</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/lingo-worlds.svg" alt=""><span class="status preview">World directory</span></div>
         <h3>LINGOworld</h3><p>A connected layer for helpful tools, services, discovery and community.</p>
         <ul class="realm-subproducts"><li>LINGOai · askLINGO · LINGOboom</li><li>LINGOtravel · LINGOcampus · LINGOsupport</li><li>LINGOwifi · LINGOvoice · LINGOshield</li><li>LINGOlounge · LINGOdonations</li><li>Workforce & HR/payroll</li><li>Residential property & hospitality</li><li>Roads, lighting, water distribution & wastewater</li></ul>
-        <div class="card-links"><a class="card-link" href="/worlds/#world-operations">Browse service domains ↗</a><span class="card-link disabled" aria-disabled="true">AI integrations pending verification</span></div>
+        <div class="card-links"><a class="world-btn world-btn--legacy" href="/worlds/#world-operations">Browse service domains ↗</a><a class="world-btn world-btn--media" href="/ai/">Open askLINGO</a></div>
       </article>
       <article class="realm-card" data-realm-card data-category="Community" data-search="legacyxclub community membership belonging culture">
-        <div class="card-top"><span class="realm-glyph">X</span><span class="status planned">Planned</span></div>
+        <div class="card-top"><img class="realm-logo" src="/assets/logo.svg" alt=""><span class="status preview">Community preview</span></div>
         <h3>LegacyXclub</h3><p>A member community built around shared culture, participation and legacy.</p>
         <ul class="realm-subproducts"><li>Community membership</li><li>Member experiences</li><li>Community programming</li></ul>
-        <div class="card-links"><span class="card-link disabled" aria-disabled="true">Not yet activated</span></div>
+        <div class="card-links"><a class="world-btn world-btn--legacy" href="/community/">Explore destinations ↗</a></div>
       </article>
     </div>
     <p class="no-results" data-no-results hidden>No destinations match that search. Try another name or category.</p>
@@ -155,7 +166,7 @@
   </section>
   <section class="section" aria-labelledby="status-title">
     <div class="release-note">
-      <div><h2 id="status-title">Built with care. Activated with evidence.</h2><p>This is the flagship public-discovery candidate; selected source previews are available, while other destinations remain in build or verification. Identity, live payments, cash-out, redeemable rewards and real-money gameplay remain disabled until their independent security, legal, provider and release checks are complete.</p></div>
+      <div><h2 id="status-title">Built with care. Activated with evidence.</h2><p>This is the flagship public-discovery candidate. Selected source previews are available for play, stories, apparel and media. Identity, live payments, cash-out, redeemable rewards and real-money gameplay remain disabled until their independent security, legal, provider and release checks are complete.</p></div>
       <a class="button gold" href="/trust-compliance/">Trust & safety ↗</a>
     </div>
   </section>

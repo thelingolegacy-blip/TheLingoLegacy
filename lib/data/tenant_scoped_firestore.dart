@@ -7,11 +7,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 /// resource permissions. Rules currently deny all reads and writes.
 /// This class intentionally exposes no wallet or balance mutation methods.
 class TenantScopedFirestore {
-  TenantScopedFirestore({
-    FirebaseFirestore? firestore,
-    FirebaseAuth? auth,
-  })  : _firestore = firestore ?? FirebaseFirestore.instance,
-        _auth = auth ?? FirebaseAuth.instance;
+  TenantScopedFirestore({FirebaseFirestore? firestore, FirebaseAuth? auth})
+    : _firestore = firestore ?? FirebaseFirestore.instance,
+      _auth = auth ?? FirebaseAuth.instance;
 
   final FirebaseFirestore _firestore;
   final FirebaseAuth _auth;
@@ -24,7 +22,8 @@ class TenantScopedFirestore {
     final user = _auth.currentUser;
     if (user == null) {
       throw StateError(
-          'A signed-in Firebase Authentication session is required.');
+        'A signed-in Firebase Authentication session is required.',
+      );
     }
     _validateSegment(tenantId, 'tenantId');
     _validateSegment(productId, 'productId');
@@ -41,7 +40,10 @@ class TenantScopedFirestore {
   void _validateSegment(String value, String name) {
     if (value.trim().isEmpty || value.contains('/')) {
       throw ArgumentError.value(
-          value, name, 'Must be a non-empty path segment.');
+        value,
+        name,
+        'Must be a non-empty path segment.',
+      );
     }
   }
 }
