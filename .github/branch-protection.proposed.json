@@ -14,8 +14,8 @@
       "Python recovery gate unit tests",
       "CI workflow safety checks",
       "integrity-and-build",
-      "Crimson Smoke UI — static validation",
-      "Canonical World Directory"
+      "Crimson Smoke UI validate",
+      "Canonical World Directory validate"
     ]
   },
   "enforce_admins": false,

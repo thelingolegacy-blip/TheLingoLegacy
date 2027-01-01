@@ -147,15 +147,15 @@ Apply this in **Settings → Branches** or a ruleset. Do not treat this document
 - Require branches to be up to date before merge.
 - Block force pushes and deletion of `main`.
 - Do not allow bypass except for the repository owner during a recorded incident.
-- Required status checks, using the check names GitHub reports:
+- Required status checks, using the check names GitHub reports. Each required check below runs on every pull request, including pull requests that do not touch a filtered path:
   - `Node.js engine and SAAAE tests`
   - `Python recovery gate unit tests`
   - `CI workflow safety checks`
-  - `Lingo Studio Surface Integrity` / `integrity-and-build`
-  - `Crimson Smoke UI — static validation`
-  - `Canonical World Directory`
-  - `Flutter + Firebase integrity` when Flutter or Firebase files change
-  - `Firebase and Flutter staging validation` when those paths change
+  - `integrity-and-build`
+  - `Crimson Smoke UI validate`
+  - `Canonical World Directory validate`
+
+Do not require `integrity-and-build` until this proposal's workflow change is on `main`, because that job previously ran only on pushes to `main`. Do not require the older names `validate`, `Crimson Smoke UI — static validation`, or `Canonical World Directory`. Those names either collide with other jobs or do not report on every pull request. Path-filtered Flutter checks can stay optional. A required check that does not start will block every merge.
 
 G02 runner jobs must stay fail-closed. Do not make a self-hosted G02 job a required check until the runner is registered and the acceptance contract is independently cleared. A required check that can never start would freeze merges without proving G02.
 

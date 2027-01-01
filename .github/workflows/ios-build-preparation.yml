@@ -59,6 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-ios-template"
+          rm -rf ios
           mkdir -p ios
           cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
           perl -0pi -e 's/com\.thelingolegacy\.lingo_legacy/com.thelingolegacy.app/g' ios/Runner.xcodeproj/project.pbxproj
