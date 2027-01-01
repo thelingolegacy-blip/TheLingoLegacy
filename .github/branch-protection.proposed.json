@@ -22,5 +22,9 @@
   "allow_deletions": false,
   "required_conversation_resolution": true,
   "g02_required_check": false,
+  "non_required_checks": [
+    "Parallel iOS and Android compile lanes / Flutter iOS compile and test (unsigned; macOS)"
+  ],
+  "non_required_reason": "The unsigned iOS job stays in the workflow. It is not a required check while GitHub hosted macOS arm64 runners can refuse the job with: The job was not acquired by Runner of type hosted even after multiple attempts. Do not remove the job. Require it only after a run records a real macOS runner id and a completed compile.",
   "production_deploy": "HOLD"
 }

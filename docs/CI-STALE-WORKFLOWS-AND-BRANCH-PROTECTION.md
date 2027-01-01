@@ -156,6 +156,8 @@ Apply this in **Settings → Branches** or a ruleset. Do not treat this document
 
 Do not require `integrity-and-build` yet. That job currently fails on `main` because the flagship home page is missing the studio runtime links. Those links are on the flagship home pull request. Requiring the check before that page lands would block every pull request. Do not require the older names `validate`, `Crimson Smoke UI — static validation`, or `Canonical World Directory`. Those names either collide with other jobs or do not report on every pull request. Path-filtered Flutter checks can stay optional. A required check that does not start will block every merge.
 
+Do not require `Parallel iOS and Android compile lanes / Flutter iOS compile and test (unsigned; macOS)` yet. Keep the job. On 2027-01-01 the `macos-15` jobs for the home and CI pull requests waited about 15 minutes, never received a runner, and GitHub annotated them: `The job was not acquired by Runner of type hosted even after multiple attempts` and `Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.` The label is valid: another pull request received a `macos-15` runner the same evening. This repository is public, so the failure is GitHub hosted Mac capacity, not a private-repository minutes lock and not a wrong `runs-on` label. Owner step: re-run that iOS job when GitHub assigns a Mac, and require the check only after a run shows a real runner id and a finished compile.
+
 G02 runner jobs must stay fail-closed. Do not make a self-hosted G02 job a required check until the runner is registered and the acceptance contract is independently cleared. A required check that can never start would freeze merges without proving G02.
 
 ## Hosting
