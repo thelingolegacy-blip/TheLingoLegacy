@@ -145,6 +145,18 @@
   100% { transform: translateX(300%); }
 }
 
+.studio-motion-control{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  min-height:44px;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:12px 15px;background:rgba(8,8,12,.9);color:#fff;
+  font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+}
+html[data-motion-paused="true"] *,
+html[data-motion-paused="true"] *:before,
+html[data-motion-paused="true"] *:after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}
+@media (max-width:620px){.studio-motion-control{right:12px;bottom:12px}}
 @media (prefers-reduced-motion: reduce) {
   .studio-boot,
   .studio-motion {
