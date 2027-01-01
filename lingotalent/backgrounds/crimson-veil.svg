@@ -7,7 +7,7 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="800" fill="url(#g)"/>
-  <circle cx="180" cy="140" r="220" fill="#720c1e" opacity=".35"/>
-  <circle cx="980" cy="620" r="260" fill="#e21b3c" opacity=".16"/>
+  <circle cx="180" cy="140" r="220" fill="#720c1e" opacity=".55"/>
+  <circle cx="980" cy="620" r="260" fill="#e21b3c" opacity=".28"/>
   <rect x="80" y="520" width="420" height="2" fill="#e8bd75" opacity=".45"/>
 </svg>

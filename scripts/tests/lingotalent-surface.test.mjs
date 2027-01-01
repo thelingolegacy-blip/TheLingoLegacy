@@ -16,6 +16,11 @@ test('LINGOtalent landing is present, branded, and free of star glyphs', () => {
   assert.equal(existsSync(new URL('../../lingotalent/backgrounds/crimson-veil.svg', import.meta.url)), true);
 });
 
+test('mobile navigation can reach discover and portfolios', () => {
+  assert.match(html, /data-view="discover"/);
+  assert.match(html, /data-bottom[\s\S]*data-view="discover"/);
+});
+
 test('profile sound is opt-in and never autoplays', () => {
   assert.match(js, /sound_opt_in/);
   assert.match(js, /Play profile sound/);

@@ -115,6 +115,8 @@ async function enterApp() {
     show($('[data-gate]'), false);
     show($('[data-app]'), true);
     show($('[data-bottom]'), true);
+    document.body.classList.add('app-open');
+    $$('[data-enter]').forEach((btn) => { btn.hidden = true; });
     $('[data-session-label]').textContent = `${state.me.account.display_name} · @${state.me.account.handle}${state.me.under_18 ? ' · under-18 mature filter on' : ''}`;
     setView(state.view);
   } catch (error) {
@@ -243,8 +245,11 @@ async function renderScoreboard(panel) {
       <p class="muted">${row.rating_count} ratings · raw ${row.raw_average}</p>
       <ul class="why">${row.why.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
       <form class="row" data-rate="${escapeHtml(row.handle)}"><input name="score" type="number" min="1" max="10" required placeholder="1-10"><button class="ghost" type="submit">Rate</button></form>
-    </article>`).join('')}</div>
-    <div class="compare" data-compare-out></div>`;
+    </article>`).join('')}</div>`;
+  const compareOut = document.createElement('div');
+  compareOut.className = 'compare';
+  compareOut.dataset.compareOut = '';
+  panel.querySelector('.card.stack')?.after(compareOut);
   $('[data-compare]', panel).addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -335,8 +340,10 @@ async function renderProfile(panel) {
       <p class="muted">Profile sound never autoplays. Playback starts only after you press play.</p>
     </article>
     ${mine ? customizeForm(profile) : ''}`;
-  $('[data-follow]', panel)?.addEventListener('click', async () => {
+  $('[data-follow]', panel)?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
     await api('/api/lingotalent/follow', { method: 'POST', body: { handle: profile.account.handle } });
+    button.textContent = 'Following';
   });
   $('[data-play-sound]', panel)?.addEventListener('click', (event) => {
     if (!profile.sound_opt_in && mine) {
