@@ -101,6 +101,15 @@
       "identity": "askLINGO",
       "adapter": "shared",
       "boundary": "ai-runtime"
+    },
+    {
+      "id": "lingolanezone",
+      "sourceRepository": "thelingolegacy-blip/TheLingoLegacy",
+      "entrypoint": "lingolanezone/index.html",
+      "path": "/lingolanezone/",
+      "identity": "lingolanezone",
+      "adapter": "shared",
+      "boundary": "operations-preview"
     }
   ],
   "requiredChecks": [

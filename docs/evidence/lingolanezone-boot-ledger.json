@@ -1,0 +1,137 @@
+{
+  "environment": "local-preview",
+  "production": false,
+  "deployed": false,
+  "start": "2027-01-01T22:51:42.145Z",
+  "finish": "2027-01-01T22:51:42.150Z",
+  "durationMs": 5,
+  "result": "PASS",
+  "url": "http://127.0.0.1:4177/lingolanezone/",
+  "loads": [
+    {
+      "id": "lighthouse",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "billboards",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "sculptures",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "tunnels",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "storage",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "news",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "bridge",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "welcome",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "mall",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "transit",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "fleet",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "security",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "residential",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "commercial",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "community",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    },
+    {
+      "id": "wallet",
+      "result": "PASS",
+      "evidence": "registry component linked"
+    }
+  ],
+  "walletTrialBalance": 0,
+  "path": {
+    "ok": true,
+    "path": [
+      "welcome",
+      "mall",
+      "wallet"
+    ],
+    "distance": 5,
+    "from": "welcome",
+    "to": "wallet"
+  },
+  "civic": {
+    "residential": true,
+    "community": true,
+    "commercial": true,
+    "payrollExcluded": true,
+    "forbiddenPresent": false
+  },
+  "ledger": [
+    {
+      "id": "exec-1",
+      "kind": "wallet-issue",
+      "actor": "wallet-sim",
+      "start": "2027-01-01T22:51:42.150Z",
+      "finish": "2027-01-01T22:51:42.150Z",
+      "durationMs": 0,
+      "result": "PASS",
+      "evidence": "ltx-000001",
+      "checkpoint": null,
+      "district": "wallet"
+    },
+    {
+      "id": "exec-2",
+      "kind": "wallet-block",
+      "actor": "wallet-sim",
+      "start": "2027-01-01T22:51:42.150Z",
+      "finish": "2027-01-01T22:51:42.150Z",
+      "durationMs": 0,
+      "result": "DENY",
+      "evidence": "unauthorized-deposit",
+      "checkpoint": null,
+      "district": "wallet"
+    }
+  ]
+}

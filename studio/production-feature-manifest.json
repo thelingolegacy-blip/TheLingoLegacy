@@ -41,7 +41,8 @@
     "/media/",
     "/assets/",
     "/store/",
-    "/ai/"
+    "/ai/",
+    "/lingolanezone/"
   ],
   "surfaces":{
     "legacy-hq":"/",
@@ -52,6 +53,7 @@
     "rise-of-zavione":"/media/",
     "lingo-assets":"/assets/",
     "nextjs-storefront":"/store/",
-    "askLINGO":"/ai/"
+    "askLINGO":"/ai/",
+    "lingolanezone":"/lingolanezone/"
   }
 }
