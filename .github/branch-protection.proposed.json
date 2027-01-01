@@ -1,0 +1,27 @@
+{
+  "branch": "main",
+  "status": "PROPOSED_NOT_APPLIED",
+  "note": "Settings-as-code proposal only. This repository does not currently apply branch protection from this file. An owner or admin must apply it in GitHub settings.",
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false
+  },
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [
+      "Node.js engine and SAAAE tests",
+      "Python recovery gate unit tests",
+      "CI workflow safety checks",
+      "integrity-and-build",
+      "Crimson Smoke UI — static validation",
+      "Canonical World Directory"
+    ]
+  },
+  "enforce_admins": false,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_conversation_resolution": true,
+  "g02_required_check": false,
+  "production_deploy": "HOLD"
+}

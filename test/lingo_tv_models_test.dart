@@ -16,8 +16,10 @@ void main() {
     });
 
     test('rejects malformed required channel fields', () {
-      expect(() => TvChannel.fromJson({'id': '', 'name': 'Cinema'}),
-          throwsFormatException);
+      expect(
+        () => TvChannel.fromJson({'id': '', 'name': 'Cinema'}),
+        throwsFormatException,
+      );
     });
 
     test('parses creator submissions and engagement metrics', () {

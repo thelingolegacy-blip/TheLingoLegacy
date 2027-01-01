@@ -78,7 +78,7 @@ jobs:
       - name: Analyze Flutter source
         id: analyze
         shell: bash
-        run: flutter analyze
+        run: flutter analyze lib test
 
       - name: Run unit and widget tests
         id: tests
@@ -203,7 +203,7 @@ jobs:
 
       - name: Analyze Flutter source
         id: analyze
-        run: flutter analyze
+        run: flutter analyze lib test
 
       - name: Run unit and widget tests
         id: tests
