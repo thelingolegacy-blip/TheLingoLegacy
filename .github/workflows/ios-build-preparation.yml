@@ -59,9 +59,14 @@ jobs:
         run: |
           set -euo pipefail
           flutter create --platforms=ios --org com.thelingolegacy --project-name lingo_legacy "$RUNNER_TEMP/lingo-ios-template"
+          test -s ios/Podfile
+          cp ios/Podfile "$RUNNER_TEMP/lingo-ios-Podfile"
           rm -rf ios
           mkdir -p ios
           cp -R "$RUNNER_TEMP/lingo-ios-template/ios/." ios/
+          cp "$RUNNER_TEMP/lingo-ios-Podfile" ios/Podfile
+          grep -q "BoringSSL-GRPC" ios/Podfile
+          grep -q "GCC_WARN_INHIBIT_ALL_WARNINGS" ios/Podfile
           perl -0pi -e 's/PRODUCT_BUNDLE_IDENTIFIER = [^;]+;/PRODUCT_BUNDLE_IDENTIFIER = com.thelingolegacy.app;/g' ios/Runner.xcodeproj/project.pbxproj
           test -s ios/Runner.xcodeproj/project.pbxproj
           grep -Eq 'PRODUCT_BUNDLE_IDENTIFIER = "?com\.thelingolegacy\.app"?;' ios/Runner.xcodeproj/project.pbxproj
@@ -86,12 +91,48 @@ jobs:
         shell: bash
         run: flutter test
 
+      - name: Install pods and confirm the BoringSSL-GRPC flag workaround
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd ios && pod install)
+          project="ios/Pods/Pods.xcodeproj/project.pbxproj"
+          test -s "$project"
+          grep -q "BoringSSL-GRPC" "$project"
+          if grep -n "GCC_WARN_INHIBIT_ALL_WARNINGS" "$project"; then
+            echo "BoringSSL-GRPC still carries -GCC_WARN_INHIBIT_ALL_WARNINGS after pod install."
+            exit 1
+          fi
+          echo "BoringSSL-GRPC is present and the unsupported -G flag is absent."
+
+      - name: Build BoringSSL-GRPC for the x86_64 iOS 15 simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/boringssl-grpc-x86_64-simulator.log"
+          set +e
+          xcodebuild -project ios/Pods/Pods.xcodeproj -target BoringSSL-GRPC -sdk iphonesimulator -arch x86_64 IPHONEOS_DEPLOYMENT_TARGET=15.0 CODE_SIGNING_ALLOWED=NO -verbose build | tee "$log"
+          build_status=${PIPESTATUS[0]}
+          set -e
+          test "$build_status" -eq 0
+          if grep -F "unsupported option '-G'" "$log"; then
+            echo "BoringSSL-GRPC simulator build still rejected unsupported option '-G'."
+            exit 1
+          fi
+          grep -F "x86_64-apple-ios15.0-simulator" "$log"
+          grep -F "BUILD SUCCEEDED" "$log"
+          echo "BoringSSL-GRPC compiled for x86_64-apple-ios15.0-simulator."
+
       - name: Compile unsigned iOS release app
         id: ios_build
         shell: bash
         run: |
           set -euo pipefail
-          flutter build ios --simulator --debug --no-codesign
+          if ! flutter build ios --simulator --debug --no-codesign; then
+            flutter build ios --simulator --debug --no-codesign --verbose | tee "$RUNNER_TEMP/ios-simulator-verbose.log"
+            grep -E "BoringSSL-GRPC|unsupported option '-G'|in target" "$RUNNER_TEMP/ios-simulator-verbose.log" || true
+            exit 1
+          fi
           test -d build/ios/iphonesimulator/Runner.app
           flutter build ios --release --no-codesign
           test -d build/ios/iphoneos/Runner.app

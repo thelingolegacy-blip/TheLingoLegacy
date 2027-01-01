@@ -6,12 +6,13 @@ The proposed `ios-build-preparation.yml` workflow is designed to:
 - run on a macOS hosted runner with Xcode and CocoaPods;
 - install the pinned Flutter 3.50.0 SDK;
 - generate a temporary Flutter iOS Xcode scaffold;
+- restore the committed `ios/Podfile`, which strips the Xcode 16 `-G` flag from BoringSSL-GRPC;
 - align the Runner bundle identifier to `com.thelingolegacy.app`;
 - resolve packages, analyze source, run Flutter tests, and compile an unsigned iOS release app with `--no-codesign`.
 
 ## Explicit release limitations
 
-- The Xcode project is generated in the ephemeral CI workspace and is not yet committed to the repository.
+- The Xcode project is generated in the ephemeral CI workspace and is not yet committed to the repository. The committed `ios/Podfile` is copied onto that generated scaffold so the BoringSSL-GRPC workaround is applied during `pod install`.
 - The root `pubspec.lock` is currently absent; dependency resolution is not reproducible until a lockfile generated and verified with the pinned SDK is committed.
 - No Apple Developer Team, distribution certificate, provisioning profile, App Store Connect API key, or signing secret is configured or stored in Git.
 - An unsigned `.app` compile is not an installable signed IPA and does not establish device QA, TestFlight readiness, or App Store approval.
