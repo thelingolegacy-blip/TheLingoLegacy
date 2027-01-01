@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const load = name => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'));
+const registry = load('./final-form.json');
+const zap = load('./zap-admission.json');
+test('production hold and zero spend',()=>{for(const x of [registry,zap]){assert.equal(x.productionHold,true);assert.equal(x.additionalSpendLimit,0);}});
+test('unique workstreams and no unverified releases',()=>{assert.equal(new Set(registry.workstreams.map(x=>x.id)).size,registry.workstreams.length);for(const x of registry.workstreams){assert.equal(x.releaseAllowed,false);assert.equal(x.status,'unverified');assert.deepEqual(x.evidence,[]);}});
+test('children isolated and finance simulated',()=>{assert.equal(registry.childSafety,'isolated');assert.equal(registry.financialMode,'simulation');assert.equal(zap.mode,'simulation');});
+test('all five live money flags explicitly disabled',()=>{for(const key of ['liveMoney','deposits','withdrawals','lending','mainnet'])assert.equal(zap.flags[key],false);});
+test('mandatory financial evidence',()=>{for(const key of ['double-entry-reconciliation','idempotency','recovery','independent-security-review','legal-review'])assert.ok(zap.requiredEvidence.includes(key));});
