@@ -126,7 +126,11 @@
     if (event.target.closest("[data-sound], .ll-audio-toggle, [data-studio-audio]")) {
       window.setTimeout(() => {
         const studioBtn = document.querySelector("[data-sound], .ll-audio-toggle, [data-studio-audio]");
-        soundOn = studioBtn?.getAttribute("aria-pressed") === "true" || /sound:\s*on|sound on/i.test(studioBtn?.textContent || "");
+        const label = studioBtn?.textContent || "";
+        if (/sound:\s*off|sound off/i.test(label)) soundOn = false;
+        else if (/sound:\s*on|sound on/i.test(label)) soundOn = true;
+        else soundOn = studioBtn?.getAttribute("aria-pressed") === "true";
+        studioBtn?.setAttribute("aria-pressed", String(soundOn));
         writeSound(soundOn);
       }, 0);
       return;
