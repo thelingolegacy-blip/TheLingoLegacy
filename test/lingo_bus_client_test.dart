@@ -60,11 +60,13 @@ void main() {
 
   group('LingoBusEvent', () {
     test('accepts a supported TV rotation event', () {
-      final event = LingoBusEvent.decode(jsonEncode({
-        'type': 'tv.rotation.updated',
-        'payload': {'channel_id': 'featured'},
-        'timestamp': '2026-12-12T12:00:00Z',
-      }));
+      final event = LingoBusEvent.decode(
+        jsonEncode({
+          'type': 'tv.rotation.updated',
+          'payload': {'channel_id': 'featured'},
+          'timestamp': '2026-12-12T12:00:00Z',
+        }),
+      );
 
       expect(event.type, 'tv.rotation.updated');
       expect(event.payload['channel_id'], 'featured');
@@ -72,10 +74,9 @@ void main() {
     });
 
     test('accepts a supported community feed event', () {
-      final event = LingoBusEvent.decode(jsonEncode({
-        'type': 'hub.feed.updated',
-        'payload': {},
-      }));
+      final event = LingoBusEvent.decode(
+        jsonEncode({'type': 'hub.feed.updated', 'payload': {}}),
+      );
 
       expect(event.type, 'hub.feed.updated');
     });
