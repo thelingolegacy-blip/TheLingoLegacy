@@ -25,7 +25,8 @@
 
   function ensureAudioControl(){
     if(document.body?.classList.contains("lingo-flagship")) return;
-    if(document.querySelector("[data-studio-audio], .ll-audio-toggle")) return;
+    if(document.querySelector("[data-studio-audio], .ll-audio-toggle, .world-sound-toggle, [data-sound]")) return;
+    if(!document.querySelector("audio")) return;
     const control=document.createElement("button");
     control.type="button";
     control.className="studio-audio-control";
