@@ -23,6 +23,9 @@
 .studio-focus:focus-visible{outline:2px solid #ff536d;outline-offset:4px}
 @keyframes studioPulse{50%{transform:scale(1.06);box-shadow:0 0 60px rgba(255,33,70,.28)}}
 @keyframes studioLoad{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+.studio-motion-control{position:fixed;right:18px;bottom:18px;z-index:90;min-height:44px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:12px 15px;background:rgba(8,8,12,.9);color:#fff;font:800 12px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+html[data-motion-paused="true"] *,html[data-motion-paused="true"] *:before,html[data-motion-paused="true"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (max-width:620px){.studio-motion-control{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){
  .studio-boot__mark,.studio-progress::after{animation:none}
  .studio-motion{transition:none}
