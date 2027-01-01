@@ -1,0 +1,9 @@
+{
+  "engineId": "sync",
+  "package": "@lingo/sync-engine",
+  "state": "staged",
+  "enabled": false,
+  "production": false,
+  "realMoney": false,
+  "rule": "Shared engine target; consumers must not independently reimplement authoritative shared logic."
+}

@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { spawnSync } from 'node:child_process';
+
+function awaitImportCheck(file) {
+  const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+  if (result.status === 0) return { ok: true };
+  return { ok: false, error: (result.stderr || result.stdout || 'module syntax check failed').trim() };
+}
 
 const root = process.argv[2] || process.cwd();
 const allHtmlFiles = [];
@@ -118,8 +125,22 @@ for (const file of releaseHtmlFiles) {
   const text = fs.readFileSync(file,'utf8');
   const ids = new Set([...text.matchAll(/\bid=["']([^"']+)["']/g)].map(m=>m[1]));
   let i=0;
-  for (const m of text.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
-    i++; const code = m[1].trim(); if (!code) continue;
+  for (const m of text.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    i++;
+    const attrs = m[1] || '';
+    if (/\bsrc=/i.test(attrs)) continue;
+    const code = m[2].trim(); if (!code) continue;
+    if (/\btype\s*=\s*["']module["']/i.test(attrs)) {
+      const tmp = path.join(root, `.static-module-check-${process.pid}-${i}.mjs`);
+      try {
+        fs.writeFileSync(tmp, code);
+        const checked = awaitImportCheck(tmp);
+        if (!checked.ok) errors.push(`${relative} script ${i}: ${checked.error}`);
+      } finally {
+        try { fs.unlinkSync(tmp); } catch {}
+      }
+      continue;
+    }
     try { new vm.Script(code, {filename:`${relative}#script${i}`}); } catch(e) { errors.push(`${relative} script ${i}: ${e.message}`); }
   }
   for (const m of text.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)) {
