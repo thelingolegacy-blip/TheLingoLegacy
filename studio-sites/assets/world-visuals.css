@@ -1,0 +1,78 @@
+/* Shared world visual layer. Each world keeps its own color and motion. */
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:120;padding:12px 16px;background:#e8bd75;color:#151015;border-radius:10px}
+.skip-link:focus,.skip-link:focus-visible{left:12px;outline:3px solid #e8bd75!important;outline-offset:3px}
+.footer-links a,.card-link,.navlinks a,.os-nav-link,.os-action,.links a,.mobile a{min-width:44px!important;min-height:44px!important;padding-inline:8px}
+body[data-lingo-world] [data-os-toggle-sound]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.world-icon{width:1.35em;height:1.35em;display:inline-block;vertical-align:-0.2em;flex:0 0 auto;color:currentColor}
+.world-icon-badge{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1px solid color-mix(in srgb, currentColor 35%, transparent);background:rgba(255,255,255,.06)}
+.world-icon-badge .world-icon{width:28px;height:28px}
+.sticker .world-icon,.character-token .world-icon,.icon .world-icon,.orb .world-icon,.system .world-icon,.realm-glyph .world-icon{width:28px;height:28px}
+.reel .world-icon{width:42px;height:42px;color:#f7ca4c}
+
+body[data-lingo-world]{position:relative;isolation:isolate}
+.world-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.world-backdrop i{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;will-change:transform}
+.world-backdrop .a{width:42vw;height:42vw;left:-8vw;top:-10vw;animation:worldDrift 22s ease-in-out infinite alternate}
+.world-backdrop .b{width:34vw;height:34vw;right:-6vw;top:18vh;animation:worldDrift 28s ease-in-out infinite alternate-reverse}
+.world-backdrop .c{width:28vw;height:28vw;left:30vw;bottom:-12vw;animation:worldPulse 16s ease-in-out infinite}
+
+body[data-lingo-world="legacy"] .world-backdrop .a{background:radial-gradient(circle,rgba(226,27,60,.34),transparent 68%)}
+body[data-lingo-world="legacy"] .world-backdrop .b{background:radial-gradient(circle,rgba(232,189,117,.18),transparent 70%)}
+body[data-lingo-world="legacy"] .world-backdrop .c{background:radial-gradient(circle,rgba(165,138,232,.16),transparent 70%)}
+body[data-lingo-world="lane"] .world-backdrop .a{background:radial-gradient(circle,rgba(237,196,126,.22),transparent 68%)}
+body[data-lingo-world="lane"] .world-backdrop .b{background:repeating-linear-gradient(115deg,rgba(237,196,126,.08) 0 2px,transparent 2px 18px);border-radius:0;filter:none;inset:0;width:auto;height:auto;opacity:.7;animation:worldSweep 18s linear infinite}
+body[data-lingo-world="slots"] .world-backdrop .a,body[data-lingo-world="tml"] .world-backdrop .a{background:radial-gradient(circle,rgba(247,202,76,.28),transparent 68%)}
+body[data-lingo-world="slots"] .world-backdrop .b,body[data-lingo-world="tml"] .world-backdrop .b{background:radial-gradient(circle,rgba(138,92,255,.22),transparent 70%)}
+body[data-lingo-world="arcade"] .world-backdrop .a{background:radial-gradient(circle,rgba(157,85,255,.28),transparent 68%)}
+body[data-lingo-world="arcade"] .world-backdrop .b{background:radial-gradient(circle,rgba(241,91,103,.18),transparent 70%)}
+body[data-lingo-world="library"] .world-backdrop .a{background:radial-gradient(circle,rgba(84,231,242,.2),transparent 68%)}
+body[data-lingo-world="library"] .world-backdrop .b{background:radial-gradient(circle,rgba(152,113,255,.22),transparent 70%)}
+body[data-lingo-world="kotton"] .world-backdrop .a{background:radial-gradient(circle,rgba(255,215,91,.35),transparent 68%)}
+body[data-lingo-world="kotton"] .world-backdrop .b{background:radial-gradient(circle,rgba(110,198,255,.28),transparent 70%)}
+body[data-lingo-world="media"] .world-backdrop .a{background:radial-gradient(circle,rgba(226,27,60,.22),transparent 68%)}
+body[data-lingo-world="media"] .world-backdrop .b{background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 28px);border-radius:0;filter:none;inset:0;width:auto;height:auto}
+body[data-lingo-world="ai"] .world-backdrop .a{background:radial-gradient(circle,rgba(84,231,242,.18),transparent 68%)}
+body[data-lingo-world="community"] .world-backdrop .a{background:radial-gradient(circle,rgba(230,189,88,.2),transparent 68%)}
+body[data-lingo-world="studio"] .world-backdrop .a{background:radial-gradient(circle,rgba(157,85,255,.26),transparent 68%)}
+
+.world-sound-toggle,.world-motion-toggle{position:fixed;z-index:80;min-height:44px;min-width:44px;border-radius:999px;padding:10px 14px;font:800 12px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.world-sound-toggle{left:16px;bottom:16px;border:1px solid rgba(255,255,255,.28);background:rgba(8,8,12,.92);color:#fff}
+.world-motion-toggle{right:16px;bottom:16px;border:1px solid rgba(255,255,255,.28);background:rgba(8,8,12,.92);color:#fff}
+body[data-lingo-world="kotton"] .world-sound-toggle,body[data-lingo-world="kotton"] .world-motion-toggle{background:#fff8f0;color:#17457c;border-color:rgba(35,126,219,.35)}
+.world-sound-toggle[aria-pressed="true"]{border-color:#e8bd75;color:#e8bd75}
+
+button,summary,input,select,.button,.btn,.world-btn,.filter{min-height:44px}
+.nav a,.navlinks a,.links a,.mobile a,.nav-links a,.topbar a,.brand{min-height:44px;display:inline-flex;align-items:center}
+a.button,button.button,.btn,.world-btn,.card,.tile,.realm-card,.media-card,.puffy-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+html:has(body[data-lingo-world]){overflow-x:clip}
+.world-backdrop i{max-width:70vw}
+body[data-lingo-world]{padding-bottom:88px}
+@media(max-width:980px){body[data-lingo-world="kotton"] .links{display:flex!important;flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 24px);gap:8px;padding-bottom:4px}}
+body[data-lingo-world="tml"] .reel-window:before,body[data-lingo-world="tml"] .reel-window:after{display:none}
+body[data-lingo-world="tml"] .chip,body[data-lingo-world="tml"] .tab{min-width:44px;min-height:44px}
+body[data-lingo-world="lane"] .world-icon{width:1.35em;height:1.35em}
+a.button:hover,button.button:hover,.btn:hover,.world-btn:hover{transform:translateY(-2px)}
+a.button:active,button.button:active,.btn:active,.world-btn:active{transform:translateY(0) scale(.985)}
+.card:hover,.tile:hover,.realm-card:hover,.media-card:hover,.puffy-card:hover{transform:translateY(-3px)}
+:where(a,button,input,select,summary,[tabindex]):focus-visible{outline:3px solid #e8bd75;outline-offset:3px}
+body[data-lingo-world="kotton"] :where(a,button,input,select,summary,[tabindex]):focus-visible{outline-color:#237edb}
+
+@keyframes worldDrift{to{transform:translate3d(4vw,3vh,0) scale(1.06)}}
+@keyframes worldPulse{50%{transform:scale(1.08);opacity:.8}}
+@keyframes worldSweep{to{transform:translate3d(24px,0,0)}}
+
+@media (max-width:620px){
+  .world-sound-toggle,.world-motion-toggle{bottom:12px;padding:10px 12px}
+  .world-sound-toggle{left:12px}
+  .world-motion-toggle{right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .world-backdrop i,.world-backdrop .b{animation:none!important}
+  a.button,button.button,.btn,.world-btn,.card,.tile,.realm-card,.media-card,.puffy-card{transition:none!important;transform:none!important}
+}
+html[data-motion-paused="true"] .world-backdrop i,
+html[data-motion-paused="true"] .world-backdrop .b{animation:none!important}
+html[data-motion-paused="true"] a.button,
+html[data-motion-paused="true"] .card,
+html[data-motion-paused="true"] .tile,
+html[data-motion-paused="true"] .realm-card{transition:none!important;transform:none!important}
