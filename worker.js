@@ -269,6 +269,23 @@ export default {
         return withSecurityHeaders(Response.redirect(canonical.toString(), 301), request, env);
       }
       if (url.pathname === '/healthz') return withSecurityHeaders(new Response('ok\n', { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } }), request, env);
+      const canonicalRedirects = {
+        '/lane': '/loyalty-lane-apparel/',
+        '/lane/': '/loyalty-lane-apparel/',
+        '/lingoarcade': '/studio-sites/lingoarcade/',
+        '/lingoarcade/': '/studio-sites/lingoarcade/',
+        '/apparel': '/loyalty-lane-apparel/',
+        '/apparel/': '/loyalty-lane-apparel/',
+      };
+      if (canonicalRedirects[url.pathname]) {
+        const destination = new URL(canonicalRedirects[url.pathname], request.url);
+        return withSecurityHeaders(Response.redirect(destination.toString(), 301), request, env);
+      }
+      if (url.pathname === '/' || url.pathname === '/index.html') {
+        const homeUrl = new URL('/index.html', request.url);
+        const homeResponse = await env.ASSETS.fetch(new Request(homeUrl, request));
+        return withSecurityHeaders(await renderDynamicHtml(request, env, homeResponse), request, env);
+      }
       if (url.pathname === '/api/v1/runtime' || url.pathname === '/api/v1/platform/manifest') return json(runtimeManifest(request, env), 200, request, env);
       if (url.pathname === '/api/v1/platform/status') return json(platformStatus(request, env), 200, request, env);
       if (url.pathname === '/api/v1/platform/gates') return json({ ok: true, gates: RELEASE_GATES, fail_closed: true, mutation_freeze: true, lkg: 'PROTECTED', generated_at: new Date().toISOString() }, 200, request, env);

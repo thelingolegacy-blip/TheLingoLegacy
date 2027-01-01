@@ -23,7 +23,7 @@ test('wildcard homepage uses the canonical portfolio and route-safety rules', ()
   const home = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
   const cards = [...home.matchAll(/<article class="realm-card"[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<\/article>/g)].map(match => match[1]);
   assert.deepEqual(cards, ['LINGOlegacy','LINGOlane','LINGOslots','LINGOarcade','LINGOlibrary','LINGOmedia','LINGOworld','LegacyXclub']);
-  assert.doesNotMatch(home, forbiddenRoutes);
+  assert.doesNotMatch(home, /href="\/(?:studio\/(?!runtime)|terms|casino|loyalty-lane-cycles|lingoarcade\/|lane\/)/);
   assert.match(home, /href="https:\/\/thelingolegacy\.com\/"/);
   assert.doesNotMatch(home, /href="\/"/);
   assert.match(home, /href="\/contact\/"/);
@@ -32,14 +32,30 @@ test('wildcard homepage uses the canonical portfolio and route-safety rules', ()
   assert.match(home, /Game Live Operations/);
   assert.match(home, /Workforce & HR\/payroll/);
   assert.match(home, /KottonsCode/);
-  assert.match(home, /Apparel storefront: inventory\/privacy review pending/);
-  assert.match(home, /Cycle route: not yet verified/);
+  assert.match(home, /href="\/loyalty-lane-apparel\/"/);
+  assert.match(home, /href="\/studio-sites\/lingoslots\/"/);
+  assert.match(home, /href="\/studio-sites\/lingoarcade\/"/);
+  assert.match(home, /href="\/thats-my-lingo\/"/);
+  assert.match(home, /href="\/kottons-code\/"/);
+  assert.match(home, /href="\/library\/"/);
+  assert.match(home, /href="\/media\/"/);
+  assert.match(home, /Play the demo ↓/);
+  assert.match(home, /Spin Now/);
+  assert.match(home, /Explore the worlds ↗/);
+  assert.match(home, /Let’s Explore!/);
+  assert.match(home, /Collection ↓/);
   assert.match(home, /Privacy · owner review pending/);
   assert.match(home, /Terms availability unverified/);
   assert.match(home, /No live operational, payroll, guest, property or utility records are exposed/);
   assert.match(home, /flagship public-discovery candidate/);
   assert.doesNotMatch(home, /public discovery experience and selected previews are available/);
   assert.doesNotMatch(home, /LINGOarena|LINGOreads|Duolingo|Kotton’s Code/);
+  assert.doesNotMatch(home, /[⭐★✦]/);
+  assert.match(home, /studio\/runtime\/studio-runtime\.js/);
+  assert.match(home, /studio\/runtime\/studio-surface\.js/);
+  assert.match(home, /data-lingo-surface="legacy-hq"/);
+  assert.match(home, /\/assets\/flagship-home\.css/);
+  assert.match(home, /\/assets\/flagship-home\.js/);
 });
 
 test('directory exposes exactly the eight canonical public portfolios', () => {
@@ -91,14 +107,16 @@ test('world-engine and live-operations capabilities are listed as shared systems
   assert.match(section, /Game Live Operations/);
 });
 
-test('unverified and privacy-sensitive destinations remain gated while Contact stays available', () => {
-  assert.doesNotMatch(html, forbiddenRoutes);
+test('directory destinations open working preview routes while Contact stays available', () => {
+  assert.doesNotMatch(html, /href="\/(?:studio\/(?!runtime)|terms|casino|loyalty-lane-cycles|lingoarcade\/|lane\/)/);
   assert.match(html, /href="\/contact\/"/);
-  assert.match(html, /Game routes pending public-surface verification/);
-  assert.match(html, /Arcade destinations pending route and privacy QA/);
-  assert.match(html, /Library destinations pending privacy review/);
-  assert.match(html, /Apparel storefront: inventory\/privacy review pending/);
-  assert.match(html, /Cycle route: not yet verified/);
+  assert.match(html, /href="\/studio-sites\/lingoslots\/"/);
+  assert.match(html, /href="\/studio-sites\/lingoarcade\/"/);
+  assert.match(html, /href="\/thats-my-lingo\/"/);
+  assert.match(html, /href="\/kottons-code\/"/);
+  assert.match(html, /href="\/library\/"/);
+  assert.match(html, /href="\/loyalty-lane-apparel\/"/);
+  assert.match(html, /href="\/community\/"/);
   assert.match(html, /Privacy · owner review pending/);
   assert.match(html, /Terms availability unverified/);
 });
