@@ -15,7 +15,7 @@ class FakeRegistry:
     def get_execution(self, execution_id):
         return dict(self.manifest) if execution_id == self.manifest["execution_id"] else None
     def get_job(self, job_id):
-        return {"execution_id": self.manifest["execution_id"]} if job_id == self.manifest["job_id"] else None
+        return {"execution_id": self.manifest["execution_id"]} if str(job_id) == str(self.manifest["job_id"]) else None
     def is_execution_id_unique(self, execution_id): return True
     def is_job_id_unique(self, job_id): return True
     def is_superseded(self, execution_id): return False
@@ -46,12 +46,12 @@ class EvidencePackageTests(unittest.TestCase):
         }
         payloads = {
             "execution-manifest.json": self.manifest,
-            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "runner_id": 3001, "authenticated": True},
-            "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
-            "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
-            "test-results.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
-            "acceptance-assertions.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "assertions": [{"id": "A-001", "result": "PASS", "test_ids": ["T-001"]}]},
-            "independent-review.json": {"execution_id": "lf-exec-000001", "job_id": "lf-job-000001", "environment": "test", "reviewer_id": "independent-reviewer", "independent": True, "decision": "ACCEPT", "signature": "test-signature"}
+            "runner-attestation.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "runner_id": 3001, "authenticated": True},
+            "container-image-attestation.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "image_digest": self.manifest["image_digest"], "immutable": True},
+            "execution-timestamps.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "started_at": self.manifest["started_at"], "completed_at": self.manifest["completed_at"]},
+            "test-results.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "status": "completed", "exit_code": 0, "test_ids": ["T-001"]},
+            "acceptance-assertions.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "assertions": [{"id": "A-001", "result": "PASS", "test_ids": ["T-001"]}]},
+            "independent-review.json": {"execution_id": "lf-exec-000001", "job_id": 7001, "environment": "test", "reviewer_id": "independent-reviewer", "independent": True, "decision": "ACCEPT", "signature": "test-signature"}
         }
         for name, value in payloads.items():
             (self.root / name).write_text(json.dumps(value), encoding="utf-8")

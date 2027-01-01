@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">KottonsCode meadow stage</title>
+  <rect width="1200" height="800" fill="#8fd8ff"/>
+  <circle cx="980" cy="120" r="70" fill="#ffd75b"/>
+  <ellipse cx="220" cy="140" rx="110" ry="38" fill="#fff"/>
+  <path d="M0 360 C 200 300, 420 420, 640 340 C 860 260, 1040 400, 1200 330 L 1200 800 L 0 800 Z" fill="#7dce62"/>
+  <path d="M0 520 C 260 470, 500 580, 760 500 C 980 440, 1100 540, 1200 500 L 1200 800 L 0 800 Z" fill="#4caf50"/>
+  <path d="M520 800 L 600 430 L 700 800 Z" fill="#f8c77e"/>
+  <circle cx="180" cy="610" r="18" fill="#f472b6"/>
+  <circle cx="260" cy="650" r="14" fill="#fde047"/>
+  <circle cx="980" cy="640" r="16" fill="#fb7185"/>
+</svg>
