@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08080c">
+  <meta name="description" content="LINGOtalent is a LINGOworld destination where talent gets seen, rated, and hired, safely. Preview only. Production remains on hold.">
+  <link rel="canonical" href="https://thelingolegacy.com/lingotalent/">
+  <link rel="icon" href="/lingotalent/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/lingo-design-tokens.css">
+  <link rel="stylesheet" href="/lingotalent/app.css">
+  <title>LINGOtalent — Talent gets seen</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="/lingotalent/">
+        <img src="/lingotalent/mark.svg" alt="">
+        <span><strong>LINGOtalent</strong><small>LINGOworld destination</small></span>
+      </a>
+      <div class="row">
+        <a class="ghost" href="/worlds/">Worlds</a>
+        <button class="talent-btn" type="button" data-enter>Enter LINGOtalent</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" data-landing>
+      <div>
+        <p class="pill">16+ · preview · production hold</p>
+        <h1>Talent gets seen.<span>Rated. Hired. Safely.</span></h1>
+        <p class="lead">An X-style feed for portfolios, scoreboards, and verified opportunities. LINGO ID public login stays gated. Sample accounts are labeled. No sexual content. No official studio partnerships.</p>
+        <div class="row">
+          <button class="talent-btn" type="button" data-enter>Enter LINGOtalent</button>
+          <a class="talent-btn secondary" href="/lingo-id/">LINGO ID status</a>
+        </div>
+      </div>
+      <aside class="card">
+        <h2>Safety first</h2>
+        <p class="muted">Members must be 16 or older. Under-18 accounts get mature posts filtered by default. Only talent who opt in are discoverable. Talent never pays to apply.</p>
+      </aside>
+    </section>
+
+    <section class="banner hidden" data-sample-banner>SAMPLE DATA is loaded for this preview. These are fictional accounts, not real talent or partners.</section>
+    <section class="banner hidden" data-gate>
+      LINGO ID public login is gated. This preview can open labeled SAMPLE sessions only. Production sign-in stays closed until LINGO ID is independently accepted.
+      <div class="stack" data-preview-login></div>
+    </section>
+
+    <section class="layout hidden" data-app>
+      <nav class="side stack" aria-label="LINGOtalent sections">
+        <button class="ghost" type="button" data-view="feed">Feed</button>
+        <button class="ghost" type="button" data-view="discover">Discover</button>
+        <button class="ghost" type="button" data-view="scoreboard">Scoreboard</button>
+        <button class="ghost" type="button" data-view="opportunities">Opportunities</button>
+        <button class="ghost" type="button" data-view="messages">Messages</button>
+        <button class="ghost" type="button" data-view="profile">My profile</button>
+        <button class="ghost" type="button" data-view="moderation">Moderation</button>
+      </nav>
+      <div class="stack">
+        <p class="muted" data-session-label></p>
+        <section data-panel="feed"></section>
+        <section class="hidden" data-panel="discover"></section>
+        <section class="hidden" data-panel="scoreboard"></section>
+        <section class="hidden" data-panel="opportunities"></section>
+        <section class="hidden" data-panel="messages"></section>
+        <section class="hidden" data-panel="profile"></section>
+        <section class="hidden" data-panel="moderation"></section>
+      </div>
+    </section>
+  </main>
+  <nav class="bottom-nav hidden" data-bottom aria-label="LINGOtalent mobile">
+    <button type="button" data-view="feed">Feed</button>
+    <button type="button" data-view="scoreboard">Scores</button>
+    <button type="button" data-view="opportunities">Jobs</button>
+    <button type="button" data-view="messages">DMs</button>
+    <button type="button" data-view="profile">Me</button>
+  </nav>
+  <script defer src="/lingotalent/app.js"></script>
+</body>
+</html>

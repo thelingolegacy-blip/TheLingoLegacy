@@ -56,6 +56,7 @@ secrets*.json
 *~
 *.sqlite
 *.db
+.wrangler/
 *.env
 *.md
 *.mjs

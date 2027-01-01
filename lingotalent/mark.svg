@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">LINGOtalent geometric monogram</title>
+  <rect width="128" height="128" rx="28" fill="#09090b"/>
+  <rect x="4" y="4" width="120" height="120" rx="25" fill="none" stroke="#e21b3c" stroke-width="2"/>
+  <path d="M28 30h18v50h28v16H28z" fill="#f7f5f2"/>
+  <path d="M78 30h22v16H90v50H78z" fill="#e8bd75"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Original LINGOtalent gold atelier background</title>
+  <rect width="1200" height="800" fill="#100e0a"/>
+  <rect x="0" y="0" width="1200" height="800" fill="#e8bd75" opacity=".06"/>
+  <circle cx="960" cy="160" r="180" fill="#c18b45" opacity=".22"/>
+  <rect x="120" y="120" width="280" height="280" rx="36" fill="none" stroke="#e8bd75" stroke-width="2" opacity=".4"/>
+</svg>
