@@ -42,11 +42,7 @@ class LingoBusEvent {
         throw const FormatException('LingoBus timestamp is invalid.');
       }
     }
-    return LingoBusEvent(
-      type: type,
-      payload: payload,
-      timestamp: timestamp,
-    );
+    return LingoBusEvent(type: type, payload: payload, timestamp: timestamp);
   }
 
   static LingoBusEvent decode(String message) {
@@ -71,11 +67,9 @@ class LingoBusEvent {
 /// Authenticated WebSocket client. It obtains a short-lived ticket over HTTPS;
 /// long-lived Firebase tokens are never placed in a WebSocket URL.
 class LingoBusClient {
-  LingoBusClient({
-    required LingoApiClient api,
-    required Uri websocketBaseUri,
-  })  : _api = api,
-        _websocketBaseUri = websocketBaseUri {
+  LingoBusClient({required LingoApiClient api, required Uri websocketBaseUri})
+    : _api = api,
+      _websocketBaseUri = websocketBaseUri {
     _validateWebSocketOrigin();
   }
 
@@ -140,9 +134,7 @@ class LingoBusClient {
         ticket.contains(RegExp(r'[\s\x00-\x1f]'))) {
       throw const LingoApiException('The LingoBus ticket is invalid.');
     }
-    return _websocketBaseUri.replace(
-      queryParameters: {'ticket': ticket},
-    );
+    return _websocketBaseUri.replace(queryParameters: {'ticket': ticket});
   }
 
   Future<void> _open() async {

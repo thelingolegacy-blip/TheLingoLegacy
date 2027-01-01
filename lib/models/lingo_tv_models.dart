@@ -1,5 +1,10 @@
 class TvChannel {
-  const TvChannel({required this.id, required this.name, this.description = '', this.logoUrl});
+  const TvChannel({
+    required this.id,
+    required this.name,
+    this.description = '',
+    this.logoUrl,
+  });
 
   final String id;
   final String name;
@@ -7,11 +12,11 @@ class TvChannel {
   final Uri? logoUrl;
 
   factory TvChannel.fromJson(Map<String, dynamic> json) => TvChannel(
-        id: _requiredString(json, 'id'),
-        name: _requiredString(json, 'name'),
-        description: json['description'] as String? ?? '',
-        logoUrl: _optionalUri(json['logo_url']),
-      );
+    id: _requiredString(json, 'id'),
+    name: _requiredString(json, 'name'),
+    description: json['description'] as String? ?? '',
+    logoUrl: _optionalUri(json['logo_url']),
+  );
 }
 
 class TvSegment {
@@ -34,14 +39,14 @@ class TvSegment {
   final DateTime? startsAt;
 
   factory TvSegment.fromJson(Map<String, dynamic> json) => TvSegment(
-        id: _requiredString(json, 'id'),
-        title: _requiredString(json, 'title'),
-        channelId: _requiredString(json, 'channel_id'),
-        description: json['description'] as String? ?? '',
-        playbackUrl: _optionalUri(json['playback_url']),
-        creatorName: json['creator_name'] as String?,
-        startsAt: DateTime.tryParse(json['starts_at'] as String? ?? ''),
-      );
+    id: _requiredString(json, 'id'),
+    title: _requiredString(json, 'title'),
+    channelId: _requiredString(json, 'channel_id'),
+    description: json['description'] as String? ?? '',
+    playbackUrl: _optionalUri(json['playback_url']),
+    creatorName: json['creator_name'] as String?,
+    startsAt: DateTime.tryParse(json['starts_at'] as String? ?? ''),
+  );
 }
 
 class CreatorSubmission {
@@ -65,7 +70,8 @@ class CreatorSubmission {
   final int voteCount;
   final String status;
 
-  factory CreatorSubmission.fromJson(Map<String, dynamic> json) => CreatorSubmission(
+  factory CreatorSubmission.fromJson(Map<String, dynamic> json) =>
+      CreatorSubmission(
         id: _requiredString(json, 'id'),
         creatorName: _requiredString(json, 'creator_name'),
         title: _requiredString(json, 'title'),
@@ -84,12 +90,12 @@ class HubFeed {
   final DateTime? generatedAt;
 
   factory HubFeed.fromJson(Map<String, dynamic> json) => HubFeed(
-        submissions: (json['submissions'] as List<dynamic>? ?? const [])
-            .whereType<Map<String, dynamic>>()
-            .map(CreatorSubmission.fromJson)
-            .toList(growable: false),
-        generatedAt: DateTime.tryParse(json['generated_at'] as String? ?? ''),
-      );
+    submissions: (json['submissions'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .map(CreatorSubmission.fromJson)
+        .toList(growable: false),
+    generatedAt: DateTime.tryParse(json['generated_at'] as String? ?? ''),
+  );
 }
 
 String _requiredString(Map<String, dynamic> json, String key) {
@@ -103,9 +109,13 @@ String _requiredString(Map<String, dynamic> json, String key) {
 Uri? _optionalUri(dynamic value) {
   if (value is! String || value.isEmpty) return null;
   final uri = Uri.tryParse(value);
-  return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty && uri.userInfo.isEmpty
+  return uri != null &&
+          uri.scheme == 'https' &&
+          uri.host.isNotEmpty &&
+          uri.userInfo.isEmpty
       ? uri
       : null;
 }
 
-int _integer(dynamic value) => value is int ? value : int.tryParse('$value') ?? 0;
+int _integer(dynamic value) =>
+    value is int ? value : int.tryParse('$value') ?? 0;

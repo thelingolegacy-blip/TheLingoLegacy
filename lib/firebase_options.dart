@@ -11,22 +11,30 @@ class DefaultFirebaseOptions {
   static const String _messagingSenderId = String.fromEnvironment(
     'LINGO_FIREBASE_MESSAGING_SENDER_ID',
   );
-  static const String _webApiKey =
-      String.fromEnvironment('LINGO_FIREBASE_WEB_API_KEY');
-  static const String _webAppId =
-      String.fromEnvironment('LINGO_FIREBASE_WEB_APP_ID');
-  static const String _androidApiKey =
-      String.fromEnvironment('LINGO_FIREBASE_ANDROID_API_KEY');
-  static const String _androidAppId =
-      String.fromEnvironment('LINGO_FIREBASE_ANDROID_APP_ID');
-  static const String _iosApiKey =
-      String.fromEnvironment('LINGO_FIREBASE_IOS_API_KEY');
-  static const String _iosAppId =
-      String.fromEnvironment('LINGO_FIREBASE_IOS_APP_ID');
-  static const String _macosApiKey =
-      String.fromEnvironment('LINGO_FIREBASE_MACOS_API_KEY');
-  static const String _macosAppId =
-      String.fromEnvironment('LINGO_FIREBASE_MACOS_APP_ID');
+  static const String _webApiKey = String.fromEnvironment(
+    'LINGO_FIREBASE_WEB_API_KEY',
+  );
+  static const String _webAppId = String.fromEnvironment(
+    'LINGO_FIREBASE_WEB_APP_ID',
+  );
+  static const String _androidApiKey = String.fromEnvironment(
+    'LINGO_FIREBASE_ANDROID_API_KEY',
+  );
+  static const String _androidAppId = String.fromEnvironment(
+    'LINGO_FIREBASE_ANDROID_APP_ID',
+  );
+  static const String _iosApiKey = String.fromEnvironment(
+    'LINGO_FIREBASE_IOS_API_KEY',
+  );
+  static const String _iosAppId = String.fromEnvironment(
+    'LINGO_FIREBASE_IOS_APP_ID',
+  );
+  static const String _macosApiKey = String.fromEnvironment(
+    'LINGO_FIREBASE_MACOS_API_KEY',
+  );
+  static const String _macosAppId = String.fromEnvironment(
+    'LINGO_FIREBASE_MACOS_APP_ID',
+  );
 
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) return web;
@@ -47,46 +55,46 @@ class DefaultFirebaseOptions {
   }
 
   static FirebaseOptions get web => _requireConfigured(
-        FirebaseOptions(
-          apiKey: _webApiKey,
-          appId: _webAppId,
-          messagingSenderId: _messagingSenderId,
-          projectId: _projectId,
-          authDomain: 'lingo-legacy-staging.firebaseapp.com',
-        ),
-        'web',
-      );
+    FirebaseOptions(
+      apiKey: _webApiKey,
+      appId: _webAppId,
+      messagingSenderId: _messagingSenderId,
+      projectId: _projectId,
+      authDomain: 'lingo-legacy-staging.firebaseapp.com',
+    ),
+    'web',
+  );
 
   static FirebaseOptions get android => _requireConfigured(
-        FirebaseOptions(
-          apiKey: _androidApiKey,
-          appId: _androidAppId,
-          messagingSenderId: _messagingSenderId,
-          projectId: _projectId,
-        ),
-        'android',
-      );
+    FirebaseOptions(
+      apiKey: _androidApiKey,
+      appId: _androidAppId,
+      messagingSenderId: _messagingSenderId,
+      projectId: _projectId,
+    ),
+    'android',
+  );
 
   static FirebaseOptions get ios => _requireConfigured(
-        FirebaseOptions(
-          apiKey: _iosApiKey,
-          appId: _iosAppId,
-          messagingSenderId: _messagingSenderId,
-          projectId: _projectId,
-          iosBundleId: 'com.thelingolegacy.app',
-        ),
-        'ios',
-      );
+    FirebaseOptions(
+      apiKey: _iosApiKey,
+      appId: _iosAppId,
+      messagingSenderId: _messagingSenderId,
+      projectId: _projectId,
+      iosBundleId: 'com.thelingolegacy.app',
+    ),
+    'ios',
+  );
 
   static FirebaseOptions get macos => _requireConfigured(
-        FirebaseOptions(
-          apiKey: _macosApiKey,
-          appId: _macosAppId,
-          messagingSenderId: _messagingSenderId,
-          projectId: _projectId,
-        ),
-        'macos',
-      );
+    FirebaseOptions(
+      apiKey: _macosApiKey,
+      appId: _macosAppId,
+      messagingSenderId: _messagingSenderId,
+      projectId: _projectId,
+    ),
+    'macos',
+  );
 
   static FirebaseOptions _requireConfigured(
     FirebaseOptions options,

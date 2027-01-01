@@ -1,0 +1,30 @@
+{
+  "branch": "main",
+  "status": "PROPOSED_NOT_APPLIED",
+  "note": "Settings-as-code proposal only. This repository does not currently apply branch protection from this file. An owner or admin must apply it in GitHub settings.",
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false
+  },
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [
+      "Node.js engine and SAAAE tests",
+      "Python recovery gate unit tests",
+      "CI workflow safety checks",
+      "Crimson Smoke UI validate",
+      "Canonical World Directory validate"
+    ]
+  },
+  "enforce_admins": false,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_conversation_resolution": true,
+  "g02_required_check": false,
+  "non_required_checks": [
+    "Parallel iOS and Android compile lanes / Flutter iOS compile and test (unsigned; macOS)"
+  ],
+  "non_required_reason": "The unsigned iOS job stays in the workflow. It is not a required check while GitHub hosted macOS arm64 runners can refuse the job with: The job was not acquired by Runner of type hosted even after multiple attempts. Do not remove the job. Require it only after a run records a real macOS runner id and a completed compile.",
+  "production_deploy": "HOLD"
+}

@@ -1,13 +1,6 @@
 name: Canonical World Directory
 on:
   pull_request:
-    paths:
-      - "index.html"
-      - "worlds/index.html"
-      - "assets/flagship-home.css"
-      - "assets/flagship-home.js"
-      - "scripts/tests/world-directory-canon.test.mjs"
-      - ".github/workflows/world-directory-canon.yml"
   push:
     branches: ["main"]
     paths:
@@ -27,6 +20,7 @@ concurrency:
 
 jobs:
   validate:
+    name: Canonical World Directory validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
