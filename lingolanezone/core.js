@@ -406,7 +406,7 @@
       return {
         ok: true,
         district: { id: district.id, name: district.name, sensitive: true },
-        detail: "Restricted area. Details are not shown.",
+        detail: "Restricted area. Public preview shows the lock only. Pipeline, vault, and storage contents stay hidden.",
         sensitiveHidden: true,
         access: decision.reason
       };
@@ -678,9 +678,14 @@
     };
   }
 
+  const NEWS_SEED = Object.freeze([
+    { id: "news-sample-1", title: "SAMPLE changelog", result: "PREVIEW", at: "preview", evidence: "LingoLaneZone preview opened. Production remains gated." },
+    { id: "news-sample-2", title: "SAMPLE incident watch", result: "WATCH", at: "preview", evidence: "G02 remains FAIL / UNVERIFIED. No gate was changed." }
+  ]);
+
   function newsFromLedger(ledger) {
     const entries = (ledger && ledger.entries) || [];
-    return entries.slice(-12).reverse().map(function (entry) {
+    const live = entries.slice(-12).reverse().map(function (entry) {
       return {
         id: entry.id,
         title: entry.kind,
@@ -689,6 +694,7 @@
         evidence: entry.evidence
       };
     });
+    return NEWS_SEED.concat(live);
   }
 
   function flags() {

@@ -45,6 +45,11 @@ test("civic engines expose sample data and keep payroll out", () => {
   assert.equal(health.commercial, true);
   assert.equal(health.payrollExcluded, true);
   assert.equal(health.forbiddenPresent, false);
+  assert.ok(civic.RESIDENTIAL.spaces.every((space) => !("address" in space) && !("homeAddress" in space)));
+  assert.match(civic.COMMUNITY.announcements[0].text, /No personal contact/);
+  const manager = civic.managerView({ id: "m", role: "manager", lingoId: true });
+  assert.equal(manager.view.deadlines[0].deadline, "preview");
+  assert.equal(civic.COMMERCIAL.sharedFolders[0].visibility, "department");
   assert.equal(civic.managerView({ id: "v", role: "visitor" }).allow, false);
   assert.equal(civic.managerView({ id: "m", role: "manager", lingoId: true }).allow, true);
   assert.equal(civic.workstationFor({ id: "w", role: "worker", lingoId: true }).allow, true);
@@ -70,6 +75,7 @@ test("virtual wallet ledger stays balanced, idempotent, and reconciled", () => {
   const recon = wallet.reconcile();
   assert.equal(recon.ok, true);
   assert.equal(recon.trialBalance, 0);
+  assert.ok(wallet.journal().every((tx) => tx.postings.reduce((sum, posting) => sum + posting.amount, 0) === 0));
   assert.equal(wallet.balanceOf("acct-resident-a"), 50);
   assert.equal(wallet.post({ action: "issue", idempotencyKey: "k-client", clientBalance: 999, postings: [{ account: "acct-treasury", amount: -1 }, { account: "acct-resident-a", amount: 1 }] }).reason, "client-supplied-balance-rejected");
   assert.equal(wallet.post({ action: "issue", idempotencyKey: "k-unbal", postings: [{ account: "acct-treasury", amount: -1 }, { account: "acct-resident-a", amount: 2 }] }).reason, "unbalanced-postings");

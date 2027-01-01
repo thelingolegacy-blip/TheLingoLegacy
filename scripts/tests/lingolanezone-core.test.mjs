@@ -59,7 +59,7 @@ test("access control fails closed and hides sensitive districts", () => {
 
   const hidden = core.publicDistrictView("lanevault", visitor);
   assert.equal(hidden.sensitiveHidden, true);
-  assert.match(hidden.detail, /not shown/);
+  assert.match(hidden.detail, /stay hidden/);
   assert.equal(hidden.district.summary, undefined);
 });
 
@@ -148,6 +148,20 @@ test("welcome routing, mall checkout lock, and bridge note stay explicit", () =>
   assert.equal(core.SECURITY_DIVISION.razor.displayName, "RAZOR DRIPLET");
   assert.equal(core.SECURITY_DIVISION.driftShield.foundInRepo, false);
   assert.equal(core.SECURITY_DIVISION.lingotrace.role.includes("Does not execute"), true);
+});
+
+test("lowest-score districts have explicit tested contracts", () => {
+  assert.equal(core.SCULPTURES.length, 5);
+  assert.deepEqual(core.SCULPTURES.map((item) => item.colors), [
+    "purple/gold", "orange/sky blue", "plum/copper", "rose/gold", "teal/silver"
+  ]);
+  const news = core.newsFromLedger(core.createLedger());
+  assert.ok(news.length >= 2);
+  assert.match(news[0].title, /SAMPLE/);
+  const tunnels = core.publicDistrictView("tunnels", visitor);
+  assert.equal(tunnels.sensitiveHidden, true);
+  assert.match(tunnels.detail, /Public preview shows the lock only/);
+  assert.equal(core.DISTRICTS, registry.DISTRICTS);
 });
 
 test("surface markup declares identity, runtime, welcome entry, and no star glyphs", () => {

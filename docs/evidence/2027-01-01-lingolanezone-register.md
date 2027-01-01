@@ -11,62 +11,62 @@ Deployed: no
 
 1 = absent. 2 = named only. 3 = partial and lightly tested. 4 = implemented, tested, and usable in preview. 5 = implemented, tested, fail-closed, and measured for accessibility.
 
-Scores below are the post-fix pass. The first welcome screenshots clipped the heading and broke checkbox layout. Those quick wins were applied and rechecked.
-
 ## Scorecard
 
-| Component | Clarity | Reuse | Safety | Testability | Evidence |
-|---|---:|---:|---:|---:|---|
-| Lighthouse | 4 | 4 | 5 | 4 | Read-only gates; local snapshot labeled when the API is absent |
-| Billboards | 4 | 4 | 4 | 4 | Ad label, SAMPLE, under-18 filter tests |
-| Sculptures | 4 | 4 | 4 | 3 | Registry and UI; no separate engine test beyond surface load |
-| Tunnels | 3 | 4 | 5 | 4 | Public view hides detail; elevated access tested |
-| Storage | 4 | 4 | 5 | 4 | Two-person rule; deletion stays disabled |
-| News | 3 | 4 | 4 | 3 | Fed from the in-memory ledger |
-| Bridge | 4 | 4 | 4 | 4 | Bridged Gap distinguished; handoffs read-only |
-| Welcome Center | 4 | 4 | 4 | 4 | Onboarding and routing; desktop and mobile screenshots |
-| Mall | 4 | 4 | 5 | 4 | Checkout off; SAMPLE slots; food courts |
-| Transit | 4 | 4 | 4 | 5 | Deterministic routes, headways, checkpoints |
-| Fleet | 4 | 4 | 4 | 5 | Dispatch and tow authorization tests |
-| Security | 4 | 4 | 5 | 4 | Fail-closed access tests; RAZOR remains planned |
-| Residential | 3 | 3 | 4 | 4 | SAMPLE spaces; no addresses |
-| Commercial | 3 | 3 | 4 | 4 | Manager view denied for visitors |
-| Community | 3 | 3 | 4 | 4 | Opt-in SAMPLE profiles |
-| Wallet | 4 | 4 | 5 | 5 | Balanced ledger, idempotency, crash, rebuild, hard blocks |
+Before scores are the first review. After scores follow the tested improvements below.
+
+| Component | Clarity before → after | Reuse before → after | Safety | Testability before → after |
+|---|---|---|---|---|
+| Lighthouse | 4 → 4 | 4 → 4 | 5 | 4 → 4 |
+| Billboards | 4 → 4 | 4 → 4 | 4 | 4 → 4 |
+| Sculptures | 4 → 4 | 4 → 4 | 4 | 3 → 4 |
+| Tunnels | 3 → 4 | 4 → 4 | 5 | 4 → 4 |
+| Storage | 4 → 4 | 4 → 4 | 5 | 4 → 4 |
+| News | 3 → 4 | 4 → 4 | 4 | 3 → 4 |
+| Bridge | 4 → 4 | 4 → 4 | 4 | 4 → 4 |
+| Welcome Center | 4 → 4 | 4 → 4 | 4 | 4 → 4 |
+| Mall | 4 → 4 | 4 → 4 | 5 | 4 → 4 |
+| Transit | 4 → 4 | 4 → 4 | 4 | 5 → 5 |
+| Fleet | 4 → 4 | 4 → 4 | 4 | 5 → 5 |
+| Security | 4 → 4 | 4 → 4 | 5 | 4 → 4 |
+| Residential | 3 → 4 | 3 → 4 | 4 | 4 → 4 |
+| Commercial | 3 → 4 | 3 → 4 | 4 | 4 → 4 |
+| Community | 3 → 4 | 3 → 4 | 4 | 4 → 4 |
+| Wallet | 4 → 4 | 4 → 4 | 5 | 5 → 5 |
 
 ## Improvement register
 
-Quick wins applied:
-- Welcome heading scroll and checkbox layout. Acceptance: desktop and mobile screenshots show the heading and labeled interests.
-- Hide the shared studio sound control whose accessible name did not match its visible label. Acceptance: axe violations = 0 on welcome, lighthouse, wallet, mall, transit, commercial.
-- Wallet hard blocks for deposit, withdrawal, lending, credit, and on-chain actions. Acceptance: passing fail-closed tests.
+Applied and retested:
+- Sculptures testability: acceptance test checks five world color pairs.
+- Tunnels clarity: public lock message says contents stay hidden. Acceptance test checks that text.
+- News clarity and testability: SAMPLE changelog and incident watch are present even on an empty ledger.
+- Residential, Community, and Commercial clarity and reuse: tests check no address fields, no contact details, manager deadlines, and shared-folder visibility.
+- Boot ledger now records canon loads, component loads, HTTP smoke checks, and Lighthouse health.
 
-Larger items left open:
-- Layout shift from the shared studio boot overlay. Desktop CLS 0.747, mobile CLS 0.758. Changing the shared runtime is outside this city surface.
-- Live `/api/v1/platform/gates` is unavailable on the static preview, so Lighthouse shows the labeled local snapshot.
-- Server-side wallet persistence, approved payment provider, and legal/tax qualification.
-- LINGOtalent handoff stays a placeholder until that surface is on main.
+Left open:
+- Shared studio boot overlay still causes layout shift.
+- Live gates API is absent on the static preview.
+- Real-money wallet qualification remains blocked.
+- Pre-existing `evidenceSchema` failure is untouched.
 
-## Protected guards left untouched
+## Startup blockers
 
-- G02 runner gate
-- Change freeze
-- Fail-closed defaults
-- Production deploy and promotion
-- Checkout and real-money wallet actions
-- Gate mutation
+Safe, tested, reversible:
+- Local preview boot on port 4177. Rollback: stop the process.
+- Surface registration for `/lingolanezone/`. Rollback: revert the commit.
+
+Protected, untouched:
+- G02, change freeze, fail-closed defaults, production deploy, checkout, gate mutation, real-money wallet actions.
 
 ## Checks
 
 | Check | Result |
 |---|---|
-| `node --test scripts/tests/lingolanezone-core.test.mjs scripts/tests/lingolanezone-wallet-logistics.test.mjs` | PASS, 16 tests |
-| `PYTHONPATH=. python3 -m unittest scripts.tests.test_lingolanezone_wallet_check` | PASS, 5 tests |
-| `node studio/runtime/surface-integrity.js` | PASS, lingolanezone registered |
-| `node scripts/lingolanezone-boot.mjs` | PASS, local preview |
-| axe-core on six city views | PASS, 0 violations after the sound-control fix |
-| Lighthouse desktop | performance 68, accessibility 100, best practices 96 |
-| Lighthouse mobile | performance 76, accessibility 100, best practices 96 |
-| `npm test` | 299 passed, 1 failed: pre-existing duplicate `evidenceSchema` in `scripts/validate-lingoforge-ci.mjs` |
+| City Node tests | PASS, 17 tests |
+| Python wallet journal checker | PASS, 5 tests |
+| `python3 -m unittest discover -s ops/recovery/tests -p 'test_*.py'` | PASS, 71 tests |
+| `ops/sentinel` unittest | FAIL, 3 failures; same command fails on the unmodified tree |
+| Boot smoke | PASS, 11 canon loads, Lighthouse health PASS |
+| `npm test` | pre-existing `evidenceSchema` failure remains |
 
 Boot ledger: `docs/evidence/lingolanezone-boot-ledger.json`.
