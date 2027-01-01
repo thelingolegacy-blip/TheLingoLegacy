@@ -105,6 +105,24 @@ jobs:
           fi
           echo "BoringSSL-GRPC is present and the unsupported -G flag is absent."
 
+      - name: Build BoringSSL-GRPC for the x86_64 iOS 15 simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/boringssl-grpc-x86_64-simulator.log"
+          set +e
+          xcodebuild -project ios/Pods/Pods.xcodeproj -target BoringSSL-GRPC -sdk iphonesimulator -arch x86_64 IPHONEOS_DEPLOYMENT_TARGET=15.0 CODE_SIGNING_ALLOWED=NO -verbose build | tee "$log"
+          build_status=${PIPESTATUS[0]}
+          set -e
+          test "$build_status" -eq 0
+          if grep -F "unsupported option '-G'" "$log"; then
+            echo "BoringSSL-GRPC simulator build still rejected unsupported option '-G'."
+            exit 1
+          fi
+          grep -F "x86_64-apple-ios15.0-simulator" "$log"
+          grep -F "BUILD SUCCEEDED" "$log"
+          echo "BoringSSL-GRPC compiled for x86_64-apple-ios15.0-simulator."
+
       - name: Compile unsigned iOS release app
         id: ios_build
         shell: bash
