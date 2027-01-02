@@ -109,3 +109,6 @@ _redirects
 **/firebase-adminsdk*.json
 **/credentials*.json
 **/secrets*.json
+
+# Local-only Creator Studio audio workbench; never publish development UI/source.
+apps/lingomedia-creator-studio/audio-boom/
