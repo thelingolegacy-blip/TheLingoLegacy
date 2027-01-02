@@ -1,0 +1,5 @@
+# Oasis is an independent Flutter package with its own locked dependency,
+# formatting, analyzer and test lane in flutter-firebase-integrity.yml.
+analyzer:
+  exclude:
+    - studio-sites/games/oasis-platform/flutter/**

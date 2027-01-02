@@ -44,6 +44,7 @@ jobs:
           } | tee runner-diagnostics.log
 
       - name: Checkout exact workflow commit without third-party actions
+        id: checkout
         shell: bash
         run: |
           set -euo pipefail
@@ -54,6 +55,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
 
       - name: Verify preinstalled Node.js 22
+        id: setup-node
         shell: bash
         run: |
           set -euo pipefail
