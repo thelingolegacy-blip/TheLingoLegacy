@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">KottonsCode neighborhood</title>
+  <desc id="desc">Sunny illustrated neighborhood with brownstones, trees, and a bright sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#fff7d6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle cx="1180" cy="140" r="78" fill="#ffd75b"/>
+  <ellipse cx="240" cy="150" rx="120" ry="42" fill="#fff"/>
+  <ellipse cx="340" cy="150" rx="90" ry="34" fill="#fff"/>
+  <ellipse cx="620" cy="110" rx="140" ry="46" fill="#fff"/>
+  <rect y="560" width="1440" height="340" fill="#86d36a"/>
+  <path d="M0 620 C 220 560, 420 680, 700 610 C 980 540, 1180 670, 1440 600 L 1440 900 L 0 900 Z" fill="#4caf50"/>
+  <g>
+    <rect x="90" y="300" width="210" height="280" rx="12" fill="#d97706"/>
+    <rect x="120" y="340" width="48" height="58" fill="#fff4d6"/>
+    <rect x="190" y="340" width="48" height="58" fill="#fff4d6"/>
+    <rect x="160" y="470" width="70" height="110" fill="#7c3f12"/>
+    <rect x="340" y="250" width="240" height="330" rx="12" fill="#0ea5e9"/>
+    <rect x="375" y="300" width="54" height="64" fill="#e0f2fe"/>
+    <rect x="455" y="300" width="54" height="64" fill="#e0f2fe"/>
+    <rect x="430" y="470" width="70" height="110" fill="#075985"/>
+    <rect x="980" y="280" width="260" height="300" rx="12" fill="#f59e0b"/>
+    <rect x="1020" y="330" width="58" height="66" fill="#fff7d6"/>
+    <rect x="1110" y="330" width="58" height="66" fill="#fff7d6"/>
+    <rect x="1070" y="470" width="78" height="110" fill="#92400e"/>
+  </g>
+  <g fill="#2f7d32">
+    <circle cx="700" cy="500" r="70"/>
+    <rect x="688" y="500" width="24" height="90" fill="#7c4a1e"/>
+    <circle cx="860" cy="520" r="54"/>
+    <rect x="850" y="520" width="20" height="80" fill="#7c4a1e"/>
+  </g>
+  <path d="M0 760 H1440" stroke="#f8c77e" stroke-width="48"/>
+</svg>

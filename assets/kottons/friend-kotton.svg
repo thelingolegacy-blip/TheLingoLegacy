@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Kotton the Maltese guide</title>
+  <circle cx="64" cy="70" r="40" fill="#fff" stroke="#d97706" stroke-width="4"/>
+  <circle cx="40" cy="42" r="16" fill="#fff" stroke="#d97706" stroke-width="4"/>
+  <circle cx="88" cy="42" r="16" fill="#fff" stroke="#d97706" stroke-width="4"/>
+  <circle cx="50" cy="68" r="5" fill="#1d2a3d"/>
+  <circle cx="78" cy="68" r="5" fill="#1d2a3d"/>
+  <ellipse cx="64" cy="82" rx="8" ry="6" fill="#1d2a3d"/>
+  <path d="M50 94 Q64 104 78 94" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+</svg>
