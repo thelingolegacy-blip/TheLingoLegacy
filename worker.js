@@ -1,4 +1,5 @@
 import { isRestrictedPublicPath } from './cloudflare/security/restricted-public-paths.mjs';
+import { handleLingotalentRequest } from './src/lingotalent/handler.mjs';
 
 const PHONE_RE = /^\+[1-9]\d{7,14}$/;
 const BEACON_ZONES = new Set(['full-entity-simulcast','outer-crown-all','nyc-crown-zone','delaware-crown-zone','new-jersey-crown-zone']);
@@ -293,6 +294,7 @@ export default {
       if (url.pathname === '/api/v1/site/context') return json({ ok: true, runtime: RUNTIME_VERSION, domain: env.CANONICAL_DOMAIN || 'thelingolegacy.com', generated_at: new Date().toISOString(), navigation_mode: 'dynamic', feature_flags: { premium_studio: false, live_ops: false, ask_lingo: false, analytics: false, staging_preview: true } }, 200, request, env);
       if (url.pathname === '/api/create-checkout-session') return await createCheckout(request, env);
       if (url.pathname === '/api/beacon-text-alerts') return await beaconAlerts(request, env);
+      if (url.pathname === '/api/lingotalent' || url.pathname.startsWith('/api/lingotalent/')) return withSecurityHeaders(await handleLingotalentRequest(request, env), request, env);
       if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'API route not found.' }, 404, request, env);
       const assetResponse = await env.ASSETS.fetch(request);
       return withSecurityHeaders(await renderDynamicHtml(request, env, assetResponse), request, env);

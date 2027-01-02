@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="robots" content="noindex">
+<meta name="description" content="LINGOtalent scoreboard and a transparent explanation of how Talent Scores are calculated.">
+<title>Scoreboard and how scores work — LINGOtalent</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/lingotalent/app.css">
+<script defer src="/lingotalent/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar"><strong>Local MVP preview · SAMPLE DATA.</strong> Every profile, poster and opening is fictional. Not live, not a partnership.</div>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="/lingotalent/"><span class="mark" aria-hidden="true">LT</span><span>LINGOtalent<small>A LINGOlegacy world</small></span></a>
+  <nav class="navlinks" id="navlinks" aria-label="LINGOtalent">
+    <a href="/lingotalent/">Home</a>
+    <a href="/lingotalent/talent/">Talent</a>
+    <a href="/lingotalent/scoreboard/" aria-current="page">Scoreboard</a>
+    <a href="/lingotalent/opportunities/">Opportunities</a>
+    <a href="/lingotalent/policy/">Content policy</a>
+    <a href="/">The Lingo Legacy</a>
+  </nav>
+  <span class="age-chip" data-age-chip aria-live="polite"></span>
+  <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="navlinks">Menu</button>
+</div></header>
+<div class="gate" data-gate hidden></div>
+<noscript><div class="wrap section"><p class="notice">LINGOtalent needs JavaScript for the 16+ age check and live sample data.</p></div></noscript>
+<main id="main" class="wrap">
+<section class="page-head"><p class="eyebrow">Scoreboard</p><h1>Scores, calculated in the open.</h1><p class="lead">Sample rankings from fictional demo profiles. Every score can be traced back to the rules below.</p></section>
+<section class="section"><div class="panel tablewrap" data-scoreboard><p class="empty">Loading scoreboard…</p></div></section>
+<section class="section prose" aria-labelledby="rules-title">
+  <p class="eyebrow">Transparency</p><h2 id="rules-title">How the Talent Score is calculated</h2>
+  <p>The Talent Score is a weighted average on a 1–10 scale, blended with a neutral starting point so a profile with only one or two ratings is not over-ranked:</p>
+  <p><strong>Talent Score = (3 × 7.0 + sum of weight × score) ÷ (3 + sum of weights)</strong></p>
+  <ol data-score-rules></ol>
+  <p>Each profile page shows its own numbers plugged into this formula, plus the raw average and rating count.</p>
+</section>
+</main>
+<footer class="wrap footer"><span>LINGOtalent · A world of The Lingo Legacy · One Legacy. Many Worlds.</span><nav aria-label="Footer navigation"><a href="/lingotalent/policy/">Content policy</a><a href="/lingotalent/scoreboard/">How scores work</a><a href="/">The Lingo Legacy</a></nav><span>Ages 16+ · Talent never pays to apply · Local MVP preview</span></footer>
+</body>
+</html>
