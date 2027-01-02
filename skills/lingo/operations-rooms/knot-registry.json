@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "LL-SPIDI-LINGO-KNOTS-001",
+  "mode": "SOURCE_ROUTING_ONLY",
+  "runtime_status": "NOT_INSTALLED",
+  "production_posture": "PROTECTED_HOLD",
+  "external_execution_allowed": false,
+  "work_item_contract": [
+    "work_item_id",
+    "source_record_id",
+    "candidate_sha",
+    "environment",
+    "source_refs",
+    "evidence_refs",
+    "sensitivity"
+  ],
+  "nodes": [
+    {
+      "id": "LL-ROOM-01",
+      "name": "LINGO Production",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-02",
+      "name": "LINGO Deployment",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-03",
+      "name": "LINGO Verification",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-04",
+      "name": "LINGO Evidence Room",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-05",
+      "name": "LINGO Records Room",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-06",
+      "name": "LINGO Cameras & Recording Room",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-07",
+      "name": "LINGO Train Pipeline Station",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-08",
+      "name": "LINGO Sewage",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-ROOM-09",
+      "name": "LINGO Electricity",
+      "kind": "ROOM"
+    },
+    {
+      "id": "LL-SYS-RECALL",
+      "name": "LINGO RECALL",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    },
+    {
+      "id": "LL-SYS-WARP",
+      "name": "LINGO WARP",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    },
+    {
+      "id": "LL-SYS-FORGE",
+      "name": "LINGOforge",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    },
+    {
+      "id": "LL-SYS-TRACE",
+      "name": "LINGOtrace",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    },
+    {
+      "id": "LL-SYS-RAZOR",
+      "name": "Razor Security",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    },
+    {
+      "id": "LL-SYS-SCHEDULE",
+      "name": "LINGO Unified Master Schedule",
+      "kind": "EXISTING_SYSTEM_REFERENCE"
+    }
+  ],
+  "knots": [
+    {
+      "id": "LL-KNOT-001",
+      "from": "LL-SYS-RECALL",
+      "to": "LL-ROOM-05",
+      "type": "recover-current-context",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-002",
+      "from": "LL-ROOM-05",
+      "to": "LL-SYS-RECALL",
+      "type": "session-handoff",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-003",
+      "from": "LL-ROOM-05",
+      "to": "LL-ROOM-07",
+      "type": "unresolved-work-items",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-004",
+      "from": "LL-ROOM-07",
+      "to": "LL-SYS-WARP",
+      "type": "priority-and-dependency-plan",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-005",
+      "from": "LL-SYS-WARP",
+      "to": "LL-ROOM-07",
+      "type": "bounded-work-routing",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-006",
+      "from": "LL-ROOM-07",
+      "to": "LL-SYS-FORGE",
+      "type": "execution-request",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-007",
+      "from": "LL-SYS-FORGE",
+      "to": "LL-ROOM-04",
+      "type": "run-and-artifact-references",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-008",
+      "from": "LL-ROOM-04",
+      "to": "LL-SYS-TRACE",
+      "type": "evidence-correlation",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-009",
+      "from": "LL-SYS-TRACE",
+      "to": "LL-ROOM-04",
+      "type": "source-correlation-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-010",
+      "from": "LL-ROOM-04",
+      "to": "LL-ROOM-03",
+      "type": "verification-dossier",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-011",
+      "from": "LL-ROOM-03",
+      "to": "LL-ROOM-04",
+      "type": "verdict-and-gap-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-012",
+      "from": "LL-ROOM-03",
+      "to": "LL-ROOM-01",
+      "type": "independent-acceptance-reference",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-013",
+      "from": "LL-ROOM-01",
+      "to": "LL-ROOM-02",
+      "type": "protected-release-request",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-014",
+      "from": "LL-ROOM-02",
+      "to": "LL-ROOM-03",
+      "type": "provider-receipt-and-live-check-request",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-015",
+      "from": "LL-ROOM-02",
+      "to": "LL-ROOM-01",
+      "type": "deployment-receipt",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-016",
+      "from": "LL-ROOM-01",
+      "to": "LL-ROOM-05",
+      "type": "live-acceptance-or-no-go-record",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-017",
+      "from": "LL-ROOM-09",
+      "to": "LL-ROOM-07",
+      "type": "capacity-and-dependency-report",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-018",
+      "from": "LL-ROOM-07",
+      "to": "LL-ROOM-09",
+      "type": "resource-readiness-request",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-019",
+      "from": "LL-ROOM-09",
+      "to": "LL-ROOM-04",
+      "type": "health-observation-references",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-020",
+      "from": "LL-ROOM-09",
+      "to": "LL-ROOM-08",
+      "type": "resource-drift-finding",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-021",
+      "from": "LL-ROOM-03",
+      "to": "LL-ROOM-08",
+      "type": "failed-check-and-quarantine-request",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-022",
+      "from": "LL-ROOM-08",
+      "to": "LL-ROOM-04",
+      "type": "preserved-failure-references",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-023",
+      "from": "LL-ROOM-08",
+      "to": "LL-ROOM-07",
+      "type": "scoped-remediation-candidate",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-024",
+      "from": "LL-ROOM-08",
+      "to": "LL-SYS-RAZOR",
+      "type": "security-and-retention-review",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-025",
+      "from": "LL-SYS-RAZOR",
+      "to": "LL-ROOM-03",
+      "type": "independent-security-review-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-026",
+      "from": "LL-ROOM-06",
+      "to": "LL-ROOM-04",
+      "type": "authorized-capture-reference",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-027",
+      "from": "LL-ROOM-06",
+      "to": "LL-ROOM-05",
+      "type": "capture-inventory-and-retention-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-028",
+      "from": "LL-ROOM-03",
+      "to": "LL-ROOM-06",
+      "type": "device-acceptance-capture-request",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-029",
+      "from": "LL-SYS-RAZOR",
+      "to": "LL-ROOM-06",
+      "type": "privacy-review-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-030",
+      "from": "LL-ROOM-05",
+      "to": "LL-SYS-SCHEDULE",
+      "type": "consolidated-status-and-handoff",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-031",
+      "from": "LL-SYS-SCHEDULE",
+      "to": "LL-SYS-RECALL",
+      "type": "scheduled-context-refresh-request",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-032",
+      "from": "LL-SYS-TRACE",
+      "to": "LL-SYS-SCHEDULE",
+      "type": "redacted-evidence-summary",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-033",
+      "from": "LL-SYS-WARP",
+      "to": "LL-ROOM-05",
+      "type": "portfolio-priority-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-034",
+      "from": "LL-SYS-RAZOR",
+      "to": "LL-ROOM-08",
+      "type": "reviewed-quarantine-disposition",
+      "mode": "PROTECTED_EXTERNAL_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-035",
+      "from": "LL-ROOM-04",
+      "to": "LL-ROOM-05",
+      "type": "evidence-index-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-036",
+      "from": "LL-ROOM-09",
+      "to": "LL-ROOM-01",
+      "type": "runtime-readiness-reference",
+      "mode": "REFERENCE_ONLY",
+      "automatic_execution": false
+    },
+    {
+      "id": "LL-KNOT-037",
+      "from": "LL-ROOM-01",
+      "to": "LL-ROOM-09",
+      "type": "rollback-and-observability-readiness-request",
+      "mode": "PREPARE_ONLY",
+      "automatic_execution": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: lingo-first-principles
-description: "Use for root-cause analysis, assumption testing, constraint decomposition, systems reasoning and engineering economics."
+description: "Invoke for root-cause analysis, assumption testing, constraint decomposition, systems reasoning and engineering economics."
 ---
 
 # LINGO First-Principles Intelligence

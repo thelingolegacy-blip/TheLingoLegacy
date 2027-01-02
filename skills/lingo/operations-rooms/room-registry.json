@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "LL-OPERATIONS-ROOMS-001",
+  "status": "DEFINED_NOT_INSTALLED",
+  "source": {
+    "repo": "thelingolegacy-blip/TheLingoLegacy",
+    "local_checkout_sha": "6ccfb45cdc5985ce1e764b2a549cd09b4f8524e6",
+    "live_current_sha_verified": false,
+    "recall_library_file": "libfile_5ff0184edfac8191a3d5402f8684c94d",
+    "canonical_gate_policy": ".forge/governance/gates.yaml",
+    "gate_conflict_reference": "docs/governance/G01-G10-EVIDENCE-RECONCILIATION.md",
+    "integration_base_sha": "82ae42c2cf75a7350f2f609a588393fff7f39520",
+    "live_current_sha_verified_at_integration": true
+  },
+  "constraints": {
+    "additional_spend_usd": 0,
+    "production_posture": "PROTECTED_HOLD",
+    "two_site_lock": true,
+    "human_authorization_required": true,
+    "independent_review_required": true,
+    "automatic_deploy": false,
+    "automatic_recording": false,
+    "automatic_deletion": false
+  },
+  "delivery_chain": [
+    "SOURCE",
+    "EXECUTION",
+    "EVIDENCE",
+    "INDEPENDENT_VERIFICATION",
+    "ACCEPTANCE",
+    "AUTHORIZATION",
+    "PROMOTION"
+  ],
+  "portfolio_order": [
+    "Identity Pilot",
+    "THE LINGO LEGACY Web",
+    "LINGO Enterprise"
+  ],
+  "rooms": [
+    {
+      "id": "LL-ROOM-01",
+      "slug": "production",
+      "name": "LINGO Production",
+      "purpose": "Production readiness and live acceptance",
+      "proposed_owner_role": "Release Lead + executive authorization",
+      "existing_skills": [
+        "lingo-release-acceptance",
+        "lingo-product-launch",
+        "lingo-disaster-recovery"
+      ],
+      "inputs": "Release candidate scope; canonical gate results; rollback readiness; live smoke checks; incident ownership",
+      "workflow": "Pin release candidate SHA and artifact. Assemble the go/no-go dossier. Verify live version and critical flows only after separately authorized deployment. Preserve LKG and record post-release findings.",
+      "outputs": "Release readiness dossier, live acceptance receipt, rollback/restore record",
+      "hard_stop": "Never equate staging, a build, or a deployment ID with live acceptance. No self-authorization.",
+      "register": "rooms/production/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-02",
+      "slug": "deployment",
+      "name": "LINGO Deployment",
+      "purpose": "Controlled release execution",
+      "proposed_owner_role": "Deployment operator / LINGOforge",
+      "existing_skills": [
+        "lingo-forge-execution",
+        "lingo-configuration-manager",
+        "lingo-release-acceptance"
+      ],
+      "inputs": "Approved exact artifact, target, authorization, environment protections, rollback plan",
+      "workflow": "Prepare immutable deployment manifest and dry-run where permitted. Check exact human authorization and effective controls before executing any promotion. Record provider result and hand to Verification.",
+      "outputs": "Deployment manifest, change authorization reference, provider ID, rollback target",
+      "hard_stop": "No merge, promotion, activation, rollback, DNS/route change or store release by implication.",
+      "register": "rooms/deployment/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-03",
+      "slug": "verification",
+      "name": "LINGO Verification",
+      "purpose": "Independent testing and audit",
+      "proposed_owner_role": "Independent QA / Razor",
+      "existing_skills": [
+        "lingo-verification-engine",
+        "lingo-independent-auditor",
+        "lingo-source-verification",
+        "lingo-security-guardian"
+      ],
+      "inputs": "Acceptance assertions; exact SHA/environment; log/artifact references; reviewer identity",
+      "workflow": "Map requirements to reproducible positive and negative tests; inspect independent authoritative evidence. Record per-criteria verdicts and unknowns. Apply canonical G02 predicates and current gate policy.",
+      "outputs": "Test matrix, independent verdicts, gaps and audit findings",
+      "hard_stop": "No author may accept their own work. No invented G06 definition; reconcile any historical gate-label conflict.",
+      "register": "rooms/verification/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-04",
+      "slug": "evidence-room",
+      "name": "LINGO Evidence Room",
+      "purpose": "Evidence intake, integrity and chain of custody",
+      "proposed_owner_role": "LINGOtrace evidence custodian",
+      "existing_skills": [
+        "lingo-trace-intelligence",
+        "lingo-source-verification",
+        "lingo-independent-auditor"
+      ],
+      "inputs": "Candidate identity, source locator, run/job/step IDs, artifact bytes or locator, capture timestamp",
+      "workflow": "Record provenance, scope, byte size, SHA-256 where retrievable, retention and independent correlation. Separate raw restricted material from redacted summaries. Preserve missing and failed evidence.",
+      "outputs": "Evidence index, hash manifest, source correlation and access limitations",
+      "hard_stop": "A present file, screenshot, badge or printed checksum is not independent clearance.",
+      "register": "rooms/evidence-room/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-05",
+      "slug": "records-room",
+      "name": "LINGO Records Room",
+      "purpose": "Institutional memory and decision continuity",
+      "proposed_owner_role": "LINGO RECALL steward",
+      "existing_skills": [
+        "lingo-knowledge-memory",
+        "lingo-archive-intelligence",
+        "lingo-project-director",
+        "lingo-knowledge-transfer"
+      ],
+      "inputs": "Project files, tasks, courses, skills, decisions, owner approvals, evidence references",
+      "workflow": "Retrieve prior records at session start; reconcile against current authoritative systems; append dated decisions, lessons and next actions; supersede stale records explicitly. Keep creative and release records separately classified.",
+      "outputs": "Project/task register, change/decision log, training and handoff index",
+      "hard_stop": "No duplicate resources; no silently rewritten history; do not store secret values.",
+      "register": "rooms/records-room/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-06",
+      "slug": "cameras-recording-room",
+      "name": "LINGO Cameras & Recording Room",
+      "purpose": "Authorized operational visual and audio evidence",
+      "proposed_owner_role": "LINGOtrace capture owner / privacy reviewer",
+      "existing_skills": [
+        "lingo-cinematography",
+        "lingo-privacy-compliance",
+        "lingo-rights-and-consent",
+        "lingo-trace-intelligence"
+      ],
+      "inputs": "Authorized capture scope, consent/notice basis, redaction/retention plan, timestamp and candidate",
+      "workflow": "Capture approved screen walkthroughs, screen recordings, demo videos and device acceptance. Disable recording by default. Exclude passwords, private sessions, personal data and children unless approved protections apply. Preserve access-controlled source and redacted review copy.",
+      "outputs": "Capture manifest, consent record reference, retention rule, evidence-room handoff",
+      "hard_stop": "No covert monitoring, ambient microphone/camera surveillance, secret recording or automatic activation.",
+      "register": "rooms/cameras-recording-room/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-07",
+      "slug": "train-pipeline-station",
+      "name": "LINGO Train Pipeline Station",
+      "purpose": "Dependency-aware delivery queue and release rail",
+      "proposed_owner_role": "LINGO WARP / LINGOforge",
+      "existing_skills": [
+        "lingo-warp-command",
+        "lingo-project-director",
+        "lingo-forge-execution",
+        "lingo-release-acceptance"
+      ],
+      "inputs": "Work item, current evidence, dependencies, repository / environment, owner, authorization scope",
+      "workflow": "Queue unresolved tasks in dependency order. Reuse existing jobs, gate checks and runners. Route independent work in parallel within authorized bounds. Hold blocked trains at the affected gate; never bypass a missing predicate.",
+      "outputs": "Work-item ledger, dispatch plan, queue blockers and handoff receipts",
+      "hard_stop": "No second CI system, duplicate runner, or automatic production dispatch. Keep G02 dedicated runner requirements.",
+      "register": "rooms/train-pipeline-station/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-08",
+      "slug": "sewage",
+      "name": "LINGO Sewage",
+      "purpose": "Quarantine, cleanup and technical-debt treatment",
+      "proposed_owner_role": "Razor / Data Steward",
+      "existing_skills": [
+        "lingo-recovery-and-repair",
+        "lingo-data-inspector",
+        "lingo-cache-manager",
+        "lingo-privacy-compliance",
+        "lingo-disaster-recovery"
+      ],
+      "inputs": "Failed artifacts, obsolete caches, duplicates, drift, vulnerabilities and retention policy",
+      "workflow": "Identify and classify waste; quarantine corrupt or suspicious candidates without destroying evidence; propose isolated repair, de-duplication or cleanup. Check legal/retention hold, dependency impact, backup and authorization before any deletion; retest repaired items.",
+      "outputs": "Quarantine register, remediation candidate, cleanup approval and reconciliation receipt",
+      "hard_stop": "No automatic deletion, evidence destruction, credential disposal without rotation plan, or production data mutation.",
+      "register": "rooms/sewage/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    },
+    {
+      "id": "LL-ROOM-09",
+      "slug": "electricity",
+      "name": "LINGO Electricity",
+      "purpose": "Runtime power, capacity, connectivity and availability",
+      "proposed_owner_role": "LINGOforge / DRIPCORE / DRIPSHIELD",
+      "existing_skills": [
+        "lingo-resource-manager",
+        "lingo-network-diagnostics",
+        "lingo-configuration-manager",
+        "lingo-performance-optimizer",
+        "lingo-disaster-recovery"
+      ],
+      "inputs": "Existing host, runner, DNS/TLS, network, storage, health and cost telemetry",
+      "workflow": "Inspect compute load, uptime, capacity, networking, certificates and dependencies. Track DRIPLET, DRIPSTREAM, DRIPCORE, DRIPGRID and DRIPSHIELD health. Recommend zero-spend fixes and recovery tests; stop unsafe changes.",
+      "outputs": "Resource inventory, health/capacity report, firewall/TLS findings and budget impact",
+      "hard_stop": "No provisioning, billable scaling, power changes, firewall alteration or restart without specific approval.",
+      "register": "rooms/electricity/register.json",
+      "status": "DEFINED_NOT_INSTALLED"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: lingo-executive-intelligence
-description: "Use for executive decisions, strategic options, portfolio economics, risk trade-offs, governance and board-level decision records."
+description: "Invoke for executive decisions, strategic options, portfolio economics, risk trade-offs, governance and board-level decision records."
 ---
 
 # LINGO Executive Intelligence
