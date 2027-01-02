@@ -109,3 +109,49 @@ _redirects
 **/firebase-adminsdk*.json
 **/credentials*.json
 **/secrets*.json
+
+# Hardened production publish exclusions (2027-01-01):
+# Exclude all dotfiles and hidden directories anywhere in the tree.
+.*
+.*/
+**/.*
+**/.*/
+
+# Exclude infrastructure, governance, backend, source, tests, tooling, and internal directories.
+infrastructure/
+vsm/
+.forge/
+.githooks/
+.circleci/
+test/
+tests/
+scripts/
+migrations/
+schemas/
+src/
+packages/
+observability/
+production-lock/
+tools/
+lingoassister/
+docs/
+config/
+cloudflare/
+.github/
+ansible/
+docker/
+ci/
+bots/
+departments/
+architecture/
+skills/
+
+# Exclude non-web source, policy, IaC, and package manifest files.
+*.tf
+*.rego
+*.dart
+*.sql
+*.ts
+**/package.json
+**/package-lock.json
+**/*.md
